@@ -13,7 +13,7 @@ La ficha de canción conserva el encabezado de SPEC 02 (título alineado a la iz
 - **`youtube-link.png`:** un encabezado "Follow us on our YouTube / Dailymotion Channel:" con barra vertical gris y una tarjeta HTML con el logo circular, título, descripción y URL, en lugar de la imagen `youtube-banner.webp`.
 - **`lyric-desing.png`:** la letra como texto corrido por estrofas, sin decoración, con tipografía Open Sans.
 
-Además, SPEC 08 eliminó "Related Songs" de la página al introducir el sidebar, pero `getRelatedStories` sigue existiendo en `src/db/queries.ts` sin llamadores. El usuario quiere recuperar esa sección después de la letra, limitada a 10 canciones que compartan al menos un tag.
+Además, SPEC 08 eliminó "Related Songs" de la página al introducir el sidebar, pero `getRelatedStories` sigue existiendo en `src/db/queries.ts` sin llamadores. El usuario quiere recuperar esa sección después de la letra, limitada a 9 canciones que compartan al menos un tag.
 
 ## Alcance
 
@@ -51,8 +51,8 @@ Además, SPEC 08 eliminó "Related Songs" de la página al introducir el sidebar
   - Tarjeta blanca, texto Open Sans de 16 px, color `neutral-900`, alineado a la izquierda, `whitespace-pre-line` y estrofas separadas por `space-y-5`.
   - Sin botones, bordes, numeración ni estilos nuevos por estrofa.
 - **Related Songs (`src/shared/sections/RelatedSongs.tsx`, nuevo).**
-  - Componente de servidor que llama `getRelatedStories(storyId, tagSlugs, 10)`.
-  - Muestra hasta 10 fichas `StoryCard` de historias que comparten al menos un tag, excluyendo la historia actual, sin duplicados y ordenadas por cantidad de tags compartidos y luego por vistas (comportamiento ya existente de la consulta).
+  - Componente de servidor que llama `getRelatedStories(storyId, tagSlugs, 9)`.
+  - Muestra hasta 9 fichas `StoryCard` de historias que comparten al menos un tag, excluyendo la historia actual, sin duplicados y ordenadas por cantidad de tags compartidos y luego por vistas (comportamiento ya existente de la consulta).
   - Se aceptan duplicados con el sidebar "Most Popular Stories": cada sección responde a un criterio distinto (tags vs. popularidad).
   - Encabezado con línea roja superior de 2 px y título "Related Songs" en Montserrat y rojo, igual patrón visual que `StoryGrid`.
   - Grid de 2 columnas en móvil y 3 desde `lg`, dentro de la columna de artículo.
@@ -85,7 +85,7 @@ Además, SPEC 08 eliminó "Related Songs" de la página al introducir el sidebar
 No hay cambios de esquema. Se reutilizan:
 
 - `getStoryBySlugs` → `StoryDetail` con `band.name`, `band.logoPath`, `album`, `publishedAt`, `views`, `subtitle`, `lyrics`, `tags`.
-- `getRelatedStories(storyId, tagSlugs, limit)` → historias distintas de la actual que comparten al menos un tag, agrupadas por historia, ordenadas por `count(tags)` descendente y `views` descendente. El límite pasa de 8 (uso anterior en SPEC 02) a 10.
+- `getRelatedStories(storyId, tagSlugs, limit)` → historias distintas de la actual que comparten al menos un tag, agrupadas por historia, ordenadas por `count(tags)` descendente y `views` descendente. El límite pasa de 8 (uso anterior en SPEC 02) a 9.
 - `docs/medicion/01-taxonomia-eventos.md` y `docs/medicion/00-inventario-de-datos.md`: se documenta el nuevo origen del evento `youtube_banner_click` y el valor `story_channel_promo`.
 
 El enlace del álbum se construye en el servidor con `story.band.name` y `story.album` (sin el año entre paréntesis); no se consulta `albums`.
@@ -99,7 +99,7 @@ El enlace del álbum se construye en el servidor con `story.band.name` y `story.
 5. **Helper de idioma.** Extender `src/lib/google-translate.ts` con una función que devuelva el idioma activo desde `localStorage` o la cookie `googtrans`, con `SOURCE_LANGUAGE` como valor por defecto y prioridad para `localStorage`. Verificación: con `sbs:translate-lang:v1=es` devuelve `es`; sin nada devuelve `en`.
 6. **Promo del canal.** Crear `YoutubeChannelPromo.tsx` como cliente: URLs por idioma, `href` actualizado al montar y antes de cada clic, diseño de tarjeta y evento de analítica. Verificación: en inglés el clic abre `@StoriesBehindTheSongs`; tras elegir español abre `@WhatAShowMexico`; el home conserva el banner de imagen.
 7. **Letra.** Ajustar `StoryLyrics.tsx` a 16 px, `neutral-900`, estrofas con `space-y-5`, manteniendo `#lyrics` y el `h2`. Verificación: la letra de Polly conserva sus 6 estrofas y el enlace del FAQ sigue haciendo scroll al ancla.
-8. **Related Songs.** Crear `RelatedSongs.tsx` con el grid de `StoryCard`, límite 10 y encabezado con línea roja. Montarlo después de `StoryLyrics` y antes de `StoryFaq`. Verificación: Polly muestra 10 canciones, ninguna es Polly, todas comparten al menos un tag y no hay duplicados.
+8. **Related Songs.** Crear `RelatedSongs.tsx` con el grid de `StoryCard`, límite 9 y encabezado con línea roja. Montarlo después de `StoryLyrics` y antes de `StoryFaq`. Verificación: Polly muestra 9 canciones, ninguna es Polly, todas comparten al menos un tag y no hay duplicados.
 9. **Documentación de medición.** Actualizar la taxonomía y el inventario con el nuevo origen del evento. Verificación: el evento conserva nombre y parámetros.
 10. **Cierre.** `npm run build`, `npx tsc --noEmit`, revisión visual en 4 anchos y Lighthouse de escritorio en `/read/nirvana/polly/`. Verificación: sin errores de TypeScript, sin scroll horizontal, Accessibility y SEO en 100.
 
@@ -123,7 +123,7 @@ El enlace del álbum se construye en el servidor con `story.band.name` y `story.
 - [ ] Todo el sitio usa Open Sans en el texto corrido; los `h2` de sección y los títulos de ficha siguen en Montserrat.
 - [ ] "Lyrics" conserva su título y su ancla `#lyrics`, con la letra en blanco, alineada a la izquierda y separada por estrofas.
 - [ ] "Related Songs" aparece inmediatamente después de la letra y antes del FAQ.
-- [ ] "Related Songs" muestra como máximo 10 historias, ninguna es la historia actual, no hay duplicados y todas comparten al menos un tag con Polly.
+- [ ] "Related Songs" muestra como máximo 9 historias, ninguna es la historia actual, no hay duplicados y todas comparten al menos un tag con Polly.
 - [ ] Se aceptan canciones repetidas entre "Related Songs" y el sidebar "Most Popular Stories".
 - [ ] Si una historia no tiene tags o no hay coincidencias, la sección no reserva espacio ni muestra un encabezado vacío.
 - [ ] El sidebar "Most Popular Stories" sigue visible a la derecha en escritorio y apilado debajo en móvil.
@@ -151,5 +151,5 @@ El enlace del álbum se construye en el servidor con `story.band.name` y `story.
 - **Sí:** reutilizar `StoryCard` para las fichas de "Related Songs". Es el componente de ficha del resto del sitio y evita una variante nueva.
 - **Sí:** nuevo componente `YoutubeChannelPromo` en vez de reescribir `YoutubeBanner`. El banner de imagen sigue en uso en el home.
 - **No:** agregar el álbum y "(video)" al breadcrumb. La captura corresponde a la ficha de video; en la ficha de lectura se mantienen los 3 niveles reales.
-- **No:** paginar "Related Songs". El límite es fijo en 10, como pidió el usuario.
+- **No:** paginar "Related Songs". El límite es fijo en 9, como pidió el usuario.
 - **No:** corregir los enlaces de álbum en la base ni modificar el esquema. Va en una spec de datos si se decide arreglar `albums.url`.
