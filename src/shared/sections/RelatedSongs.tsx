@@ -2,7 +2,7 @@ import type { StoryDetail } from "@/db/queries";
 import { getRelatedStories } from "@/db/queries";
 import { StoryCard } from "@/shared/ui/StoryCard";
 
-const RELATED_LIMIT = 10;
+const RELATED_LIMIT = 9;
 
 export async function RelatedSongs({ story }: { story: StoryDetail }) {
   const stories = await getRelatedStories(
