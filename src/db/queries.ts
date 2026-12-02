@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, inArray, ne, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "./index";
 import { albums, bands, stories, storyTags, tags } from "./schema";
@@ -247,12 +247,23 @@ export async function searchStories(
   limit: number,
   offset = 0,
 ): Promise<StoryCard[]> {
-  const pattern = `%${query}%`;
+  // `%`, `_` and `\` are LIKE wildcards; treat them as literal text.
+  const pattern = `%${query.replace(/[\\%_]/g, "\\$&")}%`;
+  const lyricsAndBody = sql`concat_ws(
+    ' ',
+    ${stories.title},
+    ${stories.subtitle},
+    ${stories.album},
+    ${bands.name},
+    ${stories.lyrics},
+    regexp_replace(${stories.bodyHtml}, '<[^>]*>', ' ', 'g')
+  )`;
+
   const rows = await db
     .select(storyCardColumns)
     .from(stories)
     .innerJoin(bands, eq(stories.bandId, bands.id))
-    .where(or(ilike(stories.title, pattern), ilike(bands.name, pattern), ilike(stories.album, pattern)))
+    .where(ilike(lyricsAndBody, pattern))
     .orderBy(desc(stories.views))
     .limit(limit)
     .offset(offset);

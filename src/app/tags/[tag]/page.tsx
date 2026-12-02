@@ -62,16 +62,18 @@ export default async function TagPage({ params }: { params: Promise<Params> }) {
         </p>
       </div>
       <RelatedTags tagSlug={tag.slug} />
-      <StoryGrid
-        title={`Recent Articles: ${tag.name}`}
-        baseUrl={`/api/stories/?section=recent&tag=${tag.slug}`}
-        initialStories={recentStories}
-      />
-      <StoryGrid
-        title={`Most Popular Songs: ${tag.name}`}
-        baseUrl={`/api/stories/?section=popular&tag=${tag.slug}`}
-        initialStories={popularStories}
-      />
+      <div className="mx-auto max-w-6xl">
+        <StoryGrid
+          title={`Recent Articles: ${tag.name}`}
+          baseUrl={`/api/stories/?section=recent&tag=${tag.slug}`}
+          initialStories={recentStories}
+        />
+        <StoryGrid
+          title={`Most Popular Songs: ${tag.name}`}
+          baseUrl={`/api/stories/?section=popular&tag=${tag.slug}`}
+          initialStories={popularStories}
+        />
+      </div>
     </div>
   );
 }

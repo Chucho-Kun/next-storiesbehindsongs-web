@@ -147,3 +147,28 @@ Pendiente:
 - Google Ads queda pausado (`enabled: false`) hasta tener cuenta y developer token.
 - Cargar las variables en Railway y redeployar (las `NEXT_PUBLIC_*` se inyectan en el build).
 - Commit y push del código de medición; producción aún corre el commit anterior.
+
+### SPEC 10 — Ajuste visual del header, las fichas y las bandas, y búsqueda en letras y cuerpo
+
+**Estado: Implementado (12 de 12 pasos, 27 de 27 criterios)**
+
+Completado:
+
+- Tipografía: Montserrat 700 con `next/font/google` (variable `--font-montserrat` → `--font-heading`) en los `h2` y en los títulos de ficha; el cuerpo pasa a `Arial, Helvetica, sans-serif`. Se eliminaron Geist y Geist Mono.
+- Header: contenedor de 1440 px, logo de 48 px, píldora blanca de 500×44 px con placeholder en mayúsculas itálicas y lupa negra sin botón de texto. Por debajo de `sm`, logo arriba y píldora a todo el ancho.
+- `searchStories` busca en título, subtítulo, álbum, banda, letra y cuerpo HTML sin etiquetas, con `ILIKE`, escape de `%`, `_` y `\`, orden `views DESC` y paginación de 20.
+- `StoryCard`: portada 4:3, logo de banda en recuadro blanco de 48×40, título Montserrat de 16 px rojo, álbum de 13 px itálico, vistas con ojo alineadas a la derecha y descripción `line-clamp-4`. Ya no existe el badge de texto con la banda.
+- `StoryGrid`: línea roja de 2 px, título de 16 px Montserrat, prop opcional `subtitle` y grid de 2/3/4/5 columnas a 1440 px. El home pasa “Latest Song Articles Uploaded” y “Most visited song stories”; banda, tag y búsqueda heredan el encabezado sin subtítulo y quedan dentro de `max-w-6xl`.
+- `PopularBands`: icono rojo de 30 px (`public/brand/section-mark.svg`), tiles de 120×100 con borde de 2 px `#efefef` y carrusel horizontal propio por debajo de `sm`. `PopularTags` alineado al contenedor de 1440 px.
+- `YoutubeBanner` recibe `priority`: era el elemento LCP y con `loading="lazy"` hundía Performance a 50 con GA4/AdSense activos.
+
+Verificación:
+
+- `npm run build` y `npx tsc --noEmit` sin errores ni avisos de TypeScript.
+- Búsqueda: un fragmento de la letra de “Polly” devuelve Polly; una frase que solo está en el cuerpo devuelve Polly; «href» devuelve 0; «zzzz» y la búsqueda vacía muestran el estado vacío; «nirv» devuelve 18 historias; «%» devuelve 1 resultado (escape correcto). Paginación 20/20 sin solapes y en orden de vistas.
+- Revisión con navegador headless en `/`, `/bands/nirvana/`, `/tags/dark-song/`, `/search/?q=polly`, `/read/nirvana/polly/` y `/videos/nirvana/polly/` a 390, 768, 1024, 1280 y 1440 px: sin scroll horizontal. Home con 5 fichas por fila a 1440 px y 2 a 390 px; píldora de 500×44; tiles de 120×100; Queen y The Rolling Stones sobre negro.
+- Lighthouse de escritorio en `/` con medición activa: Performance 95 y 100 en dos corridas, Accessibility 100 y SEO 100.
+
+Pendiente:
+
+- Merge de la rama `spec-10-ajuste-visual-header-fichas-bandas` a `main` (pendiente de tu autorización explícita).

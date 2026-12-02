@@ -18,16 +18,18 @@ export default async function SearchPage({
 
   return (
     <div className="bg-background">
-      <StoryGrid
-        title={query ? `Results for "${query}"` : "Search"}
-        baseUrl={`/api/search/?q=${encodeURIComponent(query)}`}
-        initialStories={stories}
-        emptyMessage={
-          query
-            ? `No results found for "${query}". Try a different song or band.`
-            : "Type a song or band name in the header to search."
-        }
-      />
+      <div className="mx-auto max-w-6xl">
+        <StoryGrid
+          title={query ? `Results for "${query}"` : "Search"}
+          baseUrl={`/api/search/?q=${encodeURIComponent(query)}`}
+          initialStories={stories}
+          emptyMessage={
+            query
+              ? `No results found for "${query}". Try a different song or band.`
+              : "Type a song or band name in the header to search."
+          }
+        />
+      </div>
     </div>
   );
 }

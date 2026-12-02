@@ -26,6 +26,7 @@ export function YoutubeBanner() {
         width={1333}
         height={368}
         sizes="100vw"
+        priority
         className="h-auto w-full"
       />
     </a>

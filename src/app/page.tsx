@@ -68,11 +68,13 @@ export default async function Home() {
       />
       <StoryGrid
         title="Recent Articles"
+        subtitle="Latest Song Articles Uploaded"
         baseUrl="/api/stories/?section=recent"
         initialStories={recentStories}
       />
       <StoryGrid
         title="Most Popular Songs"
+        subtitle="Most visited song stories"
         baseUrl="/api/stories/?section=popular"
         initialStories={popularStories}
       />

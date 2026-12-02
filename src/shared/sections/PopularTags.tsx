@@ -6,7 +6,7 @@ export async function PopularTags() {
   const tags = await getPopularTags(20, 0);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+    <section className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10">
       <h2 className="mb-4 text-2xl font-bold text-neutral-900">Popular Tags</h2>
       <ul className="flex flex-wrap gap-2">
         {tags.map((tag) => (

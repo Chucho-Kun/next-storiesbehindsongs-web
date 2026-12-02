@@ -62,17 +62,19 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
       ))}
       <BandInfo band={band} />
       <AlbumShelf albums={albums} />
-      <StoryGrid
-        title={`Recent Articles About ${band.name}`}
-        baseUrl={`/api/stories/?section=recent&band=${band.slug}`}
-        initialStories={recentStories}
-      />
-      <PopularBands />
-      <StoryGrid
-        title={`Most Popular Songs of ${band.name}`}
-        baseUrl={`/api/stories/?section=popular&band=${band.slug}`}
-        initialStories={popularStories}
-      />
+      <div className="mx-auto max-w-6xl">
+        <StoryGrid
+          title={`Recent Articles About ${band.name}`}
+          baseUrl={`/api/stories/?section=recent&band=${band.slug}`}
+          initialStories={recentStories}
+        />
+        <PopularBands />
+        <StoryGrid
+          title={`Most Popular Songs of ${band.name}`}
+          baseUrl={`/api/stories/?section=popular&band=${band.slug}`}
+          initialStories={popularStories}
+        />
+      </div>
     </div>
   );
 }

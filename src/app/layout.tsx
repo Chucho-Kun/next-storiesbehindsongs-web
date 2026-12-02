@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { SITE_URL } from "@/lib/analytics";
 import { AdSenseScript } from "@/shared/analytics/AdSenseScript";
 import { GoogleAnalytics } from "@/shared/analytics/GoogleAnalytics";
@@ -9,14 +9,10 @@ import { Header } from "@/shared/layout/Header";
 import { LanguageSwitcher } from "@/shared/ui/LanguageSwitcher";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
+  weight: "700",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-montserrat",
 });
 
 const googleSiteVerification =
@@ -39,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${montserrat.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <Header />

@@ -9,11 +9,13 @@ const PAGE_SIZE = 20;
 
 export function StoryGrid({
   title,
+  subtitle,
   baseUrl,
   initialStories,
   emptyMessage,
 }: {
   title: string;
+  subtitle?: string;
   /** API endpoint (with its own query params) that this grid paginates against;
    * `&offset=N` is appended on each "View More" click. */
   baseUrl: string;
@@ -40,12 +42,15 @@ export function StoryGrid({
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
-      <h2 className="mb-4 text-2xl font-bold text-neutral-900">{title}</h2>
+    <section className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10">
+      <div className="border-t-2 border-title pt-3">
+        <h2 className="text-base font-bold text-neutral-900">{title}</h2>
+        {subtitle && <p className="mt-1 text-[13px] text-neutral-500">{subtitle}</p>}
+      </div>
       {stories.length === 0 ? (
-        <p className="text-muted">{emptyMessage ?? "No results found."}</p>
+        <p className="mt-6 text-muted">{emptyMessage ?? "No results found."}</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 xl:grid-cols-5">
           {stories.map((story) => (
             <StoryCard key={story.id} story={story} />
           ))}
