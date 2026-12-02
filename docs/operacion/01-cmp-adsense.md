@@ -64,6 +64,20 @@ publicitaria. Es lo recomendado para empezar. Si se personaliza la lista:
 4. **Confirmar** y luego **Guardar** (son dos pasos; sin «Guardar» no se
    aplica).
 
+## Modo intermedio sin CMP: anuncios no personalizados
+
+Si se quiere mostrar anuncios ya, sin esperar a publicar la CMP:
+
+- **Automático (sin código):** AdSense sirve NPA a usuarios del EEE, Reino
+  Unido y Suiza mientras no haya consentimiento. Es lo que hace el sitio legacy.
+- **Forzado (con código):** definir `NEXT_PUBLIC_ADSENSE_NPA=true` y
+  redesplegar. El layout marca `requestNonPersonalizedAds=1` antes de cargar el
+  script, así que todo el tráfico recibe NPA. Reduce el RPM fuera del EEE.
+
+NPA no elimina la obligación de consentimiento para cookies en el EEE según
+Google. La CMP sigue siendo el objetivo; este modo solo desbloquea ingreso
+mientras se publica.
+
 ## Verificación
 
 ### En AdSense

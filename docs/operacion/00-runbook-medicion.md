@@ -22,6 +22,7 @@ GA4_PROPERTY_ID=000000000
 NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-1429265610923949
 NEXT_PUBLIC_ADSENSE_SLOT_HOME=...
 NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE=...
+NEXT_PUBLIC_ADSENSE_NPA=true   # opcional: fuerza anuncios no personalizados
 ```
 
 En Railway, cargar las mismas variables en el servicio

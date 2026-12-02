@@ -143,6 +143,12 @@ OpenCode sin developer token.
   responsable, cookies, GA4/AdSense, YouTube, traducción y derechos ARCO/CCPA.
   Incluye botón que reabre la CMP vía `__tcfapi` y embeds en
   `youtube-nocookie.com`.
+- Modo NPA opcional (`NEXT_PUBLIC_ADSENSE_NPA=true`): fija
+  `requestNonPersonalizedAds=1` antes de cargar AdSense. Off por defecto.
+- Validación de producción (2026-12-02): el deploy de Railway tiene AdSense,
+  GA4, `ads.txt`, privacidad y 214 URLs en el sitemap. El dominio sigue
+  sirviendo el legacy en PHP/Plesk, así que el sitio nuevo aún no es público en
+  `storiesbehindsongs.com`.
 
 ## Decisiones
 

@@ -4,6 +4,13 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
+/**
+ * Fuerza anuncios no personalizados en todas las regiones. Útil como modo
+ * intermedio mientras se publica la CMP. AdSense ya sirve NPA en el EEE sin
+ * consentimiento; este interruptor lo extiende a todo el tráfico.
+ */
+export const ADSENSE_NPA = process.env.NEXT_PUBLIC_ADSENSE_NPA === "true";
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://storiesbehindsongs.com";
 

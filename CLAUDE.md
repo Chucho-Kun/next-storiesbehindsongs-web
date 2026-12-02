@@ -142,7 +142,11 @@ Pendiente:
 
 - IDs validados el 2026-12-02: propiedad GA4 `443516093` (el `8205413700` era el ID del flujo), medición `G-G0V37QYLQG`, GSC `https://storiesbehindsongs.com/`, AdSense `pub-1429265610923949`. Los MCP de GSC y GA4 ya devuelven datos.
 - Railway tenía valores de ejemplo; se alinearon con `.env` sin disparar despliegue. GTM queda vacío para no duplicar page views.
-- Proveer los IDs de bloque de AdSense (`NEXT_PUBLIC_ADSENSE_SLOT_*`).
+- Modo de anuncios no personalizados implementado como interruptor: `NEXT_PUBLIC_ADSENSE_NPA=true` (off por defecto). Sin CMP, AdSense ya sirve NPA en el EEE.
+- **Bloqueo para mostrar anuncios:** `storiesbehindsongs.com` sigue sirviendo el sitio legacy en PHP/Plesk; el sitio nuevo está solo en `next-storiesbehindsongs-web-production.up.railway.app`. Además, los slots de AdSense están vacíos y no se puede verificar Auto Ads por API.
+- Proveer los IDs de bloque de AdSense (`NEXT_PUBLIC_ADSENSE_SLOT_*`) o activar Auto Ads; los slots están vacíos.
+- Cambiar el DNS del dominio al sitio nuevo en Railway. Hoy el dominio sirve el legacy en PHP/Plesk.
+- Hacer commit y push del interruptor NPA y del resto de cambios locales; producción corre el commit del deploy 8ea42e44.
 - Activar la CMP de AdSense para tráfico de EEE/Reino Unido/Suiza. Pasos en `docs/operacion/01-cmp-adsense.md`. La política de privacidad ya está redactada e implementada en `/notice-of-privacy/` (Jesus Peralta, gameroapp@gmail.com, México, inglés) con botón para reabrir el consentimiento. Único bloqueo: desplegar el código nuevo. La cabecera `Referrer-Policy` ya quedó configurada.
 - Google Ads queda pausado (`enabled: false`) hasta tener cuenta y developer token.
 - Cargar las variables en Railway y redeployar (las `NEXT_PUBLIC_*` se inyectan en el build).

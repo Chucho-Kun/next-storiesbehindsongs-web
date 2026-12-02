@@ -56,6 +56,41 @@ medición sin anuncios y encender AdSense cuando los IDs estén aprobados.
   contenido engañoso. Las historias de canciones pueden tocar temas sensibles;
   revisar caso por caso.
 
+## Checklist para mostrar anuncios (2026-12-02)
+
+| Requisito | Estado |
+| --- | --- |
+| Código de AdSense en el sitio nuevo | ✅ Presente en el deploy de Railway (`ca-pub-1429265610923949`). |
+| `ads.txt` | ✅ 200 con `pub-1429265610923949`. |
+| Política de privacidad | ✅ `/notice-of-privacy/` con contenido real. |
+| CMP europea | ⏳ No publicada. Se puede operar sin ella sirviendo anuncios no personalizados. |
+| Bloques manuales | ❌ `NEXT_PUBLIC_ADSENSE_SLOT_*` vacíos. |
+| Auto Ads | ❓ Depende de la configuración de la cuenta; no se puede verificar por API. |
+| Dominio apuntando al sitio nuevo | ❌ `storiesbehindsongs.com` sigue sirviendo el sitio legacy en PHP/Plesk. El sitio nuevo vive en `next-storiesbehindsongs-web-production.up.railway.app`. |
+
+**Conclusión:** el código está listo, pero no hay anuncios visibles todavía por
+dos razones operativas: el dominio aún no apunta al sitio nuevo y no hay
+bloques configurados (o Auto Ads activo).
+
+## Anuncios no personalizados (modo legacy)
+
+El sitio legacy muestra anuncios sin personalizar. En el sitio nuevo hay dos
+formas de replicarlo:
+
+1. **Sin cambios de código (recomendado para empezar):** sin CMP publicada,
+   Google ya sirve anuncios no personalizados (o limitados) a usuarios del EEE,
+   Reino Unido y Suiza. En el resto del mundo sirve personalizados.
+2. **Forzar NPA en todo el tráfico:** definir
+   `NEXT_PUBLIC_ADSENSE_NPA=true` en el entorno. El layout fija
+   `requestNonPersonalizedAds=1` antes de cargar AdSense, de modo que ninguna
+   solicitud sale personalizada. Es útil para igualar exactamente al legacy,
+   pero reduce el RPM fuera del EEE.
+
+**Advertencia:** Google documenta que los anuncios no personalizados siguen
+usando cookies para limitar frecuencia y reportes agregados, y que en países
+con la Directiva ePrivacy se necesita consentimiento para esas cookies. NPA no
+sustituye a la CMP; es un modo intermedio. La CMP sigue siendo el objetivo.
+
 ## Experimentos (backlog)
 
 Cada experimento se registra aquí con hipótesis, fechas y resultado. Sin esto,
