@@ -9,7 +9,7 @@ export function StoryLyrics({ lyrics }: { lyrics: string | null }) {
   return (
     <section id="lyrics" className="scroll-mt-4 bg-white p-4 sm:p-6">
       <h2 className="mb-4 text-2xl font-bold text-title">Lyrics</h2>
-      <div className="space-y-4 text-neutral-800">
+      <div className="space-y-5 text-base text-neutral-900">
         {stanzas.map((stanza, index) => (
           <p key={index} className="whitespace-pre-line">
             {stanza}

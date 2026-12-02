@@ -13,32 +13,86 @@ const publishedFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+/** "Nevermind (1991)" → "Nevermind": el año no forma parte de la búsqueda. */
+function albumTitle(album: string): string {
+  return album.replace(/\s*\(\d{4}\)\s*$/, "").trim();
+}
+
 export function StoryHero({ story }: { story: StoryDetail }) {
   const bandHref = `/bands/${story.band.slug}/`;
+  const albumSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+    `${story.band.name} ${albumTitle(story.album)} full album`,
+  )}`;
 
   return (
     <section className="space-y-4">
-      <div className="bg-white p-4 sm:p-6">
-        <h1 translate="no" className="notranslate text-3xl font-bold text-title sm:text-4xl">{story.title}</h1>
-        <p className="mt-1 text-lg font-semibold">
+      <div className="rounded-lg bg-white p-4 sm:p-6">
+        <nav aria-label="Breadcrumb" className="rounded-md bg-[#efefef] px-3 py-2 text-sm">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <li>
+              <Link href="/" className="text-neutral-700 hover:underline">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-neutral-500">
+              ›
+            </li>
+            <li>
+              <Link
+                href={bandHref}
+                translate="no"
+                className="notranslate text-neutral-700 hover:underline"
+              >
+                {story.band.name}
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-neutral-500">
+              ›
+            </li>
+            <li>
+              <span
+                aria-current="page"
+                translate="no"
+                className="notranslate font-semibold text-neutral-900"
+              >
+                {story.title}
+              </span>
+            </li>
+          </ol>
+        </nav>
+
+        <h1
+          translate="no"
+          className="notranslate mt-5 text-center text-3xl font-bold text-article-accent sm:text-4xl"
+        >
+          {story.title}
+        </h1>
+        <p className="mt-1 text-center text-lg text-neutral-800">
           <Link href={bandHref} translate="no" className="notranslate hover:underline">
             {story.band.name}
           </Link>
         </p>
-        {story.subtitle && <p className="mt-3 text-neutral-700">{story.subtitle}</p>}
+        {story.subtitle && (
+          <p className="mt-4 text-center text-lg leading-relaxed text-neutral-800">
+            {story.subtitle}
+          </p>
+        )}
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-500">
-          <time dateTime={story.publishedAt.toISOString()}>
-            {publishedFormatter.format(story.publishedAt)}
-          </time>
-          <span className="flex items-center gap-1">
-            {story.views}
-            <img src="/brand/eye.svg" alt="views" className="h-3.5 w-3.5" />
-          </span>
+        <div className="mt-6 flex items-start gap-4">
+          <div className="mt-2 h-[3px] flex-1 bg-article-accent" aria-hidden="true" />
+          <div className="text-right text-sm text-neutral-500">
+            <time dateTime={story.publishedAt.toISOString()}>
+              {publishedFormatter.format(story.publishedAt)}
+            </time>
+            <span className="mt-1 flex items-center justify-end gap-1">
+              {story.views}
+              <img src="/brand/eye.svg" alt="views" className="h-3.5 w-3.5" />
+            </span>
+          </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-4">
-          <Link href={bandHref} className="shrink-0 bg-black p-2">
+        <div className="mt-6 flex items-center gap-4">
+          <Link href={bandHref} className="shrink-0 border-r-2 border-black pr-5 sm:pr-8">
             <Image
               src={story.band.logoPath}
               alt={`${story.band.name} logo`}
@@ -48,17 +102,30 @@ export function StoryHero({ story }: { story: StoryDetail }) {
               className="notranslate h-14 w-auto object-contain"
             />
           </Link>
-          <p translate="no" className="notranslate italic text-neutral-500">
-            {story.album}
-          </p>
+          <div>
+            <p translate="no" className="notranslate italic text-neutral-700">
+              {story.album}
+            </p>
+            <a
+              href={albumSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm italic text-neutral-500 hover:underline"
+            >
+              Listen Full Album
+            </a>
+          </div>
         </div>
       </div>
 
-      <VideoEmbed
-        youtubeId={story.youtubeId}
-        title={`${story.title} by ${story.band.name}`}
-        loading="lazy"
-      />
+      <div className="overflow-hidden rounded-lg">
+        <p className="bg-black py-2 text-center font-bold text-white">Music Video</p>
+        <VideoEmbed
+          youtubeId={story.youtubeId}
+          title={`${story.title} by ${story.band.name}`}
+          loading="lazy"
+        />
+      </div>
 
       <div>
         <LinkButton href={videoPath(story)}>View Only Video</LinkButton>

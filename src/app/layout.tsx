@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, Open_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/analytics";
 import { AdSenseScript } from "@/shared/analytics/AdSenseScript";
 import { GoogleAnalytics } from "@/shared/analytics/GoogleAnalytics";
@@ -13,6 +13,13 @@ const montserrat = Montserrat({
   weight: "700",
   subsets: ["latin"],
   variable: "--font-montserrat",
+});
+
+const openSans = Open_Sans({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-open-sans",
 });
 
 const googleSiteVerification =
@@ -35,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${openSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <Header />

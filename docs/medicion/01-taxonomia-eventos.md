@@ -39,17 +39,20 @@
 
 ### `youtube_banner_click`
 
-- **Origen:** `src/shared/sections/YoutubeBanner.tsx`.
-- **Cuándo:** clic en el banner que lleva al canal de YouTube.
+- **Origen:** `src/shared/sections/YoutubeBanner.tsx` (home) y
+  `src/shared/sections/YoutubeChannelPromo.tsx` (ficha de canción, SPEC 11).
+- **Cuándo:** clic en el banner de imagen del home o en la tarjeta del canal de
+  la ficha de canción.
 - **Parámetros:**
 
   | Parámetro | Tipo | Descripción |
   | --- | --- | --- |
-  | `link_url` | string | URL de destino. |
-  | `location` | string | Ubicación del banner (`youtube_banner`). |
+  | `link_url` | string | URL de destino real (`@StoriesBehindTheSongs` o `@WhatAShowMexico` según el idioma activo). |
+  | `location` | string | Ubicación del banner (`youtube_banner` en el home, `story_channel_promo` en la ficha). |
 
 - **Uso:** mide el puente entre el sitio y el canal. Es un objetivo de negocio
-  secundario, no una conversión.
+  secundario, no una conversión. El parámetro `location` separa el banner de
+  marca del home de la promo contextual del artículo.
 
 ## Eventos automáticos a activar en GA4
 

@@ -58,7 +58,7 @@ Ver la definición completa en
 | --- | --- | --- |
 | `page_view` | GA4 automático | Activo al definir `NEXT_PUBLIC_GA_MEASUREMENT_ID` |
 | `view_more` | `StoryGrid` | Implementado |
-| `youtube_banner_click` | `YoutubeBanner` | Implementado |
+| `youtube_banner_click` | `YoutubeBanner` (home) y `YoutubeChannelPromo` (ficha) | Implementado |
 | `search` | Medición mejorada de GA4 (parámetro `q`) | Activar en GA4 |
 | `scroll` (90 %) | Medición mejorada de GA4 | Activar en GA4 |
 | `outbound_click` | Medición mejorada de GA4 | Activar en GA4 |

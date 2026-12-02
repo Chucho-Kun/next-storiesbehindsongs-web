@@ -34,6 +34,25 @@ export function getSavedLanguage(): string | null {
   }
 }
 
+/**
+ * Idioma activo del traductor. Prioriza `localStorage` (lo escribe el selector)
+ * sobre la cookie `googtrans`, y cae en `SOURCE_LANGUAGE` cuando no hay nada.
+ * Solo debe llamarse desde el cliente.
+ */
+export function getActiveLanguage(): string {
+  const saved = getSavedLanguage();
+  if (saved) return saved;
+
+  const match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+  if (match) {
+    const parts = decodeURIComponent(match[1]).split("/").filter(Boolean);
+    const code = parts.at(-1);
+    if (code) return code;
+  }
+
+  return SOURCE_LANGUAGE;
+}
+
 function saveLanguage(code: string | null) {
   try {
     if (code) localStorage.setItem(STORAGE_KEY, code);
