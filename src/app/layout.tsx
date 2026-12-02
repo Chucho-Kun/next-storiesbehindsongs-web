@@ -11,6 +11,7 @@ import "./globals.css";
 
 const montserrat = Montserrat({
   weight: "700",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-montserrat",
 });
