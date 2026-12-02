@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { trackEvent } from "@/lib/analytics";
 
 const CHANNEL_URL = "https://www.youtube.com/@StoriesBehindTheSongs";
 
@@ -10,6 +13,12 @@ export function YoutubeBanner() {
       rel="noopener noreferrer"
       aria-label="Visit the Stories Behind The Songs YouTube channel"
       className="block"
+      onClick={() =>
+        trackEvent("youtube_banner_click", {
+          link_url: CHANNEL_URL,
+          location: "youtube_banner",
+        })
+      }
     >
       <Image
         src="/brand/youtube-banner.webp"

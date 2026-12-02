@@ -124,3 +124,26 @@ Pendiente:
 - Despliegue del front y cambio de DNS del dominio.
 - Reemplazo de los 3 recursos de marca placeholder por los definitivos que tú proporciones.
 
+
+### SPEC 09 — Fuente de la verdad, medición y MCPs por proyecto
+
+**Estado: Implementado**
+
+- `docs/` es la fuente de la verdad: índice con reglas de precedencia, `estrategia/` (objetivos/KPIs, SEO, AdSense), `medicion/` (inventario, eventos, MCPs) y `operacion/` (runbook).
+- `docs/` manda sobre `specs/`; `specs/` manda sobre `CLAUDE.md` y el código. Los secretos no entran en `docs/`.
+- Medición condicionada por entorno: GA4 con `@next/third-parties`, GTM opcional (se omite si hay GA4 directo), AdSense con `next/script`, bloques en home y artículo. Sin variables, no se carga nada.
+- SEO: `src/app/sitemap.ts` (214 URLs desde PostgreSQL), `src/app/robots.ts`, `/search/` con `noindex` y `public/ads.txt`.
+- Eventos: `view_more` y `youtube_banner_click` con `src/lib/analytics.ts`.
+- GCP: proyecto `sbs-analytics-mcp` con cuentas de servicio `sbs-gsc` y `sbs-ga`; OpenCode apunta a ellas. Google Ads configurado y deshabilitado (falta developer token).
+- Railway: repo vinculado a `stories-behind-songs`; el proxy TCP anterior de Postgres estaba caído y provocaba 500 en `/api/*` y `/search/`. Se recreó (`acela.proxy.rlwy.net:20701`) y se actualizó `DATABASE_URL` del servicio. El build de Railway no resuelve `postgres.railway.internal`, así que usa el proxy público.
+- `.env.example` lista GA4, GTM, AdSense, Search Console y Google Ads. Está excluido de `.gitignore` con `!.env.example`.
+
+Pendiente:
+
+- IDs validados el 2026-12-02: propiedad GA4 `443516093` (el `8205413700` era el ID del flujo), medición `G-G0V37QYLQG`, GSC `https://storiesbehindsongs.com/`, AdSense `pub-1429265610923949`. Los MCP de GSC y GA4 ya devuelven datos.
+- Railway tenía valores de ejemplo; se alinearon con `.env` sin disparar despliegue. GTM queda vacío para no duplicar page views.
+- Proveer los IDs de bloque de AdSense (`NEXT_PUBLIC_ADSENSE_SLOT_*`).
+- Activar la CMP de AdSense para tráfico de EEE/Reino Unido/Suiza. Pasos en `docs/operacion/01-cmp-adsense.md`. La política de privacidad ya está redactada e implementada en `/notice-of-privacy/` (Jesus Peralta, gameroapp@gmail.com, México, inglés) con botón para reabrir el consentimiento. Único bloqueo: desplegar el código nuevo. La cabecera `Referrer-Policy` ya quedó configurada.
+- Google Ads queda pausado (`enabled: false`) hasta tener cuenta y developer token.
+- Cargar las variables en Railway y redeployar (las `NEXT_PUBLIC_*` se inyectan en el build).
+- Commit y push del código de medición; producción aún corre el commit anterior.

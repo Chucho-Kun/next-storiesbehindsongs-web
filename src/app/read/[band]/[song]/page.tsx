@@ -9,6 +9,7 @@ import {
   buildStoryMetadata,
   jsonLdString,
 } from "@/lib/story-seo";
+import { AdSlot } from "@/shared/analytics/AdSlot";
 import { PopularStoriesSidebar } from "@/shared/sections/PopularStoriesSidebar";
 import { StoryBody } from "@/shared/sections/StoryBody";
 import { StoryFaq } from "@/shared/sections/StoryFaq";
@@ -62,6 +63,10 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             <StoryHero story={story} />
             <YoutubeBanner />
             <StoryBody html={story.bodyHtml} />
+            <AdSlot
+              slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE}
+              className="my-2"
+            />
             <StoryLyrics lyrics={story.lyrics} />
             <StoryFaq story={story} />
           </div>

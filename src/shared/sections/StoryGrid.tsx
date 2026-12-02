@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import type { StoryCard as StoryCardData } from "@/db/queries";
+import { trackEvent } from "@/lib/analytics";
 import { StoryCard } from "@/shared/ui/StoryCard";
 
 const PAGE_SIZE = 20;
@@ -28,6 +29,11 @@ export function StoryGrid({
       const offset = stories.length;
       const response = await fetch(`${baseUrl}&offset=${offset}`);
       const data: { stories: StoryCardData[] } = await response.json();
+      trackEvent("view_more", {
+        section: title,
+        offset,
+        results_returned: data.stories.length,
+      });
       setStories((prev) => [...prev, ...data.stories]);
       setHasMore(data.stories.length === PAGE_SIZE);
     });

@@ -10,7 +10,7 @@ export function VideoEmbed({
   return (
     <div className="relative aspect-video w-full bg-black">
       <iframe
-        src={`https://www.youtube.com/embed/${youtubeId}`}
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
         title={title}
         loading={loading}
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"

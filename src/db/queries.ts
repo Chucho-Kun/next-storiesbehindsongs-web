@@ -332,6 +332,20 @@ export async function getAllStorySlugs(): Promise<{ band: string; song: string }
     .innerJoin(bands, eq(stories.bandId, bands.id));
 }
 
+export async function getAllStoriesForSitemap(): Promise<
+  { band: string; song: string; publishedAt: Date }[]
+> {
+  return db
+    .select({
+      band: bands.slug,
+      song: stories.slug,
+      publishedAt: stories.publishedAt,
+    })
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .orderBy(desc(stories.publishedAt));
+}
+
 export async function getBandBySlug(slug: string): Promise<BandDetail | null> {
   const [band] = await db
     .select({

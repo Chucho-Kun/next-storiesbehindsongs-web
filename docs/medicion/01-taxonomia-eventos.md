@@ -1,0 +1,91 @@
+# Taxonomía de eventos
+
+> **Estado:** Vigente
+> **Última actualización:** 2026-12-02
+> **Responsable:** analítica / desarrollo
+
+## Convenciones
+
+- Nombres en `snake_case`, en inglés, sin abreviaturas.
+- Un evento = una acción del usuario, no un cambio de estado interno.
+- Parámetros con el mismo nombre significan lo mismo en todos los eventos.
+- No se envían datos personales, correos, nombres ni texto libre del usuario.
+- Los eventos nuevos se añaden a este documento **antes** de implementarse.
+
+## Eventos implementados
+
+### `page_view`
+
+- **Origen:** automático de GA4 (`@next/third-parties`).
+- **Cuándo:** cada navegación. En App Router se registra también el cambio de
+  ruta.
+- **Parámetros:** los estándar de GA4 (`page_location`, `page_title`,
+  `page_referrer`).
+
+### `view_more`
+
+- **Origen:** `src/shared/sections/StoryGrid.tsx`.
+- **Cuándo:** el usuario pulsa «View More» y la petición devuelve resultados.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `section` | string | Título visible de la sección (`Recent Articles`, `Most Popular Songs`, `Results for "..."`). |
+  | `offset` | number | Número de fichas ya cargadas antes de la petición. |
+  | `results_returned` | number | Fichas devueltas por la API. |
+
+- **Uso:** mide profundidad de exploración. Un `offset` alto indica interés; una
+  caída de `view_more` tras un cambio de layout indica fricción.
+
+### `youtube_banner_click`
+
+- **Origen:** `src/shared/sections/YoutubeBanner.tsx`.
+- **Cuándo:** clic en el banner que lleva al canal de YouTube.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `link_url` | string | URL de destino. |
+  | `location` | string | Ubicación del banner (`youtube_banner`). |
+
+- **Uso:** mide el puente entre el sitio y el canal. Es un objetivo de negocio
+  secundario, no una conversión.
+
+## Eventos automáticos a activar en GA4
+
+Se activan en **Administrador > Flujos de datos > Medición mejorada**, sin
+código:
+
+| Evento | Configuración | Por qué |
+| --- | --- | --- |
+| `scroll` | Umbral 90 % | Profundidad real de lectura en artículos largos. |
+| `outbound_click` | Todos los dominios externos | Salidas a YouTube, redes y fuentes. |
+| `site_search` | Parámetro de consulta `q` | Mide qué busca la gente dentro del sitio. |
+| `form_submit` | Formulario de contacto | Detecta si el formulario funciona. |
+| `file_download` | Desactivado | No hay descargas. |
+| `video_engagement` | Activado si se embeben videos propios | Hoy los videos son iframes de YouTube. |
+
+## Eventos propuestos (no implementados)
+
+| Evento | Cuándo | Para qué | Prioridad |
+| --- | --- | --- | --- |
+| `ad_slot_view` | Un bloque de AdSense entra al viewport | Correlacionar posición con RPM | Media |
+| `story_read_75` | 75 % de scroll en `/read/` | Medir lectura sin depender de `scroll` global | Media |
+| `tag_click` | Clic en una pill de tag | Descubrir qué tags generan navegación | Baja |
+| `band_click` | Clic en el logo/nombre de una banda | Medir el valor del enlazado a bandas | Baja |
+| `newsletter_signup` | Alta en una lista (si existe) | Futuro canal propio | Baja |
+
+## Qué no se mide
+
+- Vistas incrementales por visita (no hay contador en vivo; `views` es histórico).
+- Ingresos por evento: AdSense no expone ingreso por evento en el cliente.
+- Datos de menores o categorías sensibles: no aplica al contenido actual, pero
+  se revisa si se publican historias con temáticas de riesgo.
+
+## Validación
+
+1. Abrir el sitio con la consola de red y confirmar la petición a
+   `region1.google-analytics.com/g/collect`.
+2. En GA4 > Informes > Tiempo real, ver el evento.
+3. En DebugView, confirmar los parámetros.
+4. Documentar aquí cualquier cambio de nombre o parámetro.

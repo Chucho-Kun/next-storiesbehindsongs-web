@@ -4,7 +4,7 @@ import { SiPinterest, SiQuora, SiReddit, SiTiktok, SiX, SiYoutube } from "react-
 
 const FOOTER_LINKS = [
   { label: "About Us", href: "/about" },
-  { label: "Notice of Privacy", href: "/notice-of-privacy" },
+  { label: "Privacy Policy", href: "/notice-of-privacy" },
   { label: "Contact", href: "/contact" },
 ];
 
