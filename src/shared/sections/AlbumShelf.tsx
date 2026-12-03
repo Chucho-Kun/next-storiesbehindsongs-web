@@ -1,7 +1,14 @@
+import Link from "next/link";
 import type { BandAlbum } from "@/db/queries";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
 
-export function AlbumShelf({ albums }: { albums: BandAlbum[] }) {
+export function AlbumShelf({
+  bandSlug,
+  albums,
+}: {
+  bandSlug: string;
+  albums: BandAlbum[];
+}) {
   if (albums.length === 0) return null;
 
   return (
@@ -12,15 +19,13 @@ export function AlbumShelf({ albums }: { albums: BandAlbum[] }) {
           const year = album.releaseDate.slice(0, 4);
           return (
             <li key={album.id} className="w-56 shrink-0 snap-start">
-              <a
-                href={album.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Listen to ${album.name} (${year}) full album, opens in a new tab`}
+              <Link
+                href={`/albums/${bandSlug}/${album.slug}/`}
+                aria-label={`View ${album.name} (${year}) album page`}
                 className="group block"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-neutral-900">
-                  <AlbumCover src={album.coverPath} name={album.name} />
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-neutral-900">
+                  <AlbumCover src={album.coverUrl} name={album.name} />
                 </div>
                 <p
                   translate="no"
@@ -29,7 +34,7 @@ export function AlbumShelf({ albums }: { albums: BandAlbum[] }) {
                   {album.name}
                 </p>
                 <p className="text-center text-sm text-muted">{year}</p>
-              </a>
+              </Link>
             </li>
           );
         })}

@@ -45,11 +45,44 @@ export type BandDetail = {
 
 export type BandAlbum = {
   id: number;
+  slug: string;
   name: string;
   releaseDate: string;
-  coverPath: string;
-  url: string;
+  coverUrl: string | null;
 };
+
+export type AlbumDetail = {
+  id: number;
+  slug: string;
+  name: string;
+  releaseDate: string;
+  context: string;
+  coverUrl: string | null;
+  url: string;
+  band: { id: number; slug: string; name: string; logoPath: string };
+};
+
+export type AdminAlbum = {
+  id: number;
+  slug: string;
+  name: string;
+  releaseDate: string;
+  context: string;
+  url: string;
+  coverUrl: string | null;
+};
+
+export type BandOption = { id: number; slug: string; name: string };
+
+/** URL pública versionada de la portada; `null` si el álbum no tiene bytes. */
+export function coverUrl(album: {
+  id: number;
+  coverMime: string | null;
+  updatedAt: Date;
+}): string | null {
+  if (!album.coverMime) return null;
+  return `/media/albums/${album.id}/cover/?v=${Math.floor(album.updatedAt.getTime() / 1000)}`;
+}
 
 export type PopularTag = { slug: string; name: string; count: number };
 
@@ -401,17 +434,143 @@ export async function getBandBySlug(slug: string): Promise<BandDetail | null> {
 }
 
 export async function getAlbumsByBand(bandId: number): Promise<BandAlbum[]> {
-  return db
+  const rows = await db
     .select({
       id: albums.id,
+      slug: albums.slug,
       name: albums.name,
       releaseDate: albums.releaseDate,
-      coverPath: albums.coverPath,
-      url: albums.url,
+      coverMime: albums.coverMime,
+      updatedAt: albums.updatedAt,
     })
     .from(albums)
     .where(eq(albums.bandId, bandId))
     .orderBy(asc(albums.releaseDate), asc(albums.id));
+
+  return rows.map((row) => ({
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    releaseDate: row.releaseDate,
+    coverUrl: coverUrl(row),
+  }));
+}
+
+export async function getAlbumBySlugs(
+  bandSlug: string,
+  albumSlug: string,
+): Promise<AlbumDetail | null> {
+  const [row] = await db
+    .select({
+      id: albums.id,
+      slug: albums.slug,
+      name: albums.name,
+      releaseDate: albums.releaseDate,
+      context: albums.context,
+      coverMime: albums.coverMime,
+      updatedAt: albums.updatedAt,
+      url: albums.url,
+      bandId: bands.id,
+      bandSlug: bands.slug,
+      bandName: bands.name,
+      bandLogoPath: bands.logoPath,
+    })
+    .from(albums)
+    .innerJoin(bands, eq(albums.bandId, bands.id))
+    .where(and(eq(bands.slug, bandSlug), eq(albums.slug, albumSlug)))
+    .limit(1);
+
+  if (!row) return null;
+
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    releaseDate: row.releaseDate,
+    context: row.context,
+    coverUrl: coverUrl(row),
+    url: row.url,
+    band: {
+      id: row.bandId,
+      slug: row.bandSlug,
+      name: row.bandName,
+      logoPath: row.bandLogoPath,
+    },
+  };
+}
+
+/** Resuelve el enlace "Listen Full Album" de una ficha por nombre exacto. */
+export async function getAlbumByBandSlugAndName(
+  bandSlug: string,
+  name: string,
+): Promise<{ slug: string } | null> {
+  const [row] = await db
+    .select({ slug: albums.slug })
+    .from(albums)
+    .innerJoin(bands, eq(albums.bandId, bands.id))
+    .where(and(eq(bands.slug, bandSlug), eq(albums.name, name)))
+    .orderBy(asc(albums.releaseDate))
+    .limit(1);
+
+  return row ?? null;
+}
+
+export async function getAllAlbumSlugs(): Promise<{ band: string; album: string }[]> {
+  return db
+    .select({ band: bands.slug, album: albums.slug })
+    .from(albums)
+    .innerJoin(bands, eq(albums.bandId, bands.id))
+    .where(ne(albums.slug, ""))
+    .orderBy(asc(bands.slug), asc(albums.releaseDate));
+}
+
+export async function getAllAlbumsForSitemap(): Promise<
+  { band: string; album: string; updatedAt: Date }[]
+> {
+  return db
+    .select({
+      band: bands.slug,
+      album: albums.slug,
+      updatedAt: albums.updatedAt,
+    })
+    .from(albums)
+    .innerJoin(bands, eq(albums.bandId, bands.id))
+    .where(ne(albums.slug, ""))
+    .orderBy(desc(albums.updatedAt));
+}
+
+export async function getBandOptions(): Promise<BandOption[]> {
+  return db
+    .select({ id: bands.id, slug: bands.slug, name: bands.name })
+    .from(bands)
+    .orderBy(asc(bands.name));
+}
+
+export async function getAlbumsForAdmin(bandId: number): Promise<AdminAlbum[]> {
+  const rows = await db
+    .select({
+      id: albums.id,
+      slug: albums.slug,
+      name: albums.name,
+      releaseDate: albums.releaseDate,
+      context: albums.context,
+      url: albums.url,
+      coverMime: albums.coverMime,
+      updatedAt: albums.updatedAt,
+    })
+    .from(albums)
+    .where(eq(albums.bandId, bandId))
+    .orderBy(asc(albums.releaseDate), asc(albums.id));
+
+  return rows.map((row) => ({
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    releaseDate: row.releaseDate,
+    context: row.context,
+    url: row.url,
+    coverUrl: coverUrl(row),
+  }));
 }
 
 export async function getAllBandSlugs(): Promise<string[]> {

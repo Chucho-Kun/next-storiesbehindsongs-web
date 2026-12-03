@@ -3,17 +3,20 @@
 import Image from "next/image";
 import { useState } from "react";
 
-/** YouTube answers 404 for a deleted video but still sends a 120x90 grey
- * placeholder as the body, which the browser loads as a valid image. Real
- * `hqdefault` thumbnails are 480px wide. */
-const PLACEHOLDER_MAX_WIDTH = 120;
-
-/** Album covers are hotlinked YouTube thumbnails, and some of those videos no
- * longer exist, so a failed load falls back to a neutral box with the name. */
-export function AlbumCover({ src, name }: { src: string; name: string }) {
+/** Si la portada no existe o falla la carga, muestra un recuadro neutro con el
+ * nombre del álbum. Las portadas locales ya llegan optimizadas en WebP. */
+export function AlbumCover({
+  src,
+  name,
+  sizes = "224px",
+}: {
+  src: string | null;
+  name: string;
+  sizes?: string;
+}) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (!src || failed) {
     return (
       <div
         translate="no"
@@ -29,14 +32,11 @@ export function AlbumCover({ src, name }: { src: string; name: string }) {
       src={src}
       alt={`${name} cover`}
       fill
-      sizes="224px"
+      sizes={sizes}
       unoptimized
       onError={() => setFailed(true)}
-      onLoad={(event) => {
-        if (event.currentTarget.naturalWidth <= PLACEHOLDER_MAX_WIDTH) setFailed(true);
-      }}
       translate="no"
-      className="notranslate object-cover"
+      className="notranslate object-contain"
     />
   );
 }

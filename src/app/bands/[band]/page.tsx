@@ -66,7 +66,7 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
         />
       ))}
       <BandInfo band={band} />
-      <AlbumShelf albums={albums} />
+      <AlbumShelf bandSlug={band.slug} albums={albums} />
       <StoryGrid
         title={`Recent Articles About ${band.name}`}
         baseUrl={`/api/stories/?section=recent&band=${band.slug}`}
