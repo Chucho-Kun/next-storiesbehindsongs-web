@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "../src/db";
 import { albums, bands } from "../src/db/schema";
+import { albumSlugify } from "../src/lib/album-slug";
 import { slugify } from "./slug";
 
 const API = "https://storiesbehindsongs.com/code/public";
@@ -140,7 +141,7 @@ async function upsertAlbum(album: ApiAlbum, bandId: number) {
   // user corrects them in the DB, so re-runs must never overwrite those edits.
   await db
     .insert(albums)
-    .values({ legacyId, url: album.url, ...values })
+    .values({ legacyId, slug: albumSlugify(values.name), url: album.url, ...values })
     .onConflictDoUpdate({ target: albums.legacyId, set: values });
 }
 
