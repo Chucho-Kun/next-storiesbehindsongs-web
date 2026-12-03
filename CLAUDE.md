@@ -209,3 +209,35 @@ Pendiente:
 - Merge de `spec-12-contador-visitas-ficha-cancion` a `main` (pendiente de tu autorización explícita; Railway autodespliega `main`).
 - Verificación en Search Console cuando el dominio deje de servir el sitio legacy.
 - Límite aceptado del `offset`: una historia que cruza el corte entre dos páginas puede quedar fuera (cuadrícula de 39 en lugar de 40), pero nunca se duplica.
+
+### SPEC 14 — Páginas internas de álbum, portadas locales y formulario de administración
+
+**Estado: Implementado (10 de 10 pasos completados)**
+
+Completado:
+
+- `albums` añade `slug` (único por banda), `context`, `cover_data` (`bytea`), `cover_mime` y `updated_at`; `legacy_id` pasa a nullable. Migración `drizzle/0003_album_pages.sql` con backfill de slugs (`nevermind`, `nevermind-2`, …) y los índices `albums_band_slug_unique` y `albums_band_name_idx`.
+- `src/lib/album-slug.ts` (`albumSlugify`) y `src/lib/youtube.ts` (`parseYouTubeId`, `normalizeYouTubeUrl`, `normalizeLegacyYouTubeUrl`) con tests en `npm test`.
+- `src/lib/album-cover.ts`: firma de bytes JPEG/PNG/WebP/AVIF y pipeline `sharp` (`rotate`, máx. 1200 px, WebP calidad 82, reintento a 75, máximo 1 MiB). Lo usan el formulario y el backfill.
+- Consultas nuevas en `src/db/queries.ts`: `coverUrl`, `getAlbumBySlugs`, `getAlbumByBandSlugAndName`, `getAllAlbumSlugs`, `getAllAlbumsForSitemap`, `getBandOptions`, `getAlbumsForAdmin`; `getAlbumsByBand` devuelve `slug`/`coverUrl` y nunca selecciona `cover_data`.
+- `GET /media/albums/[id]/cover/` sirve el WebP desde Postgres con `nosniff`, CSP `default-src 'none'` y caché inmutable versionada por `updated_at`; sin portada responde `404`.
+- `/albums/[band]/[album]/` (ISR 60 s) con `AlbumDetail`, `AlbumCover` cuadrado, `VideoEmbed`, contexto en párrafos, canonical, Open Graph `music.album`, JSON-LD `MusicAlbum` + `BreadcrumbList`. Si `parseYouTubeId` falla, muestra «This album video is not available yet.» y ningún enlace externo.
+- `AlbumShelf` enlaza con `next/link` a la página interna, sin pestaña nueva ni contexto; `StoryHero` acepta `albumHref` y cae a la búsqueda de YouTube para los álbumes que solo existen en `stories.album`.
+- Sitemap con las 32 páginas de álbum (`lastModified = updated_at`, prioridad 0.7) y `revalidate = 60`; `robots.txt` añade `Disallow: /admin/`.
+- `/admin/albums/` (`force-dynamic`, `noindex, nofollow, noarchive`) con Basic Auth en `src/proxy.ts` (`ALBUM_ADMIN_USER`/`ALBUM_ADMIN_PASSWORD`, fail closed `503`), CSRF (`X-Admin-Request: 1` + `Origin`), formulario cliente por banda y `POST /api/admin/albums/` transaccional con validación completa, slugs inmutables al editar y `revalidatePath` de banda, álbum y sitemap.
+- `scripts/migrate-albums.ts` idempotente: convierte URLs legacy y descarga/procesa portadas; distingue fallo permanente de transitorio. `scripts/fetch-band-data.ts` calcula slug único, normaliza la URL al insertar y en `onConflictDoUpdate` solo actualiza `name` y `releaseDate`.
+- `.env.example`, `docs/operacion/02-formulario-albumes.md`, `docs/README.md`, `docs/estrategia/01-seo.md` y `package.json` (`sharp` directo y script `test`) actualizados.
+
+Migración ejecutada sobre la base actual:
+
+- **32/32 URLs** legacy convertidas a `https://www.youtube.com/watch?v={id}` desde el path (0 pendientes).
+- **27 portadas** descargadas y guardadas como WebP (~452 kB en total). **5 álbumes** con video eliminado (`404`) quedan con `cover_path = ''` y placeholder local: In Utero, The Spaghetti Incident, Beggars Banquet, Dangerous y Hot Space.
+- Segunda ejecución sin cambios (idempotente).
+
+Pasos de despliegue pendientes:
+
+- Definir `ALBUM_ADMIN_USER` y `ALBUM_ADMIN_PASSWORD` en Railway antes de desplegar; sin ellas `/admin/albums/` y `/api/admin/albums/` responden `503`.
+- Ejecutar `npx tsx scripts/migrate-albums.ts` después de cada `scripts/fetch-band-data.ts` para procesar los álbumes legacy nuevos.
+- Revisar manualmente los IDs convertidos desde `youtubevideo.blog` y corregir desde el formulario los que no correspondan al álbum.
+- Completar el `context` de los 32 álbumes desde el formulario; las páginas ya están indexadas con portada, año, banda y video.
+- Merge de `spec-14-album-pages` a `main` (pendiente de autorización explícita; Railway autodespliega `main`).

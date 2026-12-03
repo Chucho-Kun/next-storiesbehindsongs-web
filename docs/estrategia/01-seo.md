@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-02
+> **Última actualización:** 2026-12-03
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -18,7 +18,7 @@ hechos, letra y preguntas relacionadas en una sola URL canónica.
 Ya implementado y verificado:
 
 - Renderizado estático (SSG) con `generateStaticParams` de 75 historias, 8
-  bandas y 51 tags.
+  bandas, 51 tags y 32 álbumes.
 - ISR de 60 s **por instancia** en las rutas que muestran `views`: home,
   `/read/{banda}/{canción}/`, `/bands/{banda}/`, `/tags/{tag}/` y
   `/videos/{banda}/{canción}/`. El build las sigue pre-renderizando; la
@@ -26,13 +26,22 @@ Ya implementado y verificado:
 - Canonical en todas las rutas de contenido; `trailingSlash` consistente.
 - Metadatos por página: `title`, `description`, Open Graph y Twitter.
 - JSON-LD: `WebSite` + `SearchAction` (home), `BlogPosting`, `FAQPage`,
-  `BreadcrumbList` (historias), `MusicGroup` (bandas).
+  `BreadcrumbList` (historias), `MusicGroup` (bandas) y `MusicAlbum` +
+  `BreadcrumbList` (álbumes).
 - `sitemap.xml` generado desde la base (home, estáticas, bandas, tags,
-  historias y videos).
-- `robots.txt` con `Disallow: /api/` y `/search/`; `/search/` además `noindex`.
+  historias, videos y álbumes), con ISR de 60 s.
+- `robots.txt` con `Disallow: /api/`, `/search/` y `/admin/`; `/search/` y el
+  formulario de álbumes además `noindex`.
 - URLs legibles y estables: `/read/{banda}/{canción}/`, `/bands/{banda}/`,
-  `/tags/{tag}/`, `/videos/{banda}/{canción}/`.
+  `/tags/{tag}/`, `/videos/{banda}/{canción}/` y
+  `/albums/{banda}/{álbum}/`.
 - Imágenes locales en `.webp` con `next/image`.
+
+Las 32 páginas de álbum se indexan y entran al sitemap desde el primer deploy
+aunque su `context` esté vacío: tienen portada, año, banda y video, que ya
+responden a la consulta «[álbum] full album». El contexto se completará después
+desde el formulario. Si Search Console muestra contenido delgado, se puede
+pasar ese tipo de página a `noindex` en una spec posterior.
 
 Verificación pendiente: el SSG con ISR está implementado y verificado en el
 build local, pero `storiesbehindsongs.com` sigue sirviendo el sitio legacy en

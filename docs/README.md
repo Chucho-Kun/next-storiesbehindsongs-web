@@ -64,14 +64,21 @@ explícita. Nunca se resuelve en silencio dentro del código.
 
 ## Estado actual del proyecto (2026-12-02)
 
-- **Contenido:** 75 historias, 8 bandas, 51 tags en PostgreSQL (Railway).
+- **Contenido:** 75 historias, 8 bandas, 51 tags y 32 álbumes en PostgreSQL
+  (Railway). 27 álbumes tienen portada WebP local; 5 muestran el placeholder
+  porque su video ya no existe en YouTube.
 - **Stack:** Next.js 16 (App Router, SSG para historias y bandas), Tailwind 4,
   Drizzle ORM.
 - **Despliegue:** proyecto `stories-behind-songs` en Railway, servicio
   `next-storiesbehindsongs-web`.
 - **SEO técnico:** canonicals, Open Graph, JSON-LD (`WebSite`, `BlogPosting`,
-  `FAQPage`, `BreadcrumbList`, `MusicGroup`), `sitemap.xml`, `robots.txt` y
-  `ads.txt` ya existen. `/search/` es `noindex`.
+  `FAQPage`, `BreadcrumbList`, `MusicGroup`, `MusicAlbum`), `sitemap.xml`,
+  `robots.txt` y `ads.txt` ya existen. `/search/` es `noindex`; las páginas
+  `/albums/{banda}/{album}/` son indexables y entran al sitemap.
+- **Álbumes:** páginas públicas ISR de 60 s en `/albums/{banda}/{album}/`,
+  portadas servidas desde `/media/albums/{id}/cover/?v=…` y formulario
+  administrativo `noindex, nofollow` en `/admin/albums/` con Basic Auth. Ver
+  [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md).
 - **Medición:** GA4, GTM opcional y AdSense se cargan solo si sus variables de
   entorno están definidas. La instrumentación se estrenó con la SPEC 09.
 - **Monetización:** AdSense estaba activo solo en el sitio legacy. El sitio
@@ -92,3 +99,4 @@ explícita. Nunca se resuelve en silencio dentro del código.
 - [medicion/02-mcp-y-credenciales.md](medicion/02-mcp-y-credenciales.md)
 - [operacion/00-runbook-medicion.md](operacion/00-runbook-medicion.md)
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
+- [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)
