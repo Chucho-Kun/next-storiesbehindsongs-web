@@ -5,7 +5,7 @@ export function AlbumShelf({ albums }: { albums: BandAlbum[] }) {
   if (albums.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+    <section className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10">
       <h2 className="mb-4 text-2xl font-bold text-neutral-900">Listen Full Album</h2>
       <ul className="flex snap-x gap-4 overflow-x-auto pb-4">
         {albums.map((album) => {

@@ -7,6 +7,7 @@ import { GoogleTagManager } from "@/shared/analytics/GoogleTagManager";
 import { Footer } from "@/shared/layout/Footer";
 import { Header } from "@/shared/layout/Header";
 import { LanguageSwitcher } from "@/shared/ui/LanguageSwitcher";
+import { ScrollToTopButton } from "@/shared/ui/ScrollToTopButton";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <Footer />
         <LanguageSwitcher />
+        <ScrollToTopButton />
         <GoogleAnalytics />
         <GoogleTagManager />
         <AdSenseScript />

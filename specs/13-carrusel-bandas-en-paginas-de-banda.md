@@ -1,6 +1,6 @@
 # SPEC 13 — Carrusel de bandas con descripción y género en las páginas de banda
 
-> **Estado:** Borrador (grilling 2026-12-03)
+> **Estado:** Aprobado (grilling 2026-12-03)
 > **Depende de:** SPEC 03, SPEC 06, SPEC 07, SPEC 10, SPEC 11
 > **Fecha:** 2026-12-03
 > **Objetivo:** Sustituir, solo en `/bands/[band]/`, la fila de tiles de "Bands More Popular" por un carrusel horizontal de tarjetas con logo, descripción de tres líneas y género, arrastrable con el mouse, sin tocar el diseño que usa el home.

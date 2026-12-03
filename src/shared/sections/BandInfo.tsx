@@ -7,17 +7,17 @@ export function BandInfo({ band }: { band: BandDetail }) {
   const country = band.location.split(",").pop()?.trim() ?? "";
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+    <section className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-        <div className="relative h-24 w-48 shrink-0 bg-white p-3">
+        <div className="shrink-0 self-start bg-white p-3">
           <Image
             src={band.logoPath}
             alt={`${band.name} logo`}
-            fill
-            sizes="192px"
+            width={200}
+            height={167}
             priority
             translate="no"
-            className="notranslate object-contain p-3"
+            className="notranslate h-auto w-[200px] object-contain"
           />
         </div>
 
