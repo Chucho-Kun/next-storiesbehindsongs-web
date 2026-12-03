@@ -62,23 +62,32 @@ explícita. Nunca se resuelve en silencio dentro del código.
 - Los secretos no entran aquí. Solo nombres de variables y rutas; los valores
   viven en `.env` local, Railway o `~/.config/gcloud/`.
 
-## Estado actual del proyecto (2026-12-02)
+## Estado actual del proyecto (2026-12-03)
 
 - **Contenido:** 75 historias, 8 bandas, 51 tags y 32 álbumes en PostgreSQL
-  (Railway). 27 álbumes tienen portada WebP local; 5 muestran el placeholder
-  porque su video ya no existe en YouTube.
+  (Railway). Los **32 tienen portada WebP local y 0 placeholders**: 24 se
+  mejoraron desde miniaturas de YouTube a 1000×1000 con
+  [operacion/03-portadas-album.md](operacion/03-portadas-album.md), 4 se
+  rellenaron y 4 se conservaron en 1000/1200.
 - **Stack:** Next.js 16 (App Router, SSG para historias y bandas), Tailwind 4,
   Drizzle ORM.
 - **Despliegue:** proyecto `stories-behind-songs` en Railway, servicio
   `next-storiesbehindsongs-web`.
-- **SEO técnico:** canonicals, Open Graph, JSON-LD (`WebSite`, `BlogPosting`,
-  `FAQPage`, `BreadcrumbList`, `MusicGroup`, `MusicAlbum`), `sitemap.xml`,
-  `robots.txt` y `ads.txt` ya existen. `/search/` es `noindex`; las páginas
-  `/albums/{banda}/{album}/` son indexables y entran al sitemap.
+- **SEO técnico:** canonicals, Open Graph, JSON-LD (`WebSite`, `Organization`,
+  `Person`, `BlogPosting`, `FAQPage`, `BreadcrumbList`, `MusicGroup`,
+  `MusicAlbum`), `sitemap.xml`, `robots.txt` y `ads.txt` ya existen. `/search/`
+  es `noindex`; las páginas `/albums/{banda}/{album}/` son indexables y entran al
+  sitemap.
+- **Autoría:** `/author/jesus-peralta/` con bio, avatar de iniciales, `Person` +
+  `ProfilePage` y `sameAs` vacío hasta tener perfiles personales reales (los 9
+  perfiles del footer viven en `Organization.sameAs`); firma **By Jesus Peralta**
+  en cada ficha. Sin foto ni credenciales por decisión de la SPEC 17.
 - **Álbumes:** páginas públicas ISR de 60 s en `/albums/{banda}/{album}/`,
   portadas servidas desde `/media/albums/{id}/cover/?v=…` y formulario
   administrativo `noindex, nofollow` en `/admin/albums/` con Basic Auth. Ver
   [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md).
+  Las portadas se pueden rellenar o mejorar automáticamente desde Deezer con
+  [operacion/03-portadas-album.md](operacion/03-portadas-album.md).
 - **Medición:** GA4, GTM opcional y AdSense se cargan solo si sus variables de
   entorno están definidas. La instrumentación se estrenó con la SPEC 09.
 - **Monetización:** AdSense estaba activo solo en el sitio legacy. El sitio
@@ -94,9 +103,11 @@ explícita. Nunca se resuelve en silencio dentro del código.
 - [estrategia/00-objetivos-y-kpis.md](estrategia/00-objetivos-y-kpis.md)
 - [estrategia/01-seo.md](estrategia/01-seo.md)
 - [estrategia/02-monetizacion-adsense.md](estrategia/02-monetizacion-adsense.md)
+- [estrategia/05-linea-base-urls-clasicas.md](estrategia/05-linea-base-urls-clasicas.md)
 - [medicion/00-inventario-de-datos.md](medicion/00-inventario-de-datos.md)
 - [medicion/01-taxonomia-eventos.md](medicion/01-taxonomia-eventos.md)
 - [medicion/02-mcp-y-credenciales.md](medicion/02-mcp-y-credenciales.md)
 - [operacion/00-runbook-medicion.md](operacion/00-runbook-medicion.md)
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
 - [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)
+- [operacion/03-portadas-album.md](operacion/03-portadas-album.md)

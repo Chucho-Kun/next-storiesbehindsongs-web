@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { StoryDetail } from "@/db/queries";
+import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
 import {
   albumName,
   albumYear,
@@ -107,6 +108,13 @@ export function StoryHero({
             {story.subtitle}
           </p>
         )}
+
+        <p className="mt-2 text-center text-sm text-neutral-600">
+          By{" "}
+          <Link href={AUTHOR_PATH} className="font-semibold text-neutral-800 hover:underline">
+            {AUTHOR.name}
+          </Link>
+        </p>
 
         <div className="mt-6 flex items-start gap-4">
           <div className="mt-2 h-[3px] flex-1 bg-article-accent" aria-hidden="true" />

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/analytics";
+import { jsonLdString } from "@/lib/json-ld";
+import { buildOrganizationJsonLd } from "@/lib/organization";
 import { AdSenseScript } from "@/shared/analytics/AdSenseScript";
 import { GoogleAnalytics } from "@/shared/analytics/GoogleAnalytics";
 import { GoogleTagManager } from "@/shared/analytics/GoogleTagManager";
@@ -48,6 +50,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${montserrat.variable} ${openSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(buildOrganizationJsonLd()) }}
+        />
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

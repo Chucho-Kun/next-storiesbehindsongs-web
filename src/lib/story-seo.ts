@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import type { StoryDetail } from "@/db/queries";
+import { AUTHOR, AUTHOR_ID, AUTHOR_PATH } from "@/lib/author";
+import { ORGANIZATION_ID } from "@/lib/organization";
 import { buildFaqEntries } from "@/shared/sections/StoryFaq";
+
+export { jsonLdString } from "@/lib/json-ld";
 
 export const SITE_URL = "https://storiesbehindsongs.com";
 
@@ -70,6 +74,15 @@ export function buildBlogPostingJsonLd(story: StoryDetail) {
     datePublished: published,
     // The DB has no separate "updated" date, so it equals the publication date.
     dateModified: published,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    author: {
+      "@type": "Person",
+      "@id": AUTHOR_ID,
+      name: AUTHOR.name,
+      url: `${SITE_URL}${AUTHOR_PATH}`,
+    },
+    publisher: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: `${SITE_URL}${storyPath(story)}`,
   };
 }
@@ -90,9 +103,4 @@ export function buildFaqJsonLd(story: StoryDetail) {
       acceptedAnswer: { "@type": "Answer", text: entry.answer },
     })),
   };
-}
-
-/** Serializes JSON-LD for an inline script; `<` is escaped so DB text can't close the tag. */
-export function jsonLdString(data: object): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
 }

@@ -17,7 +17,7 @@ export function StoryCard({ story }: { story: StoryCardData }) {
           translate="no"
           className="notranslate object-cover"
         />
-        <span className="absolute right-0 top-0 flex h-10 w-12 items-center justify-center rounded-bl-lg bg-white p-1">
+        <span className="absolute right-0 top-0 flex h-10 w-12 items-center justify-center rounded-bl-lg bg-white">
           <Image
             src={story.band.logoPath}
             alt={story.band.name}
@@ -25,7 +25,7 @@ export function StoryCard({ story }: { story: StoryCardData }) {
             height={40}
             sizes="48px"
             translate="no"
-            className="notranslate h-full w-full object-contain"
+            className="notranslate h-full w-full object-contain rounded-bl-lg"
           />
         </span>
       </div>

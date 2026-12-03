@@ -26,8 +26,13 @@ Ya implementado y verificado:
 - Canonical en todas las rutas de contenido; `trailingSlash` consistente.
 - Metadatos por página: `title`, `description`, Open Graph y Twitter.
 - JSON-LD: `WebSite` + `SearchAction` (home), `BlogPosting`, `FAQPage`,
-  `BreadcrumbList` (historias), `MusicGroup` (bandas) y `MusicAlbum` +
-  `BreadcrumbList` (álbumes).
+  `BreadcrumbList` (historias), `MusicGroup` (bandas), `MusicAlbum` +
+  `BreadcrumbList` (álbumes), y `Organization` + `Person` (autor) en todo el
+  sitio.
+- Autoría visible: `/author/jesus-peralta/` con bio, avatar de iniciales,
+  `Person` + `ProfilePage` (sin `sameAs` personal) y firma **By Jesus Peralta**
+  en cada ficha; `author`/`publisher` en `BlogPosting` y `Organization` con el
+  `sameAs` de las redes.
 - `sitemap.xml` generado desde la base (home, estáticas, bandas, tags,
   historias, videos y álbumes), con ISR de 60 s.
 - `robots.txt` con `Disallow: /api/`, `/search/` y `/admin/`; `/search/` y el
@@ -63,7 +68,8 @@ Huecos conocidos:
 - Contenido solo en inglés; no hay `hreflang` ni versión en español.
 - Algunas historias cortas no responden a la consulta de «quién la escribió» en
   el primer párrafo.
-- No hay autoría visible ni página de autor; E-E-A-T depende solo de «About Us».
+- `/about/` sigue siendo un placeholder; la confianza descansa en la página de
+  autor, que aún no publica foto ni credenciales (decisión de la SPEC 17).
 - Enlaces internos limitados a «Most Popular» y «Related Songs»; no hay enlaces
   contextuales dentro del cuerpo.
 - Faltan páginas de lista que capturen consultas de banda + «best songs» o

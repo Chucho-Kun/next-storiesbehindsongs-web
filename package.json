@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test src/lib/album-slug.test.ts src/lib/youtube.test.ts src/lib/db-errors.test.ts src/lib/favorites.test.ts src/lib/legacy-redirects.test.ts"
+    "test": "node --import tsx --test src/lib/album-slug.test.ts src/lib/youtube.test.ts src/lib/db-errors.test.ts src/lib/favorites.test.ts src/lib/author.test.ts src/lib/album-match.test.ts src/lib/legacy-redirects.test.ts",
+    "covers:fetch": "tsx scripts/fetch-album-covers.ts"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.5",

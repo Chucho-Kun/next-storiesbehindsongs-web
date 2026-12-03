@@ -63,7 +63,7 @@ Cada una de las 22 fichas debe cumplir:
 - Extensión: **150–400 palabras**, con al menos un hecho verificable y **dos fuentes** (una primaria).
 - `albums.sources` se llena en el formulario; el bloque **Sources** lo renderiza la SPEC 17.
 - Las **4 portadas faltantes** (*Dangerous*, *In Utero*, *Hot Space*, *Beggars Banquet*) se resuelven con una imagen oficial o autorizada. Si no hay derechos, se deja el placeholder y se registra la excepción; no se sube arte de terceros sin permiso.
-  > **Excepción anotada (SPEC 19, 2026-12-03):** las 4 se completan con el arte oficial de Spotify bajo el mismo uso editorial que las 28 portadas ya publicadas, sin añadir álbumes nuevos. En la misma pasada se mejora la resolución de las 24 portadas que son miniaturas de YouTube (480×360 o 316×316) a 640×640. Procedimiento: `docs/operacion/03-portadas-spotify.md`.
+  > **Excepción anotada (SPEC 19, 2026-12-03):** las 4 se completan con el arte oficial de Deezer bajo el mismo uso editorial que las 28 portadas ya publicadas, sin añadir álbumes nuevos. En la misma pasada se mejora la resolución de las 24 portadas que son miniaturas de YouTube (480×360 o 316×316) a 1000×1000. Procedimiento: `docs/operacion/03-portadas-album.md`.
 - Los 2 álbumes sin historias (*The Spaghetti Incident*, *Off The Wall*) se completan igual; su página usará el fallback a la banda.
 
 ### 4. Lotes y cadencia

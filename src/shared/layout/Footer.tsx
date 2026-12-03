@@ -1,6 +1,8 @@
 import Link from "next/link";
+import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { SiPinterest, SiQuora, SiReddit, SiTiktok, SiX, SiYoutube } from "react-icons/si";
+import { SOCIAL_LINKS } from "@/lib/site";
 
 const FOOTER_LINKS = [
   { label: "About us", href: "/about" },
@@ -8,25 +10,20 @@ const FOOTER_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-const SOCIAL_ROWS = [
-  [
-    { label: "Facebook", href: "https://www.facebook.com/storiesinsongs", Icon: FaFacebookF },
-    { label: "Instagram", href: "https://www.instagram.com/storiesbehindsongs", Icon: FaInstagram },
-    { label: "YouTube", href: "https://www.youtube.com/@StoriesBehindTheSongs", Icon: SiYoutube },
-    { label: "X", href: "https://x.com/SBehindTheSongs", Icon: SiX },
-  ],
-  [
-    { label: "Reddit", href: "https://www.reddit.com/r/TheOriginOfTheSongs/", Icon: SiReddit },
-    { label: "Quora", href: "https://storiesbehindthesongs.quora.com/", Icon: SiQuora },
-    { label: "TikTok", href: "https://www.tiktok.com/@whatashowmexico", Icon: SiTiktok },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/stories-behind-songs-927a8b342/",
-      Icon: FaLinkedin,
-    },
-    { label: "Pinterest", href: "https://mx.pinterest.com/StoriesBehindSongs/", Icon: SiPinterest },
-  ],
-];
+const SOCIAL_ICONS: Record<string, IconType> = {
+  Facebook: FaFacebookF,
+  Instagram: FaInstagram,
+  YouTube: SiYoutube,
+  X: SiX,
+  Reddit: SiReddit,
+  Quora: SiQuora,
+  TikTok: SiTiktok,
+  LinkedIn: FaLinkedin,
+  Pinterest: SiPinterest,
+};
+
+// El orden y el reparto en dos filas viven en `SOCIAL_LINKS`.
+const SOCIAL_ROWS = [SOCIAL_LINKS.slice(0, 4), SOCIAL_LINKS.slice(4)];
 
 export function Footer() {
   return (
@@ -50,19 +47,24 @@ export function Footer() {
         <div className="mt-7 flex flex-col items-center gap-3">
           {SOCIAL_ROWS.map((row, index) => (
             <ul key={index} className="flex items-center justify-center gap-7">
-              {row.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="block transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                  >
-                    <Icon className="h-8 w-8" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
+              {row.map(({ label, href }) => {
+                const Icon = SOCIAL_ICONS[label];
+                if (!Icon) return null;
+
+                return (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="block transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      <Icon className="h-8 w-8" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           ))}
         </div>

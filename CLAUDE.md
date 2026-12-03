@@ -271,3 +271,125 @@ Verificación:
 Pendiente:
 
 - Commit de los cambios de la SPEC 15 y merge de `spec-14-album-pages` a `main` (pendiente de autorización explícita; la SPEC 15 se implementó en la rama actual por indicación del usuario).
+
+### SPEC 17 (parcial) — Autoría, bio y entidad del autor
+
+**Estado: Implementado (solo la sección de autoría; el resto de la SPEC 17 sigue en Borrador)**
+
+> Nota: las specs se reestructuraron tras el grilling del 2026-12-03. **SPEC 16 quedó invalidada**: el DNS lo ejecuta Hospedalia y el repo ya está en Railway. Su parte vigente (301 legacy, verificación y línea base) pasó a la **SPEC 17, Fase 0**. **SPEC 17** = Fase 0 + plataforma SEO/IA; **SPEC 18** = contenido editorial por lotes. La autoría forma parte de la SPEC 17 y ya está implementada.
+
+Completado:
+
+- `src/lib/site.ts`: `SITE_NAME` y `SOCIAL_LINKS` como única fuente de las redes; `Footer` compone sus dos filas desde ahí y mantiene sus iconos.
+- `src/lib/author.ts`: `AUTHOR` (Jesus Peralta, `Founder & Editor`), bio en inglés de dos frases, `sameAs` vacío, `knowsAbout`, `AUTHOR_PATH` y `AUTHOR_ID`; `authorInitials` y los constructores `buildPersonJsonLd` / `buildProfilePageJsonLd`.
+- `src/lib/organization.ts`: `Organization` con `@id`, logo, `sameAs` a las 9 redes y `founder` apuntando al `Person`; se emite en `src/app/layout.tsx` en todas las páginas.
+- `src/app/author/[slug]/page.tsx`: página estática `/author/jesus-peralta/` con avatar de iniciales, bio, 9 redes, las 12 historias más recientes y JSON-LD `BreadcrumbList` + `Person` + `ProfilePage`. Un slug desconocido da 404.
+- `StoryHero`: firma **By Jesus Peralta** enlazada a la página de autor.
+- `buildBlogPostingJsonLd`: `author` (`Person` con `@id` y `url`), `publisher` (`@id` de `Organization`), `inLanguage: "en"` e `isAccessibleForFree: true`.
+- `src/lib/json-ld.ts`: `jsonLdString` extraído; `story-seo.ts` lo reexporta para no tocar los imports existentes.
+- `sitemap.xml`: incluye `/author/jesus-peralta/`.
+- `src/lib/author.test.ts` añadido a `npm test` (28 pruebas en total).
+- `docs/estrategia/01-seo.md` y `docs/README.md` actualizados con la autoría implementada.
+
+Verificación:
+
+- `npm run build`, `npx tsc --noEmit`, `npm run lint` (0 errores, 4 warnings preexistentes) y `npm test` (28/28) sin errores.
+- Contra `next start`: `/author/jesus-peralta/` 200 con título, bio, iniciales `JP` y JSON-LD `Person`/`ProfilePage`; `/author/nadie/` 404; la ficha muestra la firma enlazada; `BlogPosting` incluye autor y publisher; el home emite `Organization` con `founder` y 9 `sameAs`; el sitemap incluye la URL.
+
+Pendiente:
+
+- Foto y credenciales quedan como campos opcionales vacíos por decisión del usuario.
+- `Person.sameAs` queda vacío: los perfiles del footer son de marca y viven solo en `Organization.sameAs`.
+- El byline muestra **By Jesus Peralta** con la fecha de publicación al lado; la etiqueta **Updated** y el `dateModified` real esperan las columnas `content_updated_at`/`fact_sheet` de la migración `0004` de la SPEC 17.
+- El resto de la SPEC 17 (pipeline, hechos, índices, álbumes, `llms.txt`, feed y medición de IA) sigue pendiente.
+- La SPEC 18 (contenido de 22 fichas y 27 álbumes por lotes) no ha empezado.
+- Commit de estos cambios (la rama actual es `main`).
+
+### SPEC 17 (parcial) — Fase 0: 301 de URLs clásicas
+
+**Estado: Implementado y verificado en local; pendiente commit/push y verificación en el dominio**
+
+- `src/lib/legacy-redirects.ts`: mapa por patrón de 16 reglas (`/bandas/`, `/banda/*.php`, `/leer/`, `/videoclip/`, `/es/`, `/en/`, estáticas, sitemaps, feed and plataforma). `/read/` y `/videos/` no se tocan.
+- `src/lib/legacy-redirects.test.ts` añadido a `npm test` (45 pruebas en total).
+- `next.config.ts`: `redirects()` con `statusCode: 301`; las fuentes terminan en `/` para no encadenar un 308 por `trailingSlash`.
+- `scripts/verify-migration.ts`: matriz de 301 + query + rutas 200 + 404 real, sin seguir redirects.
+- `docs/estrategia/05-linea-base-urls-clasicas.md`: baseline de GSC de las URLs clásicas y plan de comparación a 28/90 días.
+- `docs/README.md`: indexa el documento.
+
+Verificación:
+
+- `npm test` 45/45; `npx tsc --noEmit` sin errores; `npm run build` 258 páginas; `npm run lint` 0 errores y 4 warnings preexistentes.
+- `npx tsx scripts/verify-migration.ts --base http://localhost:3000`: 25/25 PASS, incluido `/bandas/nirvana/?utm=x` → `/bands/nirvana/?utm=x` y un solo salto en `/en/*`.
+- `/read/nirvana/polly/` y `/videos/nirvana/polly/` responden 200; `/esta-ruta-no-existe/` responde 404.
+
+Pendiente:
+
+- Commit y push para que Railway despliegue antes del cambio de DNS de Hospedalia.
+- Verificar en el dominio después del cambio: 301, `www`/`http`, sitemap y GSC.
+- `/es/`, `/leer/` y `/videoclip/` quedan con 301 provisional hasta `docs/estrategia/03-idioma-espanol.md`.
+
+### SPEC 19 — Portadas de álbum automáticas desde Deezer
+
+**Estado: Implementado y ejecutado (2026-12-03)**
+
+Rama: `spec-19-portadas-spotify` (el nombre de la rama conserva el proveedor
+inicial). El catálogo actual tiene 32 álbumes: 4 sin portada, 24 por debajo de
+640 px y 4 de 1000/1200 px que se conservan.
+
+Completado:
+
+- `src/lib/album-match.ts`: normalización (`NFD`, sin tildes ni puntuación),
+  puntuación con base 40 + título (50/35/20) + año (10/5/2) + tipo
+  (album +5, compilation −5, single −40), rechazo de karaoke/tribute/
+  instrumental/cover/live/remix, −3 por palabras de edición (`deluxe`,
+  `remaster`, `remastered`, `anniversary`, `edition`, `mix`), umbral 70, margen
+  10 y desempate por año → fecha → tipo → menos palabras de edición → título
+  más corto. Una variante de edición del mismo título no se declara ambigua.
+- `src/lib/album-match.test.ts`: 14 pruebas; añadido a `npm test`.
+- `scripts/fetch-album-covers.ts`: Deezer sin credenciales. Busca artista
+  (coincidencia normalizada exacta), lista sus álbumes paginando `next`,
+  respaldo con `/search/album`, overrides vía `/album/{id}`, descarga
+  `cover_xl` (1000×1000) con validación (2 MiB, firma, ≥ 300×300),
+  `processAlbumCover`, backup WebP + `manifest.json`, `--restore`, `--dry-run`,
+  `--replace-below=<px>`, `--force`, `--only` y `--help`. Informe con `SAVE`,
+  `REPLACE`, `SKIP`, `MISS`, `AMBIGUOUS`, `RESTORE` y `ERROR`.
+- `scripts/album-overrides.json`: excepción de *We Are the World* al single de
+  1985 de U.S.A. For Africa (`https://www.deezer.com/album/1017305`).
+- `.env.example` sin variables de Spotify; no hay credenciales nuevas.
+  `package.json` con `"covers:fetch": "tsx scripts/fetch-album-covers.ts"`.
+- `docs/operacion/03-portadas-album.md` (por qué Deezer, uso, modos,
+  emparejamiento, overrides, backup/restore, verificación y derechos),
+  enlazado desde `docs/README.md`; `specs/18-contenido-editorial-seo.md`
+  registra la excepción y la mejora de resolución; `specs/19` pasa a
+  `19-portadas-album-automaticas.md`.
+
+Verificación:
+
+- `npm test` (48/48), `npx tsc --noEmit`, `npm run lint` (0 errores) y
+  `npm run build` sin errores.
+- `npm run covers:fetch -- --replace-below=640 --dry-run`:
+  **4 SAVE + 24 REPLACE + 4 SKIP (>=640), 0 MISS, 0 AMBIGUOUS, 0 ERROR**.
+  *We Are the World* sale por override con score 100.
+- Conteo real en Postgres: 32 álbumes, 4 sin portada, 24 con ancho < 640 px y 4
+  con 1000/1200 px.
+
+Ejecución real (2026-12-03):
+
+- `npm run covers:fetch -- --replace-below=640`: **4 SAVE + 24 REPLACE + 4
+  SKIP, 0 MISS, 0 AMBIGUOUS, 0 ERROR**.
+- Backup completo en `scripts/.backups/album-covers-20261203-165339/` (24
+  WebP + `manifest.json`); las 4 faltantes no entran.
+- Base: **32 álbumes, 0 sin portada**, todos `image/webp`. Dimensiones:
+  **30 a 1000×1000 y 2 a 1200×1200**; las 4 de GNR se conservan
+  (*Appetite* 1000, *UYI II* 1000, *GNR Lies* 1200, *UYI I* 1200).
+- Backup/restore probado en `queen/the-game`: 480×360 → 1000×1000 → 480×360.
+- HTTP: `/media/albums/{24,29,2,3,31}/cover/` responde `200`, `image/webp`,
+  `nosniff` y caché inmutable. Las páginas de *Dangerous*, *In Utero*,
+  *Hot Space*, *Beggars Banquet*, *Nevermind* y *The Game* apuntan a su
+  `/media/albums/{id}/cover/`.
+- `docs/README.md` actualizado a 32 portadas / 0 placeholders.
+
+Pendiente:
+
+- Commit y merge de `spec-19-portadas-spotify` a `main` (pendiente de
+  autorización explícita; la rama conserva el nombre del proveedor inicial).
