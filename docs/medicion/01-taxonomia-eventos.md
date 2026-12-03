@@ -80,7 +80,11 @@ código:
 
 ## Qué no se mide
 
-- Vistas incrementales por visita (no hay contador en vivo; `views` es histórico).
+- Las vistas de `stories.views` no se envían como evento: el beacon a
+  `/api/views/` solo incrementa el contador y devuelve el total. No toca GA4.
+  `views` es una señal de popularidad con sus propios límites (ver
+  [00-inventario-de-datos.md](00-inventario-de-datos.md)), no una métrica de
+  tráfico.
 - Ingresos por evento: AdSense no expone ingreso por evento en el cliente.
 - Datos de menores o categorías sensibles: no aplica al contenido actual, pero
   se revisa si se publican historias con temáticas de riesgo.

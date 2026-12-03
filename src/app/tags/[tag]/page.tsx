@@ -16,6 +16,9 @@ type Params = { tag: string };
 
 const PAGE_SIZE = 20;
 
+// StoryGrid muestra `views`, que ahora cambia con cada visita.
+export const revalidate = 60;
+
 const loadTag = cache(getTagBySlug);
 
 export async function generateStaticParams(): Promise<Params[]> {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import type { StoryCard as StoryCardData } from "@/db/queries";
 import { trackEvent } from "@/lib/analytics";
 import { StoryCard } from "@/shared/ui/StoryCard";
@@ -25,18 +25,25 @@ export function StoryGrid({
   const [stories, setStories] = useState(initialStories);
   const [hasMore, setHasMore] = useState(initialStories.length === PAGE_SIZE);
   const [isPending, startTransition] = useTransition();
+  // El offset avanza con el tamaño crudo de cada respuesta: si se derivara de
+  // la lista filtrada, el siguiente «View More» repetiría filas ya consumidas.
+  const offsetRef = useRef(initialStories.length);
 
   function loadMore() {
     startTransition(async () => {
-      const offset = stories.length;
+      const offset = offsetRef.current;
       const response = await fetch(`${baseUrl}&offset=${offset}`);
       const data: { stories: StoryCardData[] } = await response.json();
+      offsetRef.current += data.stories.length;
       trackEvent("view_more", {
         section: title,
         offset,
         results_returned: data.stories.length,
       });
-      setStories((prev) => [...prev, ...data.stories]);
+      setStories((prev) => {
+        const visibleIds = new Set(prev.map((story) => story.id));
+        return [...prev, ...data.stories.filter((story) => !visibleIds.has(story.id))];
+      });
       setHasMore(data.stories.length === PAGE_SIZE);
     });
   }

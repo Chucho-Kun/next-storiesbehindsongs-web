@@ -39,15 +39,38 @@ contra `list_sites`; el publisher, contra `.env`, `ads.txt` y el script.
 
 | Tabla | Filas aprox. | Uso analítico |
 | --- | --- | --- |
-| `stories` | 75 | Universo de URLs; `views` es un valor migrado, no un contador en vivo. |
+| `stories` | 75 | Universo de URLs y señal de popularidad; `views` se incrementa en cada carga de `/read/`. |
 | `bands` | 8 | Agrupación de contenido y páginas de banda. |
 | `tags` | 51 | Clústeres temáticos y enlazado interno. |
 | `albums` | 32 | Contexto editorial, no se mide. |
 | `story_tags` | puente | Distribución de historias por tag. |
 
-**Advertencia:** `stories.views` viene del sitio legacy y **no se incrementa**
-con las visitas nuevas. No sirve como métrica de tráfico. Para tráfico se usa
-GA4; para popularidad editorial se puede mantener como valor histórico.
+**`stories.views` es un contador en vivo (SPEC 12):** cada carga de
+`/read/{banda}/{canción}/` incrementa la cifra en 1 mediante un beacon al
+endpoint interno `/api/views/`. El incremento es atómico (`UPDATE ... SET
+views = views + 1 ... RETURNING views`) y el número del hero se corrige en la
+misma carga con el total que devuelve el servidor.
+
+Límites que hay que tener presentes al interpretarlo:
+
+- **No hay deduplicación.** Un F5, el back/forward del navegador y la
+  navegación cliente A→B→A cuentan como visitas. El bfcache no cuenta porque
+  el componente no se remonta, y los bots que no ejecutan JavaScript tampoco.
+- **Solo `/read/` incrementa.** `/videos/{banda}/{canción}/` comparte la misma
+  fila de `stories` y no suma, para no mezclar dos tipos de visita.
+- **Es anónimo y sin cookies.** No se guarda IP, sesión ni hash de IP. No se
+  añadirá deduplicación por IP: cambiaría la naturaleza del contador y no es
+  una métrica de tráfico.
+- **No es comparable con GA4.** GA4 mide sesiones, filtra parte de los bots y
+  aplica su propio modelo de consentimiento. `views` es una señal de
+  popularidad editorial, no una fuente de tráfico.
+- **El resto del sitio va por ISR.** Home, bandas, tags, sidebar y Related
+  Songs se regeneran como máximo cada 60 s **por instancia**; una recarga dura
+  puede mostrar el total con hasta un minuto de retraso. El hero de la ficha
+  se corrige al instante.
+- **Coste de escritura:** `views` está indexado (`stories_views_idx`) y cada
+  incremento es un update no-HOT (reescribe heap e índice). A esta escala es
+  aceptable; el esquema no se toca.
 
 ## Eventos del sitio (GA4)
 

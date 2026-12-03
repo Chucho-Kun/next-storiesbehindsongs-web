@@ -143,7 +143,7 @@ export async function getPopularStories(
         tagFilter(tagSlug),
       ),
     )
-    .orderBy(desc(stories.views))
+    .orderBy(desc(stories.views), desc(stories.id))
     .limit(limit)
     .offset(offset);
 
@@ -264,7 +264,7 @@ export async function searchStories(
     .from(stories)
     .innerJoin(bands, eq(stories.bandId, bands.id))
     .where(ilike(lyricsAndBody, pattern))
-    .orderBy(desc(stories.views))
+    .orderBy(desc(stories.views), desc(stories.id))
     .limit(limit)
     .offset(offset);
 
@@ -315,6 +315,20 @@ export async function getStoryBySlugs(
   };
 }
 
+/**
+ * Incrementa `views` en una sola sentencia atómica y devuelve el total nuevo.
+ * Devuelve `null` si el `id` no existe.
+ */
+export async function incrementStoryViews(storyId: number): Promise<number | null> {
+  const [row] = await db
+    .update(stories)
+    .set({ views: sql`${stories.views} + 1` })
+    .where(eq(stories.id, storyId))
+    .returning({ views: stories.views });
+
+  return row?.views ?? null;
+}
+
 export async function getRelatedStories(
   storyId: number,
   tagSlugs: string[],
@@ -330,7 +344,7 @@ export async function getRelatedStories(
     .innerJoin(tags, eq(storyTags.tagId, tags.id))
     .where(and(ne(stories.id, storyId), inArray(tags.slug, tagSlugs)))
     .groupBy(stories.id, bands.id)
-    .orderBy(desc(sql`count(${tags.id})`), desc(stories.views))
+    .orderBy(desc(sql`count(${tags.id})`), desc(stories.views), desc(stories.id))
     .limit(limit);
 
   return rows.map(toStoryCard);

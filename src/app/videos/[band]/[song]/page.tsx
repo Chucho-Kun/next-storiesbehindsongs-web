@@ -15,6 +15,9 @@ import { VideoEmbed } from "@/shared/ui/VideoEmbed";
 
 type Params = { band: string; song: string };
 
+// VideoHero muestra `views`, que ahora cambia con cada visita a `/read/`.
+export const revalidate = 60;
+
 const loadStory = cache(getStoryBySlugs);
 
 export async function generateStaticParams(): Promise<Params[]> {

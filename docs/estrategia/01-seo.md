@@ -17,7 +17,12 @@ hechos, letra y preguntas relacionadas en una sola URL canónica.
 
 Ya implementado y verificado:
 
-- Renderizado estático (SSG) de 75 historias, 8 bandas y 51 tags.
+- Renderizado estático (SSG) con `generateStaticParams` de 75 historias, 8
+  bandas y 51 tags.
+- ISR de 60 s **por instancia** en las rutas que muestran `views`: home,
+  `/read/{banda}/{canción}/`, `/bands/{banda}/`, `/tags/{tag}/` y
+  `/videos/{banda}/{canción}/`. El build las sigue pre-renderizando; la
+  regeneración no las convierte en dinámicas.
 - Canonical en todas las rutas de contenido; `trailingSlash` consistente.
 - Metadatos por página: `title`, `description`, Open Graph y Twitter.
 - JSON-LD: `WebSite` + `SearchAction` (home), `BlogPosting`, `FAQPage`,
@@ -28,6 +33,19 @@ Ya implementado y verificado:
 - URLs legibles y estables: `/read/{banda}/{canción}/`, `/bands/{banda}/`,
   `/tags/{tag}/`, `/videos/{banda}/{canción}/`.
 - Imágenes locales en `.webp` con `next/image`.
+
+Verificación pendiente: el SSG con ISR está implementado y verificado en el
+build local, pero `storiesbehindsongs.com` sigue sirviendo el sitio legacy en
+PHP/Plesk; el sitio nuevo solo responde en Railway. La verificación de estas
+rutas en Search Console (indexación, canónicas y renderizado) queda pendiente
+hasta cambiar el DNS del dominio.
+
+Caché del router: medido con el header `x-nextjs-stale-time` en la ficha con
+Next.js 16.3.5, el cliente reutiliza payloads RSC hasta **300 s**. Por eso, en
+navegación cliente, las vistas de las tarjetas pueden ir hasta 5 minutos
+atrasadas; una recarga completa respeta el ISR de 60 s. No se ajusta
+`experimental.staleTimes`: afectaría a todo el sitio y multiplicaría las
+peticiones RSC por un dato secundario.
 
 Huecos conocidos:
 
@@ -46,8 +64,9 @@ Huecos conocidos:
 
 ### P0 — Fundamentos que ya no se tocan
 
-Sitemap, robots, canonicals, schema y SSG se consideran cerrados. Cualquier
-cambio que los altere requiere una spec y una verificación en Search Console.
+Sitemap, robots, canonicals, schema y SSG con ISR de 60 s se consideran
+cerrados. Cualquier cambio que los altere requiere una spec y una verificación
+en Search Console.
 
 ### P1 — Cobertura de consulta en historias existentes
 

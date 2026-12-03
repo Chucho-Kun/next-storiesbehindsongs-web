@@ -77,7 +77,7 @@ Completado:
 - Orden de la página: Breadcrumb → StoryHero (título, banda, subtítulo, fecha, vistas, logo + álbum, iframe de YouTube, tags) → YoutubeBanner → StoryBody → StoryLyrics (`#lyrics`) → StoryFaq → MostPopularStories → RelatedSongs.
 - Componentes nuevos en `src/shared/`: `ui/Breadcrumb`, `ui/StoryCardGrid`, `sections/StoryHero`, `StoryBody`, `StoryLyrics`, `StoryFaq` (exporta `buildFaqEntries`), `MostPopularStories`, `RelatedSongs`.
 - `src/lib/story-seo.ts`: metadatos (title `{Song} by {Band}`, canonical, Open Graph `article`) y JSON-LD `BreadcrumbList`, `BlogPosting` y `FAQPage` (la 4.ª respuesta usa `stories.lyrics` normalizado, no `faqs.lyrics`).
-- Decisiones: `dateModified` = `datePublished` (no hay fecha de modificación); `description` sale de `subtitle` (≤160 caracteres) o `faqs.meaning`; sin pestaña «TRANSLATED»; `views` no se incrementa por visita.
+- Decisiones: `dateModified` = `datePublished` (no hay fecha de modificación); `description` sale de `subtitle` (≤160 caracteres) o `faqs.meaning`; sin pestaña «TRANSLATED»; `views` no se incrementa por visita (superado por SPEC 12: ahora se incrementa en cada carga de `/read/`).
 
 Verificación final (18 de 18 criterios de `specs/02-pagina-historia-read.md` pasan):
 
@@ -176,3 +176,36 @@ Verificación:
 Pendiente:
 
 - Merge de la rama `spec-10-ajuste-visual-header-fichas-bandas` a `main` (pendiente de tu autorización explícita).
+
+### SPEC 12 — Contador de visitas en vivo en las fichas de canción
+
+**Estado: Implementado (8 de 8 pasos completados; Lighthouse y Search Console quedan como pendientes)**
+
+Completado:
+
+- `src/db/queries.ts`: `incrementStoryViews(storyId)` con un solo `UPDATE ... SET views = views + 1 ... RETURNING views` (atómico; devuelve `null` si el `id` no existe).
+- Orden determinista: `getPopularStories` y `searchStories` pasan a `views DESC, id DESC`; `getRelatedStories` a `count(tags) DESC, views DESC, id DESC`.
+- `StoryGrid`: descarta ids ya visibles al recibir «VIEW MORE»; el `offset` avanza con el tamaño crudo de cada respuesta (no con la lista filtrada) y `hasMore` se calcula con ese tamaño.
+- `src/app/api/views/route.ts` (nuevo): solo `POST`; valida `{ storyId }` entero > 0 con parseo en `try/catch` (cuerpos vacíos o malformados y `null` → 400); id inexistente → 404; error de base → 500 JSON; éxito → 200 `{ views }` con `Cache-Control: no-store`. Sin autenticación, rate limit, CORS ni filtro de bots.
+- `src/shared/ui/StoryViews.tsx` (nuevo): renderiza el entero crudo (sin `toLocaleString`, para evitar mismatch de hidratación), muestra `initialViews` en SSR y hace `POST /api/views/` con `cache: "no-store"` y `keepalive: true`. Un `useRef` guarda el último `storyId` y se asigna **antes** del `fetch`, lo que evita el doble efecto de React en desarrollo; si falla, conserva el valor inicial sin mostrar error.
+- `StoryHero`: reemplaza `{story.views}` por `<StoryViews />` dentro del `<span>` existente; icono y estilos intactos.
+- ISR `revalidate = 60` en home, `/read/[band]/[song]/`, `/bands/[band]/`, `/tags/[tag]/` y `/videos/[band]/[song]/`.
+- `docs/medicion/00-inventario-de-datos.md`: `views` documentado como contador en vivo, anónimo y sin cookies, con sus límites (no-JS, back/forward, bfcache, bots, sin deduplicación) y el coste del update no-HOT.
+- `docs/estrategia/01-seo.md`: SSG + ISR de 60 s por instancia, caché del router de 300 s y verificación en Search Console pendiente por el DNS legacy.
+- `docs/medicion/01-taxonomia-eventos.md`: corregida la afirmación de que no había contador en vivo; el beacon no emite evento de GA4.
+
+Verificación:
+
+- `npm run build` y `npx tsc --noEmit` sin errores; el build marca las cinco rutas con `Revalidate 1m` y sigue generando las 75 fichas como SSG.
+- `POST /api/views/` con `{"storyId":49}` → 200 `{"views":...}` y `Cache-Control: no-store`; `{}`, `null`, cuerpo vacío, JSON malformado, `{"storyId":"abc"}`, `0` y negativo → 400; id inexistente → 404; `GET` → 405; `/api/views` sin barra → 308 (el cliente usa `/api/views/`).
+- Chrome headless contra `next start`: cada carga de `/read/michael-jackson/we-are-the-world/` suma 1 y el hero muestra el total nuevo (503 → 504 → dos recargas → 506); `/videos/michael-jackson/we-are-the-world/` no incrementa.
+- En `next dev`, un solo montaje suma exactamente 1 pese al doble efecto de React.
+- `x-nextjs-stale-time` medido en la ficha: **300 s** (router cache en navegación cliente).
+- Sin scroll horizontal a 390, 768, 1024 y 1440 px y sin errores de hidratación en la consola.
+- Lighthouse de escritorio en la ficha: Accessibility 100 y SEO 100 (Performance 51 en esa corrida con AdSense/GA activos; no es criterio de esta spec).
+
+Pendiente:
+
+- Merge de `spec-12-contador-visitas-ficha-cancion` a `main` (pendiente de tu autorización explícita; Railway autodespliega `main`).
+- Verificación en Search Console cuando el dominio deje de servir el sitio legacy.
+- Límite aceptado del `offset`: una historia que cruza el corte entre dos páginas puede quedar fuera (cuadrícula de 39 en lugar de 40), pero nunca se duplica.

@@ -9,6 +9,10 @@ import { YoutubeBanner } from "@/shared/sections/YoutubeBanner";
 const description =
   "Discover the true stories behind popular songs: who wrote them, why, and what inspired the lyrics.";
 
+// Las fichas muestran `views`, que ahora cambia con cada visita: ISR cada 60 s
+// por instancia para no congelar los totales hasta el próximo despliegue.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: { absolute: "Stories Behind Songs" },
   description,

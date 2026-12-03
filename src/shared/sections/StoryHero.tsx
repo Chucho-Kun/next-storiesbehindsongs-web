@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { StoryDetail } from "@/db/queries";
 import { videoPath } from "@/lib/video-seo";
 import { LinkButton } from "@/shared/ui/LinkButton";
+import { StoryViews } from "@/shared/ui/StoryViews";
 import { TagPill } from "@/shared/ui/TagPill";
 import { VideoEmbed } from "@/shared/ui/VideoEmbed";
 
@@ -85,7 +86,7 @@ export function StoryHero({ story }: { story: StoryDetail }) {
               {publishedFormatter.format(story.publishedAt)}
             </time>
             <span className="mt-1 flex items-center justify-end gap-1">
-              {story.views}
+              <StoryViews storyId={story.id} initialViews={story.views} />
               <img src="/brand/eye.svg" alt="views" className="h-3.5 w-3.5" />
             </span>
           </div>

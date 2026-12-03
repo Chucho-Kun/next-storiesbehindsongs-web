@@ -20,6 +20,9 @@ import { YoutubeChannelPromo } from "@/shared/sections/YoutubeChannelPromo";
 
 type Params = { band: string; song: string };
 
+// Sidebar y Related Songs muestran `views`; el hero se autocorrige en cliente.
+export const revalidate = 60;
+
 const loadStory = cache(getStoryBySlugs);
 
 export async function generateStaticParams(): Promise<Params[]> {
