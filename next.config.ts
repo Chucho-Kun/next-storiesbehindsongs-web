@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
+import { legacyRedirectsForNext } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   agentRules: false,
   trailingSlash: true,
   experimental: {
     proxyClientMaxBodySize: "20mb",
+  },
+  async redirects() {
+    return legacyRedirectsForNext();
   },
   async headers() {
     return [
