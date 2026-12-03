@@ -9,6 +9,7 @@ import {
 } from "@/lib/favorites";
 import { videoPath } from "@/lib/video-seo";
 import { FavoriteButton } from "@/shared/favorites/FavoriteButton";
+import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { LinkButton } from "@/shared/ui/LinkButton";
 import { StoryViews } from "@/shared/ui/StoryViews";
 import { TagPill } from "@/shared/ui/TagPill";
@@ -29,10 +30,12 @@ export function albumTitle(album: string): string {
 export function StoryHero({
   story,
   albumHref,
+  albumCoverUrl,
   albumSlug,
 }: {
   story: StoryDetail;
   albumHref?: string | null;
+  albumCoverUrl?: string | null;
   albumSlug?: string | null;
 }) {
   const bandHref = `/bands/${story.band.slug}/`;
@@ -118,7 +121,7 @@ export function StoryHero({
           </div>
         </div>
 
-        <div className="mt-6 flex items-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link href={bandHref} className="shrink-0 border-r-2 border-black pr-5 sm:pr-8">
             <Image
               src={story.band.logoPath}
@@ -129,7 +132,20 @@ export function StoryHero({
               className="notranslate h-14 w-auto object-contain"
             />
           </Link>
-          <div>
+          {albumCoverUrl && albumHref && (
+            <Link
+              href={albumHref}
+              aria-label={`View ${albumTitle(story.album)} album page`}
+              className="relative block h-[62px] w-[82px] shrink-0 overflow-hidden rounded-md bg-neutral-900"
+            >
+              <AlbumCover
+                src={albumCoverUrl}
+                name={albumTitle(story.album)}
+                sizes="82px"
+              />
+            </Link>
+          )}
+          <div className="min-w-0">
             <p translate="no" className="notranslate italic text-neutral-700">
               {story.album}
             </p>

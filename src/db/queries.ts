@@ -499,20 +499,26 @@ export async function getAlbumBySlugs(
   };
 }
 
-/** Resuelve el enlace "Listen Full Album" de una ficha por nombre exacto. */
+/** Resuelve la ficha del álbum de una historia por nombre exacto. */
 export async function getAlbumByBandSlugAndName(
   bandSlug: string,
   name: string,
-): Promise<{ slug: string } | null> {
+): Promise<{ slug: string; coverUrl: string | null } | null> {
   const [row] = await db
-    .select({ slug: albums.slug })
+    .select({
+      id: albums.id,
+      slug: albums.slug,
+      coverMime: albums.coverMime,
+      updatedAt: albums.updatedAt,
+    })
     .from(albums)
     .innerJoin(bands, eq(albums.bandId, bands.id))
     .where(and(eq(bands.slug, bandSlug), eq(albums.name, name)))
     .orderBy(asc(albums.releaseDate))
     .limit(1);
 
-  return row ?? null;
+  if (!row) return null;
+  return { slug: row.slug, coverUrl: coverUrl(row) };
 }
 
 export async function getAllAlbumSlugs(): Promise<{ band: string; album: string }[]> {

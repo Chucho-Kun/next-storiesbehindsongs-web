@@ -62,6 +62,7 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             <StoryHero
               story={story}
               albumHref={albumHref}
+              albumCoverUrl={album?.coverUrl ?? null}
               albumSlug={album?.slug ?? null}
             />
             <YoutubeChannelPromo />
