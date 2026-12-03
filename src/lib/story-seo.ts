@@ -18,17 +18,21 @@ export function truncate(text: string, max: number): string {
 }
 
 export function storyDescription(story: StoryDetail): string {
-  const text = story.subtitle ?? story.faqs?.meaning ?? `The story behind ${story.title} by ${story.band.name}.`;
+  const text =
+    story.seoDescription ??
+    story.subtitle ??
+    story.faqs?.meaning ??
+    `The story behind ${story.title} by ${story.band.name}.`;
   return truncate(text, 160);
 }
 
 export function buildStoryMetadata(story: StoryDetail): Metadata {
-  const title = `${story.title} by ${story.band.name}`;
+  const title = story.seoTitle ?? `${story.title} by ${story.band.name}`;
   const description = storyDescription(story);
   const path = storyPath(story);
 
   return {
-    title,
+    title: story.seoTitle ? { absolute: story.seoTitle } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -64,6 +68,7 @@ export function buildBreadcrumbJsonLd(story: StoryDetail) {
 
 export function buildBlogPostingJsonLd(story: StoryDetail) {
   const published = story.publishedAt.toISOString();
+  const modified = (story.contentUpdatedAt ?? story.publishedAt).toISOString();
 
   return {
     "@context": "https://schema.org",
@@ -72,8 +77,7 @@ export function buildBlogPostingJsonLd(story: StoryDetail) {
     description: storyDescription(story),
     image: `${SITE_URL}${story.coverPath}`,
     datePublished: published,
-    // The DB has no separate "updated" date, so it equals the publication date.
-    dateModified: published,
+    dateModified: modified,
     inLanguage: "en",
     isAccessibleForFree: true,
     author: {
@@ -102,5 +106,30 @@ export function buildFaqJsonLd(story: StoryDetail) {
       name: entry.question,
       acceptedAnswer: { "@type": "Answer", text: entry.answer },
     })),
+  };
+}
+
+/** Solo se emite cuando la ficha tiene un fact sheet verificado. */
+export function buildMusicRecordingJsonLd(story: StoryDetail) {
+  const facts = story.factSheet;
+  if (!facts) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "MusicRecording",
+    "@id": `${SITE_URL}${storyPath(story)}#recording`,
+    name: story.title,
+    byArtist: {
+      "@type": "MusicGroup",
+      "@id": `${SITE_URL}/bands/${story.band.slug}/#musicgroup`,
+      name: story.band.name,
+    },
+    inAlbum: { "@type": "MusicAlbum", name: story.album },
+    ...(facts.releaseDate ? { datePublished: facts.releaseDate } : {}),
+    recordingOf: {
+      "@type": "MusicComposition",
+      name: story.title,
+      composer: facts.songwriters.map((name) => ({ "@type": "Person", name })),
+    },
   };
 }

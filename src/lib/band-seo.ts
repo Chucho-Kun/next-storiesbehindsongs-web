@@ -56,6 +56,7 @@ export function buildMusicGroupJsonLd(band: BandDetail) {
   return {
     "@context": "https://schema.org",
     "@type": "MusicGroup",
+    "@id": `${SITE_URL}/bands/${band.slug}/#musicgroup`,
     name: band.name,
     url: `${SITE_URL}${bandPath(band)}`,
     image: `${SITE_URL}${band.logoPath}`,

@@ -6,6 +6,8 @@
 > **Objetivo:** Absorber la parte vigente de la migración (301 legacy, verificación y línea base), construir la plataforma que permite publicar metadatos y hechos verificables, enlazar la arquitectura interna, exponer el sitio a asistentes de IA y medir su efecto.
 >
 > **Nota de implementación (2026-12-03):** el mapa de 301 de la Fase 0 ya está implementado por patrón y verificado en local (`npm test`, `tsc`, build y `verify-migration.ts`). Pendiente commit/push y verificación en el dominio cuando Hospedalia mueva el DNS.
+>
+> **Nota de implementación (2026-12-03):** el pipeline de contenido también está implementado: migración `0004` aplicada, `content-sync`, `apply-seo-content` y `audit-content` con pruebas y dry-run. Falta aplicar los JSON editoriales reales.
 
 ## Por qué existe esta spec
 

@@ -1,0 +1,25 @@
+{
+  "band": "band-slug",
+  "song": "song-slug",
+  "seoTitle": "Song by Band: Meaning & Real Story",
+  "seoDescription": "What the song is really about: who wrote it, when, and the story behind the lyrics.",
+  "bodyHtml": "<p>First paragraph that answers who, when and why.</p><p>Second paragraph with an <a href=\"/read/band-slug/related-song/\">internal link</a>.</p>",
+  "faqs": {
+    "author": "Who wrote the song.",
+    "meaning": "What the song means.",
+    "facts": "Verifiable facts about the song.",
+    "lyrics": "A short lyric reference."
+  },
+  "factSheet": {
+    "songwriters": ["Songwriter"],
+    "producers": ["Producer"],
+    "releaseDate": "1991-09-24",
+    "label": "Label",
+    "chartPeak": "No. 1 (US Billboard Hot 100)",
+    "recordedAt": "1991",
+    "sources": [
+      { "label": "Primary source", "url": "https://example.com/primary" },
+      { "label": "Secondary source", "url": "https://example.com/secondary" }
+    ]
+  }
+}

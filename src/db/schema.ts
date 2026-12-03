@@ -12,6 +12,8 @@ import {
   unique,
   varchar,
 } from "drizzle-orm/pg-core";
+import type { AlbumSource } from "../lib/album-sources";
+import type { StoryFactSheet } from "../lib/story-facts";
 
 const bytea = customType<{ data: Buffer; driverData: Buffer }>({
   dataType() {
@@ -50,6 +52,7 @@ export const albums = pgTable(
     coverPath: text("cover_path").notNull().default(""),
     coverData: bytea("cover_data"),
     coverMime: varchar("cover_mime", { length: 64 }),
+    sources: jsonb("sources").$type<AlbumSource[]>(),
     url: text("url").notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -78,6 +81,10 @@ export const stories = pgTable(
     shortRange: varchar("short_range", { length: 32 }),
     bodyHtml: text("body_html").notNull(),
     lyrics: text("lyrics"),
+    seoTitle: varchar("seo_title", { length: 255 }),
+    seoDescription: text("seo_description"),
+    factSheet: jsonb("fact_sheet").$type<StoryFactSheet>(),
+    contentUpdatedAt: timestamp("content_updated_at", { withTimezone: true }),
     faqs: jsonb("faqs").$type<{
       author: string;
       meaning: string;

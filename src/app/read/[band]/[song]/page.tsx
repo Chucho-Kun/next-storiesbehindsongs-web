@@ -6,6 +6,7 @@ import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
+  buildMusicRecordingJsonLd,
   buildStoryMetadata,
   jsonLdString,
 } from "@/lib/story-seo";
@@ -13,6 +14,7 @@ import { AdSlot } from "@/shared/analytics/AdSlot";
 import { PopularStoriesSidebar } from "@/shared/sections/PopularStoriesSidebar";
 import { RelatedSongs } from "@/shared/sections/RelatedSongs";
 import { StoryBody } from "@/shared/sections/StoryBody";
+import { StoryFacts } from "@/shared/sections/StoryFacts";
 import { StoryFaq } from "@/shared/sections/StoryFaq";
 import { StoryHero, albumTitle } from "@/shared/sections/StoryHero";
 import { StoryLyrics } from "@/shared/sections/StoryLyrics";
@@ -45,7 +47,13 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
   const album = await getAlbumByBandSlugAndName(story.band.slug, albumTitle(story.album));
   const albumHref = album ? `/albums/${story.band.slug}/${album.slug}/` : null;
 
-  const jsonLd = [buildBreadcrumbJsonLd(story), buildBlogPostingJsonLd(story), buildFaqJsonLd(story)];
+  const recordingJsonLd = buildMusicRecordingJsonLd(story);
+  const jsonLd = [
+    buildBreadcrumbJsonLd(story),
+    buildBlogPostingJsonLd(story),
+    buildFaqJsonLd(story),
+    ...(recordingJsonLd ? [recordingJsonLd] : []),
+  ];
 
   return (
     <main className="bg-[#efefef] text-neutral-900">
@@ -67,6 +75,7 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             />
             <YoutubeChannelPromo />
             <StoryBody html={story.bodyHtml} />
+            <StoryFacts factSheet={story.factSheet} />
             <AdSlot
               slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE}
               className="my-2"

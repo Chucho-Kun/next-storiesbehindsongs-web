@@ -1,5 +1,7 @@
 import { and, asc, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
+import type { AlbumSource } from "@/lib/album-sources";
+import type { StoryFactSheet } from "@/lib/story-facts";
 import { db } from "./index";
 import { albums, bands, stories, storyTags, tags } from "./schema";
 
@@ -23,6 +25,10 @@ export type StoryDetail = {
   youtubeId: string;
   bodyHtml: string;
   lyrics: string | null;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  factSheet: StoryFactSheet | null;
+  contentUpdatedAt: Date | null;
   faqs: { author: string; meaning: string; facts: string; lyrics: string } | null;
   coverPath: string;
   views: number;
@@ -58,6 +64,7 @@ export type AlbumDetail = {
   releaseDate: string;
   context: string;
   coverUrl: string | null;
+  sources: AlbumSource[] | null;
   url: string;
   band: { id: number; slug: string; name: string; logoPath: string };
 };
@@ -327,6 +334,10 @@ export async function getStoryBySlugs(
       youtubeId: stories.youtubeId,
       bodyHtml: stories.bodyHtml,
       lyrics: stories.lyrics,
+      seoTitle: stories.seoTitle,
+      seoDescription: stories.seoDescription,
+      factSheet: stories.factSheet,
+      contentUpdatedAt: stories.contentUpdatedAt,
       faqs: stories.faqs,
       coverPath: stories.coverPath,
       views: stories.views,
@@ -468,6 +479,7 @@ export async function getAlbumBySlugs(
       releaseDate: albums.releaseDate,
       context: albums.context,
       coverMime: albums.coverMime,
+      sources: albums.sources,
       updatedAt: albums.updatedAt,
       url: albums.url,
       bandId: bands.id,
@@ -489,6 +501,7 @@ export async function getAlbumBySlugs(
     releaseDate: row.releaseDate,
     context: row.context,
     coverUrl: coverUrl(row),
+    sources: row.sources ?? null,
     url: row.url,
     band: {
       id: row.bandId,

@@ -93,6 +93,26 @@ export function AlbumDetail({ album }: { album: AlbumDetailData }) {
             </div>
           </section>
         )}
+
+        {album.sources && album.sources.length > 0 && (
+          <section className="mt-6 rounded-lg bg-white p-4 sm:p-6">
+            <h2 className="text-xl font-bold text-neutral-900">Sources</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {album.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-title underline underline-offset-2 hover:brightness-110"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </main>
   );
