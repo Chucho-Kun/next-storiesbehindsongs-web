@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../src/db";
 import { albums, bands } from "../src/db/schema";
 import { albumSlugify } from "../src/lib/album-slug";
+import { normalizeLegacyYouTubeUrl, normalizeYouTubeUrl } from "../src/lib/youtube";
 import { slugify } from "./slug";
 
 const API = "https://storiesbehindsongs.com/code/public";
@@ -125,24 +126,59 @@ function albumCoverUrl(portada: string, albumName: string, legacyId: number): st
   return `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 }
 
+/** Slug libre dentro de la banda, con el mismo desempate que la API. */
+async function uniqueAlbumSlug(
+  bandId: number,
+  name: string,
+  legacyId: number,
+): Promise<string> {
+  const base = albumSlugify(name);
+  const rows = await db
+    .select({ slug: albums.slug, legacyId: albums.legacyId })
+    .from(albums)
+    .where(eq(albums.bandId, bandId));
+  const used = new Set(
+    rows.filter((row) => row.legacyId !== legacyId).map((row) => row.slug),
+  );
+
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const candidate = attempt === 1 ? base : `${base}-${attempt}`;
+    if (!used.has(candidate)) return candidate;
+  }
+  throw new Error(`No free album slug for "${name}" in band ${bandId}`);
+}
+
 async function upsertAlbum(album: ApiAlbum, bandId: number) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(album.fecha)) {
     throw new Error(`Album "${album.nombre}" has an invalid date: "${album.fecha}"`);
   }
   const legacyId = Number(album.id);
+  const name = albumName(album.nombre);
   const values = {
     bandId,
-    name: albumName(album.nombre),
+    name,
     releaseDate: album.fecha,
     coverPath: albumCoverUrl(album.portada, album.nombre, legacyId),
   };
+  const url =
+    normalizeYouTubeUrl(album.url) ??
+    normalizeLegacyYouTubeUrl(album.url) ??
+    album.url;
 
-  // `url` is only written on first insert: the legacy links are broken and the
-  // user corrects them in the DB, so re-runs must never overwrite those edits.
+  // `slug`, `url` and the cover are only written on first insert: the user
+  // edits them from the admin form, so re-runs must never overwrite them.
   await db
     .insert(albums)
-    .values({ legacyId, slug: albumSlugify(values.name), url: album.url, ...values })
-    .onConflictDoUpdate({ target: albums.legacyId, set: values });
+    .values({
+      legacyId,
+      slug: await uniqueAlbumSlug(bandId, name, legacyId),
+      url,
+      ...values,
+    })
+    .onConflictDoUpdate({
+      target: albums.legacyId,
+      set: { name: values.name, releaseDate: values.releaseDate },
+    });
 }
 
 async function main() {
