@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { getAllStorySlugs, getStoryBySlugs } from "@/db/queries";
+import { getAllStorySlugs, getAlbumByBandSlugAndName, getStoryBySlugs } from "@/db/queries";
 import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
@@ -14,7 +14,7 @@ import { PopularStoriesSidebar } from "@/shared/sections/PopularStoriesSidebar";
 import { RelatedSongs } from "@/shared/sections/RelatedSongs";
 import { StoryBody } from "@/shared/sections/StoryBody";
 import { StoryFaq } from "@/shared/sections/StoryFaq";
-import { StoryHero } from "@/shared/sections/StoryHero";
+import { StoryHero, albumTitle } from "@/shared/sections/StoryHero";
 import { StoryLyrics } from "@/shared/sections/StoryLyrics";
 import { YoutubeChannelPromo } from "@/shared/sections/YoutubeChannelPromo";
 
@@ -42,6 +42,9 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
   const story = await loadStory(band, song);
   if (!story) notFound();
 
+  const album = await getAlbumByBandSlugAndName(story.band.slug, albumTitle(story.album));
+  const albumHref = album ? `/albums/${story.band.slug}/${album.slug}/` : null;
+
   const jsonLd = [buildBreadcrumbJsonLd(story), buildBlogPostingJsonLd(story), buildFaqJsonLd(story)];
 
   return (
@@ -56,7 +59,7 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
       <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="flex flex-col gap-6 md:col-span-2">
-            <StoryHero story={story} />
+            <StoryHero story={story} albumHref={albumHref} />
             <YoutubeChannelPromo />
             <StoryBody html={story.bodyHtml} />
             <AdSlot

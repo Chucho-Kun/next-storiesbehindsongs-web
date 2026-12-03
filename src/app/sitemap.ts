@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/analytics";
 import {
+  getAllAlbumsForSitemap,
   getAllBandSlugs,
   getAllStoriesForSitemap,
   getAllTagSlugs,
@@ -8,11 +9,15 @@ import {
 
 const base = SITE_URL.replace(/\/$/, "");
 
+// Un álbum nuevo entra al sitemap sin redeploy.
+export const revalidate = 60;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [stories, bandSlugs, tagSlugs] = await Promise.all([
+  const [stories, bandSlugs, tagSlugs, albums] = await Promise.all([
     getAllStoriesForSitemap(),
     getAllBandSlugs(),
     getAllTagSlugs(),
+    getAllAlbumsForSitemap(),
   ]);
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -54,5 +59,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]);
 
-  return [...staticPages, ...bandPages, ...tagPages, ...storyPages];
+  const albumPages: MetadataRoute.Sitemap = albums.map((album) => ({
+    url: `${base}/albums/${album.band}/${album.album}/`,
+    lastModified: album.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...bandPages, ...tagPages, ...storyPages, ...albumPages];
 }

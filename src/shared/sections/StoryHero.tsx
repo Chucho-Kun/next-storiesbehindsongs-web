@@ -15,11 +15,17 @@ const publishedFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 /** "Nevermind (1991)" → "Nevermind": el año no forma parte de la búsqueda. */
-function albumTitle(album: string): string {
+export function albumTitle(album: string): string {
   return album.replace(/\s*\(\d{4}\)\s*$/, "").trim();
 }
 
-export function StoryHero({ story }: { story: StoryDetail }) {
+export function StoryHero({
+  story,
+  albumHref,
+}: {
+  story: StoryDetail;
+  albumHref?: string | null;
+}) {
   const bandHref = `/bands/${story.band.slug}/`;
   const albumSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
     `${story.band.name} ${albumTitle(story.album)} full album`,
@@ -107,14 +113,23 @@ export function StoryHero({ story }: { story: StoryDetail }) {
             <p translate="no" className="notranslate italic text-neutral-700">
               {story.album}
             </p>
-            <a
-              href={albumSearchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm italic text-neutral-500 hover:underline"
-            >
-              Listen Full Album
-            </a>
+            {albumHref ? (
+              <Link
+                href={albumHref}
+                className="text-sm italic text-neutral-500 hover:underline"
+              >
+                Listen Full Album
+              </Link>
+            ) : (
+              <a
+                href={albumSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm italic text-neutral-500 hover:underline"
+              >
+                Listen Full Album
+              </a>
+            )}
           </div>
         </div>
       </div>
