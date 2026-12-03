@@ -1,4 +1,5 @@
 import {
+  customType,
   date,
   index,
   integer,
@@ -11,6 +12,12 @@ import {
   unique,
   varchar,
 } from "drizzle-orm/pg-core";
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType() {
+    return "bytea";
+  },
+});
 
 export const bands = pgTable(
   "bands",
@@ -32,17 +39,24 @@ export const albums = pgTable(
   "albums",
   {
     id: serial("id").primaryKey(),
-    legacyId: integer("legacy_id").notNull(),
+    legacyId: integer("legacy_id"),
     bandId: integer("band_id")
       .notNull()
       .references(() => bands.id),
+    slug: varchar("slug", { length: 255 }).notNull(),
     name: varchar("name", { length: 255 }).notNull(),
     releaseDate: date("release_date").notNull(),
-    coverPath: text("cover_path").notNull(),
+    context: text("context").notNull().default(""),
+    coverPath: text("cover_path").notNull().default(""),
+    coverData: bytea("cover_data"),
+    coverMime: varchar("cover_mime", { length: 64 }),
     url: text("url").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
     unique("albums_legacy_id_unique").on(table.legacyId),
+    unique("albums_band_slug_unique").on(table.bandId, table.slug),
+    index("albums_band_name_idx").on(table.bandId, table.name),
     index("albums_band_id_idx").on(table.bandId),
   ],
 );
