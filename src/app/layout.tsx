@@ -38,6 +38,11 @@ export const metadata: Metadata = {
   },
   description:
     "Discover the true stories behind popular songs: who wrote them, why, and what inspired the lyrics.",
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+  },
   ...(googleSiteVerification
     ? { verification: { google: googleSiteVerification } }
     : {}),
