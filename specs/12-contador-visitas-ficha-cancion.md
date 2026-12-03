@@ -1,6 +1,6 @@
 # SPEC 12 — Contador de visitas en vivo en las fichas de canción
 
-> **Estado:** Aprobado (grilling 2026-12-02)
+> **Estado:** Implementado (grilling 2026-12-02)
 > **Depende de:** SPEC 02, SPEC 09, SPEC 10, SPEC 11
 > **Fecha:** 2026-12-02
 > **Objetivo:** Que cada carga de `/read/[band]/[song]/` incremente `stories.views` y que el número junto al ojo refleje el total real, sin perder el render estático de las páginas.

@@ -82,6 +82,21 @@ export default async function Home() {
         baseUrl="/api/stories/?section=popular"
         initialStories={popularStories}
       />
+      <section className="mx-auto max-w-5xl px-6 pb-12 sm:px-10">
+        <div className="space-y-4 text-[13px] leading-relaxed text-muted">
+          <p>
+            All content published in the articles, images, comments and links belong to their
+            respective owners, storiesbehindsongs.com is not a supporter of any political,
+            religious, social, philosophical position, etc. that could cause any type of
+            controversy, all articles are solely reference material
+          </p>
+          <p>
+            We use third-party cookies to generate audience statistics and show personalized
+            advertising by analyzing your browsing. If you continue browsing you will be accepting
+            our terms and conditions
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

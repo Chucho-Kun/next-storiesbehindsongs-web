@@ -1,5 +1,6 @@
 import { searchStories } from "@/db/queries";
 import { StoryGrid } from "@/shared/sections/StoryGrid";
+import { YoutubeBanner } from "@/shared/sections/YoutubeBanner";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -30,6 +31,9 @@ export default async function SearchPage({
           }
         />
       </div>
+      <section className="px-6 pb-12 sm:px-10">
+        <YoutubeBanner />
+      </section>
     </div>
   );
 }
