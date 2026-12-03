@@ -236,6 +236,7 @@ Migración ejecutada sobre la base actual:
 
 Pasos de despliegue pendientes:
 
+- Aplicar `npx drizzle-kit migrate` en la base destino antes de desplegar el código; un entorno nuevo o restaurado sin `drizzle/0003_album_pages.sql` falla en todas las consultas de álbumes.
 - Definir `ALBUM_ADMIN_USER` y `ALBUM_ADMIN_PASSWORD` en Railway antes de desplegar; sin ellas `/admin/albums/` y `/api/admin/albums/` responden `503`.
 - Ejecutar `npx tsx scripts/migrate-albums.ts` después de cada `scripts/fetch-band-data.ts` para procesar los álbumes legacy nuevos.
 - Revisar manualmente los IDs convertidos desde `youtubevideo.blog` y corregir desde el formulario los que no correspondan al álbum.

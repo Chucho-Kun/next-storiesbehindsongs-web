@@ -11,6 +11,7 @@ import {
   type AllowedImageMime,
 } from "@/lib/album-cover";
 import { albumSlugify } from "@/lib/album-slug";
+import { isUniqueViolation } from "@/lib/db-errors";
 import { parseYouTubeId } from "@/lib/youtube";
 
 export const runtime = "nodejs";
@@ -52,15 +53,6 @@ type PreparedRow = {
 };
 
 type SavedAlbum = { id: number; slug: string; created: boolean };
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: unknown }).code === "23505"
-  );
-}
 
 function fail(status: number, error: string, field?: string) {
   return NextResponse.json(

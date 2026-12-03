@@ -9,7 +9,7 @@ test("lowercases and hyphenates", () => {
 
 test("removes apostrophes and normalizes accents", () => {
   assert.equal(albumSlugify("Guns N' Roses"), "guns-n-roses");
-  assert.equal(albumSlugify("Björk Guðmundsdóttir"), "bjork-gu-mundsdottir");
+  assert.equal(albumSlugify("Björk Guðmundsdóttir"), "bjork-gudmundsdottir");
 });
 
 test("collapses separators and trims", () => {

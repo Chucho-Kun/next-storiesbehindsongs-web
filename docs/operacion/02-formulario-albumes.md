@@ -14,6 +14,17 @@ Las páginas públicas `/albums/{banda}/{album}/` se alimentan de la tabla
 El formulario vive en `/admin/albums/` y está protegido con Basic Auth. No hay
 login ni logout: el navegador conserva las credenciales hasta cerrarse.
 
+## Despliegue
+
+Antes de desplegar el código en un entorno nuevo o restaurado:
+
+1. Aplica las migraciones pendientes: `set -a; source .env; set +a; npx drizzle-kit migrate`.
+   Sin `drizzle/0003_album_pages.sql`, todas las consultas de álbumes fallan por
+   columnas inexistentes.
+2. Define `ALBUM_ADMIN_USER` y `ALBUM_ADMIN_PASSWORD` en ese entorno. Sin ellas,
+   `/admin/albums/` responde `503` (fail closed).
+3. Si el entorno tiene álbumes legacy, ejecuta `npx tsx scripts/migrate-albums.ts`.
+
 ## Cómo entrar
 
 1. Define `ALBUM_ADMIN_USER` y `ALBUM_ADMIN_PASSWORD` en `.env` local o en las
