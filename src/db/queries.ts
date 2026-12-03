@@ -57,7 +57,14 @@ export type TagDetail = { id: number; slug: string; name: string; storyCount: nu
 
 export type RelatedTag = { slug: string; name: string; sharedCount: number };
 
-export type BandSummary = { slug: string; name: string; logoPath: string; storyCount: number };
+export type BandSummary = {
+  slug: string;
+  name: string;
+  logoPath: string;
+  storyCount: number;
+  description: string;
+  genre: string;
+};
 
 const storyCardColumns = {
   id: stories.id,
@@ -232,6 +239,8 @@ export async function getBands(limit: number, offset = 0): Promise<BandSummary[]
       slug: bands.slug,
       name: bands.name,
       logoPath: bands.logoPath,
+      description: bands.description,
+      genre: bands.genre,
       storyCount: sql<number>`count(${stories.id})::int`,
     })
     .from(bands)

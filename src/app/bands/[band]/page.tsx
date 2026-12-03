@@ -5,6 +5,7 @@ import {
   getAlbumsByBand,
   getAllBandSlugs,
   getBandBySlug,
+  getBands,
   getPopularStories,
   getRecentStories,
 } from "@/db/queries";
@@ -16,7 +17,7 @@ import {
 import { jsonLdString } from "@/lib/story-seo";
 import { AlbumShelf } from "@/shared/sections/AlbumShelf";
 import { BandInfo } from "@/shared/sections/BandInfo";
-import { PopularBands } from "@/shared/sections/PopularBands";
+import { BandsCarousel } from "@/shared/sections/BandsCarousel";
 import { StoryGrid } from "@/shared/sections/StoryGrid";
 
 type Params = { band: string };
@@ -46,10 +47,11 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
   const band = await loadBand(bandSlug);
   if (!band) notFound();
 
-  const [albums, recentStories, popularStories] = await Promise.all([
+  const [albums, recentStories, popularStories, bands] = await Promise.all([
     getAlbumsByBand(band.id),
     getRecentStories(PAGE_SIZE, 0, band.slug),
     getPopularStories(PAGE_SIZE, 0, undefined, band.slug),
+    getBands(8, 0),
   ]);
 
   const jsonLd = [buildBandBreadcrumbJsonLd(band), buildMusicGroupJsonLd(band)];
@@ -71,7 +73,7 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
           baseUrl={`/api/stories/?section=recent&band=${band.slug}`}
           initialStories={recentStories}
         />
-        <PopularBands />
+        <BandsCarousel bands={bands} />
         <StoryGrid
           title={`Most Popular Songs of ${band.name}`}
           baseUrl={`/api/stories/?section=popular&band=${band.slug}`}
