@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/analytics";
 import { AdSenseScript } from "@/shared/analytics/AdSenseScript";
 import { GoogleAnalytics } from "@/shared/analytics/GoogleAnalytics";
 import { GoogleTagManager } from "@/shared/analytics/GoogleTagManager";
+import { FavoritesFab } from "@/shared/favorites/FavoritesFab";
 import { Footer } from "@/shared/layout/Footer";
 import { Header } from "@/shared/layout/Header";
 import { LanguageSwitcher } from "@/shared/ui/LanguageSwitcher";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <LanguageSwitcher />
         <ScrollToTopButton />
+        <FavoritesFab />
         <GoogleAnalytics />
         <GoogleTagManager />
         <AdSenseScript />

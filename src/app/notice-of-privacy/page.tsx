@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ConsentSettingsButton } from "@/shared/ui/ConsentSettingsButton";
 
 const EFFECTIVE_DATE = "December 2, 2026";
+const LAST_UPDATED = "December 3, 2026";
 const CONTACT_EMAIL = "gameroapp@gmail.com";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function PrivacyPolicyPage() {
     <main className="mx-auto max-w-3xl px-4 py-16 text-foreground">
       <h1 className="text-3xl font-bold text-title">Privacy Policy</h1>
       <p className="mt-3 text-sm text-muted">
-        Effective date: {EFFECTIVE_DATE} · Last updated: {EFFECTIVE_DATE}
+        Effective date: {EFFECTIVE_DATE} · Last updated: {LAST_UPDATED}
       </p>
 
       <p className="mt-6 leading-relaxed text-black">
@@ -269,6 +270,16 @@ export default function PrivacyPolicyPage() {
                 </td>
                 <td className="py-2">Google Translate and us</td>
               </tr>
+              <tr className="border-b border-neutral-300 align-top">
+                <td className="py-2 pr-3">Favorites</td>
+                <td className="py-2 pr-3">
+                  <code>sbs_favorites</code>
+                </td>
+                <td className="py-2 pr-3">
+                  Remember the songs you save in My Favorites on this browser.
+                </td>
+                <td className="py-2">Us</td>
+              </tr>
               <tr className="align-top">
                 <td className="py-2 pr-3">Media</td>
                 <td className="py-2 pr-3">
@@ -285,10 +296,21 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <p className="mt-4 leading-relaxed text-black">
+          The <code>sbs_favorites</code> cookie is functional. It stores only
+          the songs you choose to save, lasts up to one year, and is not used
+          for advertising or analytics. You can delete it with{" "}
+          <strong>Clear all</strong> on{" "}
+          <a href="/favorites/" className={linkClass}>
+            My Favorites
+          </a>{" "}
+          or from your browser settings.
+        </p>
+
+        <p className="mt-4 leading-relaxed text-black">
           You can block or delete cookies through your browser settings. If you
-          block all cookies, some features (such as the translation preference)
-          may not work. Browser controls vary; see your browser&apos;s help
-          pages.
+          block all cookies, some features (such as the translation preference
+          or My Favorites) may not work. Browser controls vary; see your
+          browser&apos;s help pages.
         </p>
       </section>
 

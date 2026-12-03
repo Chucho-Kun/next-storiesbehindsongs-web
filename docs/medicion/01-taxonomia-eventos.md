@@ -1,7 +1,7 @@
 # Taxonomía de eventos
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-02
+> **Última actualización:** 2026-12-03
 > **Responsable:** analítica / desarrollo
 
 ## Convenciones
@@ -53,6 +53,44 @@
 - **Uso:** mide el puente entre el sitio y el canal. Es un objetivo de negocio
   secundario, no una conversión. El parámetro `location` separa el banner de
   marca del home de la promo contextual del artículo.
+
+### `add_to_favorites`
+
+- **Origen:** `src/shared/favorites/FavoriteButton.tsx`.
+- **Cuándo:** el usuario guarda una canción desde la ficha y la escritura de la cookie termina bien.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `source` | string | Siempre `story_hero` en esta versión. |
+  | `total` | number | Número de favoritos después de guardar. |
+
+- **Uso:** mide la adopción de "Mis favoritos". No envía el nombre de la canción ni datos personales.
+
+### `remove_from_favorites`
+
+- **Origen:** `src/shared/favorites/FavoriteButton.tsx` y `src/shared/favorites/FavoritesView.tsx`.
+- **Cuándo:** el usuario quita un favorito desde la ficha, desde la tarjeta de `/favorites/` o con **Clear all**.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `source` | string | `story_hero`, `favorites_page` o `clear_all`. |
+  | `total` | number | Número de favoritos que quedan después de la acción. |
+
+- **Uso:** distingue el borrado puntual del vaciado completo. Un `total` alto en `clear_all` indica una lista larga descartada de golpe.
+
+### `open_favorites`
+
+- **Origen:** `src/shared/favorites/FavoritesFab.tsx`.
+- **Cuándo:** el usuario pulsa el botón flotante de la estrella para abrir `/favorites/`.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `total` | number | Número de favoritos en el momento del clic. |
+
+- **Uso:** mide cuánta gente vuelve a su lista guardada. Las visitas directas a `/favorites/` ya quedan cubiertas por `page_view`; este evento solo cuenta el acceso desde el botón flotante.
 
 ## Eventos automáticos a activar en GA4
 

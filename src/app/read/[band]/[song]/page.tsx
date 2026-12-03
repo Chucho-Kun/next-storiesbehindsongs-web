@@ -59,7 +59,11 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
       <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="flex flex-col gap-6 md:col-span-2">
-            <StoryHero story={story} albumHref={albumHref} />
+            <StoryHero
+              story={story}
+              albumHref={albumHref}
+              albumSlug={album?.slug ?? null}
+            />
             <YoutubeChannelPromo />
             <StoryBody html={story.bodyHtml} />
             <AdSlot

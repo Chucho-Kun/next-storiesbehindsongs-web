@@ -1,7 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { StoryDetail } from "@/db/queries";
+import {
+  albumName,
+  albumYear,
+  songNameFromTitle,
+  type Favorite,
+} from "@/lib/favorites";
 import { videoPath } from "@/lib/video-seo";
+import { FavoriteButton } from "@/shared/favorites/FavoriteButton";
 import { LinkButton } from "@/shared/ui/LinkButton";
 import { StoryViews } from "@/shared/ui/StoryViews";
 import { TagPill } from "@/shared/ui/TagPill";
@@ -22,14 +29,27 @@ export function albumTitle(album: string): string {
 export function StoryHero({
   story,
   albumHref,
+  albumSlug,
 }: {
   story: StoryDetail;
   albumHref?: string | null;
+  albumSlug?: string | null;
 }) {
   const bandHref = `/bands/${story.band.slug}/`;
   const albumSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
     `${story.band.name} ${albumTitle(story.album)} full album`,
   )}`;
+  const favorite: Favorite = {
+    bandSlug: story.band.slug,
+    band: story.band.name,
+    songSlug: story.slug,
+    song: songNameFromTitle(story.title),
+    album: albumName(story.album),
+    year: albumYear(story.album),
+    youtubeId: story.youtubeId,
+    coverPath: story.coverPath,
+    albumSlug: albumSlug ?? null,
+  };
 
   return (
     <section className="space-y-4">
@@ -143,8 +163,9 @@ export function StoryHero({
         />
       </div>
 
-      <div>
+      <div className="flex flex-wrap items-center gap-3">
         <LinkButton href={videoPath(story)}>View Only Video</LinkButton>
+        <FavoriteButton favorite={favorite} />
       </div>
 
       {story.tags.length > 0 && (

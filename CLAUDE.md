@@ -242,3 +242,32 @@ Pasos de despliegue pendientes:
 - Revisar manualmente los IDs convertidos desde `youtubevideo.blog` y corregir desde el formulario los que no correspondan al álbum.
 - Completar el `context` de los 32 álbumes desde el formulario; las páginas ya están indexadas con portada, año, banda y video.
 - Merge de `spec-14-album-pages` a `main` (pendiente de autorización explícita; Railway autodespliega `main`).
+
+### SPEC 15 — Mis favoritos con cookie, botón flotante y reproductor embebido
+
+**Estado: Implementado (6 de 6 pasos completados)**
+
+Completado:
+
+- `src/lib/favorites.ts`: tipo `Favorite`, helpers puros (`songNameFromTitle`, `albumName`, `albumYear`, `favoriteKey`), validación de slugs/`youtubeId`/`coverPath`, encode/decode versionado y límite doble de 20 favoritos o 3 800 bytes codificados.
+- `src/lib/favorites-cookie.ts`: lectura/escritura de `sbs_favorites` con caché por valor, `Path=/`, `Max-Age=31536000`, `SameSite=Lax` y `Secure` en HTTPS. Borra la cookie al quedar vacía, verifica la escritura y emite `sbs:favorites-changed` para sincronizar los componentes del layout.
+- `src/shared/favorites/`: `FavoriteButton` (Add/Remove con `aria-pressed`), `FavoritesFab` (48×48 px, `bottom-[128px] right-4`, oculto en `/favorites/` y `/admin/`), `FavoriteCard`, `FavoritePlayer` (iframe único con `?autoplay=1` solo tras pulsar la portada), `FavoritesView`, `StarIcon` y el hook `useFavorites` con `useSyncExternalStore`.
+- `src/app/favorites/page.tsx`: página estática `noindex, nofollow, noarchive`, fuera del sitemap y de `robots.txt` (rastreable para que el `noindex` se aplique); lista, reproductor, Remove por tarjeta, Clear all con confirmación y gestión de foco.
+- `StoryHero` recibe `albumSlug`, construye el favorito y coloca el botón junto a **View Only Video**; `src/app/read/[band]/[song]/page.tsx` pasa `albumSlug` desde la resolución de álbum de la SPEC 14.
+- `src/app/layout.tsx` monta `FavoritesFab` después de `ScrollToTopButton`.
+- `src/app/notice-of-privacy/page.tsx`: fila y párrafo para `sbs_favorites`, con `LAST_UPDATED` separado de `EFFECTIVE_DATE`.
+- `docs/medicion/01-taxonomia-eventos.md`: eventos `add_to_favorites`, `remove_from_favorites` y `open_favorites` con `source` y `total`.
+- `package.json` incluye `src/lib/favorites.test.ts` en `npm test`.
+
+Verificación:
+
+- `npm run build`, `npx tsc --noEmit`, `npm run lint` (solo warnings preexistentes) y `npm test` (23/23) sin errores.
+- Chrome headless contra `next start`: el botón aparece junto a **View Only Video**; Add crea la cookie con `Path=/`, `SameSite=Lax`, sin `HttpOnly`, un año de vigencia y ~275 bytes por favorito; recargar mantiene **Remove from my favorites**; el FAB mide 48×48 px en `bottom-[128px] right-4`.
+- `/favorites/` muestra las tarjetas del más reciente al más antiguo, con enlaces `/read/{band}/{song}/` y `/albums/{band}/{album}/`; no hay iframe hasta pulsar una portada y luego solo uno con `autoplay=1`; Remove mueve el foco al siguiente Remove y Clear all lo mueve a **Browse stories**; la confirmación enfoca **Yes, clear all** y Cancelar devuelve el foco a **Clear all**.
+- La cookie se borra al vaciar la lista. El HTML sin JS muestra el estado vacío con el aviso `<noscript>`; el sitemap no incluye `/favorites/` y `robots.txt` no la bloquea.
+- Con `document.cookie` bloqueado, el botón muestra «Your browser is blocking cookies…» y no cambia de estado. Con 20 favoritos, el alta 21 muestra «Your favorites list is full…» y la cookie conserva sus 20 ítems.
+- Lighthouse de escritorio: Accessibility 100 en `/favorites/`; Accessibility 100 y SEO 100 en `/read/nirvana/something-in-the-way/`.
+
+Pendiente:
+
+- Commit de los cambios de la SPEC 15 y merge de `spec-14-album-pages` a `main` (pendiente de autorización explícita; la SPEC 15 se implementó en la rama actual por indicación del usuario).
