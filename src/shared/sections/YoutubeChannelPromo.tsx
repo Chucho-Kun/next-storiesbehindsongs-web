@@ -4,16 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { getActiveLanguage } from "@/lib/google-translate";
-
-const CHANNEL_URLS = {
-  es: "https://www.youtube.com/@WhatAShowMexico",
-  en: "https://www.youtube.com/@StoriesBehindTheSongs",
-} as const;
-
-/** Español → canal en español; cualquier otro idioma → canal en inglés. */
-function channelUrlFor(language: string): string {
-  return language === "es" ? CHANNEL_URLS.es : CHANNEL_URLS.en;
-}
+import { CHANNEL_URLS, channelUrlFor } from "@/lib/youtube-channel";
 
 export function YoutubeChannelPromo() {
   // El HTML servido apunta al canal en inglés para no romper la hidratación.

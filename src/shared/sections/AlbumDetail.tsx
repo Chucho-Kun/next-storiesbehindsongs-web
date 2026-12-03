@@ -4,6 +4,7 @@ import { parseYouTubeId } from "@/lib/youtube";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { VideoEmbed } from "@/shared/ui/VideoEmbed";
+import { YoutubeBanner } from "@/shared/sections/YoutubeBanner";
 
 export function AlbumDetail({ album }: { album: AlbumDetailData }) {
   const year = album.releaseDate.slice(0, 4);
@@ -79,6 +80,8 @@ export function AlbumDetail({ album }: { album: AlbumDetailData }) {
             </p>
           )}
         </div>
+
+        <YoutubeBanner priority={false} />
 
         {paragraphs.length > 0 && (
           <section className="mt-6 rounded-lg bg-white p-4 sm:p-6">
