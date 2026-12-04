@@ -1,9 +1,11 @@
 # SPEC 18 — Contenido editorial SEO por lotes
 
-> **Estado:** Borrador
+> **Estado:** En ejecución — lote 1 aplicado; lotes 2–4 pendientes de medición
 > **Depende de:** SPEC 17 (Fase 0 + plataforma)
 > **Fecha:** 2026-12-03
 > **Objetivo:** Reescribir 22 fichas y completar 27 álbumes con hechos verificables y fuentes, en lotes medibles de dos semanas, para mejorar el CTR y la posición de las URLs con demanda sin publicar relleno ni romper la atribución.
+>
+> **Nota de implementación (2026-12-04):** el lote 1 (5 fichas: `patience`, `estranged`, `dont-cry`, `we-are-the-world`, `better-man`) está aplicado en producción con `seo_title`, `seo_description`, `fact_sheet`, Quick facts, `MusicRecording` y enlaces contextuales. Está en medición hasta el 2026-12-31. El resultado, el backup y la regla de reversión viven en `docs/estrategia/04-experimentos-contenido.md`; el procedimiento está en `docs/operacion/04-contenido-editorial-lotes.md`. Los 32 álbumes siguen sin `sources`; *Bleach* y *Nevermind* no tienen contexto.
 
 ## Por qué existe esta spec
 

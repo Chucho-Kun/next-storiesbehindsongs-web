@@ -1,12 +1,21 @@
 import Link from "next/link";
-import type { AlbumDetail as AlbumDetailData } from "@/db/queries";
+import type { AlbumDetail as AlbumDetailData, StoryCard as StoryCardData } from "@/db/queries";
 import { parseYouTubeId } from "@/lib/youtube";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
+import { StoryCard } from "@/shared/ui/StoryCard";
 import { VideoEmbed } from "@/shared/ui/VideoEmbed";
 import { YoutubeBanner } from "@/shared/sections/YoutubeBanner";
 
-export function AlbumDetail({ album }: { album: AlbumDetailData }) {
+export function AlbumDetail({
+  album,
+  relatedStories = [],
+  relatedTitle,
+}: {
+  album: AlbumDetailData;
+  relatedStories?: StoryCardData[];
+  relatedTitle?: string;
+}) {
   const year = album.releaseDate.slice(0, 4);
   const youtubeId = parseYouTubeId(album.url);
   const bandHref = `/bands/${album.band.slug}/`;
@@ -89,6 +98,19 @@ export function AlbumDetail({ album }: { album: AlbumDetailData }) {
             <div className="mt-3 space-y-3 leading-relaxed text-neutral-800">
               {paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {relatedStories.length > 0 && (
+          <section className="mt-6 rounded-lg bg-white p-4 sm:p-6">
+            <h2 className="text-xl font-bold text-neutral-900">
+              {relatedTitle ?? "Stories from this album"}
+            </h2>
+            <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-3">
+              {relatedStories.map((story) => (
+                <StoryCard key={story.id} story={story} />
               ))}
             </div>
           </section>

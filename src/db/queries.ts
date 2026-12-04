@@ -77,6 +77,7 @@ export type AdminAlbum = {
   context: string;
   url: string;
   coverUrl: string | null;
+  sources: AlbumSource[] | null;
 };
 
 export type BandOption = { id: number; slug: string; name: string };
@@ -104,6 +105,44 @@ export type BandSummary = {
   storyCount: number;
   description: string;
   genre: string;
+};
+
+export type BandIndexItem = {
+  slug: string;
+  name: string;
+  logoPath: string;
+  location: string;
+  countryCode: string;
+  founded: string;
+  genre: string;
+  storyCount: number;
+};
+
+export type VideoIndexItem = {
+  slug: string;
+  title: string;
+  album: string;
+  band: { slug: string; name: string; logoPath: string };
+};
+
+export type LlmsStory = {
+  bandSlug: string;
+  bandName: string;
+  song: string;
+  title: string;
+  subtitle: string | null;
+  album: string;
+};
+
+export type FeedStory = {
+  bandSlug: string;
+  bandName: string;
+  song: string;
+  title: string;
+  subtitle: string | null;
+  album: string;
+  publishedAt: Date;
+  bodyHtml: string;
 };
 
 const storyCardColumns = {
@@ -291,6 +330,65 @@ export async function getBands(limit: number, offset = 0): Promise<BandSummary[]
     .offset(offset);
 }
 
+export async function getBandsIndex(): Promise<BandIndexItem[]> {
+  return db
+    .select({
+      slug: bands.slug,
+      name: bands.name,
+      logoPath: bands.logoPath,
+      location: bands.location,
+      countryCode: bands.countryCode,
+      founded: bands.founded,
+      genre: bands.genre,
+      storyCount: sql<number>`count(${stories.id})::int`,
+    })
+    .from(bands)
+    .leftJoin(stories, eq(stories.bandId, bands.id))
+    .groupBy(bands.id)
+    .orderBy(desc(sql`count(${stories.id})`), asc(bands.name));
+}
+
+export async function getVideoIndex(): Promise<VideoIndexItem[]> {
+  const rows = await db
+    .select({
+      slug: stories.slug,
+      title: stories.title,
+      album: stories.album,
+      bandSlug: bands.slug,
+      bandName: bands.name,
+      bandLogoPath: bands.logoPath,
+    })
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .orderBy(asc(bands.name), asc(stories.title));
+
+  return rows.map((row) => ({
+    slug: row.slug,
+    title: row.title,
+    album: row.album,
+    band: { slug: row.bandSlug, name: row.bandName, logoPath: row.bandLogoPath },
+  }));
+}
+
+export async function getTopTagsByBand(
+  bandId: number,
+  limit: number,
+): Promise<PopularTag[]> {
+  return db
+    .select({
+      slug: tags.slug,
+      name: tags.name,
+      count: sql<number>`count(${storyTags.storyId})::int`,
+    })
+    .from(tags)
+    .innerJoin(storyTags, eq(storyTags.tagId, tags.id))
+    .innerJoin(stories, eq(storyTags.storyId, stories.id))
+    .where(eq(stories.bandId, bandId))
+    .groupBy(tags.id)
+    .orderBy(desc(sql`count(${storyTags.storyId})`), asc(tags.name))
+    .limit(limit);
+}
+
 export async function searchStories(
   query: string,
   limit: number,
@@ -408,6 +506,102 @@ export async function getAllStorySlugs(): Promise<{ band: string; song: string }
     .select({ band: bands.slug, song: stories.slug })
     .from(stories)
     .innerJoin(bands, eq(stories.bandId, bands.id));
+}
+
+/** Historias de la misma banda para el bloque contextual después del cuerpo. */
+export async function getOtherStoriesByBand(
+  bandSlug: string,
+  excludeId: number,
+  limit: number,
+): Promise<StoryCard[]> {
+  const rows = await db
+    .select(storyCardColumns)
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .where(and(eq(bands.slug, bandSlug), ne(stories.id, excludeId)))
+    .orderBy(desc(stories.views), desc(stories.id))
+    .limit(limit);
+
+  return rows.map(toStoryCard);
+}
+
+/**
+ * Historias cuyo álbum coincide con el nombre del álbum. `stories.album` guarda
+ * el año al final ("Nevermind (1991)"); se quita solo para comparar.
+ */
+export async function getStoriesByAlbum(
+  bandSlug: string,
+  albumName: string,
+  excludeId?: number,
+  limit = 3,
+): Promise<StoryCard[]> {
+  const normalizedAlbum = sql`regexp_replace(${stories.album}, '\\s*\\(\\d{4}\\)\\s*$', '')`;
+  const rows = await db
+    .select(storyCardColumns)
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .where(
+      and(
+        eq(bands.slug, bandSlug),
+        eq(normalizedAlbum, albumName),
+        excludeId === undefined ? undefined : ne(stories.id, excludeId),
+      ),
+    )
+    .orderBy(desc(stories.views), desc(stories.id))
+    .limit(limit);
+
+  return rows.map(toStoryCard);
+}
+
+export async function getRecentStoriesForFeed(limit: number): Promise<FeedStory[]> {
+  const rows = await db
+    .select({
+      bandSlug: bands.slug,
+      bandName: bands.name,
+      song: stories.slug,
+      title: stories.title,
+      subtitle: stories.subtitle,
+      album: stories.album,
+      publishedAt: stories.publishedAt,
+      bodyHtml: stories.bodyHtml,
+    })
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .orderBy(desc(stories.id))
+    .limit(limit);
+
+  return rows;
+}
+
+export async function getStoriesForLlms(): Promise<LlmsStory[]> {
+  return db
+    .select({
+      bandSlug: bands.slug,
+      bandName: bands.name,
+      song: stories.slug,
+      title: stories.title,
+      subtitle: stories.subtitle,
+      album: stories.album,
+    })
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .orderBy(asc(bands.name), asc(stories.title));
+}
+
+export async function getAlbumsForLlms(): Promise<
+  { bandSlug: string; bandName: string; slug: string; name: string; releaseDate: string }[]
+> {
+  return db
+    .select({
+      bandSlug: bands.slug,
+      bandName: bands.name,
+      slug: albums.slug,
+      name: albums.name,
+      releaseDate: albums.releaseDate,
+    })
+    .from(albums)
+    .innerJoin(bands, eq(albums.bandId, bands.id))
+    .orderBy(asc(bands.name), asc(albums.releaseDate));
 }
 
 export async function getAllStoriesForSitemap(): Promise<
@@ -575,6 +769,7 @@ export async function getAlbumsForAdmin(bandId: number): Promise<AdminAlbum[]> {
       context: albums.context,
       url: albums.url,
       coverMime: albums.coverMime,
+      sources: albums.sources,
       updatedAt: albums.updatedAt,
     })
     .from(albums)
@@ -589,6 +784,7 @@ export async function getAlbumsForAdmin(bandId: number): Promise<AdminAlbum[]> {
     context: row.context,
     url: row.url,
     coverUrl: coverUrl(row),
+    sources: row.sources ?? null,
   }));
 }
 

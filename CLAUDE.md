@@ -300,9 +300,9 @@ Pendiente:
 
 - Foto y credenciales quedan como campos opcionales vacíos por decisión del usuario.
 - `Person.sameAs` queda vacío: los perfiles del footer son de marca y viven solo en `Organization.sameAs`.
-- El byline muestra **By Jesus Peralta** con la fecha de publicación al lado; la etiqueta **Updated** y el `dateModified` real esperan las columnas `content_updated_at`/`fact_sheet` de la migración `0004` de la SPEC 17.
-- El resto de la SPEC 17 (pipeline, hechos, índices, álbumes, `llms.txt`, feed y medición de IA) sigue pendiente.
-- La SPEC 18 (contenido de 22 fichas y 27 álbumes por lotes) no ha empezado.
+- El byline muestra **By Jesus Peralta** con la fecha de publicación al lado; la etiqueta **Updated** sigue pendiente aunque `BlogPosting.dateModified` ya usa `content_updated_at`.
+- El resto de la SPEC 17 (hechos, índices, álbumes, `llms.txt`, feed y medición de IA) está implementado; ver el bloque siguiente.
+- La SPEC 18 arrancó con el lote 1 (5 fichas); los lotes 2–4 y la medición a 28 días siguen pendientes.
 - Commit de estos cambios (la rama actual es `main`).
 
 ### SPEC 17 (parcial) — Fase 0: 301 de URLs clásicas
@@ -327,6 +327,91 @@ Pendiente:
 - Commit y push para que Railway despliegue antes del cambio de DNS de Hospedalia.
 - Verificar en el dominio después del cambio: 301, `www`/`http`, sitemap y GSC.
 - `/es/`, `/leer/` y `/videoclip/` quedan con 301 provisional hasta `docs/estrategia/03-idioma-espanol.md`.
+
+### SPEC 17 (continuación) — Índices, agentes de IA y álbumes
+
+**Estado: Implementado y verificado en local (2026-12-03); pendiente commit/push**
+
+Completado:
+
+- `src/app/bands/page.tsx` y `src/app/videos/page.tsx`: índices con
+  `CollectionPage` + `ItemList`, `generateMetadata`, migas visibles y
+  `revalidate = 60`. `/videos/` agrupa las 75 páginas por banda.
+- `src/lib/index-seo.ts`: metadatos, breadcrumbs y JSON-LD de ambos índices.
+- `src/db/queries.ts`: `getBandsIndex`, `getVideoIndex`, `getTopTagsByBand`,
+  `getOtherStoriesByBand`, `getStoriesByAlbum`, `getRecentStoriesForFeed`,
+  `getStoriesForLlms` y `getAlbumsForLlms`.
+- `src/app/bands/[band]/page.tsx`: migas Home › Bands › banda y bloque de 3–5
+  tags principales. `buildBandBreadcrumbJsonLd` incluye `/bands/`.
+- `src/shared/sections/StoryContextLinks.tsx`: bloque **More stories from
+  {band}** con 3 enlaces después del cuerpo; no sustituye a Related Songs.
+- Footer y «Bands More Popular» enlazan a `/bands/` y `/videos/`; el sitemap
+  incluye ambos índices.
+- `src/app/llms.txt/route.ts`: `text/plain`, `revalidate = 3600`, resumen,
+  política editorial, 8 bandas, 32 álbumes y 75 historias con URL absoluta.
+  Con `trailingSlash: true`, `/llms.txt` responde 200 y `/llms.txt/` redirige
+  308 a `/llms.txt`; no hizo falta rewrite.
+- `src/app/feed.xml/route.ts`: RSS 2.0, 30 historias, solo extracto,
+  `application/rss+xml`; `/feed.xml` 200 y `/feed.xml/` 308 al archivo.
+  `legacy-redirects.ts` envía `/feed/rss.xml` a `/feed.xml`.
+- `src/app/robots.ts`: permite OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+  Claude-User, PerplexityBot, Bingbot y DuckDuckBot; bloquea GPTBot, ClaudeBot,
+  Google-Extended, Applebot-Extended y CCBot; conserva `*` con `/api/`,
+  `/search/` y `/admin/`.
+- `src/lib/ai-referrals.ts` + `src/lib/ai-referrals.test.ts`: mapa de hosts por
+  familia y `other`; 5 pruebas añadidas a `npm test`.
+- `src/shared/analytics/AiReferralTracker.tsx`: emite `ai_referral` con
+  `source` y `landing_path`, reintenta mientras GA4 carga y no crea cookies.
+  Montado en `layout.tsx`.
+- Admin de álbumes: `AlbumForm` edita fuentes como `Label | https://…`,
+  valida 1–6 URLs `https` en cliente y servidor (`parseAlbumSources`) y avisa
+  si el contexto tiene menos de 150 palabras o faltan fuentes sin bloquear.
+- `getStoriesByAlbum` normaliza el año final de `stories.album`; la página de
+  álbum muestra **Stories from this album** (30/32) o **More stories from
+  {band}** en *The Spaghetti Incident* y *Off The Wall*. `MusicAlbum` añade
+  `@id`, `url`, `image`, `description` y referencia el `@id` del `MusicGroup`.
+- `StoryBody` estiliza `h2` y enlaces de los cuerpos editoriales.
+- Runbook de verificación: `docs/operacion/05-indices-y-capa-ia.md`.
+
+Verificación:
+
+- `npx tsc --noEmit`, `npm run lint` (0 errores, 4 warnings preexistentes) y
+  `npm test` (76/76).
+- Contra `next dev`: `/bands/` 200, `/videos/` 200, `/llms.txt` 200
+  (`text/plain`, 115 enlaces = 8 + 32 + 75), `/feed.xml` 200
+  (`application/rss+xml`, 30 `<item>`), `/robots.txt` con los grupos correctos.
+- `getStoriesByAlbum` devuelve 30/32 álbumes con historias; los 2 restantes
+  muestran el fallback de banda.
+
+Pendiente:
+
+- Commit y push; verificar los índices y el feed en el dominio.
+- `albums.sources` implementado pero vacío en los 32 álbumes.
+- Cloudflare: si el DNS final sigue ahí, desactivar «Block AI bots» y Bot Fight
+  Mode para los crawlers de recuperación y probar con user-agent real.
+
+### SPEC 18 — Lote 1 editorial
+
+**Estado: Aplicado en producción (2026-12-03); en medición 28 días**
+
+- JSONs en `content/seo/stories/`: `guns-n-roses/patience`,
+  `guns-n-roses/estranged`, `guns-n-roses/dont-cry`,
+  `michael-jackson/we-are-the-world` y `pearl-jam/better-man`.
+- Cada ficha: `seoTitle` 43–47 caracteres, `seoDescription` 131–142, cuerpo de
+  621–716 palabras, FAQ de 4 respuestas (40–51 palabras), `factSheet` con dos o
+  tres fuentes `https` verificadas 200 y 2–3 enlaces internos contextuales.
+- Aplicado con `npm run content:apply -- --export` y `-- --apply`; backup en
+  `content/seo/backup/2026-12-03T23-55-48-820Z/stories.json` y manifiesto en
+  `content/seo/manifest.json`.
+- `npm run content:audit`: 75 historias, 5 con `seoTitle` y `factSheet`,
+  media de 371 palabras. Las 5 fichas del lote muestran **Quick facts** y
+  `MusicRecording`; el `<title>` renderizado es el `seoTitle` absoluto.
+- Registro y regla de reversión en
+  `docs/estrategia/04-experimentos-contenido.md`.
+- Procedimiento operativo, comandos, verificación de fuentes y limitación de
+  `--strict` en `docs/operacion/04-contenido-editorial-lotes.md`.
+- Criterio de lote: no se aplica el lote 2 hasta cerrar la ventana
+  2026-12-04 → 2026-12-31 y exportar el baseline por URL de GSC.
 
 ### SPEC 19 — Portadas de álbum automáticas desde Deezer
 

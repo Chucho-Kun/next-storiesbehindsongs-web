@@ -44,6 +44,7 @@ export function buildAlbumJsonLd(album: AlbumDetail) {
   return {
     "@context": "https://schema.org",
     "@type": "MusicAlbum",
+    "@id": `${SITE_URL}${albumPath(album)}#musicalbum`,
     name: album.name,
     datePublished: album.releaseDate,
     url: `${SITE_URL}${albumPath(album)}`,
@@ -51,6 +52,7 @@ export function buildAlbumJsonLd(album: AlbumDetail) {
     ...(album.coverUrl ? { image: `${SITE_URL}${album.coverUrl}` } : {}),
     byArtist: {
       "@type": "MusicGroup",
+      "@id": `${SITE_URL}/bands/${album.band.slug}/#musicgroup`,
       name: album.band.name,
       url: `${SITE_URL}/bands/${album.band.slug}/`,
     },

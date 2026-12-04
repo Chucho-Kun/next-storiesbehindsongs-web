@@ -1,7 +1,7 @@
 # Formulario de álbumes y portadas locales
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-03
+> **Última actualización:** 2026-12-04
 > **Responsable:** Desarrollo web
 
 ## Contexto
@@ -52,6 +52,12 @@ aparecen enlazados desde el sitio.
   El archivo original no se guarda.
 - **Contexto**: texto plano de hasta 20 000 caracteres. Separa párrafos con una
   línea en blanco. La página los renderiza como `<p>`, sin HTML ni Markdown.
+  El formulario avisa si hay menos de 150 palabras o si está vacío; no bloquea
+  el guardado.
+- **Sources**: una fuente por línea con el formato `Label | https://…`. Máximo
+  6, solo `https`, etiqueta de hasta 120 caracteres y URL de hasta 500. El
+  servidor las valida con `parseAlbumSources`; si se deja vacío se guarda
+  `null`. La página pública muestra **Sources** solo cuando hay entradas.
 - **Add album** añade filas nuevas (máximo 10 filas por envío). **Remove** solo
   aparece en filas nuevas: borrar un álbum queda fuera de alcance.
 - **Save albums** envía todo en un único `FormData` a
@@ -65,6 +71,24 @@ que todas sus portadas caben en un envío.
 El slug de la URL pública se genera al crear (`albumSlugify`, con `-2`, `-3`, …
 si ya existe en la banda) y **no cambia** al renombrar el álbum. La URL pública
 es estable.
+
+## Fuentes y contexto editorial
+
+Las fuentes son la prueba de lo que afirma el contexto del álbum. El estándar de
+la SPEC 18 pide **150–400 palabras** y **al menos dos fuentes, una primaria**
+(discográfica, artista, entrevista publicada, libro de referencia o archivo
+oficial de listas).
+
+- El aviso de contexto y el de fuentes son informativos: el formulario guarda
+  igual. La puerta real es la auditoría editorial antes de dar el álbum por
+  terminado.
+- `npm run content:audit` lista los álbumes con menos de 150 palabras, sin
+  portada o sin fuentes.
+- Estado 2026-12-04: los 32 álbumes tienen contexto salvo *Bleach* y
+  *Nevermind* (0 palabras), y **ninguno tiene fuentes todavía**.
+- Las historias relacionadas por álbum se calculan solas comparando
+  `stories.album` (sin el año final) con `albums.name`. La página muestra
+  **Stories from this album** o el fallback **More stories from {band}**.
 
 ## Qué hacer si un álbum queda con placeholder
 

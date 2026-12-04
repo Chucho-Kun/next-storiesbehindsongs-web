@@ -8,6 +8,7 @@ import {
   getBands,
   getPopularStories,
   getRecentStories,
+  getTopTagsByBand,
 } from "@/db/queries";
 import {
   buildBandBreadcrumbJsonLd,
@@ -19,6 +20,8 @@ import { AlbumShelf } from "@/shared/sections/AlbumShelf";
 import { BandInfo } from "@/shared/sections/BandInfo";
 import { BandsCarousel } from "@/shared/sections/BandsCarousel";
 import { StoryGrid } from "@/shared/sections/StoryGrid";
+import { Breadcrumb } from "@/shared/ui/Breadcrumb";
+import { TagPill } from "@/shared/ui/TagPill";
 
 type Params = { band: string };
 
@@ -47,11 +50,12 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
   const band = await loadBand(bandSlug);
   if (!band) notFound();
 
-  const [albums, recentStories, popularStories, bands] = await Promise.all([
+  const [albums, recentStories, popularStories, bands, topTags] = await Promise.all([
     getAlbumsByBand(band.id),
     getRecentStories(PAGE_SIZE, 0, band.slug),
     getPopularStories(PAGE_SIZE, 0, undefined, band.slug),
     getBands(8, 0),
+    getTopTagsByBand(band.id, 5),
   ]);
 
   const jsonLd = [buildBandBreadcrumbJsonLd(band), buildMusicGroupJsonLd(band)];
@@ -65,7 +69,33 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
           dangerouslySetInnerHTML={{ __html: jsonLdString(data) }}
         />
       ))}
+      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-8">
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Bands", href: "/bands/" },
+            { label: band.name, noTranslate: true },
+          ]}
+        />
+      </div>
       <BandInfo band={band} />
+      {topTags.length > 0 && (
+        <section
+          aria-labelledby="band-tags"
+          className="mx-auto max-w-[1440px] px-6 pb-2 sm:px-10"
+        >
+          <h2 id="band-tags" className="text-sm font-bold text-neutral-900">
+            Main themes in {band.name} songs
+          </h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {topTags.map((tag) => (
+              <li key={tag.slug}>
+                <TagPill tag={tag} count={tag.count} variant="light" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <AlbumShelf bandSlug={band.slug} albums={albums} />
       <StoryGrid
         title={`Recent Articles About ${band.name}`}

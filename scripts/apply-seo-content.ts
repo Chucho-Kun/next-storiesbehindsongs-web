@@ -130,7 +130,7 @@ async function main() {
   const currentStories = await loadStories();
   const byKey = new Map(currentStories.map((story) => [`${story.band}/${story.song}`, story]));
 
-  if (exportOnly) {
+  if (exportOnly && !apply) {
     const path = await exportBackup(currentStories);
     console.log(`Exported ${currentStories.length} stories to ${path}`);
     return;

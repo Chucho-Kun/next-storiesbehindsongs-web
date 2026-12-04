@@ -1,13 +1,15 @@
 # SPEC 17 — Plataforma SEO, autoría y visibilidad para agentes de IA
 
-> **Estado:** Borrador
+> **Estado:** Implementado en código; verificación en dominio pendiente del DNS
 > **Depende de:** migración DNS ejecutada por Hospedalia (confirmación pendiente). SPEC 16 invalidada.
 > **Fecha:** 2026-12-03
 > **Objetivo:** Absorber la parte vigente de la migración (301 legacy, verificación y línea base), construir la plataforma que permite publicar metadatos y hechos verificables, enlazar la arquitectura interna, exponer el sitio a asistentes de IA y medir su efecto.
 >
 > **Nota de implementación (2026-12-03):** el mapa de 301 de la Fase 0 ya está implementado por patrón y verificado en local (`npm test`, `tsc`, build y `verify-migration.ts`). Pendiente commit/push y verificación en el dominio cuando Hospedalia mueva el DNS.
 >
-> **Nota de implementación (2026-12-03):** el pipeline de contenido también está implementado: migración `0004` aplicada, `content-sync`, `apply-seo-content` y `audit-content` con pruebas y dry-run. Falta aplicar los JSON editoriales reales.
+> **Nota de implementación (2026-12-03):** el pipeline de contenido también está implementado: migración `0004` aplicada, `content-sync`, `apply-seo-content` y `audit-content` con pruebas y dry-run. El lote 1 editorial se aplicó el 2026-12-03 (ver nota siguiente y `docs/estrategia/04-experimentos-contenido.md`).
+>
+> **Nota de implementación (2026-12-04):** índices `/bands/` y `/videos/`, enlazado interno, migas y tags de banda, `llms.txt`, `feed.xml`, política de `robots.txt`, `ai_referral`, fuentes de álbum en el admin e historias relacionadas por álbum están implementados y verificados en local. El lote 1 editorial (5 fichas) está aplicado en producción. El estado operativo y los siguientes pasos viven en `docs/README.md`, `docs/operacion/04-contenido-editorial-lotes.md` y `docs/operacion/05-indices-y-capa-ia.md`.
 
 ## Por qué existe esta spec
 

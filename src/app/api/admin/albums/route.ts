@@ -11,6 +11,7 @@ import {
   type AllowedImageMime,
 } from "@/lib/album-cover";
 import { albumSlugify } from "@/lib/album-slug";
+import { parseAlbumSources, type AlbumSource } from "@/lib/album-sources";
 import { isUniqueViolation } from "@/lib/db-errors";
 import { parseYouTubeId } from "@/lib/youtube";
 
@@ -47,6 +48,7 @@ type PreparedRow = {
   year: number;
   url: string;
   context: string;
+  sources: AlbumSource[] | null;
   cover: { data: Buffer; mime: "image/webp" } | null;
   coverInput: Buffer | null;
   existing: ExistingAlbum | null;
@@ -165,6 +167,22 @@ async function parseRows(
       throw new HttpError(400, `Context must be at most ${MAX_CONTEXT} characters.`, `${prefix}_context`);
     }
 
+    const rawSources = String(form.get(`${prefix}_sources`) ?? "").trim();
+    let sources: AlbumSource[] | null = null;
+    if (rawSources !== "") {
+      let parsedJson: unknown;
+      try {
+        parsedJson = JSON.parse(rawSources);
+      } catch {
+        throw new HttpError(400, "Sources must be valid JSON.", `${prefix}_sources`);
+      }
+      const parsed = parseAlbumSources(parsedJson);
+      if (!parsed.ok) {
+        throw new HttpError(400, parsed.errors.join("; "), `${prefix}_sources`);
+      }
+      sources = parsed.value;
+    }
+
     const coverValue = form.get(`${prefix}_cover`);
     let coverInput: Buffer | null = null;
 
@@ -204,6 +222,7 @@ async function parseRows(
       year,
       url,
       context,
+      sources,
       cover: null,
       coverInput,
       existing,
@@ -291,6 +310,7 @@ export async function POST(request: NextRequest) {
                 .set({
                   name: row.name,
                   context: row.context,
+                  sources: row.sources,
                   url: row.url,
                   releaseDate: sameYear ? row.existing.releaseDate : `${row.year}-01-01`,
                   updatedAt: new Date(),
@@ -312,6 +332,7 @@ export async function POST(request: NextRequest) {
                 name: row.name,
                 releaseDate: `${row.year}-01-01`,
                 context: row.context,
+                sources: row.sources,
                 url: row.url,
                 coverPath: "",
                 coverData: row.cover!.data,

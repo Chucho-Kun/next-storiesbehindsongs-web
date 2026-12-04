@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { getAllAlbumSlugs, getAlbumBySlugs } from "@/db/queries";
+import {
+  getAllAlbumSlugs,
+  getAlbumBySlugs,
+  getPopularStories,
+  getStoriesByAlbum,
+} from "@/db/queries";
 import {
   buildAlbumBreadcrumbJsonLd,
   buildAlbumJsonLd,
@@ -40,6 +45,16 @@ export default async function AlbumPage({ params }: { params: Promise<Params> })
 
   const jsonLd = [buildAlbumBreadcrumbJsonLd(data), buildAlbumJsonLd(data)];
 
+  const albumStories = await getStoriesByAlbum(data.band.slug, data.name, undefined, 3);
+  const relatedStories =
+    albumStories.length > 0
+      ? albumStories
+      : await getPopularStories(3, 0, undefined, data.band.slug);
+  const relatedTitle =
+    albumStories.length > 0
+      ? "Stories from this album"
+      : `More stories from ${data.band.name}`;
+
   return (
     <>
       {jsonLd.map((entry) => (
@@ -49,7 +64,7 @@ export default async function AlbumPage({ params }: { params: Promise<Params> })
           dangerouslySetInnerHTML={{ __html: jsonLdString(entry) }}
         />
       ))}
-      <AlbumDetail album={data} />
+      <AlbumDetail album={data} relatedStories={relatedStories} relatedTitle={relatedTitle} />
     </>
   );
 }

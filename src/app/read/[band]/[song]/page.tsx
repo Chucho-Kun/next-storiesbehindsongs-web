@@ -14,6 +14,7 @@ import { AdSlot } from "@/shared/analytics/AdSlot";
 import { PopularStoriesSidebar } from "@/shared/sections/PopularStoriesSidebar";
 import { RelatedSongs } from "@/shared/sections/RelatedSongs";
 import { StoryBody } from "@/shared/sections/StoryBody";
+import { StoryContextLinks } from "@/shared/sections/StoryContextLinks";
 import { StoryFacts } from "@/shared/sections/StoryFacts";
 import { StoryFaq } from "@/shared/sections/StoryFaq";
 import { StoryHero, albumTitle } from "@/shared/sections/StoryHero";
@@ -75,6 +76,7 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             />
             <YoutubeChannelPromo />
             <StoryBody html={story.bodyHtml} />
+            <StoryContextLinks story={story} />
             <StoryFacts factSheet={story.factSheet} />
             <AdSlot
               slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE}

@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/analytics";
 import { jsonLdString } from "@/lib/json-ld";
 import { buildOrganizationJsonLd } from "@/lib/organization";
 import { AdSenseScript } from "@/shared/analytics/AdSenseScript";
+import { AiReferralTracker } from "@/shared/analytics/AiReferralTracker";
 import { GoogleAnalytics } from "@/shared/analytics/GoogleAnalytics";
 import { GoogleTagManager } from "@/shared/analytics/GoogleTagManager";
 import { FavoritesFab } from "@/shared/favorites/FavoritesFab";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollToTopButton />
         <FavoritesFab />
         <GoogleAnalytics />
+        <AiReferralTracker />
         <GoogleTagManager />
         <AdSenseScript />
       </body>

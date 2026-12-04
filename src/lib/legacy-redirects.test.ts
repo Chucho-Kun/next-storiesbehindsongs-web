@@ -41,7 +41,7 @@ test("maps the main legacy trees by pattern", () => {
   assert.equal(map.get("/aviso-privacidad/"), "/notice-of-privacy/");
   assert.equal(map.get("/contacto/"), "/contact/");
   assert.equal(map.get("/sitemaps/:file"), "/sitemap.xml");
-  assert.equal(map.get("/feed/rss.xml"), "/");
+  assert.equal(map.get("/feed/rss.xml"), "/feed.xml");
   assert.equal(map.get("/plataforma/:path*"), "/");
 });
 

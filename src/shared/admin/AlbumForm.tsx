@@ -17,9 +17,12 @@ type Row = {
   year: string;
   url: string;
   context: string;
+  sources: string;
   coverUrl: string | null;
   previewUrl: string | null;
 };
+
+type Source = { label: string; url: string };
 
 function toRow(album: AdminAlbum): Row {
   return {
@@ -29,9 +32,50 @@ function toRow(album: AdminAlbum): Row {
     year: album.releaseDate.slice(0, 4),
     url: album.url,
     context: album.context,
+    sources: (album.sources ?? []).map((source) => `${source.label} | ${source.url}`).join("\n"),
     coverUrl: album.coverUrl,
     previewUrl: null,
   };
+}
+
+function wordCount(text: string): number {
+  return text.trim() ? text.trim().split(/\s+/).length : 0;
+}
+
+/** Una fuente por línea: `Label | https://…`. */
+function parseSourceLines(value: string): { sources: Source[]; error: string | null } {
+  const lines = value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (lines.length > 6) {
+    return { sources: [], error: "At most 6 sources per album." };
+  }
+
+  const sources: Source[] = [];
+  for (const line of lines) {
+    const separator = line.indexOf("|");
+    const label = separator === -1 ? "" : line.slice(0, separator).trim();
+    const url = separator === -1 ? "" : line.slice(separator + 1).trim();
+
+    if (!label || !url) {
+      return { sources: [], error: "Each source must use: Label | https://example.com" };
+    }
+    if (label.length > 120 || url.length > 500) {
+      return { sources: [], error: "Each source label must be 120 characters or fewer and the URL 500 or fewer." };
+    }
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "https:") throw new Error("not https");
+    } catch {
+      return { sources: [], error: "Each source URL must be a valid https URL." };
+    }
+
+    sources.push({ label, url });
+  }
+
+  return { sources, error: null };
 }
 
 function validYouTubeId(url: string): boolean {
@@ -68,6 +112,7 @@ export function AlbumForm({
         year: "",
         url: "",
         context: "",
+        sources: "",
         coverUrl: null,
         previewUrl: null,
       },
@@ -123,6 +168,15 @@ export function AlbumForm({
         setError("Enter a valid YouTube URL for the new album.");
         return;
       }
+      const parsedSources = parseSourceLines(row.sources);
+      if (parsedSources.error) {
+        setError(`${row.name || `Album ${index + 1}`}: ${parsedSources.error}`);
+        return;
+      }
+      formData.set(
+        `album_${index}_sources`,
+        parsedSources.sources.length > 0 ? JSON.stringify(parsedSources.sources) : "",
+      );
       const cover = formData.get(`album_${index}_cover`);
       if (row.id === null && (!(cover instanceof File) || cover.size === 0)) {
         setError("A cover is required for a new album.");
@@ -311,6 +365,36 @@ export function AlbumForm({
                     onChange={(event) => updateRow(row.key, { context: event.target.value })}
                     className="mt-1 w-full rounded-md border border-neutral-400 px-3 py-2 text-sm"
                   />
+                  {wordCount(row.context) < 150 && (
+                    <p className="mt-1 text-xs font-semibold text-amber-700">
+                      {row.context.trim() === ""
+                        ? "No context yet. The editorial target is 150–400 words."
+                        : `Context has ${wordCount(row.context)} words. The editorial target is 150–400.`}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor={`album-${index}-sources`} className="text-sm font-semibold">
+                    Sources (optional)
+                  </label>
+                  <textarea
+                    id={`album-${index}-sources`}
+                    name={`album_${index}_sources`}
+                    rows={3}
+                    value={row.sources}
+                    onChange={(event) => updateRow(row.key, { sources: event.target.value })}
+                    placeholder={"Album liner notes | https://example.com/source\nOfficial chart archive | https://example.com/chart"}
+                    className="mt-1 w-full rounded-md border border-neutral-400 px-3 py-2 font-mono text-xs"
+                  />
+                  <p className="mt-1 text-xs text-neutral-600">
+                    One source per line: <code>Label | https://…</code>. Maximum 6.
+                  </p>
+                  {row.sources.trim() === "" && (
+                    <p className="mt-1 text-xs font-semibold text-amber-700">
+                      No sources yet. Add at least one primary source when available.
+                    </p>
+                  )}
                 </div>
 
                 {row.id === null && (

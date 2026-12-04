@@ -26,7 +26,7 @@ const LEGACY: LegacyCase[] = [
   { from: "/aviso-privacidad/", to: "/notice-of-privacy/" },
   { from: "/contacto/", to: "/contact/" },
   { from: "/sitemaps/stories.xml", to: "/sitemap.xml" },
-  { from: "/feed/rss.xml", to: "/" },
+  { from: "/feed/rss.xml", to: "/feed.xml" },
   { from: "/plataforma/algo/", to: "/" },
 ];
 

@@ -11,6 +11,14 @@ export async function PopularBands() {
         <Image src="/brand/section-mark.svg" alt="" width={30} height={30} aria-hidden="true" />
         Bands More Popular
       </h2>
+      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-semibold">
+        <Link href="/bands/" className="text-title hover:underline">
+          See all bands
+        </Link>
+        <Link href="/videos/" className="text-title hover:underline">
+          Browse all videos
+        </Link>
+      </p>
       <ul className="mt-4 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden">
         {bands.map((band) => (
           <li key={band.slug} className="shrink-0">

@@ -24,7 +24,7 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   { source: "/aviso-privacidad/", destination: "/notice-of-privacy/", statusCode: 301 },
   { source: "/contacto/", destination: "/contact/", statusCode: 301 },
   { source: "/sitemaps/:file", destination: "/sitemap.xml", statusCode: 301 },
-  { source: "/feed/rss.xml", destination: "/", statusCode: 301 },
+  { source: "/feed/rss.xml", destination: "/feed.xml", statusCode: 301 },
   { source: "/plataforma/:path*", destination: "/", statusCode: 301 },
 ];
 

@@ -5,6 +5,8 @@ import { SiPinterest, SiQuora, SiReddit, SiTiktok, SiX, SiYoutube } from "react-
 import { SOCIAL_LINKS } from "@/lib/site";
 
 const FOOTER_LINKS = [
+  { label: "Bands", href: "/bands" },
+  { label: "Videos", href: "/videos" },
   { label: "About us", href: "/about" },
   { label: "Notice of Privacy", href: "/notice-of-privacy" },
   { label: "Contact", href: "/contact" },
@@ -31,7 +33,7 @@ export function Footer() {
       <div className="bg-[#0a2b4e] px-4 pb-8 pt-8 text-white sm:px-8">
         <nav
           aria-label="Footer"
-          className="flex flex-col items-center justify-center gap-3 text-[17px] font-bold italic sm:flex-row sm:gap-32"
+          className="flex flex-col items-center justify-center gap-3 text-[17px] font-bold italic sm:flex-row sm:gap-8 lg:gap-14"
         >
           {FOOTER_LINKS.map((link) => (
             <Link

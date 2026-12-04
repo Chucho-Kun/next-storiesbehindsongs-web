@@ -33,14 +33,33 @@ Ya implementado y verificado:
   `Person` + `ProfilePage` (sin `sameAs` personal) y firma **By Jesus Peralta**
   en cada ficha; `author`/`publisher` en `BlogPosting` y `Organization` con el
   `sameAs` de las redes.
-- `sitemap.xml` generado desde la base (home, estáticas, bandas, tags,
-  historias, videos y álbumes), con ISR de 60 s.
-- `robots.txt` con `Disallow: /api/`, `/search/` y `/admin/`; `/search/` y el
-  formulario de álbumes además `noindex`.
-- URLs legibles y estables: `/read/{banda}/{canción}/`, `/bands/{banda}/`,
-  `/tags/{tag}/`, `/videos/{banda}/{canción}/` y
-  `/albums/{banda}/{álbum}/`.
+- `sitemap.xml` generado desde la base (home, `/bands/`, `/videos/`, estáticas,
+  bandas, tags, historias, videos y álbumes), con ISR de 60 s.
+- Índices `/bands/` y `/videos/`: `CollectionPage` + `ItemList`, migas visibles,
+  enlaces desde el footer y desde «Bands More Popular». Cada banda muestra sus
+  3–5 tags principales y la ficha añade el bloque **More stories from {band}**.
+- `robots.txt` con `Disallow: /api/`, `/search/` y `/admin/`; permite los
+  crawlers de recuperación (OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+  Claude-User, PerplexityBot, Bingbot, DuckDuckBot) y bloquea los de
+  entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot).
+- `/llms.txt` con resumen, política editorial, 8 bandas, 32 álbumes y 75
+  historias con URL absoluta; `/feed.xml` con las 30 historias más recientes y
+  solo extracto. `/feed/rss.xml` redirige 301 a `/feed.xml`.
+- `ai_referral` en GA4 para visitas desde asistentes de IA, sin cookies nuevas.
+- Pipeline editorial `content/seo/stories/{banda}/{cancion}.json` con backup,
+  hash por ficha, dry-run, `--apply` y manifiesto.
+- 5 fichas del lote 1 con `seo_title`, `seo_description`, `fact_sheet`, tabla
+  **Quick facts**, `MusicRecording`, FAQ y 2–3 enlaces contextuales. Las otras
+  53 conservan su contenido actual.
+- Álbumes: `albums.sources` editable en el admin con validación `https` y aviso
+  de contexto/fuentes; **Stories from this album** con 30/32 coincidencias y
+  fallback a la banda en *The Spaghetti Incident* y *Off The Wall*.
+- `BlogPosting.dateModified` usa `content_updated_at` cuando existe.
 - Imágenes locales en `.webp` con `next/image`.
+
+La verificación operativa de índices, `llms.txt`, feed, robots y `ai_referral`
+está en
+[../operacion/05-indices-y-capa-ia.md](../operacion/05-indices-y-capa-ia.md).
 
 Las 32 páginas de álbum se indexan y entran al sitemap desde el primer deploy
 aunque su `context` esté vacío: tienen portada, año, banda y video, que ya
@@ -63,17 +82,18 @@ peticiones RSC por un dato secundario.
 
 Huecos conocidos:
 
-- No existe índice `/bands/` ni `/videos/`; los enlaces solo salen desde otras
-  páginas.
+- Solo 5 de las 22 fichas de la SPEC 18 están reescritas; las 53 restantes
+  siguen con el cuerpo heredado.
+- Los 32 álbumes tienen contexto, pero **ninguno tiene fuentes** todavía y dos
+  (*Bleach* y *Nevermind*) tienen contexto vacío.
 - Contenido solo en inglés; no hay `hreflang` ni versión en español.
-- Algunas historias cortas no responden a la consulta de «quién la escribió» en
-  el primer párrafo.
+- El byline no muestra aún la etiqueta **Updated** aunque `dateModified` ya usa
+  `content_updated_at`.
 - `/about/` sigue siendo un placeholder; la confianza descansa en la página de
-  autor, que aún no publica foto ni credenciales (decisión de la SPEC 17).
-- Enlaces internos limitados a «Most Popular» y «Related Songs»; no hay enlaces
-  contextuales dentro del cuerpo.
-- Faltan páginas de lista que capturen consultas de banda + «best songs» o
-  «stories behind».
+  autor, que aún no publica foto ni credenciales.
+- Las fuentes de los hechos se citan en la tabla, pero la auditoría de `alt` de
+  las imágenes de cuerpo sigue pendiente.
+
 
 ## Prioridades
 
@@ -85,21 +105,27 @@ en Search Console.
 
 ### P1 — Cobertura de consulta en historias existentes
 
-Para las 20 historias con más impresiones y peor CTR:
+Para las 22 historias seleccionadas en la SPEC 18, por lotes de 5–6:
 
 1. Reescribir el primer párrafo para responder «quién, cuándo y por qué».
 2. Añadir una sección de hechos verificables con fuente.
 3. Ampliar el FAQ a las preguntas reales de «People Also Ask».
 4. Enlazar 2–3 historias relacionadas dentro del cuerpo, no solo en el sidebar.
-5. Actualizar `publishedAt` solo si el contenido cambió de forma sustantiva.
+5. Registrar `content_updated_at` al aplicar el lote.
+
+El lote 1 (5 fichas) está aplicado y en medición; los lotes 2–4 siguen
+pendientes. Ver [04-experimentos-contenido.md](04-experimentos-contenido.md) y
+el procedimiento en
+[../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).
 
 ### P2 — Arquitectura de enlazado
 
-- Crear índice `/bands/` con las 8 bandas y su número de historias.
-- Enlazar cada tag a su índice y cada banda a sus tags principales.
-- Añadir migas de pan visibles y en JSON-LD en todas las rutas de contenido.
-- Evitar páginas huérfanas: toda historia debe ser alcanzable en ≤3 clics desde
-  el home.
+Completado: índices `/bands/` y `/videos/`, tags principales en cada banda,
+migas visibles y en JSON-LD en bandas, y bloque **More stories from {band}** en
+la ficha. Toda historia queda alcanzable en ≤3 clics desde el home.
+
+Pendiente: revisar en GSC que los índices no se lean como páginas delgadas y
+medir si aportan impresiones propias.
 
 ### P3 — Expansión de contenido
 
@@ -143,10 +169,9 @@ El sitio legacy tenía rutas en español. Antes de reactivarlas:
 ## Backlog SEO (orden tentativo)
 
 1. Auditar `alt` y tamaños de imagen en las 75 historias.
-2. Crear `/bands/` y enlazarlo desde el footer y el home.
-3. Identificar las 20 URLs con más impresiones y CTR más bajo en GSC.
-4. Reescribir introducciones y FAQ de esas 20.
-5. Añadir enlaces contextuales entre historias de la misma banda.
-6. Evaluar páginas de lista por banda («Best songs», «Stories behind»).
-7. Validar JSON-LD con el validador de schema.org.
-8. Decidir internacionalización con datos de GSC.
+2. Exportar de GSC el baseline por URL del lote 1 y cerrar su medición a 28 días.
+3. Aplicar los lotes 2–4 de la SPEC 18 sin solaparlos.
+4. Completar `albums.sources` y el contexto vacío de *Bleach* y *Nevermind*.
+5. Evaluar páginas de lista por banda («Best songs», «Stories behind»).
+6. Validar JSON-LD con el validador de schema.org.
+7. Decidir internacionalización con datos de GSC.

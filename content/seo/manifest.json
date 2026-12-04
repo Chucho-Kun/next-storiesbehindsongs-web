@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "applied": {
+    "guns-n-roses/dont-cry": {
+      "hash": "3b08770f24d91fb88be9b7ef17e336e10ef5dc4ae358061d755ee8bbd48ee38c",
+      "appliedAt": "2026-12-04T00:03:03.610Z"
+    },
+    "guns-n-roses/estranged": {
+      "hash": "d33bbefe969369cdf80ebfd86681710eef04a5bc28e217c58671a4340f3fde16",
+      "appliedAt": "2026-12-04T00:03:03.610Z"
+    },
+    "guns-n-roses/patience": {
+      "hash": "6608ed562217dfec44de27e9a20b53d11c7a0e613f81e7fc4749a4eabaea35b4",
+      "appliedAt": "2026-12-04T00:03:03.610Z"
+    },
+    "michael-jackson/we-are-the-world": {
+      "hash": "4d2d89dff494914ac6dbe4926672c83504f5ca89e5504b75328f8fb64000cc5d",
+      "appliedAt": "2026-12-04T00:03:03.610Z"
+    },
+    "pearl-jam/better-man": {
+      "hash": "3c509415354b9ed220142551fb166dd94947aaed3437ac5f397a81763c3ec278",
+      "appliedAt": "2026-12-04T00:03:03.610Z"
+    }
+  }
+}

@@ -37,6 +37,7 @@ export function buildBandMetadata(band: BandDetail): Metadata {
 export function buildBandBreadcrumbJsonLd(band: BandDetail) {
   const items = [
     { name: "Home", url: `${SITE_URL}/` },
+    { name: "Bands", url: `${SITE_URL}/bands/` },
     { name: band.name, url: `${SITE_URL}${bandPath(band)}` },
   ];
 

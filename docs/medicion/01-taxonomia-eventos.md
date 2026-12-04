@@ -92,6 +92,19 @@
 
 - **Uso:** mide cuánta gente vuelve a su lista guardada. Las visitas directas a `/favorites/` ya quedan cubiertas por `page_view`; este evento solo cuenta el acceso desde el botón flotante.
 
+### `ai_referral`
+
+- **Origen:** `src/shared/analytics/AiReferralTracker.tsx`, con el mapa puro de `src/lib/ai-referrals.ts`.
+- **Cuándo:** la primera carga de una página cuyo `document.referrer` pertenece a un asistente de IA conocido. Se emite una vez por carga; no se guarda el referrer completo.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `source` | string | `chatgpt`, `perplexity`, `gemini`, `copilot`, `claude` u `other`. |
+  | `landing_path` | string | Ruta de entrada (`window.location.pathname`), sin query ni datos personales. |
+
+- **Uso:** separa el tráfico citado por asistentes del tráfico orgánico clásico. Un referrer vacío o una búsqueda normal no emiten el evento. No crea cookies nuevas.
+
 ## Eventos automáticos a activar en GA4
 
 Se activan en **Administrador > Flujos de datos > Medición mejorada**, sin

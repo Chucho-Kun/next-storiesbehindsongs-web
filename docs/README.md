@@ -62,7 +62,7 @@ explícita. Nunca se resuelve en silencio dentro del código.
 - Los secretos no entran aquí. Solo nombres de variables y rutas; los valores
   viven en `.env` local, Railway o `~/.config/gcloud/`.
 
-## Estado actual del proyecto (2026-12-03)
+## Estado actual del proyecto (2026-12-04)
 
 - **Contenido:** 75 historias, 8 bandas, 51 tags y 32 álbumes en PostgreSQL
   (Railway). Los **32 tienen portada WebP local y 0 placeholders**: 24 se
@@ -75,16 +75,32 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `next-storiesbehindsongs-web`.
 - **SEO técnico:** canonicals, Open Graph, JSON-LD (`WebSite`, `Organization`,
   `Person`, `BlogPosting`, `FAQPage`, `BreadcrumbList`, `MusicGroup`,
-  `MusicAlbum`), `sitemap.xml`, `robots.txt` y `ads.txt` ya existen. `/search/`
-  es `noindex`; las páginas `/albums/{banda}/{album}/` son indexables y entran al
-  sitemap.
+  `MusicAlbum`, `MusicRecording` cuando hay `fact_sheet`), `sitemap.xml`,
+  `robots.txt` y `ads.txt` ya existen. `/search/` es `noindex`; las páginas
+  `/albums/{banda}/{album}/` son indexables y entran al sitemap.
+- **Índices y enlazado:** `/bands/` y `/videos/` con `CollectionPage` +
+  `ItemList`, enlaces desde footer y «Bands More Popular», migas en bandas, tags
+  principales por banda y bloque **More stories from {band}** en cada ficha.
+- **Agentes de IA:** `/llms.txt` (8 bandas, 32 álbumes, 75 historias),
+  `/feed.xml` (30 historias, solo extracto), `robots.txt` con recuperación
+  permitida y entrenamiento bloqueado, y evento `ai_referral` sin cookies.
+- **Contenido editorial:** pipeline `content/seo/` con backup, hash y `--apply`.
+  El lote 1 de la SPEC 18 está aplicado en 5 fichas (Patience, Estranged,
+  Don't Cry, We Are the World y Better Man) con `fact_sheet`, Quick facts y
+  enlaces contextuales. Las 53 restantes conservan su texto heredado. El
+  procedimiento y el estado por lote viven en
+  [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
+- **Álbumes y fuentes:** `albums.sources` editable en el admin con validación
+  `https` y aviso de contexto/fuentes; las páginas muestran **Stories from this
+  album** (30/32) o el fallback a la banda. Fuentes aún vacías en los 32.
 - **Autoría:** `/author/jesus-peralta/` con bio, avatar de iniciales, `Person` +
   `ProfilePage` y `sameAs` vacío hasta tener perfiles personales reales (los 9
   perfiles del footer viven en `Organization.sameAs`); firma **By Jesus Peralta**
   en cada ficha. Sin foto ni credenciales por decisión de la SPEC 17.
-- **Álbumes:** páginas públicas ISR de 60 s en `/albums/{banda}/{album}/`,
-  portadas servidas desde `/media/albums/{id}/cover/?v=…` y formulario
-  administrativo `noindex, nofollow` en `/admin/albums/` con Basic Auth. Ver
+- **Páginas y portadas de álbum:** ISR de 60 s en
+  `/albums/{banda}/{album}/`, portadas servidas desde
+  `/media/albums/{id}/cover/?v=…` y formulario administrativo
+  `noindex, nofollow` en `/admin/albums/` con Basic Auth. Ver
   [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md).
   Las portadas se pueden rellenar o mejorar automáticamente desde Deezer con
   [operacion/03-portadas-album.md](operacion/03-portadas-album.md).
@@ -98,11 +114,31 @@ explícita. Nunca se resuelve en silencio dentro del código.
   Google Ads pausado. Propiedad GA4 `443516093`, flujo `8205413700`, medición
   `G-G0V37QYLQG`; GSC `https://storiesbehindsongs.com/`.
 
+## Continuar aquí (handoff 2026-12-04)
+
+Lo inmediato, en orden:
+
+1. **Cerrar la línea base del lote 1:** exportar de GSC el desglose por URL de
+   la ventana 2026-11-01 → 2026-11-30 y guardarlo en
+   [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md).
+2. **Esperar la ventana completa:** no aplicar el lote 2 antes del 2026-12-31.
+3. **Preparar el lote 2:** 6 fichas (las 5 más cortas del grupo B + una del
+   grupo A pendiente de GSC) y 7 álbumes. Procedimiento en
+   [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
+4. **Rellenar `albums.sources`** desde `/admin/albums/`; hoy los 32 álbumes
+   siguen sin fuentes y *Bleach* y *Nevermind* no tienen contexto.
+5. **Verificar en el dominio** (cuando Hospedalia cierre el DNS): `/bands/`,
+   `/videos/`, `/llms.txt`, `/feed.xml`, `robots.txt` y los 301 legacy. Guía:
+   [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
+6. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
+   Fight Mode para los crawlers de recuperación y probar con user-agent real.
+
 ## Documentos
 
 - [estrategia/00-objetivos-y-kpis.md](estrategia/00-objetivos-y-kpis.md)
 - [estrategia/01-seo.md](estrategia/01-seo.md)
 - [estrategia/02-monetizacion-adsense.md](estrategia/02-monetizacion-adsense.md)
+- [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md)
 - [estrategia/05-linea-base-urls-clasicas.md](estrategia/05-linea-base-urls-clasicas.md)
 - [medicion/00-inventario-de-datos.md](medicion/00-inventario-de-datos.md)
 - [medicion/01-taxonomia-eventos.md](medicion/01-taxonomia-eventos.md)
@@ -111,3 +147,5 @@ explícita. Nunca se resuelve en silencio dentro del código.
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
 - [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)
 - [operacion/03-portadas-album.md](operacion/03-portadas-album.md)
+- [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md)
+- [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md)
