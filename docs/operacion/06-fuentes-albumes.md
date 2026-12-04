@@ -31,8 +31,10 @@ usan el archivo de listas de Billboard porque sus webs oficiales bloquean la
 verificación automática con 403; si el lead prefiere una página oficial, se
 sustituye la primaria sin tocar la secundaria.
 
-**Pendiente de contenido:** *Bleach* y *Nevermind* siguen sin contexto. Las
-fuentes no sustituyen el texto de 150–400 palabras que pide la SPEC 18.
+**Contexto:** los 32 álbumes tienen contexto desde el 2026-12-04 (≥ 150
+palabras), incluidos *Bleach* y *Nevermind*. Las fuentes de esta ficha no
+sustituyen el texto, pero siguen siendo una mejora opcional sobre la entrada de
+Wikipedia.
 
 ## Resumen
 
@@ -225,7 +227,8 @@ Billboard — Nirvana chart history | https://www.billboard.com/artist/nirvana/c
 Ultimate Classic Rock — album feature | https://ultimateclassicrock.com/nirvana-nevermind/
 ```
 
-> Falta el contexto del álbum (0 palabras); las fuentes no sustituyen ese trabajo.
+> Contexto completado el 2026-12-04 (241 palabras); estas dos fuentes y la
+> entrada de Wikipedia cubren el mínimo de la SPEC 18.
 
 #### Incesticide (1992)
 

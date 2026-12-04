@@ -1,11 +1,11 @@
 # SPEC 18 — Contenido editorial SEO por lotes
 
-> **Estado:** En ejecución — lote 1 aplicado y en medición; lotes 2, 3 y 4 preparados, sin aplicar
+> **Estado:** En ejecución — lote 1 aplicado y en medición; lotes 2, 3 y 4 preparados para continuar a finales de diciembre; 32/32 álbumes completos y decisión de idioma documentada (2026-12-04)
 > **Depende de:** SPEC 17 (Fase 0 + plataforma)
 > **Fecha:** 2026-12-03
 > **Objetivo:** Reescribir 22 fichas y completar 27 álbumes con hechos verificables y fuentes, en lotes medibles de dos semanas, para mejorar el CTR y la posición de las URLs con demanda sin publicar relleno ni romper la atribución.
 >
-> **Nota de implementación (2026-12-04):** el lote 1 (5 fichas: `patience`, `estranged`, `dont-cry`, `we-are-the-world`, `better-man`) está aplicado en producción con `seo_title`, `seo_description`, `fact_sheet`, Quick facts, `MusicRecording` y enlaces contextuales. Está en medición hasta el 2026-12-31, con baseline por URL de GSC (2026-11-01 → 2026-11-30) anotado en `docs/estrategia/04-experimentos-contenido.md`. El lote 2 (6 fichas: las 5 más cortas más `smooth-criminal`, elegida por 63 impresiones) tiene JSON, fuentes verificadas 200 y dry-run en verde, pero **no se ha aplicado**: espera el cierre de la ventana y la revisión del lead. El lote 3 (6 fichas: `i-just-cant-stop-loving-you`, `here-comes-the-sun`, `black-dog`, `jumpin-jack-flash`, `knockin-on-heavens-door`, `aneurysm`) y el lote 4 (5 fichas: `thriller`, `love-me-do`, `i-cant-get-no-satisfaction`, `territorial-pissings`, `black`) también están redactados y viven en `content/seo/drafts/lote-3/` y `drafts/lote-4/`; el pipeline no los lee, así que no pueden aplicarse junto al lote 2. Con esto las 22 fichas tienen contenido final. `apply-seo-content.ts` ya soporta `--restore <backup>` para revertir con el backup exportado. Los 32 álbumes tienen ya una entrada de **Wikipedia en español** en `albums.sources`; las 64 fuentes primaria/secundaria de `docs/operacion/06-fuentes-albumes.md` quedan como mejora opcional. *Bleach* y *Nevermind* no tienen contexto.
+> **Nota de implementación (2026-12-04):** el lote 1 (5 fichas: `patience`, `estranged`, `dont-cry`, `we-are-the-world`, `better-man`) está aplicado en producción con `seo_title`, `seo_description`, `fact_sheet`, Quick facts, `MusicRecording` y enlaces contextuales. Está en medición hasta el 2026-12-31, con baseline por URL de GSC (2026-11-01 → 2026-11-30) anotado en `docs/estrategia/04-experimentos-contenido.md`. El lote 2 (6 fichas: las 5 más cortas más `smooth-criminal`, elegida por 63 impresiones) tiene JSON, fuentes verificadas 200 y dry-run en verde, pero **no se ha aplicado**: espera el cierre de la ventana y la revisión del lead. El lote 3 (6 fichas: `i-just-cant-stop-loving-you`, `here-comes-the-sun`, `black-dog`, `jumpin-jack-flash`, `knockin-on-heavens-door`, `aneurysm`) y el lote 4 (5 fichas: `thriller`, `love-me-do`, `i-cant-get-no-satisfaction`, `territorial-pissings`, `black`) también están redactados y viven en `content/seo/drafts/lote-3/` y `drafts/lote-4/`; el pipeline no los lee, así que no pueden aplicarse junto al lote 2. Con esto las 22 fichas tienen contenido final. `apply-seo-content.ts` ya soporta `--restore <backup>` para revertir con el backup exportado. Los 32 álbumes tienen ya una entrada de **Wikipedia en español** en `albums.sources`; las 64 fuentes primaria/secundaria de `docs/operacion/06-fuentes-albumes.md` quedan como mejora opcional. El 2026-12-04 se completó el contexto de *Bleach* (282 palabras) y *Nevermind* (241), con lo que los **32/32 álbumes** cumplen ≥ 150 palabras y fuentes; `audit-content.ts --strict` cierra en verde. También se creó `docs/estrategia/03-idioma-espanol.md`, que formaliza la decisión de mantener solo inglés y el 301 de `/es/` a `/`.
 
 ## Por qué existe esta spec
 
@@ -159,14 +159,14 @@ Cada ficha se edita en `content/seo/stories/{banda}/{cancion}.json`:
 - [ ] Las 22 fichas tienen ≥ 400 palabras; las que no llegan a 600 tienen `wordCountException` con razón.
 - [ ] Las 22 fichas tienen `fact_sheet` con `songwriters`, `releaseDate` y al menos una fuente `https` que responde 200; se acepta una fuente terciaria (Wikipedia) si no hay primaria o secundaria.
 - [ ] Las 22 fichas tienen 2–3 enlaces contextuales internos en el cuerpo, además del bloque **More stories from {band}**.
-- [ ] Las 22 fichas no muestran incidencias de historia en `audit-content.ts`. El `--strict` global se cierra cuando *Bleach* y *Nevermind* tengan contexto; no se exige para publicar un lote de historias.
-- [ ] Los 32 álbumes tienen ≥ 150 palabras de contexto y al menos una fuente verificable en `albums.sources`; la terciaria (Wikipedia) es suficiente.
-- [ ] Las 4 portadas faltantes están resueltas con imagen autorizada o excepción documentada; no se subió arte de terceros sin permiso.
+- [ ] Las 22 fichas no muestran incidencias de historia en `audit-content.ts`. El `--strict` global ya cierra en verde (2026-12-04) con *Bleach* y *Nevermind* completos, pero no se exige para publicar un lote de historias.
+- [x] Los 32 álbumes tienen ≥ 150 palabras de contexto y al menos una fuente verificable en `albums.sources`; la terciaria (Wikipedia) es suficiente. *(2026-12-04: 32/32, `--strict` en verde.)*
+- [x] Las 4 portadas faltantes están resueltas con imagen autorizada o excepción documentada; no se subió arte de terceros sin permiso. *(32/32 portadas WebP, 0 placeholders.)*
 - [ ] Ningún lote se aplicó antes de cerrar los 28 días de medición del anterior.
 - [ ] `docs/estrategia/04-experimentos-contenido.md` registra, por lote: fecha, URLs, baseline, resultado a 28 días y decisión mantener/revertir.
 - [ ] Si un lote no alcanza la mitad de URLs con mejora, el siguiente se pausó y se dejó constancia de la revisión del estándar.
 - [ ] Las reversiones usan el backup exportado y dejan la ficha en su estado anterior verificable.
-- [ ] `docs/estrategia/03-idioma-espanol.md` se consumió: se mantiene el 301 al inglés o se abrió una spec aparte, sin traducir en esta spec.
+- [x] `docs/estrategia/03-idioma-espanol.md` se consumió: se mantiene el 301 al inglés o se abrió una spec aparte, sin traducir en esta spec. *(2026-12-04: solo inglés; `/es/` → `/`; umbral de revisión documentado.)*
 - [ ] `npm run build`, `npx tsc --noEmit`, `npm run lint` y `npm test` terminan sin errores al cierre de cada lote.
 - [ ] No se reescribieron las 53 historias fuera del alcance.
 

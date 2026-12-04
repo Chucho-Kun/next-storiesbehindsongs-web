@@ -77,7 +77,7 @@ son inconsistentes: algunas responden 200 y otras ya redirigen a `/index.php`.
 | `/banda/:band.php` | `/bands/:band/` | 301 |
 | `/leer/:band/:song/` | `/read/:band/:song/` | 301 si el slug existe |
 | `/videoclip/:band/:song/` | `/videos/:band/:song/` | 301 si el slug existe |
-| `/es/` | `/` o se mantiene | Según `03-idioma-espanol.md` |
+| `/es/` | `/` | 301 (decisión en [03-idioma-espanol.md](03-idioma-espanol.md)) |
 | `/en/` | `/` | 301 |
 | `/quienes-somos/` | `/about/` | 301 |
 | `/aviso-privacidad/` | `/notice-of-privacy/` | 301 |
@@ -105,4 +105,5 @@ son inconsistentes: algunas responden 200 y otras ya redirigen a `/index.php`.
 
 - Inventario completo de `/leer/` y `/videoclip/` con su estado (200 o 302).
 - Lectura de 90 días de GSC para las URLs clásicas con más impresiones.
-- Decisión de `03-idioma-espanol.md` antes de fijar el 301 de `/es/`.
+- `/es/` ya responde 301 a `/`; la decisión está en
+  [03-idioma-espanol.md](03-idioma-espanol.md).

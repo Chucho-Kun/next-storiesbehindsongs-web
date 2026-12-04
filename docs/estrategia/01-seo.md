@@ -85,12 +85,14 @@ Huecos conocidos:
 - Solo 5 de las 22 fichas de la SPEC 18 están aplicadas; las otras 17 ya tienen
   contenido final en `content/seo/` (lote 2 listo para aplicar y lotes 3–4 en
   borradores), y las 53 restantes siguen con el cuerpo heredado.
-- Los 32 álbumes tienen contexto salvo *Bleach* y *Nevermind*. Los 32 tienen
-  una entrada de **Wikipedia en español** en `albums.sources`, que la SPEC 18
-  acepta como mínimo; la primaria + secundaria de
+- Los 32 álbumes tienen contexto (≥ 150 palabras) desde el 2026-12-04,
+  incluidos *Bleach* y *Nevermind*. Los 32 tienen al menos una entrada en
+  `albums.sources`; la primaria + secundaria de
   [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md) es
   una mejora opcional.
-- Contenido solo en inglés; no hay `hreflang` ni versión en español.
+- Contenido solo en inglés; no hay `hreflang` ni versión en español. La
+  decisión y su umbral de revisión están en
+  [03-idioma-espanol.md](03-idioma-espanol.md).
 - El byline no muestra aún la etiqueta **Updated** aunque `dateModified` ya usa
   `content_updated_at`.
 - `/about/` sigue siendo un placeholder; la confianza descansa en la página de
@@ -148,14 +150,13 @@ research), no de una idea suelta. Formato mínimo:
 - 3 tags como mínimo.
 - Portada e imágenes propias o licenciadas.
 
-### P4 — Internacionalización (decisión pendiente)
+### P4 — Internacionalización (decisión tomada: solo inglés)
 
-El sitio legacy tenía rutas en español. Antes de reactivarlas:
-
-- Confirmar demanda en GSC por país/idioma.
-- Definir estrategia `hreflang` y canónicas recíprocas.
-- Traducir historias completas, no solo la interfaz. El traductor flotante no
-  sustituye una versión indexable.
+La decisión está en [03-idioma-espanol.md](03-idioma-espanol.md): el sitio se
+mantiene solo en inglés y `/es/` responde 301 a `/`. No se añade `hreflang` ni
+se traduce la interfaz como sustituto de una versión indexable. La decisión se
+revisa con una ventana de 90 días post-DNS y el umbral documentado; si se
+supera, se abre una spec aparte con traducción completa y canónicas recíprocas.
 
 ## Medición del SEO
 
@@ -179,7 +180,7 @@ El sitio legacy tenía rutas en español. Antes de reactivarlas:
 1. Auditar `alt` y tamaños de imagen en las 75 historias.
 2. Exportar de GSC el baseline por URL del lote 1 y cerrar su medición a 28 días.
 3. Aplicar los lotes 2–4 de la SPEC 18 sin solaparlos.
-4. Completar el contexto vacío de *Bleach* y *Nevermind*; las fuentes primaria/secundaria de los álbumes son una mejora opcional.
-5. Evaluar páginas de lista por banda («Best songs», «Stories behind»).
-6. Validar JSON-LD con el validador de schema.org.
-7. Decidir internacionalización con datos de GSC.
+4. Evaluar páginas de lista por banda («Best songs», «Stories behind»).
+5. Validar JSON-LD con el validador de schema.org.
+6. Revisar la decisión de idioma con la ventana de 90 días post-DNS
+   ([03-idioma-espanol.md](03-idioma-espanol.md)).

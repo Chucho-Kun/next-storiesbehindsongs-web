@@ -85,10 +85,10 @@ reconocida); si no existen, **Wikipedia en español/inglés es suficiente**.
   terminado.
 - `npm run content:audit` lista los álbumes con menos de 150 palabras, sin
   portada o sin fuentes.
-- Estado 2026-12-04: los 32 álbumes tienen contexto salvo *Bleach* y
-  *Nevermind* (0 palabras). Los 32 tienen ya una entrada de **Wikipedia en
-  español** en `albums.sources` (fuente terciaria); las 64 entradas (2 por
-  álbum, una primaria) siguen preparadas y verificadas 200 en
+- Estado 2026-12-04: los 32 álbumes tienen contexto (≥ 150 palabras),
+  incluidos *Bleach* y *Nevermind*, y al menos una entrada en
+  `albums.sources`. Las 64 entradas (2 por álbum, una primaria) siguen
+  preparadas y verificadas 200 en
   [06-fuentes-albumes.md](06-fuentes-albumes.md) como mejora opcional; no son
   necesarias para cumplir el mínimo de la SPEC 18.
 - Las historias relacionadas por álbum se calculan solas comparando

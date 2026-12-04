@@ -97,10 +97,9 @@ exportado y el manifiesto de `content/seo/manifest.json`.
   revisar hechos/fuentes/tono con el lead editorial, exportar el baseline por
   URL de estas 6 fichas con la ventana 2026-12-03 → 2026-12-30, y entonces
   ejecutar el runbook.
-- **Álbumes:** no se tocaron en esta preparación; los 32 ya tienen una entrada de
-  Wikipedia en español en `albums.sources`, que cumple el mínimo de la SPEC 18.
-  Las 64 fuentes primaria + secundaria son una mejora opcional. *Bleach* /
-  *Nevermind* sin contexto.
+- **Álbumes:** los 32 tienen contexto desde el 2026-12-04 (incluidos
+  *Bleach* y *Nevermind*) y al menos una fuente en `albums.sources`. Las 64
+  fuentes primaria + secundaria son una mejora opcional.
 
 ## Lote 3 — preparado en borradores (2026-12-04)
 
@@ -182,8 +181,14 @@ redactadas en borradores o listas para aplicar.
   español** en `albums.sources`, aceptada como mínimo por la SPEC 18. Las 64
   entradas de esta ficha **no están aplicadas**; son una mejora opcional y
   sustituirán esa línea o se sumarán a ella según lo que se pegue en el campo.
-- *Bleach* y *Nevermind* siguen sin contexto; las fuentes no sustituyen el
-  texto de 150–400 palabras.
+- **Contexto completado:** *Bleach* y *Nevermind* tenían 0 palabras. El
+  2026-12-04 se cargaron 282 y 241 palabras, respectivamente, con hechos
+  verificados y dos fuentes cada uno: Wikipedia en español (terciaria) y
+  Ultimate Classic Rock (secundaria). Backup previo en
+  `content/seo/backup/2026-12-04T17-58-35-899Z/albums.json`. La auditoría
+  `npm run content:audit -- --strict` cierra en verde con **32/32 álbumes**.
+- Las 64 entradas de fuentes de esta ficha para primaria + secundaria siguen
+  sin aplicar; son una mejora opcional.
 
 ## Lotes pendientes
 

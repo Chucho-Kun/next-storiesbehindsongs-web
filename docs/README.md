@@ -92,11 +92,15 @@ explícita. Nunca se resuelve en silencio dentro del código.
   [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
 - **Álbumes y fuentes:** `albums.sources` editable en el admin con validación
   `https` y aviso de contexto/fuentes; las páginas muestran **Stories from this
-  album** (30/32) o el fallback a la banda. Los 32 álbumes tienen ya una entrada
-  de **Wikipedia en español** en `albums.sources`; la SPEC 18 acepta esa fuente
-  terciaria como mínimo. La ficha con las 64 entradas primaria/secundaria sigue
-  en [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) como
+  album** (30/32) o el fallback a la banda. Los 32 álbumes tienen contexto
+  (≥ 150 palabras) desde el 2026-12-04 y al menos una entrada de **Wikipedia en
+  español** en `albums.sources`; la SPEC 18 acepta esa fuente terciaria como
+  mínimo. La ficha con las 64 entradas primaria/secundaria sigue en
+  [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) como
   mejora opcional.
+- **Idioma:** el sitio se mantiene solo en inglés y `/es/` responde 301 a `/`,
+  sin `hreflang`. La decisión, la evidencia y el umbral para reabrirla están en
+  [estrategia/03-idioma-espanol.md](estrategia/03-idioma-espanol.md).
 - **Autoría:** `/author/jesus-peralta/` con bio, avatar de iniciales, `Person` +
   `ProfilePage` y `sameAs` vacío hasta tener perfiles personales reales (los 9
   perfiles del footer viven en `Organization.sameAs`); firma **By Jesus Peralta**
@@ -122,18 +126,20 @@ explícita. Nunca se resuelve en silencio dentro del código.
 
 Lo inmediato, en orden:
 
-1. **Cerrar la línea base del lote 1:** exportar de GSC el desglose por URL de
-   la ventana 2026-11-01 → 2026-11-30 y guardarlo en
+1. **Línea base del lote 1: hecha.** El desglose por URL de la ventana
+   2026-11-01 → 2026-11-30 está en
    [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md).
+   Falta la lectura a 28 días (2026-12-31) y la decisión por URL.
 2. **Esperar la ventana completa:** no aplicar el lote 2 antes del 2026-12-31.
 3. **Preparar el lote 2:** 6 fichas (las 5 más cortas del grupo B + una del
-   grupo A pendiente de GSC) y 7 álbumes. Procedimiento en
+   grupo A pendiente de GSC). Los 32 álbumes ya están completos, así que el
+   lote 2 no tiene trabajo de álbumes pendiente. Procedimiento en
    [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
-4. **Completar `albums.sources` (opcional):** los 32 álbumes ya tienen su
-   entrada de Wikipedia en español, que es suficiente para la SPEC 18. La
+4. **Completar `albums.sources` (opcional):** los 32 álbumes ya tienen contexto
+   y su entrada de Wikipedia en español, suficiente para la SPEC 18. La
    primaria + secundaria de
    [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) queda como
-   mejora. *Bleach* y *Nevermind* siguen sin contexto.
+   mejora.
 5. **Verificar en el dominio** (cuando Hospedalia cierre el DNS): `/bands/`,
    `/videos/`, `/llms.txt`, `/feed.xml`, `robots.txt` y los 301 legacy. Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
@@ -145,6 +151,7 @@ Lo inmediato, en orden:
 - [estrategia/00-objetivos-y-kpis.md](estrategia/00-objetivos-y-kpis.md)
 - [estrategia/01-seo.md](estrategia/01-seo.md)
 - [estrategia/02-monetizacion-adsense.md](estrategia/02-monetizacion-adsense.md)
+- [estrategia/03-idioma-espanol.md](estrategia/03-idioma-espanol.md)
 - [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md)
 - [estrategia/05-linea-base-urls-clasicas.md](estrategia/05-linea-base-urls-clasicas.md)
 - [medicion/00-inventario-de-datos.md](medicion/00-inventario-de-datos.md)

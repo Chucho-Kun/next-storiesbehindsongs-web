@@ -326,7 +326,9 @@ Pendiente:
 
 - Commit y push para que Railway despliegue antes del cambio de DNS de Hospedalia.
 - Verificar en el dominio después del cambio: 301, `www`/`http`, sitemap y GSC.
-- `/es/`, `/leer/` y `/videoclip/` quedan con 301 provisional hasta `docs/estrategia/03-idioma-espanol.md`.
+- `/es/` y `/en/` responden 301 a `/` según
+  `docs/estrategia/03-idioma-espanol.md` (solo inglés por ahora); `/leer/` y
+  `/videoclip/` mapean a `/read/` y `/videos/` cuando el slug existe.
 
 ### SPEC 17 (continuación) — Índices, agentes de IA y álbumes
 
@@ -438,7 +440,9 @@ Pendiente:
   álbumes. La SPEC 18 acepta esa fuente terciaria como mínimo; las **64
   entradas** (2 por álbum, una primaria) de
   `docs/operacion/06-fuentes-albumes.md` quedan como mejora opcional.
-  *Bleach* y *Nevermind* siguen sin contexto.
+- Los **32 álbumes** tienen contexto (≥ 150 palabras) desde el 2026-12-04,
+  incluidos *Bleach* y *Nevermind*. `npm run content:audit -- --strict` cierra
+  en verde (32/32).
 
 ### SPEC 19 — Portadas de álbum automáticas desde Deezer
 

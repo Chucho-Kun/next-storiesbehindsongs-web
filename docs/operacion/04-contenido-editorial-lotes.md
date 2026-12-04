@@ -204,17 +204,13 @@ cierre la medición del lote 3.
 
 ## Limitación conocida de `--strict`
 
-`audit-content.ts --strict` es global, no por lote. Hoy falla solo por
-*Bleach* y *Nevermind* (0 palabras). Los 32 álbumes ya cumplen el mínimo de una
-fuente con Wikipedia en español; las 64 entradas de `06-fuentes-albumes.md` son
-una mejora opcional. Eso no invalida un lote de historias. Para aceptar un lote,
-la comprobación es:
+`audit-content.ts --strict` es global, no por lote. Desde el 2026-12-04 cierra
+en verde: **32/32 álbumes** con ≥ 150 palabras, portada y fuentes, y las fichas
+aplicadas con `seoTitle`, `factSheet` y ≥ 400 palabras. La comprobación por lote
+sigue siendo:
 
 - No hay líneas de **Story issues** para las fichas del lote.
 - Cada ficha tiene `seoTitle`, `seoDescription`, `factSheet` y ≥ 400 palabras.
-
-El día que *Bleach* y *Nevermind* tengan contexto, `--strict` se convierte en la
-puerta global.
 
 ## Reversión
 
@@ -250,12 +246,13 @@ El formulario `/admin/albums/` edita:
   solo `https`. El servidor valida con `parseAlbumSources` y guarda `null` si se
   deja vacío.
 
-Hoy los 32 álbumes tienen contexto salvo *Bleach* y *Nevermind* (0 palabras).
-Los 32 tienen ya una entrada de **Wikipedia en español**, que cumple el mínimo
-de la SPEC 18; la primaria + secundaria de `06-fuentes-albumes.md` es una mejora
-opcional. Al completar un álbum, guardar y comprobar que la página muestra
-**Sources**. Las historias relacionadas ya funcionan en 30/32 álbumes; los dos
-sin historias muestran **More stories from {band}**.
+Hoy los 32 álbumes tienen contexto (≥ 150 palabras) y al menos una fuente en
+`albums.sources`. *Bleach* y *Nevermind* se completaron el 2026-12-04 con
+Wikipedia en español y una fuente secundaria. La primaria + secundaria de
+`06-fuentes-albumes.md` sigue siendo una mejora opcional. Al completar un
+álbum, guardar y comprobar que la página muestra **Sources**. Las historias
+relacionadas ya funcionan en 30/32 álbumes; los dos sin historias muestran
+**More stories from {band}**.
 
 ## Verificación de cierre de lote
 
