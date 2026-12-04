@@ -116,9 +116,11 @@ Para las 22 historias seleccionadas en la SPEC 18, por lotes de 5–6:
 
 El lote 1 (5 fichas) está aplicado y en medición hasta el 2026-12-31. El lote 2
 (6 fichas: las 5 más cortas más `smooth-criminal`) tiene JSON y fuentes
-preparados, pero no se aplica hasta cerrar esa ventana. Los lotes 3–4 siguen
-pendientes. Ver [04-experimentos-contenido.md](04-experimentos-contenido.md) y
-el procedimiento en
+preparados, pero no se aplica hasta cerrar esa ventana. El lote 3 (6 fichas)
+también está redactado y vive en `content/seo/drafts/lote-3/` para que no se
+aplique junto al lote 2; el lote 4 tiene las 5 fichas elegidas. Ver
+[04-experimentos-contenido.md](04-experimentos-contenido.md) y el procedimiento
+en
 [../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).
 
 ### P2 — Arquitectura de enlazado

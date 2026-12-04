@@ -22,6 +22,17 @@ npm run content:apply -- --apply
 - El respaldo queda en `content/seo/backup/{timestamp}/stories.json`.
 - No se llama a `revalidatePath`: el ISR de 60 s regenera las fichas.
 
+## Borradores por lote
+
+`content/seo/drafts/lote-N/` guarda fichas preparadas que **todavía no se
+aplican**. El pipeline solo lee `content/seo/stories/`, así que un borrador no
+entra en `content:apply` ni en la base. Cuando cierre la medición del lote
+anterior, se mueven los JSON a `content/seo/stories/{banda}/{canción}.json` y se
+sigue el procedimiento normal.
+
+Esto evita que un `--apply` aplique dos lotes a la vez y rompa la cadencia de
+28 días de la SPEC 18.
+
 ## Formato
 
 ```json

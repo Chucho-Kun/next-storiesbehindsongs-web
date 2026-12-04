@@ -150,6 +150,42 @@ Procedimiento para aplicar (solo después del 2026-12-31):
    [../estrategia/04-experimentos-contenido.md](../estrategia/04-experimentos-contenido.md).
 7. Esperar 28 días completos antes del lote 3.
 
+## Lote 3: preparado en borradores (2026-12-04)
+
+El lote 3 tiene 6 fichas con JSON completo, pero vive en
+`content/seo/drafts/lote-3/` para que `content:apply` no lo aplique junto al
+lote 2. Fichas:
+
+- `michael-jackson/i-just-cant-stop-loving-you`
+- `the-beatles/here-comes-the-sun`
+- `led-zeppelin/black-dog`
+- `the-rolling-stones/jumpin-jack-flash`
+- `guns-n-roses/knockin-on-heavens-door`
+- `nirvana/aneurysm`
+
+Selección: las 4 pendientes del grupo A con más impresiones en GSC
+(`i-just-cant-stop-loving-you` 22, `here-comes-the-sun` 20, `black-dog` 16,
+`jumpin-jack-flash` 5) y, entre las tres que empataban a 3 impresiones
+(`thriller`, `knockin-on-heavens-door`, `aneurysm`), las dos con cuerpo más
+delgado y más margen de posición (`knockin` y `aneurysm`). `thriller` queda para
+el lote 4.
+
+Estado del contenido: 631–679 palabras, títulos de 47–52 caracteres,
+descripciones de 128–140, 3 enlaces internos, FAQ de 42–56 palabras y
+`factSheet` con 3 fuentes por ficha (18 URLs verificadas 200 el 2026-12-04).
+
+**Para aplicarlo**, después de cerrar la medición del lote 2:
+
+```bash
+rsync -a content/seo/drafts/lote-3/ content/seo/stories/
+npm run content:apply            # dry-run: 6 update
+npm run content:apply -- --apply
+```
+
+Antes de mover, exportar el baseline por URL de las 6 fichas y pedir la
+revisión del lead editorial. El lote 4 queda compuesto por `thriller`,
+`love-me-do`, `i-cant-get-no-satisfaction`, `territorial-pissings` y `black`.
+
 ## Limitación conocida de `--strict`
 
 `audit-content.ts --strict` es global, no por lote. Hoy falla porque los 32

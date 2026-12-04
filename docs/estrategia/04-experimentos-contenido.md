@@ -86,7 +86,7 @@ exportado y el manifiesto de `content/seo/manifest.json`.
   impresiones en la exportación 2026-11-01 → 2026-11-30 (63), por delante de
   `i-just-cant-stop-loving-you` (22), `here-comes-the-sun` (20) y `black-dog`
   (16). La elección usa la foto de GSC, no intuición.
-- **Contenido preparado:** 6 JSON en `content/seo/stories/`, con 638–792
+- **Contenido preparado:** 6 JSON en `content/seo/stories/`, con 627–801
   palabras de cuerpo, `seoTitle` de 40–52 caracteres, `seoDescription` de
   130–139, 3 enlaces internos contextuales, FAQ de 43–57 palabras por respuesta
   y `factSheet` con 3–4 fuentes. Las 19 URLs de fuentes respondieron 200 el
@@ -100,13 +100,51 @@ exportado y el manifiesto de `content/seo/manifest.json`.
 - **Álbumes:** no se tocaron en esta preparación; los 32 siguen sin `sources` y
   *Bleach* / *Nevermind* sin contexto.
 
+## Lote 3 — preparado en borradores (2026-12-04)
+
+- **Fichas (6):**
+  - `michael-jackson/i-just-cant-stop-loving-you`
+  - `the-beatles/here-comes-the-sun`
+  - `led-zeppelin/black-dog`
+  - `the-rolling-stones/jumpin-jack-flash`
+  - `guns-n-roses/knockin-on-heavens-door`
+  - `nirvana/aneurysm`
+- **Selección:** las 4 pendientes del grupo A con más impresiones
+  (`i-just-cant-stop-loving-you` 22, `here-comes-the-sun` 20, `black-dog` 16,
+  `jumpin-jack-flash` 5) más 2 de las tres que empataban a 3 impresiones
+  (`knockin-on-heavens-door`, `aneurysm`, `thriller`). Se eligieron las dos con
+  cuerpo más delgado y más margen de posición: `knockin` (265 palabras,
+  posición 41) y `aneurysm` (364 palabras, posición 7). `thriller` (629
+  palabras, posición 9,3) queda para el lote 4.
+- **Baseline (GSC 2026-11-01 → 2026-11-30):**
+
+  | URL | Clics | Impresiones | CTR | Posición |
+  | --- | ---: | ---: | ---: | ---: |
+  | `/read/michael-jackson/i-just-cant-stop-loving-you/` | 0 | 22 | 0,00 % | 14,6 |
+  | `/read/the-beatles/here-comes-the-sun/` | 0 | 20 | 0,00 % | 28,4 |
+  | `/read/led-zeppelin/black-dog/` | 0 | 16 | 0,00 % | 18,2 |
+  | `/read/the-rolling-stones/jumpin-jack-flash/` | 0 | 5 | 0,00 % | 15,8 |
+  | `/read/guns-n-roses/knockin-on-heavens-door/` | 0 | 3 | 0,00 % | 41,0 |
+  | `/read/nirvana/aneurysm/` | 0 | 3 | 0,00 % | 7,0 |
+
+  Total: 0 clics, 69 impresiones, CTR 0,00 %, posición media ponderada 20,3.
+- **Contenido preparado:** 6 JSON en `content/seo/drafts/lote-3/` (fuera del
+  alcance de `content:apply`), con 631–679 palabras, títulos de 47–52,
+  descripciones de 128–140, 3 enlaces internos, FAQ de 42–56 palabras y
+  `factSheet` con 3 fuentes (18 URLs verificadas 200 el 2026-12-04).
+- **Estado:** preparado, sin aplicar. Se mueve a `content/seo/stories/` y se
+  aplica cuando cierre la medición del lote 2.
+- **Lote 4 restante (5):** `thriller`, `love-me-do`,
+  `i-cant-get-no-satisfaction`, `territorial-pissings`, `black`.
+- **Álbumes:** siguen pendientes y sin tocar.
+
 ## Lotes pendientes
 
 | Lote | Fichas | Álbumes | Estado |
 | --- | ---: | ---: | --- |
 | 2 | 6 | 7 | Preparado; espera cierre del lote 1 |
-| 3 | 6 | 7 | No iniciado |
-| 4 | 5 | 6 | No iniciado |
+| 3 | 6 | 7 | Preparado en `content/seo/drafts/lote-3/`; espera cierre del lote 2 |
+| 4 | 5 | 6 | No iniciado; fichas ya elegidas |
 
 Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
 
@@ -118,6 +156,8 @@ Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
 3. **Lote 2 preparado:** las 6 fichas ya tienen JSON; la sexta es
    `smooth-criminal`. Falta revisión editorial y baseline por URL antes de
    aplicar.
-4. Seguir el runbook
+4. **Lote 3 preparado en borradores:** no se mueve a `stories/` hasta cerrar la
+   medición del lote 2.
+5. Seguir el runbook
    [../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).
-5. Rellenar `albums.sources` en `/admin/albums/`; hoy los 32 están sin fuentes.
+6. Rellenar `albums.sources` en `/admin/albums/`; hoy los 32 están sin fuentes.
