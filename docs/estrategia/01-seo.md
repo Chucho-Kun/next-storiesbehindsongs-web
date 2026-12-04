@@ -82,8 +82,9 @@ peticiones RSC por un dato secundario.
 
 Huecos conocidos:
 
-- Solo 5 de las 22 fichas de la SPEC 18 están reescritas; las 53 restantes
-  siguen con el cuerpo heredado.
+- Solo 5 de las 22 fichas de la SPEC 18 están aplicadas; las 6 del lote 2 ya
+  tienen JSON preparado pero no se han aplicado, y las 53 restantes siguen con
+  el cuerpo heredado.
 - Los 32 álbumes tienen contexto, pero **ninguno tiene fuentes** todavía y dos
   (*Bleach* y *Nevermind*) tienen contexto vacío.
 - Contenido solo en inglés; no hay `hreflang` ni versión en español.
@@ -113,7 +114,9 @@ Para las 22 historias seleccionadas en la SPEC 18, por lotes de 5–6:
 4. Enlazar 2–3 historias relacionadas dentro del cuerpo, no solo en el sidebar.
 5. Registrar `content_updated_at` al aplicar el lote.
 
-El lote 1 (5 fichas) está aplicado y en medición; los lotes 2–4 siguen
+El lote 1 (5 fichas) está aplicado y en medición hasta el 2026-12-31. El lote 2
+(6 fichas: las 5 más cortas más `smooth-criminal`) tiene JSON y fuentes
+preparados, pero no se aplica hasta cerrar esa ventana. Los lotes 3–4 siguen
 pendientes. Ver [04-experimentos-contenido.md](04-experimentos-contenido.md) y
 el procedimiento en
 [../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).

@@ -4,7 +4,9 @@ import {
   contentPayload,
   countWords,
   hashPayload,
+  parseStoryBackup,
   parseStoryContent,
+  planStoryRestore,
   planStoryUpdate,
   snapshotPayload,
   type StoryContent,
@@ -101,6 +103,51 @@ test("no conflict when the applied hash matches the current content", () => {
   const appliedHash = hashPayload(snapshotPayload(snapshot));
   const plan = planStoryUpdate({ current: snapshot, next: content, appliedHash });
   assert.equal(plan.action, "noop");
+});
+
+test("parses a backup export and keeps null metadata", () => {
+  const result = parseStoryBackup({
+    exportedAt: "2026-12-03T23:55:48.820Z",
+    stories: [
+      {
+        band: "guns-n-roses",
+        song: "patience",
+        seoTitle: null,
+        seoDescription: null,
+        bodyHtml: "<p>Old body.</p>",
+        faqs: null,
+        factSheet: null,
+      },
+    ],
+  });
+
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.value.stories.length, 1);
+    assert.equal(result.value.stories[0].seoTitle, null);
+    assert.equal(result.value.stories[0].faqs, null);
+  }
+});
+
+test("rejects a backup without stories", () => {
+  assert.equal(parseStoryBackup({}).ok, false);
+  assert.equal(parseStoryBackup({ stories: [{ band: "Guns N' Roses" }] }).ok, false);
+});
+
+test("plans a restore when the backup differs from the current content", () => {
+  const plan = planStoryRestore({
+    current: snapshot,
+    backup: { ...snapshot, seoTitle: null, seoDescription: null },
+  });
+
+  assert.equal(plan.action, "restore");
+  assert.deepEqual(plan.diff.sort(), ["seoDescription", "seoTitle"]);
+});
+
+test("noop when the backup equals the current content", () => {
+  const plan = planStoryRestore({ current: snapshot, backup: snapshot });
+  assert.equal(plan.action, "noop");
+  assert.deepEqual(plan.diff, []);
 });
 
 test("hashing the same payload twice is stable", () => {

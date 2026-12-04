@@ -127,22 +127,28 @@ Quedan 17 fichas de las 22:
 `the-beatles/i-want-to-hold-your-hand`.
 
 La SPEC 18 pide 6 fichas en el lote 2: las 5 del grupo B más una del grupo A
-elegida por impresiones de GSC. La sexta no está decidida todavía; se elige con
-la exportación del periodo, no por intuición.
+elegida por impresiones de GSC. La sexta es `michael-jackson/smooth-criminal`:
+63 impresiones en la exportación 2026-11-01 → 2026-11-30, la cifra más alta
+entre las pendientes del grupo A.
 
-Procedimiento:
+**Estado (2026-12-04): preparado, sin aplicar.** Los 6 JSON existen en
+`content/seo/stories/` con 638–792 palabras, títulos de 40–52 caracteres,
+descripciones de 130–139, 3 enlaces contextuales, FAQ de 43–57 palabras y
+`factSheet` con 3–4 fuentes verificadas 200. `npm run content:apply` (dry-run)
+muestra 6 `update` y ningún `conflict`.
 
-1. Exportar el baseline por URL de GSC y anotarlo en el registro de
-   experimentos.
-2. Crear los 6 JSON con el estándar de arriba.
-3. Verificar las fuentes con `curl` (200).
-4. `npm run content:apply` (dry-run): deben salir 6 `update`.
-5. `npm run content:apply -- --apply`.
-6. `npm run content:audit`: no debe haber líneas bajo **Story issues** para las
+Procedimiento para aplicar (solo después del 2026-12-31):
+
+1. Exportar el baseline por URL de GSC de las 6 fichas y anotarlo en el registro
+   de experimentos.
+2. Pedir al lead editorial la revisión de hechos, fuentes y tono.
+3. `npm run content:apply` (dry-run): deben salir 6 `update`.
+4. `npm run content:apply -- --apply`.
+5. `npm run content:audit`: no debe haber líneas bajo **Story issues** para las
    6 fichas.
-7. Anotar fecha, URLs, backup y baseline en
+6. Anotar fecha, URLs, backup y baseline en
    [../estrategia/04-experimentos-contenido.md](../estrategia/04-experimentos-contenido.md).
-8. Esperar 28 días completos antes del lote 3.
+7. Esperar 28 días completos antes del lote 3.
 
 ## Limitación conocida de `--strict`
 
@@ -158,19 +164,27 @@ la puerta global.
 
 ## Reversión
 
-No existe todavía un comando `--restore`. Mientras tanto:
+El script ya restaura un backup exportado. El modo es dry-run por defecto y no
+escribe hasta que se añade `--apply`:
 
-1. Localizar el backup anterior al lote en
-   `content/seo/backup/{timestamp}/stories.json`.
-2. Restaurar `seoTitle`, `seoDescription`, `bodyHtml`, `faqs` y `factSheet` de
-   las fichas afectadas con un script puntual o SQL.
-3. Ajustar `content/seo/manifest.json`: borrar la entrada de la ficha o dejar el
-   hash del estado restaurado.
-4. Verificar que la ficha vuelve a su título, cuerpo y FAQ anteriores.
+```bash
+# Ver qué fichas volverían a su estado anterior y en qué campos
+npm run content:apply -- --restore content/seo/backup/{timestamp}/stories.json
 
-**Pendiente recomendado antes del lote 3:** añadir `--restore <archivo>` al
-script para que la reversión sea una operación reproducible y no un script
-manual.
+# Respaldar el estado actual y restaurar
+npm run content:apply -- --restore content/seo/backup/{timestamp}/stories.json --apply
+```
+
+- Solo restaura las fichas incluidas en el backup; las demás no se tocan.
+- Antes de escribir, exporta un backup del estado actual, para poder deshacer
+  la propia reversión.
+- Actualiza `contentUpdatedAt` y deja en `content/seo/manifest.json` el hash del
+  estado restaurado. Un apply posterior de los JSON detecta el cambio como
+  `update`, no como `conflict`.
+- Si una ficha del backup ya no existe en la base, el comando falla sin
+  escribir.
+- Verificar después que la ficha muestra el título, cuerpo y FAQ anteriores y
+  que `npm run content:apply` (dry-run) no marca `conflict`.
 
 ## Álbumes: fuentes y contexto
 

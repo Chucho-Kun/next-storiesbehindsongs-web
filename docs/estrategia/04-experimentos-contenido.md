@@ -53,21 +53,58 @@ exportado y el manifiesto de `content/seo/manifest.json`.
   contextuales dentro del cuerpo. Aplicado con `apply-seo-content.ts --apply`,
   con backup previo.
 - **Backup:** `content/seo/backup/2026-12-03T23-55-48-820Z/stories.json`.
-- **Baseline:** las cinco URLs forman parte del grupo A de la exportación de GSC
-  del 2026-11-01 al 2026-11-30 (22 clics, 1.708 impresiones, CTR 1,29 %,
-  posición media 20,2 en el sitio). El desglose por URL debe exportarse de GSC
-  con esa misma ventana y guardarse junto a este registro antes de cerrar la
-  medición.
+- **Baseline:** exportación por URL de GSC del **2026-11-01 al 2026-11-30**
+  (PT), descargada el **2026-12-04**. La API devuelve filas principales, no el
+  universo completo; se usa como foto de partida, no como censo.
+
+  | URL | Clics | Impresiones | CTR | Posición |
+  | --- | ---: | ---: | ---: | ---: |
+  | `/read/michael-jackson/we-are-the-world/` | 2 | 320 | 0,63 % | 24,1 |
+  | `/read/guns-n-roses/patience/` | 1 | 505 | 0,20 % | 18,4 |
+  | `/read/guns-n-roses/dont-cry/` | 1 | 69 | 1,45 % | 15,0 |
+  | `/read/guns-n-roses/estranged/` | 0 | 143 | 0,00 % | 37,1 |
+  | `/read/pearl-jam/better-man/` | 0 | 67 | 0,00 % | 19,4 |
+
+  Total de las cinco: 4 clics, 1.104 impresiones, CTR 0,36 % y posición media
+  ponderada por impresiones 22,3. El sitio completo en la misma ventana: 22 clics, 1.708
+  impresiones, CTR 1,29 % y posición media 20,2.
 - **Resultado a 28 días:** pendiente. Ventana objetivo: 2026-12-04 a
   2026-12-31.
 - **Decisión:** pendiente de la ventana completa.
 - **Estado:** en medición. No se aplica el lote 2 hasta cerrar este.
 
+## Lote 2 — preparado, sin aplicar (2026-12-04)
+
+- **Fichas (6):**
+  - `the-rolling-stones/gimme-shelter`
+  - `the-beatles/let-it-be`
+  - `pearl-jam/rearviewmirror`
+  - `led-zeppelin/kashmir`
+  - `the-beatles/i-want-to-hold-your-hand`
+  - `michael-jackson/smooth-criminal`
+- **Sexta ficha:** `smooth-criminal` fue la pendiente del grupo A con más
+  impresiones en la exportación 2026-11-01 → 2026-11-30 (63), por delante de
+  `i-just-cant-stop-loving-you` (22), `here-comes-the-sun` (20) y `black-dog`
+  (16). La elección usa la foto de GSC, no intuición.
+- **Contenido preparado:** 6 JSON en `content/seo/stories/`, con 638–792
+  palabras de cuerpo, `seoTitle` de 40–52 caracteres, `seoDescription` de
+  130–139, 3 enlaces internos contextuales, FAQ de 43–57 palabras por respuesta
+  y `factSheet` con 3–4 fuentes. Las 19 URLs de fuentes respondieron 200 el
+  2026-12-04.
+- **Dry-run:** `npm run content:apply` muestra 6 `update` y ningún `conflict`.
+  **No se aplicó**: la base sigue con 5 fichas y `content_updated_at` no cambió.
+- **Pendiente antes de aplicar:** cerrar la ventana del lote 1 (2026-12-31),
+  revisar hechos/fuentes/tono con el lead editorial, exportar el baseline por
+  URL de estas 6 fichas con la ventana 2026-12-03 → 2026-12-30, y entonces
+  ejecutar el runbook.
+- **Álbumes:** no se tocaron en esta preparación; los 32 siguen sin `sources` y
+  *Bleach* / *Nevermind* sin contexto.
+
 ## Lotes pendientes
 
 | Lote | Fichas | Álbumes | Estado |
 | --- | ---: | ---: | --- |
-| 2 | 6 | 7 | No iniciado; espera cierre del lote 1 |
+| 2 | 6 | 7 | Preparado; espera cierre del lote 1 |
 | 3 | 6 | 7 | No iniciado |
 | 4 | 5 | 6 | No iniciado |
 
@@ -75,11 +112,12 @@ Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
 
 ## Para continuar
 
-1. Exportar de GSC el desglose por URL de la ventana 2026-11-01 → 2026-11-30 y
-   completar **Baseline** del lote 1.
+1. **Baseline del lote 1:** hecho (tabla de arriba; exportación GSC del
+   2026-11-01 → 2026-11-30 descargada el 2026-12-04).
 2. No tocar el lote 2 antes del 2026-12-31.
-3. Elegir la sexta ficha del lote 2 con la exportación de GSC: las 5 del grupo B
-   más una del grupo A pendiente.
+3. **Lote 2 preparado:** las 6 fichas ya tienen JSON; la sexta es
+   `smooth-criminal`. Falta revisión editorial y baseline por URL antes de
+   aplicar.
 4. Seguir el runbook
    [../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).
 5. Rellenar `albums.sources` en `/admin/albums/`; hoy los 32 están sin fuentes.

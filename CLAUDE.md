@@ -302,7 +302,7 @@ Pendiente:
 - `Person.sameAs` queda vacío: los perfiles del footer son de marca y viven solo en `Organization.sameAs`.
 - El byline muestra **By Jesus Peralta** con la fecha de publicación al lado; la etiqueta **Updated** sigue pendiente aunque `BlogPosting.dateModified` ya usa `content_updated_at`.
 - El resto de la SPEC 17 (hechos, índices, álbumes, `llms.txt`, feed y medición de IA) está implementado; ver el bloque siguiente.
-- La SPEC 18 arrancó con el lote 1 (5 fichas); los lotes 2–4 y la medición a 28 días siguen pendientes.
+- La SPEC 18 tiene el lote 1 en medición y el lote 2 preparado (6 JSON, sin aplicar); los lotes 3–4 y el cierre de la medición siguen pendientes.
 - Commit de estos cambios (la rama actual es `main`).
 
 ### SPEC 17 (parcial) — Fase 0: 301 de URLs clásicas
@@ -390,28 +390,40 @@ Pendiente:
 - Cloudflare: si el DNS final sigue ahí, desactivar «Block AI bots» y Bot Fight
   Mode para los crawlers de recuperación y probar con user-agent real.
 
-### SPEC 18 — Lote 1 editorial
+### SPEC 18 — Lote 1 aplicado; lote 2 preparado
 
-**Estado: Aplicado en producción (2026-12-03); en medición 28 días**
+**Estado: Lote 1 en medición (2026-12-04 → 2026-12-31); lote 2 preparado sin aplicar**
 
-- JSONs en `content/seo/stories/`: `guns-n-roses/patience`,
+- JSONs del lote 1 en `content/seo/stories/`: `guns-n-roses/patience`,
   `guns-n-roses/estranged`, `guns-n-roses/dont-cry`,
   `michael-jackson/we-are-the-world` y `pearl-jam/better-man`.
-- Cada ficha: `seoTitle` 43–47 caracteres, `seoDescription` 131–142, cuerpo de
-  621–716 palabras, FAQ de 4 respuestas (40–51 palabras), `factSheet` con dos o
-  tres fuentes `https` verificadas 200 y 2–3 enlaces internos contextuales.
-- Aplicado con `npm run content:apply -- --export` y `-- --apply`; backup en
-  `content/seo/backup/2026-12-03T23-55-48-820Z/stories.json` y manifiesto en
-  `content/seo/manifest.json`.
-- `npm run content:audit`: 75 historias, 5 con `seoTitle` y `factSheet`,
-  media de 371 palabras. Las 5 fichas del lote muestran **Quick facts** y
-  `MusicRecording`; el `<title>` renderizado es el `seoTitle` absoluto.
+- Cada ficha del lote 1: `seoTitle` 43–47 caracteres, `seoDescription` 131–142,
+  cuerpo de 621–716 palabras, FAQ de 4 respuestas (40–51 palabras), `factSheet`
+  con dos o tres fuentes `https` verificadas 200 y 2–3 enlaces internos
+  contextuales.
+- Baseline del lote 1 exportado de GSC (2026-11-01 → 2026-11-30) y anotado por
+  URL en `docs/estrategia/04-experimentos-contenido.md`: 4 clics, 1.104
+  impresiones, CTR 0,36 % y posición media ponderada 22,3 para las 5 fichas.
+- `scripts/apply-seo-content.ts` incorpora `--restore <stories.json>`: dry-run
+  por defecto, `--apply` para escribir, backup previo del estado actual y
+  actualización del manifiesto. Probado contra el backup del lote 1.
+- Lote 2 preparado (6 JSON, sin aplicar): `the-rolling-stones/gimme-shelter`,
+  `the-beatles/let-it-be`, `pearl-jam/rearviewmirror`,
+  `led-zeppelin/kashmir`, `the-beatles/i-want-to-hold-your-hand` y
+  `michael-jackson/smooth-criminal` (sexta por 63 impresiones en GSC).
+  Cuerpos de 638–792 palabras, títulos de 40–52, descripciones de 130–139, 3
+  enlaces internos y `factSheet` con 3–4 fuentes verificadas 200.
+- `npm run content:apply` (dry-run) muestra 6 `update` y ningún `conflict`; la
+  base sigue con 5 fichas aplicadas. `npm run content:audit`: 75 historias, 5
+  con `seoTitle` y `factSheet`, media de 371 palabras.
 - Registro y regla de reversión en
-  `docs/estrategia/04-experimentos-contenido.md`.
-- Procedimiento operativo, comandos, verificación de fuentes y limitación de
-  `--strict` en `docs/operacion/04-contenido-editorial-lotes.md`.
+  `docs/estrategia/04-experimentos-contenido.md`; procedimiento en
+  `docs/operacion/04-contenido-editorial-lotes.md`.
 - Criterio de lote: no se aplica el lote 2 hasta cerrar la ventana
-  2026-12-04 → 2026-12-31 y exportar el baseline por URL de GSC.
+  2026-12-04 → 2026-12-31, revisar hechos/fuentes con el lead y exportar el
+  baseline por URL de las 6 fichas.
+- `albums.sources` sigue vacío en los 32 álbumes; *Bleach* y *Nevermind* siguen
+  sin contexto. Es trabajo editorial manual en `/admin/albums/`.
 
 ### SPEC 19 — Portadas de álbum automáticas desde Deezer
 

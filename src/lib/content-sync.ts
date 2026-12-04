@@ -28,6 +28,11 @@ export type StorySnapshot = {
   factSheet: StoryFactSheet | null;
 };
 
+export type StoryBackupEntry = StorySnapshot & {
+  band: string;
+  song: string;
+};
+
 export type ContentPayload = {
   seoTitle: string;
   seoDescription: string;
@@ -128,6 +133,84 @@ export function parseStoryContent(value: unknown): ParseResult<StoryContent> {
   if (record.wordCountException === true) result.wordCountException = true;
 
   return { ok: true, value: result };
+}
+
+export function parseStoryBackup(value: unknown): ParseResult<{ stories: StoryBackupEntry[] }> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return { ok: false, errors: ["backup must be an object"] };
+  }
+
+  const record = value as Record<string, unknown>;
+  if (!Array.isArray(record.stories)) {
+    return { ok: false, errors: ["backup.stories must be an array"] };
+  }
+
+  const entries: StoryBackupEntry[] = [];
+  const errors: string[] = [];
+
+  record.stories.forEach((item, index) => {
+    const prefix = `backup.stories[${index}]`;
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      errors.push(`${prefix} must be an object`);
+      return;
+    }
+
+    const entry = item as Record<string, unknown>;
+    const band = typeof entry.band === "string" && SLUG.test(entry.band) ? entry.band : null;
+    const song = typeof entry.song === "string" && SLUG.test(entry.song) ? entry.song : null;
+    if (!band) errors.push(`${prefix}.band must be a kebab-case slug`);
+    if (!song) errors.push(`${prefix}.song must be a kebab-case slug`);
+
+    const seoTitle = entry.seoTitle === null || entry.seoTitle === undefined
+      ? null
+      : text(entry.seoTitle, 255);
+    if (entry.seoTitle !== null && entry.seoTitle !== undefined && !seoTitle) {
+      errors.push(`${prefix}.seoTitle must be null or 1-255 characters`);
+    }
+
+    const seoDescription = entry.seoDescription === null || entry.seoDescription === undefined
+      ? null
+      : text(entry.seoDescription, 500);
+    if (entry.seoDescription !== null && entry.seoDescription !== undefined && !seoDescription) {
+      errors.push(`${prefix}.seoDescription must be null or 1-500 characters`);
+    }
+
+    const bodyHtml = text(entry.bodyHtml, 200_000);
+    if (!bodyHtml) errors.push(`${prefix}.bodyHtml must be 1-200000 characters`);
+
+    let faqs: StoryContentFaqs | null = null;
+    if (entry.faqs !== null && entry.faqs !== undefined) {
+      faqs = parseFaqs(entry.faqs);
+      if (!faqs) errors.push(`${prefix}.faqs must have author, meaning, facts and lyrics`);
+    }
+
+    let factSheet: StoryFactSheet | null = null;
+    if (entry.factSheet !== null && entry.factSheet !== undefined) {
+      const parsed = parseStoryFactSheet(entry.factSheet);
+      if (parsed.ok) factSheet = parsed.value;
+      else errors.push(...parsed.errors.map((error) => `${prefix}.factSheet: ${error}`));
+    }
+
+    if (band && song && bodyHtml) {
+      entries.push({ band, song, seoTitle, seoDescription, bodyHtml, faqs, factSheet });
+    }
+  });
+
+  if (errors.length > 0) return { ok: false, errors };
+  return { ok: true, value: { stories: entries } };
+}
+
+export function planStoryRestore({
+  current,
+  backup,
+}: {
+  current: StorySnapshot;
+  backup: StorySnapshot;
+}): { action: "noop" | "restore"; diff: string[] } {
+  const diff = FIELDS.filter(
+    (field) => canonicalJson(current[field]) !== canonicalJson(backup[field]),
+  );
+  return diff.length === 0 ? { action: "noop", diff: [] } : { action: "restore", diff };
 }
 
 export function contentPayload(content: StoryContent): ContentPayload {

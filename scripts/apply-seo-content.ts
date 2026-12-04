@@ -7,8 +7,12 @@ import { bands, stories } from "../src/db/schema";
 import {
   contentPayload,
   hashPayload,
+  parseStoryBackup,
   parseStoryContent,
+  planStoryRestore,
   planStoryUpdate,
+  snapshotPayload,
+  type StoryBackupEntry,
   type StoryContent,
   type StorySnapshot,
 } from "../src/lib/content-sync";
@@ -29,11 +33,19 @@ type CurrentStory = StorySnapshot & {
 };
 
 function args() {
-  const values = new Set(process.argv.slice(2));
+  const values = process.argv.slice(2);
+  const restoreIndex = values.indexOf("--restore");
+  const restore = restoreIndex >= 0 ? values[restoreIndex + 1] : null;
+
+  if (restoreIndex >= 0 && (!restore || restore.startsWith("--"))) {
+    throw new Error("--restore needs a path to a backup stories.json file");
+  }
+
   return {
-    apply: values.has("--apply"),
-    exportOnly: values.has("--export"),
-    force: values.has("--force"),
+    apply: values.includes("--apply"),
+    exportOnly: values.includes("--export"),
+    force: values.includes("--force"),
+    restore,
   };
 }
 
@@ -125,9 +137,96 @@ async function exportBackup(storiesToExport: CurrentStory[]) {
   return path;
 }
 
+async function restoreBackup(
+  path: string,
+  currentStories: CurrentStory[],
+  apply: boolean,
+) {
+  const parsed = parseStoryBackup(JSON.parse(await readFile(path, "utf8")));
+  if (!parsed.ok) {
+    throw new Error(`${path}: ${parsed.errors.join("; ")}`);
+  }
+
+  const byKey = new Map(currentStories.map((story) => [`${story.band}/${story.song}`, story]));
+  const errors: string[] = [];
+  const plans: {
+    backup: StoryBackupEntry;
+    current: CurrentStory;
+    action: "noop" | "restore";
+    diff: string[];
+  }[] = [];
+
+  for (const backup of parsed.value.stories) {
+    const key = `${backup.band}/${backup.song}`;
+    const current = byKey.get(key);
+    if (!current) {
+      errors.push(`${key}: story does not exist in the database`);
+      continue;
+    }
+
+    const plan = planStoryRestore({ current: snapshotOf(current), backup });
+    plans.push({ backup, current, action: plan.action, diff: plan.diff });
+  }
+
+  if (errors.length > 0) {
+    for (const error of errors) console.error(`ERROR ${error}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const prefix = apply ? "restore" : "dry-run restore";
+  for (const plan of plans) {
+    const key = `${plan.backup.band}/${plan.backup.song}`;
+    console.log(`${prefix} ${plan.action} ${key}${plan.diff.length ? ` (${plan.diff.join(", ")})` : ""}`);
+  }
+
+  if (!apply) {
+    console.log("\nDry-run complete. Use --apply to write.");
+    return;
+  }
+
+  const backup = await exportBackup(currentStories);
+  console.log(`Backup of the current state written to ${backup}`);
+
+  const manifest = await readManifest();
+  const now = new Date();
+  await db.transaction(async (tx) => {
+    for (const plan of plans) {
+      if (plan.action !== "restore") continue;
+
+      await tx
+        .update(stories)
+        .set({
+          seoTitle: plan.backup.seoTitle,
+          seoDescription: plan.backup.seoDescription,
+          bodyHtml: plan.backup.bodyHtml,
+          faqs: plan.backup.faqs,
+          factSheet: plan.backup.factSheet,
+          contentUpdatedAt: now,
+        })
+        .where(eq(stories.id, plan.current.id));
+
+      const key = `${plan.backup.band}/${plan.backup.song}`;
+      manifest.applied[key] = {
+        hash: hashPayload(snapshotPayload(plan.backup)),
+        appliedAt: now.toISOString(),
+      };
+    }
+  });
+
+  await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  console.log(`Restored ${plans.filter((plan) => plan.action === "restore").length} stories from ${path}`);
+}
+
 async function main() {
-  const { apply, exportOnly, force } = args();
+  const { apply, exportOnly, force, restore } = args();
   const currentStories = await loadStories();
+
+  if (restore) {
+    await restoreBackup(restore, currentStories, apply);
+    return;
+  }
+
   const byKey = new Map(currentStories.map((story) => [`${story.band}/${story.song}`, story]));
 
   if (exportOnly && !apply) {
