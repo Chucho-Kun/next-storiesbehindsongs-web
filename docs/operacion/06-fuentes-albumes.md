@@ -4,12 +4,21 @@
 > **Última actualización:** 2026-12-04  
 > **Responsable:** lead editorial / implementador
 
+> **Estado de aplicación (2026-12-04):** la base ya tiene **una entrada de
+> Wikipedia en español por álbum** (32/32) en `albums.sources`. Las 64 entradas
+> de esta ficha están preparadas y verificadas, pero **no aplicadas**. Al pegar
+> un bloque en el campo **Sources** se sustituye el contenido actual de ese
+> álbum; si se quiere conservar Wikipedia como fuente adicional, añadir su línea
+> al final del bloque. Wikipedia es una fuente terciaria y la SPEC 18 la acepta
+> como mínimo; las 64 entradas de esta ficha son una mejora opcional.
+
 ## Cómo usar esta ficha
 
-Cada bloque tiene las dos líneas exactas que acepta el campo **Sources** de
-`/admin/albums/`. La primera es la fuente primaria y la segunda la secundaria.
-El formulario acepta como máximo 6 fuentes, solo `https`, con etiquetas de
-hasta 120 caracteres.
+Cada bloque tiene las dos líneas que acepta el campo **Sources** de
+`/admin/albums/`: una primaria y una secundaria. Son la mejora recomendada, no
+un requisito: la ficha ya cumple con la entrada de Wikipedia. El formulario
+acepta como máximo 6 fuentes, solo `https`, con etiquetas de hasta 120
+caracteres.
 
 1. Abrir `/admin/albums/?band={slug}` y pulsar **Load**.
 2. Pegar el bloque `Sources` del álbum en el campo **Sources**.
@@ -393,3 +402,49 @@ Rolling Stone — album review | https://www.rollingstone.com/music/music-album-
 Billboard — Guns N' Roses chart history | https://www.billboard.com/artist/guns-n-roses/chart-history/tlp/
 Ultimate Classic Rock — album feature | https://ultimateclassicrock.com/guns-n-roses-spaghetti-incident/
 ```
+
+## Fuente Wikipedia aplicada (2026-12-04)
+
+Se cargó una entrada de Wikipedia en español por álbum directamente en
+`albums.sources`. Las 32 URLs respondieron 200. Es una fuente terciaria y
+suficiente para el mínimo de la SPEC 18; la tabla de arriba queda como mejora
+opcional con primaria + secundaria.
+
+| Álbum | URL aplicada |
+| --- | --- |
+| guns-n-roses / Appetite for Destruction | https://es.wikipedia.org/wiki/Appetite_for_Destruction |
+| guns-n-roses / GNR Lies | https://es.wikipedia.org/wiki/G_N%27_R_Lies |
+| guns-n-roses / Use Your Illusion I | https://es.wikipedia.org/wiki/Use_Your_Illusion_I |
+| guns-n-roses / Use Your Illusion II | https://es.wikipedia.org/wiki/Use_Your_Illusion_II |
+| guns-n-roses / The Spaghetti Incident | https://es.wikipedia.org/wiki/The_Spaghetti_Incident%3F |
+| led-zeppelin / Led Zeppelin II | https://es.wikipedia.org/wiki/Led_Zeppelin_II |
+| led-zeppelin / Led Zeppelin III | https://es.wikipedia.org/wiki/Led_Zeppelin_III |
+| led-zeppelin / Led Zeppelin IV | https://es.wikipedia.org/wiki/Led_Zeppelin_IV |
+| led-zeppelin / Physical Graffiti | https://es.wikipedia.org/wiki/Physical_Graffiti |
+| michael-jackson / Off The Wall | https://es.wikipedia.org/wiki/Off_the_Wall |
+| michael-jackson / Bad | https://es.wikipedia.org/wiki/Bad_(%C3%A1lbum) |
+| michael-jackson / Dangerous | https://es.wikipedia.org/wiki/Dangerous_(%C3%A1lbum) |
+| michael-jackson / Thriller | https://es.wikipedia.org/wiki/Thriller_(%C3%A1lbum) |
+| michael-jackson / We Are the World: U.S.A. for Africa | https://es.wikipedia.org/wiki/We_Are_the_World |
+| nirvana / Bleach | https://es.wikipedia.org/wiki/Bleach_(%C3%A1lbum) |
+| nirvana / Incesticide | https://es.wikipedia.org/wiki/Incesticide |
+| nirvana / In Utero | https://es.wikipedia.org/wiki/In_Utero |
+| nirvana / MTV Unplugged in New York | https://es.wikipedia.org/wiki/MTV_Unplugged_in_New_York |
+| nirvana / Nevermind | https://es.wikipedia.org/wiki/Nevermind |
+| pearl-jam / Ten | https://es.wikipedia.org/wiki/Ten |
+| pearl-jam / Vs. | https://es.wikipedia.org/wiki/Vs._(%C3%A1lbum) |
+| queen / A Day At The Races | https://es.wikipedia.org/wiki/A_Day_at_the_Races |
+| queen / A Night At The Opera | https://es.wikipedia.org/wiki/A_Night_at_the_Opera |
+| queen / Hot Space | https://es.wikipedia.org/wiki/Hot_Space |
+| queen / Jazz | https://es.wikipedia.org/wiki/Jazz_(%C3%A1lbum) |
+| queen / News of the World | https://es.wikipedia.org/wiki/News_of_the_World_(%C3%A1lbum) |
+| queen / Sheer Heart Attack | https://es.wikipedia.org/wiki/Sheer_Heart_Attack |
+| queen / The Game | https://es.wikipedia.org/wiki/The_Game_(%C3%A1lbum) |
+| queen / The Works | https://es.wikipedia.org/wiki/The_Works_(%C3%A1lbum) |
+| the-beatles / Let It Be | https://es.wikipedia.org/wiki/Let_It_Be_(%C3%A1lbum) |
+| the-rolling-stones / Beggars Banquet | https://es.wikipedia.org/wiki/Beggars_Banquet |
+| the-rolling-stones / Let It Bleed | https://es.wikipedia.org/wiki/Let_It_Bleed |
+
+**Nota:** para *We Are the World: U.S.A. for Africa* no hay artículo dedicado
+del álbum en español; se usa la entrada de la canción/proyecto, que cubre el
+single y el contexto del álbum.

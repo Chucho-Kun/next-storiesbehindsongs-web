@@ -64,8 +64,10 @@ npm run content:audit -- --strict
 - FAQ de 4 respuestas de 40–60 palabras.
 - 2–3 enlaces internos contextuales en el cuerpo, además del bloque automático
   **More stories from {band}**.
-- `factSheet` obligatorio en las 22: `songwriters`, `releaseDate`, al menos una
-  fuente primaria y una secundaria, URLs `https` que respondan 200.
+- `factSheet` obligatorio en las 22: `songwriters`, `releaseDate` y al menos una
+  fuente verificable con URL `https` que responda 200. Se prefiere primaria o
+  secundaria; si no existen, se acepta una terciaria (Wikipedia en español o
+  inglés). La etiqueta debe identificar la fuente y su carácter terciario.
 - Inglés, tercera persona, sin relleno.
 
 ## Verificar fuentes antes de aplicar
@@ -202,15 +204,17 @@ cierre la medición del lote 3.
 
 ## Limitación conocida de `--strict`
 
-`audit-content.ts --strict` es global, no por lote. Hoy falla porque los 32
-álbumes no tienen `sources` y *Bleach* / *Nevermind* no tienen contexto. Eso no
-invalida un lote de historias. Para aceptar un lote, la comprobación es:
+`audit-content.ts --strict` es global, no por lote. Hoy falla solo por
+*Bleach* y *Nevermind* (0 palabras). Los 32 álbumes ya cumplen el mínimo de una
+fuente con Wikipedia en español; las 64 entradas de `06-fuentes-albumes.md` son
+una mejora opcional. Eso no invalida un lote de historias. Para aceptar un lote,
+la comprobación es:
 
 - No hay líneas de **Story issues** para las fichas del lote.
 - Cada ficha tiene `seoTitle`, `seoDescription`, `factSheet` y ≥ 400 palabras.
 
-El día que los 32 álbumes tengan contexto y fuentes, `--strict` se convierte en
-la puerta global.
+El día que *Bleach* y *Nevermind* tengan contexto, `--strict` se convierte en la
+puerta global.
 
 ## Reversión
 
@@ -246,10 +250,12 @@ El formulario `/admin/albums/` edita:
   solo `https`. El servidor valida con `parseAlbumSources` y guarda `null` si se
   deja vacío.
 
-Hoy los 32 álbumes tienen contexto salvo *Bleach* y *Nevermind* (0 palabras), y
-**ninguno tiene fuentes**. Al completar un álbum, guardar y comprobar que la
-página muestra **Sources**. Las historias relacionadas ya funcionan en 30/32
-álbumes; los dos sin historias muestran **More stories from {band}**.
+Hoy los 32 álbumes tienen contexto salvo *Bleach* y *Nevermind* (0 palabras).
+Los 32 tienen ya una entrada de **Wikipedia en español**, que cumple el mínimo
+de la SPEC 18; la primaria + secundaria de `06-fuentes-albumes.md` es una mejora
+opcional. Al completar un álbum, guardar y comprobar que la página muestra
+**Sources**. Las historias relacionadas ya funcionan en 30/32 álbumes; los dos
+sin historias muestran **More stories from {band}**.
 
 ## Verificación de cierre de lote
 

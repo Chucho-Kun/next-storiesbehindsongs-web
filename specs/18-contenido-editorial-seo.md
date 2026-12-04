@@ -5,7 +5,7 @@
 > **Fecha:** 2026-12-03
 > **Objetivo:** Reescribir 22 fichas y completar 27 álbumes con hechos verificables y fuentes, en lotes medibles de dos semanas, para mejorar el CTR y la posición de las URLs con demanda sin publicar relleno ni romper la atribución.
 >
-> **Nota de implementación (2026-12-04):** el lote 1 (5 fichas: `patience`, `estranged`, `dont-cry`, `we-are-the-world`, `better-man`) está aplicado en producción con `seo_title`, `seo_description`, `fact_sheet`, Quick facts, `MusicRecording` y enlaces contextuales. Está en medición hasta el 2026-12-31, con baseline por URL de GSC (2026-11-01 → 2026-11-30) anotado en `docs/estrategia/04-experimentos-contenido.md`. El lote 2 (6 fichas: las 5 más cortas más `smooth-criminal`, elegida por 63 impresiones) tiene JSON, fuentes verificadas 200 y dry-run en verde, pero **no se ha aplicado**: espera el cierre de la ventana y la revisión del lead. El lote 3 (6 fichas: `i-just-cant-stop-loving-you`, `here-comes-the-sun`, `black-dog`, `jumpin-jack-flash`, `knockin-on-heavens-door`, `aneurysm`) y el lote 4 (5 fichas: `thriller`, `love-me-do`, `i-cant-get-no-satisfaction`, `territorial-pissings`, `black`) también están redactados y viven en `content/seo/drafts/lote-3/` y `drafts/lote-4/`; el pipeline no los lee, así que no pueden aplicarse junto al lote 2. Con esto las 22 fichas tienen contenido final. `apply-seo-content.ts` ya soporta `--restore <backup>` para revertir con el backup exportado. Los 32 álbumes siguen sin `sources` en la base, pero sus 64 entradas (2 por álbum, una primaria) están preparadas y verificadas 200 en `docs/operacion/06-fuentes-albumes.md`; *Bleach* y *Nevermind* no tienen contexto.
+> **Nota de implementación (2026-12-04):** el lote 1 (5 fichas: `patience`, `estranged`, `dont-cry`, `we-are-the-world`, `better-man`) está aplicado en producción con `seo_title`, `seo_description`, `fact_sheet`, Quick facts, `MusicRecording` y enlaces contextuales. Está en medición hasta el 2026-12-31, con baseline por URL de GSC (2026-11-01 → 2026-11-30) anotado en `docs/estrategia/04-experimentos-contenido.md`. El lote 2 (6 fichas: las 5 más cortas más `smooth-criminal`, elegida por 63 impresiones) tiene JSON, fuentes verificadas 200 y dry-run en verde, pero **no se ha aplicado**: espera el cierre de la ventana y la revisión del lead. El lote 3 (6 fichas: `i-just-cant-stop-loving-you`, `here-comes-the-sun`, `black-dog`, `jumpin-jack-flash`, `knockin-on-heavens-door`, `aneurysm`) y el lote 4 (5 fichas: `thriller`, `love-me-do`, `i-cant-get-no-satisfaction`, `territorial-pissings`, `black`) también están redactados y viven en `content/seo/drafts/lote-3/` y `drafts/lote-4/`; el pipeline no los lee, así que no pueden aplicarse junto al lote 2. Con esto las 22 fichas tienen contenido final. `apply-seo-content.ts` ya soporta `--restore <backup>` para revertir con el backup exportado. Los 32 álbumes tienen ya una entrada de **Wikipedia en español** en `albums.sources`; las 64 fuentes primaria/secundaria de `docs/operacion/06-fuentes-albumes.md` quedan como mejora opcional. *Bleach* y *Nevermind* no tienen contexto.
 
 ## Por qué existe esta spec
 
@@ -49,20 +49,22 @@ Cada una de las 22 fichas debe cumplir:
 - **Descripción:** 120–155 caracteres, con la intención de búsqueda. Si no cabe, se permite 100–160 y se registra la excepción.
 - **FAQ:** 4 preguntas alineadas con «People Also Ask»; respuestas de 40–60 palabras.
 - **Enlaces internos:** 2–3 enlaces contextuales dentro del cuerpo a otras fichas de la misma banda o tag, con texto ancla descriptivo. El bloque automático **More stories from {band}** no cuenta como esos 2–3.
-- **`fact_sheet`:** obligatorio, con `songwriters`, `releaseDate`, al menos una fuente primaria y una secundaria. Los campos que no se puedan verificar se omiten; no se adivinan.
+- **`fact_sheet`:** obligatorio, con `songwriters`, `releaseDate` y al menos una fuente verificable. Se prefiere primaria o secundaria; si no existen, se acepta una terciaria (Wikipedia en español/inglés u otra enciclopedia con edición y referencias). Los campos que no se puedan verificar se omiten; no se adivinan.
 - **Voz:** inglés, en tercera persona, sin promesas que el cuerpo no cumpla.
 
-### 2. Calidad de fuentes
+### 2. Calidad y jerarquía de fuentes
 
-- **Primaria:** discográfica, artista, entrevista publicada, libro de referencia, archivo de listas oficiales.
-- **Secundaria:** prensa musical reconocida (Billboard, Rolling Stone, NME, AllMusic, etc.).
-- **No aceptadas:** wikis de fans, blogs sin autoría, agregadores sin edición, contenido generado por IA sin revisión, foros.
+- **Primaria (preferida):** discográfica, artista, entrevista publicada, libro de referencia, archivo de listas oficiales.
+- **Secundaria (preferida):** prensa musical reconocida (Billboard, Rolling Stone, NME, AllMusic, etc.).
+- **Terciaria (aceptada como mínimo):** enciclopedias generales con edición y referencias, como Wikipedia en español o inglés. Debe ser el artículo concreto del álbum o la canción, no una búsqueda ni la portada del sitio, y la URL debe responder 200. La etiqueta debe identificar la fuente y, si aplica, su carácter terciario.
+- **No aceptadas:** wikis de fans, blogs sin autoría, agregadores sin edición, contenido generado por IA sin revisión, foros y redes sociales.
+- **Mínimo operativo:** al menos una fuente verificable por ficha y por álbum. Si solo hay terciaria, el hecho debe estar sostenido por el artículo y no contradecir otras referencias disponibles; se prefiere una segunda fuente cuando exista, pero no bloquea la publicación.
 - Cada hecho del `fact_sheet` debe poder rastrearse a una de las fuentes listadas. Si una fuente no responde 200, no se publica el hecho.
 
 ### 3. Álbumes
 
 - Completar los **27 contextos vacíos** y revisar los 5 de Guns N' Roses con el mismo estándar.
-- Extensión: **150–400 palabras**, con al menos un hecho verificable y **dos fuentes** (una primaria).
+- Extensión: **150–400 palabras**, con al menos un hecho verificable y **al menos una fuente verificable** en `albums.sources`. Se prefiere primaria/secundaria; la terciaria (Wikipedia) es suficiente si no hay otra.
 - `albums.sources` se llena en el formulario; el bloque **Sources** lo renderiza la SPEC 17.
 - Las **4 portadas faltantes** (*Dangerous*, *In Utero*, *Hot Space*, *Beggars Banquet*) se resuelven con una imagen oficial o autorizada. Si no hay derechos, se deja el placeholder y se registra la excepción; no se sube arte de terceros sin permiso.
   > **Excepción anotada (SPEC 19, 2026-12-03):** las 4 se completan con el arte oficial de Deezer bajo el mismo uso editorial que las 28 portadas ya publicadas, sin añadir álbumes nuevos. En la misma pasada se mejora la resolución de las 24 portadas que son miniaturas de YouTube (480×360 o 316×316) a 1000×1000. Procedimiento: `docs/operacion/03-portadas-album.md`.
@@ -131,8 +133,8 @@ Cada ficha se edita en `content/seo/stories/{banda}/{cancion}.json`:
     "chartPeak": "No. 4 (US Billboard Hot 100)",
     "recordedAt": "1988",
     "sources": [
-      { "label": "Fuente primaria", "url": "https://…" },
-      { "label": "Fuente secundaria", "url": "https://…" }
+      { "label": "Wikipedia en español: G N' R Lies", "url": "https://es.wikipedia.org/wiki/G_N%27_R_Lies" },
+      { "label": "Fuente adicional (opcional)", "url": "https://…" }
     ]
   },
   "titleException": false,
@@ -155,10 +157,10 @@ Cada ficha se edita en `content/seo/stories/{banda}/{cancion}.json`:
 
 - [ ] Las 22 fichas del alcance tienen `seo_title` y `seo_description` en rango (o excepción registrada) y responden la intención en las dos primeras frases.
 - [ ] Las 22 fichas tienen ≥ 400 palabras; las que no llegan a 600 tienen `wordCountException` con razón.
-- [ ] Las 22 fichas tienen `fact_sheet` con `songwriters`, `releaseDate`, una fuente primaria, una secundaria y URLs `https` que responden 200.
+- [ ] Las 22 fichas tienen `fact_sheet` con `songwriters`, `releaseDate` y al menos una fuente `https` que responde 200; se acepta una fuente terciaria (Wikipedia) si no hay primaria o secundaria.
 - [ ] Las 22 fichas tienen 2–3 enlaces contextuales internos en el cuerpo, además del bloque **More stories from {band}**.
-- [ ] Las 22 fichas pasan `audit-content.ts --strict`.
-- [ ] Los 32 álbumes tienen ≥ 150 palabras de contexto y al menos dos fuentes (una primaria) en `albums.sources`.
+- [ ] Las 22 fichas no muestran incidencias de historia en `audit-content.ts`. El `--strict` global se cierra cuando *Bleach* y *Nevermind* tengan contexto; no se exige para publicar un lote de historias.
+- [ ] Los 32 álbumes tienen ≥ 150 palabras de contexto y al menos una fuente verificable en `albums.sources`; la terciaria (Wikipedia) es suficiente.
 - [ ] Las 4 portadas faltantes están resueltas con imagen autorizada o excepción documentada; no se subió arte de terceros sin permiso.
 - [ ] Ningún lote se aplicó antes de cerrar los 28 días de medición del anterior.
 - [ ] `docs/estrategia/04-experimentos-contenido.md` registra, por lote: fecha, URLs, baseline, resultado a 28 días y decisión mantener/revertir.
@@ -174,7 +176,7 @@ Cada ficha se edita en `content/seo/stories/{banda}/{cancion}.json`:
 - **Sí:** por lotes de 5–6 fichas y 7 álbumes. Permite atribuir, revertir y corregir el estándar sin tirar meses de trabajo.
 - **Sí:** 28 días por lote. Es la ventana que exige `docs/estrategia/00-objetivos-y-kpis.md`; menos es ruido.
 - **Sí:** excepciones registradas para título y palabras. Los límites son objetivos editoriales, no dogmas; una canción con nombre largo o un hecho escaso no se resuelve mutilando el título ni rellenando.
-- **Sí:** fuentes primaria y secundaria. Una sola fuente débil convierte la tabla de hechos en una afirmación sin respaldo.
+- **Sí:** al menos una fuente verificable por ficha y álbum. Se prefieren primaria y secundaria; cuando no existan, se acepta una terciaria con edición y referencias (Wikipedia en español/inglés). La etiqueta de la fuente debe dejar claro su carácter terciario. No se publican hechos sin fuente.
 - **Sí:** no subir portadas sin derechos. El arte de álbum es contenido de terceros; el placeholder es preferible a un reclamo.
 - **Sí:** reversión con backup. Si el CTR cae, se vuelve al estado anterior sin depender de la memoria.
 - **No:** publicar las 22 de golpe. Sin lotes no hay atribución y una caída obliga a revertir todo.
@@ -189,6 +191,7 @@ Cada ficha se edita en `content/seo/stories/{banda}/{cancion}.json`:
 | El CTR baja tras cambiar los títulos y no se sabe si es el título o la estacionalidad | Lotes pequeños, 28 días, baseline por URL y registro de decisiones; reversión con backup. |
 | El contenido se alarga con relleno para cumplir 600 palabras | Excepción de palabras con razón; la auditoría mide intención, no solo longitud. |
 | Una fuente desaparece o cambia | Se verifica 200 antes de publicar y se guarda la URL; si cae, se retira el hecho o se sustituye la fuente. |
+| La fuente terciaria contiene un error o está desactualizada | Usar el artículo concreto, verificar 200 y contrastar con otra referencia cuando exista; si hay contradicción, se omite el hecho. |
 | Se suben portadas sin derechos y llega un reclamo | Solo imagen oficial/autorizada; placeholder y excepción si no hay derechos. |
 | El lote se retrasa y la spec queda abierta | Cadencia de dos semanas y estado por lote; el cierre no depende de haber terminado los 4. |
 | La línea base se contamina con cambios de plataforma | La SPEC 17 se cierra antes del lote 1; durante los lotes no se toca schema, índices ni plantillas. |

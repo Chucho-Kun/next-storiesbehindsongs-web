@@ -133,7 +133,7 @@ export function BandsCarouselTrack({ bands }: { bands: BandSummary[] }) {
                   className="object-contain"
                 />
               </div>
-              <p className="mt-2 line-clamp-3 min-h-[75px] text-[18px] font-bold leading-snug text-neutral-900">
+              <p className="mt-2 line-clamp-3 min-h-[75px] text-[13px] font-bold leading-snug text-neutral-900">
                 {band.description ? (
                   band.description
                 ) : (

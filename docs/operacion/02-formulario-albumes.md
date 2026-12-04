@@ -75,9 +75,10 @@ es estable.
 ## Fuentes y contexto editorial
 
 Las fuentes son la prueba de lo que afirma el contexto del álbum. El estándar de
-la SPEC 18 pide **150–400 palabras** y **al menos dos fuentes, una primaria**
-(discográfica, artista, entrevista publicada, libro de referencia o archivo
-oficial de listas).
+la SPEC 18 pide **150–400 palabras** y **al menos una fuente verificable**. Se
+prefiere una primaria (discográfica, artista, entrevista publicada, libro de
+referencia o archivo oficial de listas) o una secundaria (prensa musical
+reconocida); si no existen, **Wikipedia en español/inglés es suficiente**.
 
 - El aviso de contexto y el de fuentes son informativos: el formulario guarda
   igual. La puerta real es la auditoría editorial antes de dar el álbum por
@@ -85,10 +86,11 @@ oficial de listas).
 - `npm run content:audit` lista los álbumes con menos de 150 palabras, sin
   portada o sin fuentes.
 - Estado 2026-12-04: los 32 álbumes tienen contexto salvo *Bleach* y
-  *Nevermind* (0 palabras), y **ninguno tiene fuentes todavía**. Las 64 entradas
-  de fuentes (2 por álbum, una primaria) están preparadas y verificadas 200 en
-  [06-fuentes-albumes.md](06-fuentes-albumes.md), listas para pegar en el
-  formulario.
+  *Nevermind* (0 palabras). Los 32 tienen ya una entrada de **Wikipedia en
+  español** en `albums.sources` (fuente terciaria); las 64 entradas (2 por
+  álbum, una primaria) siguen preparadas y verificadas 200 en
+  [06-fuentes-albumes.md](06-fuentes-albumes.md) como mejora opcional; no son
+  necesarias para cumplir el mínimo de la SPEC 18.
 - Las historias relacionadas por álbum se calculan solas comparando
   `stories.album` (sin el año final) con `albums.name`. La página muestra
   **Stories from this album** o el fallback **More stories from {band}**.

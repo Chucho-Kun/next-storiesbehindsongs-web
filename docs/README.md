@@ -92,9 +92,11 @@ explícita. Nunca se resuelve en silencio dentro del código.
   [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
 - **Álbumes y fuentes:** `albums.sources` editable en el admin con validación
   `https` y aviso de contexto/fuentes; las páginas muestran **Stories from this
-  album** (30/32) o el fallback a la banda. Las fuentes siguen vacías en los 32,
-  pero la ficha con las 64 entradas verificadas está lista en
-  [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md).
+  album** (30/32) o el fallback a la banda. Los 32 álbumes tienen ya una entrada
+  de **Wikipedia en español** en `albums.sources`; la SPEC 18 acepta esa fuente
+  terciaria como mínimo. La ficha con las 64 entradas primaria/secundaria sigue
+  en [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) como
+  mejora opcional.
 - **Autoría:** `/author/jesus-peralta/` con bio, avatar de iniciales, `Person` +
   `ProfilePage` y `sameAs` vacío hasta tener perfiles personales reales (los 9
   perfiles del footer viven en `Organization.sameAs`); firma **By Jesus Peralta**
@@ -127,9 +129,11 @@ Lo inmediato, en orden:
 3. **Preparar el lote 2:** 6 fichas (las 5 más cortas del grupo B + una del
    grupo A pendiente de GSC) y 7 álbumes. Procedimiento en
    [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
-4. **Rellenar `albums.sources`** desde `/admin/albums/` usando
-   [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md); hoy los 32
-   álbumes siguen sin fuentes y *Bleach* y *Nevermind* no tienen contexto.
+4. **Completar `albums.sources` (opcional):** los 32 álbumes ya tienen su
+   entrada de Wikipedia en español, que es suficiente para la SPEC 18. La
+   primaria + secundaria de
+   [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) queda como
+   mejora. *Bleach* y *Nevermind* siguen sin contexto.
 5. **Verificar en el dominio** (cuando Hospedalia cierre el DNS): `/bands/`,
    `/videos/`, `/llms.txt`, `/feed.xml`, `robots.txt` y los 301 legacy. Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).

@@ -85,10 +85,11 @@ Huecos conocidos:
 - Solo 5 de las 22 fichas de la SPEC 18 están aplicadas; las otras 17 ya tienen
   contenido final en `content/seo/` (lote 2 listo para aplicar y lotes 3–4 en
   borradores), y las 53 restantes siguen con el cuerpo heredado.
-- Los 32 álbumes tienen contexto salvo *Bleach* y *Nevermind*, pero **ninguno
-  tiene fuentes cargadas** todavía. Las 64 entradas verificadas están preparadas
-  en
-  [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md).
+- Los 32 álbumes tienen contexto salvo *Bleach* y *Nevermind*. Los 32 tienen
+  una entrada de **Wikipedia en español** en `albums.sources`, que la SPEC 18
+  acepta como mínimo; la primaria + secundaria de
+  [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md) es
+  una mejora opcional.
 - Contenido solo en inglés; no hay `hreflang` ni versión en español.
 - El byline no muestra aún la etiqueta **Updated** aunque `dateModified` ya usa
   `content_updated_at`.
@@ -178,7 +179,7 @@ El sitio legacy tenía rutas en español. Antes de reactivarlas:
 1. Auditar `alt` y tamaños de imagen en las 75 historias.
 2. Exportar de GSC el baseline por URL del lote 1 y cerrar su medición a 28 días.
 3. Aplicar los lotes 2–4 de la SPEC 18 sin solaparlos.
-4. Completar `albums.sources` y el contexto vacío de *Bleach* y *Nevermind*.
+4. Completar el contexto vacío de *Bleach* y *Nevermind*; las fuentes primaria/secundaria de los álbumes son una mejora opcional.
 5. Evaluar páginas de lista por banda («Best songs», «Stories behind»).
 6. Validar JSON-LD con el validador de schema.org.
 7. Decidir internacionalización con datos de GSC.

@@ -434,10 +434,11 @@ Pendiente:
 - Criterio de lote: no se aplica el lote 2 hasta cerrar la ventana
   2026-12-04 → 2026-12-31, revisar hechos/fuentes con el lead y exportar el
   baseline por URL de las 6 fichas.
-- `albums.sources` sigue vacío en los 32 álbumes, pero las **64 entradas** (2
-  por álbum, una primaria) están preparadas y verificadas 200 en
-  `docs/operacion/06-fuentes-albumes.md`, listas para pegar en
-  `/admin/albums/`. *Bleach* y *Nevermind* siguen sin contexto.
+- `albums.sources` tiene ya una entrada de **Wikipedia en español** en los 32
+  álbumes. La SPEC 18 acepta esa fuente terciaria como mínimo; las **64
+  entradas** (2 por álbum, una primaria) de
+  `docs/operacion/06-fuentes-albumes.md` quedan como mejora opcional.
+  *Bleach* y *Nevermind* siguen sin contexto.
 
 ### SPEC 19 — Portadas de álbum automáticas desde Deezer
 

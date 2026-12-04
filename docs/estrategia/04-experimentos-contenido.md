@@ -97,8 +97,10 @@ exportado y el manifiesto de `content/seo/manifest.json`.
   revisar hechos/fuentes/tono con el lead editorial, exportar el baseline por
   URL de estas 6 fichas con la ventana 2026-12-03 → 2026-12-30, y entonces
   ejecutar el runbook.
-- **Álbumes:** no se tocaron en esta preparación; los 32 siguen sin `sources` y
-  *Bleach* / *Nevermind* sin contexto.
+- **Álbumes:** no se tocaron en esta preparación; los 32 ya tienen una entrada de
+  Wikipedia en español en `albums.sources`, que cumple el mínimo de la SPEC 18.
+  Las 64 fuentes primaria + secundaria son una mejora opcional. *Bleach* /
+  *Nevermind* sin contexto.
 
 ## Lote 3 — preparado en borradores (2026-12-04)
 
@@ -171,12 +173,15 @@ redactadas en borradores o listas para aplicar.
 - Las **64 entradas** de fuentes de los 32 álbumes (2 por álbum, una primaria y
   una secundaria) están en
   [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md), con
-  el bloque exacto que acepta el campo **Sources** del admin.
+  el bloque que acepta el campo **Sources** del admin. Son una **mejora
+  opcional**, no un requisito: Wikipedia ya cubre el mínimo.
 - **53 URLs únicas** verificadas con `curl` y respondieron 200 ese día.
 - Organizadas en 4 bloques de 7/7/7/6 álbumes más la revisión de los 5 de Guns
   N' Roses: 7 + 7 + 7 + 6 + 5 = 32.
-- **No están cargadas:** `albums.sources` sigue vacío y `content:audit` sigue
-  marcando los 32 álbumes. La carga es manual en `/admin/albums/`.
+- **Estado de carga:** los 32 álbumes tienen ya **una entrada de Wikipedia en
+  español** en `albums.sources`, aceptada como mínimo por la SPEC 18. Las 64
+  entradas de esta ficha **no están aplicadas**; son una mejora opcional y
+  sustituirán esa línea o se sumarán a ella según lo que se pegue en el campo.
 - *Bleach* y *Nevermind* siguen sin contexto; las fuentes no sustituyen el
   texto de 150–400 palabras.
 
@@ -204,6 +209,6 @@ Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
    medición del lote 3.
 6. Seguir el runbook
    [../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).
-7. **Cargar las fuentes de álbumes** desde `/admin/albums/` usando
+7. **Mejorar las fuentes de álbumes (opcional)** desde `/admin/albums/` usando
    [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md);
-   hoy los 32 siguen sin fuentes en la base.
+   Wikipedia ya cubre el mínimo, la primaria + secundaria es una mejora.
