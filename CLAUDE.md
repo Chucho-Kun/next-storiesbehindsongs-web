@@ -390,9 +390,9 @@ Pendiente:
 - Cloudflare: si el DNS final sigue ahí, desactivar «Block AI bots» y Bot Fight
   Mode para los crawlers de recuperación y probar con user-agent real.
 
-### SPEC 18 — Lote 1 aplicado; lotes 2 y 3 preparados
+### SPEC 18 — Lote 1 aplicado; lotes 2, 3 y 4 preparados
 
-**Estado: Lote 1 en medición (2026-12-04 → 2026-12-31); lote 2 listo en `stories/` y lote 3 listo en `drafts/`, sin aplicar**
+**Estado: Lote 1 en medición (2026-12-04 → 2026-12-31); lote 2 listo en `stories/` y lotes 3–4 listos en `drafts/`, sin aplicar**
 
 - JSONs del lote 1 en `content/seo/stories/`: `guns-n-roses/patience`,
   `guns-n-roses/estranged`, `guns-n-roses/dont-cry`,
@@ -417,9 +417,12 @@ Pendiente:
   `content:apply`): `i-just-cant-stop-loving-you`, `here-comes-the-sun`,
   `black-dog`, `jumpin-jack-flash`, `knockin-on-heavens-door` y `aneurysm`.
   Cuerpos de 631–679 palabras, títulos de 47–52, descripciones de 128–140, 3
-  enlaces internos y 3 fuentes por ficha (18 URLs verificadas 200). El lote 4
-  queda compuesto por `thriller`, `love-me-do`, `i-cant-get-no-satisfaction`,
-  `territorial-pissings` y `black`.
+  enlaces internos y 3 fuentes por ficha (18 URLs verificadas 200).
+- Lote 4 preparado en `content/seo/drafts/lote-4/` (5 JSON): `thriller`,
+  `love-me-do`, `i-cant-get-no-satisfaction`, `territorial-pissings` y `black`.
+  Cuerpos de 601–637 palabras, títulos de 40–52, descripciones de 123–146, 3
+  enlaces internos y 3 fuentes por ficha (15 URLs verificadas 200). Con esto,
+  las 22 fichas de la spec tienen contenido final.
 - El directorio `content/seo/drafts/` no lo lee el pipeline; evita que un
   `--apply` aplique dos lotes a la vez.
 - `npm run content:apply` (dry-run) muestra 6 `update` y ningún `conflict`; la

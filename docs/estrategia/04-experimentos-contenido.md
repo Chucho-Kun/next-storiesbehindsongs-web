@@ -134,9 +134,37 @@ exportado y el manifiesto de `content/seo/manifest.json`.
   `factSheet` con 3 fuentes (18 URLs verificadas 200 el 2026-12-04).
 - **Estado:** preparado, sin aplicar. Se mueve a `content/seo/stories/` y se
   aplica cuando cierre la medición del lote 2.
-- **Lote 4 restante (5):** `thriller`, `love-me-do`,
-  `i-cant-get-no-satisfaction`, `territorial-pissings`, `black`.
 - **Álbumes:** siguen pendientes y sin tocar.
+
+## Lote 4 — preparado en borradores (2026-12-04)
+
+- **Fichas (5):**
+  - `michael-jackson/thriller`
+  - `the-beatles/love-me-do`
+  - `the-rolling-stones/i-cant-get-no-satisfaction`
+  - `nirvana/territorial-pissings`
+  - `pearl-jam/black`
+- **Baseline (GSC 2026-11-01 → 2026-11-30):**
+
+  | URL | Clics | Impresiones | CTR | Posición |
+  | --- | ---: | ---: | ---: | ---: |
+  | `/read/michael-jackson/thriller/` | 0 | 3 | 0,00 % | 9,3 |
+  | `/read/the-beatles/love-me-do/` | 0 | 2 | 0,00 % | 9,0 |
+  | `/read/the-rolling-stones/i-cant-get-no-satisfaction/` | 0 | 2 | 0,00 % | 92,0 |
+  | `/read/nirvana/territorial-pissings/` | 0 | 1 | 0,00 % | 4,0 |
+  | `/read/pearl-jam/black/` | 0 | 1 | 0,00 % | 58,0 |
+
+  Total: 0 clics, 9 impresiones, CTR 0,00 %, posición media ponderada 32,4.
+- **Contenido preparado:** 5 JSON en `content/seo/drafts/lote-4/`, con 601–637
+  palabras, títulos de 40–52, descripciones de 123–146, 3 enlaces internos, FAQ
+  de 41–57 palabras y `factSheet` con 3 fuentes (15 URLs verificadas 200 el
+  2026-12-04).
+- **Estado:** preparado, sin aplicar. Se mueve a `content/seo/stories/` cuando
+  cierre la medición del lote 3.
+- **Álbumes:** siguen pendientes y sin tocar.
+
+Con esto, las 22 fichas de la SPEC 18 tienen contenido final: 5 aplicadas y 17
+redactadas en borradores o listas para aplicar.
 
 ## Lotes pendientes
 
@@ -144,7 +172,7 @@ exportado y el manifiesto de `content/seo/manifest.json`.
 | --- | ---: | ---: | --- |
 | 2 | 6 | 7 | Preparado; espera cierre del lote 1 |
 | 3 | 6 | 7 | Preparado en `content/seo/drafts/lote-3/`; espera cierre del lote 2 |
-| 4 | 5 | 6 | No iniciado; fichas ya elegidas |
+| 4 | 5 | 6 | Preparado en `content/seo/drafts/lote-4/`; espera cierre del lote 3 |
 
 Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
 
@@ -158,6 +186,8 @@ Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
    aplicar.
 4. **Lote 3 preparado en borradores:** no se mueve a `stories/` hasta cerrar la
    medición del lote 2.
-5. Seguir el runbook
+5. **Lote 4 preparado en borradores:** no se mueve a `stories/` hasta cerrar la
+   medición del lote 3.
+6. Seguir el runbook
    [../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).
-6. Rellenar `albums.sources` en `/admin/albums/`; hoy los 32 están sin fuentes.
+7. Rellenar `albums.sources` en `/admin/albums/`; hoy los 32 están sin fuentes.

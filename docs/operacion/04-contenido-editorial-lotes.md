@@ -183,8 +183,22 @@ npm run content:apply -- --apply
 ```
 
 Antes de mover, exportar el baseline por URL de las 6 fichas y pedir la
-revisión del lead editorial. El lote 4 queda compuesto por `thriller`,
-`love-me-do`, `i-cant-get-no-satisfaction`, `territorial-pissings` y `black`.
+revisión del lead editorial.
+
+## Lote 4: preparado en borradores (2026-12-04)
+
+Las 5 fichas restantes también están redactadas en
+`content/seo/drafts/lote-4/`: `michael-jackson/thriller`,
+`the-beatles/love-me-do`, `the-rolling-stones/i-cant-get-no-satisfaction`,
+`nirvana/territorial-pissings` y `pearl-jam/black`.
+
+Contenido: 601–637 palabras, títulos de 40–52 caracteres, descripciones de
+123–146, 3 enlaces internos, FAQ de 41–57 palabras y `factSheet` con 3 fuentes
+(15 URLs verificadas 200 el 2026-12-04).
+
+El procedimiento es el mismo: baseline por URL, revisión del lead, `rsync -a
+content/seo/drafts/lote-4/ content/seo/stories/`, dry-run y `--apply` cuando
+cierre la medición del lote 3.
 
 ## Limitación conocida de `--strict`
 
