@@ -82,11 +82,13 @@ peticiones RSC por un dato secundario.
 
 Huecos conocidos:
 
-- Solo 5 de las 22 fichas de la SPEC 18 están aplicadas; las 6 del lote 2 ya
-  tienen JSON preparado pero no se han aplicado, y las 53 restantes siguen con
-  el cuerpo heredado.
-- Los 32 álbumes tienen contexto, pero **ninguno tiene fuentes** todavía y dos
-  (*Bleach* y *Nevermind*) tienen contexto vacío.
+- Solo 5 de las 22 fichas de la SPEC 18 están aplicadas; las otras 17 ya tienen
+  contenido final en `content/seo/` (lote 2 listo para aplicar y lotes 3–4 en
+  borradores), y las 53 restantes siguen con el cuerpo heredado.
+- Los 32 álbumes tienen contexto salvo *Bleach* y *Nevermind*, pero **ninguno
+  tiene fuentes cargadas** todavía. Las 64 entradas verificadas están preparadas
+  en
+  [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md).
 - Contenido solo en inglés; no hay `hreflang` ni versión en español.
 - El byline no muestra aún la etiqueta **Updated** aunque `dateModified` ya usa
   `content_updated_at`.

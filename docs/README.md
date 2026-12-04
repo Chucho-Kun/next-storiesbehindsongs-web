@@ -92,7 +92,9 @@ explícita. Nunca se resuelve en silencio dentro del código.
   [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
 - **Álbumes y fuentes:** `albums.sources` editable en el admin con validación
   `https` y aviso de contexto/fuentes; las páginas muestran **Stories from this
-  album** (30/32) o el fallback a la banda. Fuentes aún vacías en los 32.
+  album** (30/32) o el fallback a la banda. Las fuentes siguen vacías en los 32,
+  pero la ficha con las 64 entradas verificadas está lista en
+  [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md).
 - **Autoría:** `/author/jesus-peralta/` con bio, avatar de iniciales, `Person` +
   `ProfilePage` y `sameAs` vacío hasta tener perfiles personales reales (los 9
   perfiles del footer viven en `Organization.sameAs`); firma **By Jesus Peralta**
@@ -125,8 +127,9 @@ Lo inmediato, en orden:
 3. **Preparar el lote 2:** 6 fichas (las 5 más cortas del grupo B + una del
    grupo A pendiente de GSC) y 7 álbumes. Procedimiento en
    [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
-4. **Rellenar `albums.sources`** desde `/admin/albums/`; hoy los 32 álbumes
-   siguen sin fuentes y *Bleach* y *Nevermind* no tienen contexto.
+4. **Rellenar `albums.sources`** desde `/admin/albums/` usando
+   [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md); hoy los 32
+   álbumes siguen sin fuentes y *Bleach* y *Nevermind* no tienen contexto.
 5. **Verificar en el dominio** (cuando Hospedalia cierre el DNS): `/bands/`,
    `/videos/`, `/llms.txt`, `/feed.xml`, `robots.txt` y los 301 legacy. Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
@@ -149,3 +152,4 @@ Lo inmediato, en orden:
 - [operacion/03-portadas-album.md](operacion/03-portadas-album.md)
 - [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md)
 - [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md)
+- [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md)

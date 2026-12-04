@@ -434,8 +434,10 @@ Pendiente:
 - Criterio de lote: no se aplica el lote 2 hasta cerrar la ventana
   2026-12-04 → 2026-12-31, revisar hechos/fuentes con el lead y exportar el
   baseline por URL de las 6 fichas.
-- `albums.sources` sigue vacío en los 32 álbumes; *Bleach* y *Nevermind* siguen
-  sin contexto. Es trabajo editorial manual en `/admin/albums/`.
+- `albums.sources` sigue vacío en los 32 álbumes, pero las **64 entradas** (2
+  por álbum, una primaria) están preparadas y verificadas 200 en
+  `docs/operacion/06-fuentes-albumes.md`, listas para pegar en
+  `/admin/albums/`. *Bleach* y *Nevermind* siguen sin contexto.
 
 ### SPEC 19 — Portadas de álbum automáticas desde Deezer
 

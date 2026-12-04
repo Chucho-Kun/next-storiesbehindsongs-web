@@ -166,6 +166,20 @@ exportado y el manifiesto de `content/seo/manifest.json`.
 Con esto, las 22 fichas de la SPEC 18 tienen contenido final: 5 aplicadas y 17
 redactadas en borradores o listas para aplicar.
 
+## Álbumes — fuentes preparadas (2026-12-04)
+
+- Las **64 entradas** de fuentes de los 32 álbumes (2 por álbum, una primaria y
+  una secundaria) están en
+  [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md), con
+  el bloque exacto que acepta el campo **Sources** del admin.
+- **53 URLs únicas** verificadas con `curl` y respondieron 200 ese día.
+- Organizadas en 4 bloques de 7/7/7/6 álbumes más la revisión de los 5 de Guns
+  N' Roses: 7 + 7 + 7 + 6 + 5 = 32.
+- **No están cargadas:** `albums.sources` sigue vacío y `content:audit` sigue
+  marcando los 32 álbumes. La carga es manual en `/admin/albums/`.
+- *Bleach* y *Nevermind* siguen sin contexto; las fuentes no sustituyen el
+  texto de 150–400 palabras.
+
 ## Lotes pendientes
 
 | Lote | Fichas | Álbumes | Estado |
@@ -190,4 +204,6 @@ Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
    medición del lote 3.
 6. Seguir el runbook
    [../operacion/04-contenido-editorial-lotes.md](../operacion/04-contenido-editorial-lotes.md).
-7. Rellenar `albums.sources` en `/admin/albums/`; hoy los 32 están sin fuentes.
+7. **Cargar las fuentes de álbumes** desde `/admin/albums/` usando
+   [../operacion/06-fuentes-albumes.md](../operacion/06-fuentes-albumes.md);
+   hoy los 32 siguen sin fuentes en la base.

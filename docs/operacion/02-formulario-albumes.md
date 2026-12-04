@@ -85,7 +85,10 @@ oficial de listas).
 - `npm run content:audit` lista los álbumes con menos de 150 palabras, sin
   portada o sin fuentes.
 - Estado 2026-12-04: los 32 álbumes tienen contexto salvo *Bleach* y
-  *Nevermind* (0 palabras), y **ninguno tiene fuentes todavía**.
+  *Nevermind* (0 palabras), y **ninguno tiene fuentes todavía**. Las 64 entradas
+  de fuentes (2 por álbum, una primaria) están preparadas y verificadas 200 en
+  [06-fuentes-albumes.md](06-fuentes-albumes.md), listas para pegar en el
+  formulario.
 - Las historias relacionadas por álbum se calculan solas comparando
   `stories.album` (sin el año final) con `albums.name`. La página muestra
   **Stories from this album** o el fallback **More stories from {band}**.
