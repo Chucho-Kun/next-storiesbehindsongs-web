@@ -476,8 +476,8 @@ Completado:
 - `docs/operacion/03-portadas-album.md` (por qué Deezer, uso, modos,
   emparejamiento, overrides, backup/restore, verificación y derechos),
   enlazado desde `docs/README.md`; `specs/18-contenido-editorial-seo.md`
-  registra la excepción y la mejora de resolución; `specs/19` pasa a
-  `19-portadas-album-automaticas.md`.
+  registra la excepción y la mejora de resolución; la SPEC 19 queda archivada
+  en `specs/implementados/19-portadas-album-automaticas.md`.
 
 Verificación:
 
@@ -507,5 +507,5 @@ Ejecución real (2026-12-03):
 
 Pendiente:
 
-- Commit y merge de `spec-19-portadas-spotify` a `main` (pendiente de
-  autorización explícita; la rama conserva el nombre del proveedor inicial).
+- Nada. El trabajo está en `main` y la spec archivada en
+  `specs/implementados/19-portadas-album-automaticas.md`.

@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript, `tsx`, `node:test`, Drizzle + PostgreSQL, `sharp`, Deezer public API.
 
-**Spec:** `docs/superpowers/specs/2026-12-03-deezer-covers-design.md` y `specs/19-portadas-album-automaticas.md`.
+**Spec:** `docs/superpowers/specs/2026-12-03-deezer-covers-design.md` y `specs/implementados/19-portadas-album-automaticas.md`.
 
 ## Global Constraints
 

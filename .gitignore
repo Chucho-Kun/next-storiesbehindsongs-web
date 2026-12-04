@@ -13,7 +13,7 @@
 # testing
 /coverage
 
-# backups locales de portadas (scripts/fetch-spotify-covers.ts)
+# backups locales de portadas (scripts/fetch-album-covers.ts)
 scripts/.backups/
 
 # next.js
