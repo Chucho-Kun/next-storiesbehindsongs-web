@@ -509,3 +509,34 @@ Pendiente:
 
 - Nada. El trabajo está en `main` y la spec archivada en
   `specs/implementados/19-portadas-album-automaticas.md`.
+
+### SPEC 21 — PWA instalable y lectura offline
+
+**Estado: Implementado (2026-12-04, rama `spec-21-pwa-instalable-lectura-offline`)**
+
+- `src/app/manifest.ts` con `short_name: Stories`, `start_url` y `scope` en `/`,
+  `display: standalone`, iconos 192/512 any y maskable. `metadata` y `viewport`
+  en `src/app/layout.tsx` añaden `appleWebApp`, `formatDetection`, iconos y
+  `themeColor`.
+- Iconos generados desde `public/brand/logoSBS.png` con
+  `npm run icons:pwa` (`scripts/generate-pwa-icons.ts`): `public/icons/*.png` y
+  `public/apple-touch-icon.png`. Los `any` conservan transparencia; los maskable
+  y el apple touch usan fondo blanco para que el círculo se vea completo.
+- Service worker con `@serwist/turbopack` en `/serwist/sw.js`, `SerwistProvider`
+  en el layout y route handler en `src/app/serwist/[path]/route.ts`. Estrategias:
+  `NetworkFirst` para documentos y RSC, `CacheFirst` para JS/CSS/fuentes,
+  `StaleWhileRevalidate` para imágenes y `NetworkOnly` para cross-origin,
+  `/api/`, `/admin/` y `/search/`.
+- La home no está en el precache: se calienta en `sbs-pages-<revision>` en el
+  `install`. Solo se versionan páginas/RSC; imágenes, fuentes, JS y misc se
+  conservan entre deploys.
+- `/offline/` estática (`force-static`, `noindex`), `OfflineBanner`,
+  `PwaInstall` con captura temprana de `beforeinstallprompt`, `PwaUpdatePrompt`
+  con `skipWaiting: false` y `PwaLaunchTracker`.
+- `trackEvent` encola en `window.dataLayer` si GA4 aún no cargó. Eventos:
+  `pwa_install_available`, `pwa_install_prompt`, `pwa_installed`, `pwa_launch`.
+- Reversión con `PWA_KILL_SWITCH=true`: `src/sw-kill.ts` limpia cachés y se
+  desregistra. Runbook en `docs/operacion/07-pwa.md`.
+- `src/lib/pwa.test.ts` valida manifest e iconos; añadido a `npm test`.
+- `robots.ts` excluye `/offline/` y `/serwist/`; `next.config.ts` sirve
+  `/serwist/*` con `no-store`, `nosniff` y `noindex`.

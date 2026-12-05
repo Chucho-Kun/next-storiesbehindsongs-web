@@ -23,6 +23,8 @@ fuente de una decisión de negocio.
 | `operacion/` | Runbooks: activar medición, publicar, verificar, revertir. | Cuando cambia un procedimiento. |
 
 Las **specs de implementación** siguen viviendo en `specs/` (flujo `/spec`).
+Al cerrarse se archivan en `specs/implementados/`; las descartadas, en
+`specs/invalidados/`; las que aún no se empiezan, en `specs/pendientes/`.
 Este directorio no las reemplaza: las specs dicen *cómo* se construyó algo;
 aquí se decide *qué* se construye y *por qué*, y se registra *qué pasó*.
 
@@ -68,7 +70,10 @@ explícita. Nunca se resuelve en silencio dentro del código.
   (Railway). Los **32 tienen portada WebP local y 0 placeholders**: 24 se
   mejoraron desde miniaturas de YouTube a 1000×1000 con
   [operacion/03-portadas-album.md](operacion/03-portadas-album.md), 4 se
-  rellenaron y 4 se conservaron en 1000/1200.
+  rellenaron y 4 se conservaron en 1000/1200. La pasada se ejecutó el
+  2026-12-03 (32/32 verificado en Postgres el 2026-12-04) y la SPEC 19 quedó
+  archivada en
+  [`specs/implementados/19-portadas-album-automaticas.md`](../specs/implementados/19-portadas-album-automaticas.md).
 - **Stack:** Next.js 16 (App Router, SSG para historias y bandas), Tailwind 4,
   Drizzle ORM.
 - **Despliegue:** proyecto `stories-behind-songs` en Railway, servicio
@@ -110,10 +115,19 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `/media/albums/{id}/cover/?v=…` y formulario administrativo
   `noindex, nofollow` en `/admin/albums/` con Basic Auth. Ver
   [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md).
-  Las portadas se pueden rellenar o mejorar automáticamente desde Deezer con
-  [operacion/03-portadas-album.md](operacion/03-portadas-album.md).
+  Las portadas se rellenaron o mejoraron automáticamente desde Deezer con
+  `npm run covers:fetch` (sin credenciales); el procedimiento, los modos,
+  el backup/restore y los overrides están en
+  [operacion/03-portadas-album.md](operacion/03-portadas-album.md). Hoy
+  `--replace-below=640` ya no selecciona ninguna fila; para auditar una
+  re-descarga se usa `--force --dry-run`.
 - **Medición:** GA4, GTM opcional y AdSense se cargan solo si sus variables de
   entorno están definidas. La instrumentación se estrenó con la SPEC 09.
+- **PWA:** manifest en `/manifest.webmanifest`, iconos en `/icons/`, service worker
+  en `/serwist/sw.js`, página `/offline/` y banner de conexión. Cachea solo
+  páginas visitadas y RSC; nunca AdSense, GA4, GTM, CMP, Translate, YouTube,
+  `/api/`, `/admin/` ni `/search/`. Procedimiento en
+  [operacion/07-pwa.md](operacion/07-pwa.md).
 - **Monetización:** AdSense estaba activo solo en el sitio legacy. El sitio
   nuevo ya tiene el script, `ads.txt` y dos bloques manuales (home y artículo),
   pendientes de IDs de bloque. La política de privacidad real está implementada
@@ -164,3 +178,4 @@ Lo inmediato, en orden:
 - [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md)
 - [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md)
 - [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md)
+- [operacion/07-pwa.md](operacion/07-pwa.md)

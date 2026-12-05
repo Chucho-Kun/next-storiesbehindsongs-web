@@ -28,14 +28,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: RETRIEVAL_BOTS,
         allow: "/",
-        disallow: ["/api/", "/search/", "/admin/"],
+        disallow: ["/api/", "/search/", "/admin/", "/offline/", "/serwist/"],
       },
       // Entrenamiento: no genera visitas citadas; se bloquea explícitamente.
       { userAgent: TRAINING_BOTS, disallow: "/" },
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/search/", "/admin/"],
+        disallow: ["/api/", "/search/", "/admin/", "/offline/", "/serwist/"],
       },
     ],
     sitemap: `${base}/sitemap.xml`,

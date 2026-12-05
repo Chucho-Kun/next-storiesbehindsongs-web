@@ -24,6 +24,7 @@ export function StoryGrid({
 }) {
   const [stories, setStories] = useState(initialStories);
   const [hasMore, setHasMore] = useState(initialStories.length === PAGE_SIZE);
+  const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   // El offset avanza con el tamaño crudo de cada respuesta: si se derivara de
   // la lista filtrada, el siguiente «View More» repetiría filas ya consumidas.
@@ -31,20 +32,30 @@ export function StoryGrid({
 
   function loadMore() {
     startTransition(async () => {
-      const offset = offsetRef.current;
-      const response = await fetch(`${baseUrl}&offset=${offset}`);
-      const data: { stories: StoryCardData[] } = await response.json();
-      offsetRef.current += data.stories.length;
-      trackEvent("view_more", {
-        section: title,
-        offset,
-        results_returned: data.stories.length,
-      });
-      setStories((prev) => {
-        const visibleIds = new Set(prev.map((story) => story.id));
-        return [...prev, ...data.stories.filter((story) => !visibleIds.has(story.id))];
-      });
-      setHasMore(data.stories.length === PAGE_SIZE);
+      setError(null);
+
+      try {
+        const offset = offsetRef.current;
+        const response = await fetch(`${baseUrl}&offset=${offset}`);
+        if (!response.ok) {
+          throw new Error(`Request failed with ${response.status}`);
+        }
+
+        const data: { stories: StoryCardData[] } = await response.json();
+        offsetRef.current += data.stories.length;
+        trackEvent("view_more", {
+          section: title,
+          offset,
+          results_returned: data.stories.length,
+        });
+        setStories((prev) => {
+          const visibleIds = new Set(prev.map((story) => story.id));
+          return [...prev, ...data.stories.filter((story) => !visibleIds.has(story.id))];
+        });
+        setHasMore(data.stories.length === PAGE_SIZE);
+      } catch {
+        setError("Couldn't load more stories. Check your connection and try again.");
+      }
     });
   }
 
@@ -64,7 +75,7 @@ export function StoryGrid({
         </div>
       )}
       {hasMore && (
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex flex-col items-center gap-3">
           <button
             type="button"
             onClick={loadMore}
@@ -73,6 +84,11 @@ export function StoryGrid({
           >
             {isPending ? "Loading..." : "View More"}
           </button>
+          {error && (
+            <p role="status" className="text-center text-sm text-neutral-600">
+              {error}
+            </p>
+          )}
         </div>
       )}
     </section>

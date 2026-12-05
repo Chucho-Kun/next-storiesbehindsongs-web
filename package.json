@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test src/lib/album-slug.test.ts src/lib/youtube.test.ts src/lib/db-errors.test.ts src/lib/favorites.test.ts src/lib/author.test.ts src/lib/album-match.test.ts src/lib/legacy-redirects.test.ts src/lib/story-facts.test.ts src/lib/album-sources.test.ts src/lib/content-sync.test.ts src/lib/ai-referrals.test.ts",
+    "test": "node --import tsx --test src/lib/album-slug.test.ts src/lib/youtube.test.ts src/lib/db-errors.test.ts src/lib/favorites.test.ts src/lib/author.test.ts src/lib/album-match.test.ts src/lib/legacy-redirects.test.ts src/lib/story-facts.test.ts src/lib/album-sources.test.ts src/lib/content-sync.test.ts src/lib/ai-referrals.test.ts src/lib/pwa.test.ts",
+    "icons:pwa": "tsx scripts/generate-pwa-icons.ts",
     "covers:fetch": "tsx scripts/fetch-album-covers.ts",
     "content:apply": "tsx scripts/apply-seo-content.ts",
     "content:audit": "tsx scripts/audit-content.ts"
@@ -26,6 +27,7 @@
     "sharp": "^0.35.4"
   },
   "devDependencies": {
+    "@serwist/turbopack": "^9.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
@@ -33,8 +35,10 @@
     "@types/react-dom": "^19",
     "@types/sanitize-html": "^2.16.1",
     "drizzle-kit": "^0.31.10",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
+    "serwist": "^9.6.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
     "typescript": "^5"

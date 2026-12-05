@@ -24,13 +24,20 @@ declare global {
 }
 
 /**
- * Envía un evento a GA4 solo si el script ya está cargado.
+ * Envía un evento a GA4. Si el script aún no cargó, lo encola en `dataLayer`
+ * con el formato de gtag para no perder eventos de arranque como `pwa_launch`.
  * La taxonomía de eventos vive en `docs/medicion/01-taxonomia-eventos.md`.
  */
 export function trackEvent(name: string, params: EventParams = {}): void {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") {
+  if (typeof window === "undefined") {
     return;
   }
 
-  window.gtag("event", name, params);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+    return;
+  }
+
+  window.dataLayer = window.dataLayer ?? [];
+  window.dataLayer.push(["event", name, params]);
 }

@@ -105,6 +105,49 @@
 
 - **Uso:** separa el tráfico citado por asistentes del tráfico orgánico clásico. Un referrer vacío o una búsqueda normal no emiten el evento. No crea cookies nuevas.
 
+### `pwa_install_available`
+
+- **Origen:** `src/shared/pwa/PwaInstall.tsx`.
+- **Cuándo:** la UI de instalación queda disponible: `beforeinstallprompt` en Chromium o la guía **Add to Home Screen** en iOS. Se emite una vez por montaje.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `platform` | string | `chromium` o `ios`. |
+
+- **Uso:** es el denominador del install rate. Si GA4 carga después del evento, se encola en `window.dataLayer`.
+
+### `pwa_install_prompt`
+
+- **Origen:** `src/shared/pwa/PwaInstall.tsx`.
+- **Cuándo:** el usuario acepta o descarta el prompt de Chromium, o abre la guía de iOS.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `outcome` | string | `accepted`, `dismissed` o `instructions_opened`. |
+
+- **Uso:** mide la aceptación explícita del prompt. No cuenta instalaciones hechas desde el menú del navegador.
+
+### `pwa_installed`
+
+- **Origen:** `src/shared/pwa/PwaInstall.tsx`.
+- **Cuándo:** el navegador dispara `appinstalled`.
+- **Parámetros:** ninguno.
+- **Uso:** confirma la instalación en Chromium. Safari iOS no dispara este evento; allí la instalación se infiere de `pwa_launch`.
+
+### `pwa_launch`
+
+- **Origen:** `src/shared/pwa/PwaLaunchTracker.tsx`.
+- **Cuándo:** la app se abre en modo standalone, una vez por sesión (`sessionStorage["sbs_pwa_launch_tracked"]`).
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `display_mode` | string | `standalone`. |
+
+- **Uso:** mide adopción real. Detecta `display-mode: standalone` o `navigator.standalone` en iOS. Un lanzamiento completamente offline no se cuenta porque GA4 no carga.
+
 ## Eventos automáticos a activar en GA4
 
 Se activan en **Administrador > Flujos de datos > Medición mejorada**, sin

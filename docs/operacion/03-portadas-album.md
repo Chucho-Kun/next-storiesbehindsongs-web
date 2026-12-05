@@ -1,7 +1,7 @@
 # Portadas de álbum desde Deezer
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-03
+> **Última actualización:** 2026-12-04
 > **Responsable:** Desarrollo web
 
 ## Contexto
@@ -55,8 +55,8 @@ npx tsx scripts/fetch-album-covers.ts --replace-below=640 --dry-run
 
 | Comando | Filas que procesa |
 | --- | --- |
-| `...` (sin flags) | Solo `cover_mime IS NULL` (las 4 faltantes). |
-| `... --replace-below=640` | Faltantes + portadas existentes cuyo ancho real es menor a 640 px. |
+| `...` (sin flags) | Solo `cover_mime IS NULL` (hoy ninguna fila). |
+| `... --replace-below=640` | Faltantes + portadas existentes cuyo ancho real es menor a 640 px. Hoy no selecciona ninguna: las 32 miden 1000 o 1200 px. |
 | `... --force` | Las 32 filas, incluidas las de 1000/1200 px. Solo para revisar con `--dry-run`. |
 | `... --only=queen/hot-space` | Solo esa fila, combinada con el modo anterior. |
 | `... --restore=<dir>` | Las filas del backup; no busca en Deezer. |
@@ -64,6 +64,28 @@ npx tsx scripts/fetch-album-covers.ts --replace-below=640 --dry-run
 
 El proceso recomendado es siempre el mismo: `--dry-run`, revisar la tabla,
 ejecutar sin `--dry-run`.
+
+## Resultado de la pasada (2026-12-03)
+
+La ejecución real con `--replace-below=640` terminó con **4 `SAVE` + 24
+`REPLACE` + 4 `SKIP`, 0 `MISS`, 0 `AMBIGUOUS` y 0 `ERROR`**:
+
+- Las 32 filas de `albums` tienen `cover_mime = 'image/webp'` y `cover_data`
+  (verificado en Postgres el 2026-12-04).
+- 30 portadas miden 1000×1000 y 2 miden 1200×1200. Las 4 de Guns N' Roses se
+  conservaron: *Appetite for Destruction* y *Use Your Illusion II* ya estaban a
+  1000, y *GNR Lies* y *Use Your Illusion I* a 1200.
+- El backup quedó en `scripts/.backups/album-covers-20261203-165339/` (24 WebP
+  + `manifest.json`); las 4 que no tenían portada no entran al backup.
+- `--restore` se probó con `queen/the-game`: 480×360 → 1000×1000 → 480×360, sin
+  buscar en Deezer.
+- La especificación queda archivada en
+  `specs/implementados/19-portadas-album-automaticas.md`.
+
+Con el catálogo completo, `--replace-below=640` ya no selecciona filas: el
+dry-run actual debe dar **0 `SAVE` + 0 `REPLACE` + 32 `SKIP`**. Para auditar una
+re-descarga se usa `--force --dry-run` y se revisan las URLs antes de ejecutar
+sin `--dry-run`.
 
 ### Qué significan las líneas
 
@@ -174,10 +196,12 @@ una imagen permitida, se registra `ERROR` y se continúa con el resto.
    npm run covers:fetch -- --replace-below=640 --dry-run
    ```
 
-   Esperado en el catálogo actual: 4 `SAVE` + 24 `REPLACE` + 4
-   `SKIP (>=640)`, 0 `MISS`, 0 `AMBIGUOUS` y 0 `ERROR`. Revisa que cada título
-   y URL sean el álbum de estudio correcto y que *We Are the World* salga por
-   override.
+   Esperado en el catálogo actual (completo): **0 `SAVE` + 0 `REPLACE` + 32
+   `SKIP (>=640)`**, 0 `MISS`, 0 `AMBIGUOUS` y 0 `ERROR`. La pasada histórica
+   del 2026-12-03 dio 4 `SAVE` + 24 `REPLACE` + 4 `SKIP`; ese fue el resultado
+   que se revisó antes de escribir. Para auditar una re-descarga con
+   `--force --dry-run`, revisa que cada título y URL sean el álbum de estudio
+   correcto y que *We Are the World* salga por override.
 
 2. **Base de datos**, tras la ejecución real:
 

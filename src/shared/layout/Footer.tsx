@@ -3,6 +3,7 @@ import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { SiPinterest, SiQuora, SiReddit, SiTiktok, SiX, SiYoutube } from "react-icons/si";
 import { SOCIAL_LINKS } from "@/lib/site";
+import { PwaInstall } from "@/shared/pwa/PwaInstall";
 
 const FOOTER_LINKS = [
   { label: "Bands", href: "/bands" },
@@ -69,6 +70,10 @@ export function Footer() {
               })}
             </ul>
           ))}
+        </div>
+
+        <div className="mt-6 flex justify-center text-[15px] font-bold italic">
+          <PwaInstall />
         </div>
       </div>
 
