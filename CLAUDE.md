@@ -127,12 +127,12 @@ Pendiente:
 
 ### SPEC 09 — Fuente de la verdad, medición y MCPs por proyecto
 
-**Estado: Implementado**
+**Estado: Implementado y archivado en `specs/implementados/09-fuente-de-la-verdad-medicion-y-mcps.md` (actualizado 2026-12-07)**
 
 - `docs/` es la fuente de la verdad: índice con reglas de precedencia, `estrategia/` (objetivos/KPIs, SEO, AdSense), `medicion/` (inventario, eventos, MCPs) y `operacion/` (runbook).
 - `docs/` manda sobre `specs/`; `specs/` manda sobre `CLAUDE.md` y el código. Los secretos no entran en `docs/`.
-- Medición condicionada por entorno: GA4 con `@next/third-parties`, GTM opcional (se omite si hay GA4 directo), AdSense con `next/script`, bloques en home y artículo. Sin variables, no se carga nada.
-- SEO: `src/app/sitemap.ts` (214 URLs desde PostgreSQL), `src/app/robots.ts`, `/search/` con `noindex` y `public/ads.txt`.
+- Medición condicionada por entorno: GA4 con `@next/third-parties`, GTM opcional (se omite si hay GA4 directo), AdSense con `next/script` y cuatro bloques manuales con carga diferida. Sin variables, no se carga nada.
+- SEO: `src/app/sitemap.ts` (214 URLs al cierre de la spec; hoy 249 por índices y álbumes), `src/app/robots.ts`, `/search/` con `noindex` y `public/ads.txt`.
 - Eventos: `view_more` y `youtube_banner_click` con `src/lib/analytics.ts`.
 - GCP: proyecto `sbs-analytics-mcp` con cuentas de servicio `sbs-gsc` y `sbs-ga`; OpenCode apunta a ellas. Google Ads configurado y deshabilitado (falta developer token).
 - Railway: repo vinculado a `stories-behind-songs`; el proxy TCP anterior de Postgres estaba caído y provocaba 500 en `/api/*` y `/search/`. Se recreó (`acela.proxy.rlwy.net:20701`) y se actualizó `DATABASE_URL` del servicio. El build de Railway no resuelve `postgres.railway.internal`, así que usa el proxy público.

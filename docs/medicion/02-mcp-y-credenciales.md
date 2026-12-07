@@ -13,13 +13,36 @@ alguien consulta la propiedad equivocada y toma una decisión con datos ajenos.
 Por eso este proyecto tiene un proyecto de Google Cloud y cuentas de servicio
 separadas.
 
-## Proyecto de Google Cloud
+## Inventario de MCPs (2026-12-07)
 
-| Campo | Valor |
+Tres servidores son los de medición de este sitio y se cargan **solo en este
+proyecto**. El resto vive en la configuración global y no se consulta desde este
+repo.
+
+| Servidor | Ámbito | Datos que expone | Credencial | Estado |
+| --- | --- | --- | --- | --- |
+| `sbs-google-analytics` | Proyecto | GA4 `443516093` + métricas de AdSense por el vínculo | `~/.config/gcloud/sbs-ga-mcp.json` | Activo |
+| `sbs-search-console` | Proyecto | GSC `https://storiesbehindsongs.com/` | `~/.config/gcloud/sbs-gsc-mcp.json` | Activo |
+| `sbs-youtube-analytics` | Proyecto | YouTube Analytics/Data de `stories` (EN) y `what-a-show` (ES) | Tokens OAuth en `~/.config/gcloud/youtube/` | Activo |
+| `railway` | Global | Deploys, logs y variables | `railway login` | Activo |
+| `google-search-console-viajabus` | Global | Propiedad de viajabus | `~/.config/gcloud/viajabus-gsc-mcp.json` | No se consulta |
+| `google-ads` | Global | Campañas pagadas | `~/.config/gcloud/sbs-ads-mcp.json` | Deshabilitado |
+
+La separación por ámbito es la garantía: abrir otro repo no expone la propiedad
+de storiesbehindsongs.com, y este repo no puede leer viajabus ni craftiv.
+
+## Proyectos de Google Cloud
+
+| Proyecto | Uso |
 | --- | --- |
-| Proyecto | `sbs-analytics-mcp` |
-| Nombre | Stories Behind Songs Analytics |
-| APIs habilitadas | `searchconsole.googleapis.com`, `analyticsadmin.googleapis.com`, `analyticsdata.googleapis.com` |
+| `sbs-analytics-mcp` | Cuentas de servicio de GA4 y Search Console |
+| `stories-behind-the-songs` (`251475121036`) | Cliente OAuth del canal EN |
+| `what-a-show-517016` (`851869933230`) | Cliente OAuth del canal ES |
+
+En `sbs-analytics-mcp` están habilitadas `searchconsole.googleapis.com`,
+`analyticsadmin.googleapis.com` y `analyticsdata.googleapis.com`. Los dos
+proyectos de YouTube tienen `youtube.googleapis.com` y
+`youtubeanalytics.googleapis.com`.
 
 ## Cuentas de servicio
 
@@ -43,7 +66,8 @@ en documentos. Si se filtran, se revocan desde IAM y se genera una llave nueva.
 | Propiedad GSC | `https://storiesbehindsongs.com/` | `list_sites`, permiso `siteFullUser` |
 | Publisher AdSense | `pub-1429265610923949` | `.env`, `ads.txt` y script coinciden |
 | MCP Ads | Deshabilitado (`enabled: false`) | `opencode.jsonc` |
-| Variables en Railway | Alineadas con `.env` | Comparación clave por clave |
+| Variables en Railway | Alineadas con `.env` (incluye los 4 slots de AdSense y el layout key) | `list-variables` |
+| MCPs de medición | 3 servidores por proyecto: GA4, GSC y YouTube | `opencode mcp list` |
 
 **Corrección importante:** `8205413700` es el **ID del flujo de datos**, no el de
 la propiedad. `GA4_PROPERTY_ID` debe ser `443516093`. Usar el ID del flujo
