@@ -50,3 +50,6 @@ content/seo/backup/
 # credenciales OAuth de Google (nunca se commitean)
 *.apps.googleusercontent.com.json
 screenshots/JSON/
+
+# capturas temporales de consola
+screenshots/Google Cloud/

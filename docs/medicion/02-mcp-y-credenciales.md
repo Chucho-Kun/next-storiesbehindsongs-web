@@ -93,6 +93,7 @@ Configuración del proyecto (`next-storiesbehindsongs-web/opencode.jsonc`):
 | --- | --- | --- | --- |
 | `sbs-google-analytics` | Activo | `~/.local/bin/analytics-mcp` | `~/.config/gcloud/sbs-ga-mcp.json` |
 | `sbs-search-console` | Activo | `~/.local/bin/gsc-mcp` | `~/.config/gcloud/sbs-gsc-mcp.json` |
+| `sbs-youtube-analytics` | Activo | `~/.local/bin/yt-analytics-mcp` | Tokens OAuth en `~/.config/gcloud/youtube/` |
 
 El prefijo `sbs-` evita colisiones con servidores de otros proyectos y deja
 claro el dueño del dato en la interfaz. El `opencode.jsonc` del repo solo
@@ -107,12 +108,31 @@ contiene rutas y IDs públicos; ninguna llave se commitea.
 | Propiedades GSC visibles | 1 (`https://storiesbehindsongs.com/`) | `sbs-search-console.list_sites` |
 | Permiso GSC | `siteFullUser` | idem |
 | Métricas AdSense vía GA4 | `publisherAdImpressions` = 23, `publisherAdClicks` = 0, `totalAdRevenue` = MXN 0,410949 (2026-12-02 → 2026-12-06) | `sbs-google-analytics.run_report` |
+| Canales de YouTube | `stories` (EN, US) y `what-a-show` (ES, MX), con tokens válidos | `sbs-youtube-analytics.list_channels` |
 | Propiedades de viajabus | Siguen en el servidor global `google-search-console-viajabus`; este repo no las consulta | `opencode mcp list` |
 
 Después de cambiar `opencode.jsonc` hay que reiniciar OpenCode para que el
 catálogo de herramientas se regenere con los nombres nuevos. El servidor de
 Analytics ya quedó validado en la sesión con `get_account_summaries` y
 `sbs-search-console` con `list_sites`.
+
+### YouTube Analytics
+
+YouTube no permite cuentas de servicio para Analytics: cada canal exige el
+consentimiento del dueño y devuelve un `refresh_token`. El MCP
+`sbs-youtube-analytics` carga los dos canales desde
+`~/.config/gcloud/youtube/channels.json` y refresca el `access_token` en
+memoria.
+
+| Canal | Proyecto | Token |
+| --- | --- | --- |
+| `stories` (EN) | `stories-behind-the-songs` | `youtube/stories-behind-the-songs-token.json` |
+| `what-a-show` (ES) | `what-a-show-517016` | `youtube/what-a-show-token.json` |
+
+Los dos proyectos tienen la app OAuth en **Testing**: la cuenta dueña del canal
+debe estar en **Público → Usuarios de prueba**. Si no, el consentimiento
+devuelve `403: access_denied`. Los archivos viven fuera del repo y con permisos
+`600`; el detalle operativo está en [03-youtube.md](03-youtube.md).
 
 Railway sigue vinculado al proyecto y al servicio desde la raíz del repo:
 

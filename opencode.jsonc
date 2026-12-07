@@ -44,6 +44,24 @@
           "GOOGLE_CLOUD_PROJECT": "sbs-analytics-mcp",
           "GSC_SITE_URL": "https://storiesbehindsongs.com/"
         }
+      },
+      // YouTube Analytics de los dos canales del sitio. OAuth de usuario (no
+      // service account): los refresh tokens viven en
+      // ~/.config/gcloud/youtube/ y el cliente OAuth se autorizó una vez por
+      // canal. Canales: "stories" (EN) y "what-a-show" (ES).
+      "sbs-youtube-analytics": {
+        "type": "local",
+        "command": [
+          "/Users/desarrolloweb2/.local/bin/yt-analytics-mcp"
+        ],
+        "enabled": true,
+        "timeout": {
+          "startup": 60000,
+          "catalog": 30000
+        },
+        "environment": {
+          "YT_CHANNELS_CONFIG": "/Users/desarrolloweb2/.config/gcloud/youtube/channels.json"
+        }
       }
     }
   }

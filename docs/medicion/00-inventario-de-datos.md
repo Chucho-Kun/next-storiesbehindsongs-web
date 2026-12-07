@@ -18,6 +18,7 @@ tomar decisiones.
 | Google Search Console | Clics, impresiones, CTR, posición, indexación | Propiedad `storiesbehindsongs.com` | 2–3 días | MCP `sbs-search-console` |
 | Google Analytics 4 | Sesiones, usuarios, engagement, eventos | Propiedad GA4 del sitio | 24–48 h | MCP `sbs-google-analytics` |
 | Google AdSense | Ingresos, impresiones y clics | Vínculo AdSense–GA4 (`publisherAdImpressions`, `publisherAdClicks`, `totalAdRevenue`) y cuenta `ca-pub-1429265610923949` | 1–2 días | MCP `sbs-google-analytics`; interfaz para visibilidad y RPM detallado |
+| YouTube Analytics | Vistas, minutos vistos, retención, suscriptores y audiencia por canal | API de YouTube Analytics (OAuth de usuario) | 2–3 días | MCP `sbs-youtube-analytics` |
 | Railway | Despliegues, logs, uso de recursos | Proyecto `stories-behind-songs` | Tiempo real | MCP `railway` / CLI |
 | Google Ads | Campañas pagadas (si existen) | Cuenta por confirmar | 1 día | MCP `google-ads` (deshabilitado) |
 | Lighthouse / CrUX | Core Web Vitals de laboratorio y campo | Local y Search Console | 28 días (campo) | CLI / GSC |
@@ -31,6 +32,8 @@ tomar decisiones.
 | Medición GA4 | `G-G0V37QYLQG` | — |
 | Propiedad GSC | `https://storiesbehindsongs.com/` | `sc-domain:...` (no existe) |
 | Publisher AdSense | `pub-1429265610923949` | — |
+| Canal YouTube EN | `UCn2pVT9umoWZ8pZxUcsbwXA` (`stories`) | Otro canal de la marca |
+| Canal YouTube ES | `UCAFDrhBcb7pUWpcx8rDWHDw` (`what-a-show`) | Otro canal de la marca |
 
 La propiedad GA4 y el flujo se validaron contra la Admin API; la propiedad GSC,
 contra `list_sites`; el publisher, contra `.env`, `ads.txt` y el script. El
@@ -78,7 +81,8 @@ Límites que hay que tener presentes al interpretarlo:
 ## Eventos del sitio (GA4)
 
 Ver la definición completa en
-[01-taxonomia-eventos.md](01-taxonomia-eventos.md).
+[01-taxonomia-eventos.md](01-taxonomia-eventos.md). La medición de los dos
+canales de YouTube está en [03-youtube.md](03-youtube.md).
 
 | Evento | Origen | Estado |
 | --- | --- | --- |
@@ -110,6 +114,10 @@ Ver la definición completa en
   `publisherAdClicks`, `totalAdRevenue`) son la fuente canónica para agentes.
   El ingreso empieza el 2026-12-02 y el volumen es bajo: el RPM se reporta,
   todavía no se usa como umbral.
+- **YouTube vs sitio:** YouTube Analytics no reporta clics salientes y el
+  referrer llega como `https://www.youtube.com/` sin ID de video. La atribución
+  por canal exige UTM en las descripciones; sin UTM, las sesiones de GA4 no se
+  pueden asignar a `stories` ni a `what-a-show`.
 - **Zona horaria:** fijar todos los informes a `America/Mexico_City` o UTC, pero
   no mezclar.
 

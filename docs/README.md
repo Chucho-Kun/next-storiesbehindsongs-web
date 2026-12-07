@@ -134,11 +134,19 @@ explícita. Nunca se resuelve en silencio dentro del código.
   El volumen es mínimo; la prioridad sigue siendo tráfico y *fill*, no el RPM.
   La política de privacidad está en `/notice-of-privacy/` y los videos usan
   `youtube-nocookie.com`.
-- **MCPs:** Railway, Search Console y GA4 operativos y devolviendo datos;
-  Google Ads pausado. GA4 y GSC se cargan **solo en este proyecto** desde
-  `opencode.jsonc` (`sbs-google-analytics`, `sbs-search-console`) y cada uno ve
-  una sola propiedad. Propiedad GA4 `443516093`, flujo `8205413700`, medición
-  `G-G0V37QYLQG`; GSC `https://storiesbehindsongs.com/`.
+- **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;
+  Google Ads pausado. Se cargan **solo en este proyecto** desde
+  `opencode.jsonc` (`sbs-google-analytics`, `sbs-search-console`,
+  `sbs-youtube-analytics`) y cada uno ve su propia cuenta. Propiedad GA4
+  `443516093`, flujo `8205413700`, medición `G-G0V37QYLQG`; GSC
+  `https://storiesbehindsongs.com/`; canales de YouTube `stories` (EN) y
+  `what-a-show` (ES).
+- **YouTube (2026-12-07):** canales `stories` (EN, 10.800 subs) y
+  `what-a-show` (ES, 15.600 subs) conectados por OAuth. En 28 días generaron
+  63.869 vistas y solo 2 sesiones atribuibles al sitio; el referrer de YouTube
+  llega sin ID de video y los enlaces de las descripciones no tienen UTM. El
+  detalle y la propuesta están en
+  [medicion/03-youtube.md](medicion/03-youtube.md).
 - **Dominio y rendimiento (2026-12-07):** `storiesbehindsongs.com` ya sirve el
   sitio Next y las URLs principales están indexadas con canónica propia. La
   ficha `patience` mide Performance 26 y LCP 14,2 s en móvil; el plan de
@@ -168,11 +176,14 @@ Lo inmediato, en orden:
    enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console
    (paso manual de la SPEC 22). Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
-6. **Implementar la SPEC 22:** fachada de YouTube, AdSense/GA4 fuera del camino
+6. **Etiquetar con UTM los enlaces de los 10 videos más vistos de cada canal**
+   (`utm_campaign=stories-en|what-a-show-es`). Sin eso no se puede atribuir una
+   visita al canal. Detalle en [medicion/03-youtube.md](medicion/03-youtube.md).
+7. **Implementar la SPEC 22:** fachada de YouTube, AdSense/GA4 fuera del camino
    crítico, portada de álbum optimizada y presupuesto de rendimiento. Es lo
    inmediato después de esta lectura: la ficha que recibe la búsqueda tarda
    14,2 s en pintar en móvil.
-7. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
+8. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
    Fight Mode para los crawlers de recuperación y probar con user-agent real.
 
 ## Documentos
@@ -186,6 +197,7 @@ Lo inmediato, en orden:
 - [medicion/00-inventario-de-datos.md](medicion/00-inventario-de-datos.md)
 - [medicion/01-taxonomia-eventos.md](medicion/01-taxonomia-eventos.md)
 - [medicion/02-mcp-y-credenciales.md](medicion/02-mcp-y-credenciales.md)
+- [medicion/03-youtube.md](medicion/03-youtube.md)
 - [operacion/00-runbook-medicion.md](operacion/00-runbook-medicion.md)
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
 - [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)

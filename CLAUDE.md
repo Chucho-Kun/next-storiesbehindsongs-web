@@ -571,3 +571,32 @@ Pendiente:
 - Implementar la spec (flujo `/spec-impl`).
 - Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console.
 - Activar el filtro de tráfico interno en GA4 (`localhost`/`127.0.0.1`).
+
+### Medición de YouTube (2026-12-07)
+
+**Estado: Implementado (canales conectados y MCP operativo)**
+
+- Dos canales publican el mismo contenido: `stories` (Stories behind the Songs,
+  EN, US, `UCn2pVT9umoWZ8pZxUcsbwXA`, 10.800 subs) y `what-a-show` (What A Show,
+  ES, MX, `UCAFDrhBcb7pUWpcx8rDWHDw`, 15.600 subs).
+- YouTube Analytics no admite cuentas de servicio: cada canal tiene su cliente
+  OAuth en un proyecto distinto y su `refresh_token`. Los archivos viven en
+  `~/.config/gcloud/youtube/` con permisos `600`; nunca en el repo.
+- `opencode.jsonc` declara `sbs-youtube-analytics` (`~/.local/bin/yt-analytics-mcp`),
+  con `list_channels`, `run_report`, `map_videos` y `list_videos`. Es de solo
+  lectura y refresca el `access_token` en memoria.
+- Línea base 2026-11-09 → 2026-12-06: EN 29.917 vistas / 11.247 minutos /
+  40 s por vista; ES 33.952 vistas / 53.250 minutos / 187 s por vista. Los
+  Shorts son el 53 % y 52 % de las vistas.
+- El sitio recibió **2 sesiones** desde `youtube.com/referral`; el referrer es
+  `https://www.youtube.com/` sin ID de video y los enlaces de las descripciones
+  no tienen UTM. La atribución por canal exige UTM
+  (`utm_campaign=stories-en|what-a-show-es`). Detalle en
+  `docs/medicion/03-youtube.md`.
+- Ambos proyectos tienen la app OAuth en Testing: la cuenta dueña del canal debe
+  estar en **Público → Usuarios de prueba** o el consentimiento devuelve 403.
+
+Pendiente:
+
+- Etiquetar con UTM los 10 videos más vistos de cada canal.
+- Separar Shorts de long-form en los reportes de retención.

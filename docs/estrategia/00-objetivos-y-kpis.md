@@ -58,6 +58,22 @@ que publicar una nueva sin demanda.
 | Profundidad de scroll en artículo | % de sesiones que llegan al 75 % | GA4 (evento) | Mensual |
 | Clics al canal de YouTube | `youtube_banner_click` | GA4 | Mensual |
 
+### YouTube (dos canales)
+
+| KPI | Definición | Fuente | Cadencia |
+| --- | --- | --- | --- |
+| Vistas por canal | `views` de cada canal | YouTube Analytics | Semanal |
+| Minutos vistos | `estimatedMinutesWatched` | YouTube Analytics | Semanal |
+| Duración media por vista | `averageViewDuration` | YouTube Analytics | Semanal |
+| Suscriptores netos | `subscribersGained - subscribersLost` | YouTube Analytics | Mensual |
+| Sesiones del sitio desde YouTube | sesiones con `sessionSource = youtube.com` y `utm_campaign` | GA4 | Semanal |
+| Sesiones por 1.000 vistas | sesiones atribuidas / vistas × 1.000 | GA4 + YouTube | Mensual |
+
+Línea base 2026-11-09 → 2026-12-06: `stories` 29.917 vistas / 11.247 minutos /
+40 s; `what-a-show` 33.952 vistas / 53.250 minutos / 187 s. El sitio registró
+solo **2 sesiones** desde YouTube: sin UTM no hay atribución por canal. Los dos
+últimos KPI quedan en “pendiente de UTM”.
+
 ### Monetización (AdSense)
 
 | KPI | Definición | Fuente | Cadencia |
