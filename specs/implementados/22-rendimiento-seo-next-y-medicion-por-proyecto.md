@@ -2,8 +2,9 @@
 
 > **Estado:** Implementado en código (2026-12-07, rama
 > `feature/spec-22-rendimiento-seo`). Los pasos que dependen de consolas
-> externas quedan registrados como pendientes manuales: desactivar Auto Ads y
-> anclas, enviar `/sitemap.xml`, retirar los sitemaps legacy, aplicar el filtro
+> externas quedan registrados como pendientes manuales: verificar la propagación
+> de Auto Ads (ya desactivados el 2026-12-07), enviar `/sitemap.xml`, retirar los
+> sitemaps legacy, aplicar el filtro
 > de tráfico interno en GA4 y medir la mediana de 3 en producción. Verificación
 > en `CLAUDE.md` y en `docs/estrategia/01-seo.md`.
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 17 (plataforma SEO), SPEC 18
@@ -35,7 +36,8 @@
 >   `/about/` no renderiza ninguna.
 > - **Imágenes de cuerpo:** 367 de 368 con `alt`, `width`, `height` y
 >   `loading`; queda un `<img />` vacío en `pearl-jam/daughter`.
-> - **Pendiente manual:** desactivar Auto Ads/anclas, enviar `/sitemap.xml`,
+> - **Pendiente manual:** verificar la propagación de Auto Ads/anclas (ya
+>   desactivados), enviar `/sitemap.xml`,
 >   retirar los sitemaps legacy, filtrar tráfico interno y medir la mediana de 3
 >   en producción.
 

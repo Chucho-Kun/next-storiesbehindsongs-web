@@ -143,7 +143,7 @@ Pendiente:
 - IDs validados el 2026-12-07: propiedad GA4 `443516093` (el `8205413700` era el ID del flujo), medición `G-G0V37QYLQG`, GSC `https://storiesbehindsongs.com/`, AdSense `pub-1429265610923949`. Los MCP de GSC y GA4 ya devuelven datos.
 - Railway tenía valores de ejemplo; se alinearon con `.env` sin disparar despliegue. GTM queda vacío para no duplicar page views.
 - Modo de anuncios no personalizados implementado como interruptor: `NEXT_PUBLIC_ADSENSE_NPA=true` (off por defecto). Sin CMP, AdSense ya sirve NPA en el EEE.
-- **AdSense en producción:** 23 impresiones, 0 clics y MXN 0,41 entre el 2026-12-02 y el 2026-12-06, leídos por el vínculo AdSense–GA4. Cuatro bloques manuales activos con `AdSlot` (display, in-article, in-feed y multiplex) y carga diferida; Auto Ads/anclas **siguen activos** (`/about/` inyecta `ins.adsbygoogle-noablate`) y son el coste pendiente de eliminar.
+- **AdSense en producción:** 23 impresiones, 0 clics y MXN 0,41 entre el 2026-12-02 y el 2026-12-06, leídos por el vínculo AdSense–GA4. Cuatro bloques manuales activos con `AdSlot` (display, in-article, in-feed y multiplex) y carga diferida; Auto Ads y anclas se desactivaron el 2026-12-07 y queda esperar la propagación y verificar `/about/`.
 - **Dominio:** `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. Las URLs inspeccionadas están indexadas con canónica propia; los 301 legacy responden.
 - **CMP:** confirmar en AdSense que el mensaje europeo está publicado y probarlo con una sesión del EEE. La política está en `/notice-of-privacy/`, con botón para reabrir el consentimiento.
 - **Sitemaps:** Search Console sigue asociando las URLs a los sitemaps legacy. Enviar `/sitemap.xml` y retirar los cuatro antiguos (SPEC 22).
@@ -574,8 +574,9 @@ Pendiente:
 
 Pendiente:
 
-- Desactivar Auto Ads y anclas en AdSense y verificar que `/about/` deja de
-  pedir anuncio; si la petición automática persiste, revertir el `push`
+- Verificar que la desactivación de Auto Ads y anclas (2026-12-07) ya se
+  propagó y que `/about/` deja de pedir anuncio; si la petición automática
+  persiste, revertir el `push`
   diferido de `AdSlot`.
 - Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console
   (procedimiento en `docs/operacion/05-indices-y-capa-ia.md`).

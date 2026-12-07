@@ -56,15 +56,20 @@ No se borra historial ni se cambia de propiedad. En GA4:
 1. **Administrador → Flujos de datos →** flujo web
    `storiesbehindsongs.com` **→ Configurar ajustes de etiquetas → Definir el
    tráfico interno.**
-2. Crear una regla `internal_dev` con condición
-   `Traffic_Type` coincide con la expresión regular
-   `^(localhost|127\.0\.0\.1)$` (el campo `Traffic_Type` existe tras crear la
-   definición; si no aparece, usar `Hostname`).
-3. **Administrador → Configuración de datos → Filtros de datos →** crear el
-   filtro **Tráfico interno** con estado *Testing* durante una semana y luego
-   *Active*.
-4. Confirmar en **Tiempo real** que una visita a `http://localhost:3000` queda
-   excluida.
+2. **Crear** una regla llamada `internal_dev`:
+   - **Tipo de coincidencia:** `Hostname`
+   - **Operador:** `coincide con la expresión regular`
+   - **Valor:** `^(localhost|127\.0\.0\.1)$`
+3. Guardar. La regla marca los eventos con el parámetro `Traffic_Type` =
+   `internal_dev`; no filtra por sí sola.
+4. **Administrador → Configuración de datos → Filtros de datos → Crear filtro
+   → Tráfico interno.** Seleccionar la regla `internal_dev` y empezar en estado
+   **Testing** durante una semana; después pasarla a **Active**.
+5. Verificar que funciona: el filtro **no** se aplica a Tiempo real (GA4 lo
+   ignora). Abrir el sitio desde `localhost`, esperar 24 h y comprobar en
+   **Informes → Adquisición** o **Explorar** que la sesión no aparece; también
+   se puede crear un segmento temporal con `Traffic_Type` para ver el tráfico
+   marcado antes de activar el filtro.
 
 El filtro no se aplica al historial. Para el periodo anterior se documenta el
 sesgo en lugar de corregirlo: 26 sesiones de `localhost` y el tráfico de

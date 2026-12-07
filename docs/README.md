@@ -130,8 +130,9 @@ explícita. Nunca se resuelve en silencio dentro del código.
   [operacion/07-pwa.md](operacion/07-pwa.md).
 - **Monetización:** cuatro bloques manuales activos (display, in-article,
   in-feed y multiplex) con `push` diferido por `IntersectionObserver` y altura
-  reservada; el cargador y el CMP no cambian. Auto Ads/anclas siguen encendidos
-  y son el coste pendiente de desactivar en la consola de AdSense. El vínculo
+  reservada; el cargador y el CMP no cambian. Auto Ads y anclas se
+  desactivaron el 2026-12-07; queda esperar la propagación y verificar que
+  `/about/` deja de pedir anuncio. El vínculo
   AdSense–GA4 está activo desde el 2026-12-02: 23 impresiones, 0 clics y MXN
   0,41 al 2026-12-06. El volumen es mínimo; la prioridad sigue siendo tráfico y
   *fill*, no el RPM. Detalle en
@@ -157,7 +158,8 @@ explícita. Nunca se resuelve en silencio dentro del código.
   SPEC 22. Ya están aplicados `VideoFacade` (sin iframe en el HTML inicial),
   `AdSlot` con `push` por viewport y la portada de álbum por `next/image`; el
   presupuesto se comprueba con `npm run perf:audit` (mediana de 3, móvil
-  simulado). Auto Ads y el envío de sitemaps siguen pendientes de la consola.
+  simulado). Quedan pendientes de consola la propagación de Auto Ads (ya
+  desactivados el 2026-12-07) y el envío de sitemaps.
 
 ## Continuar aquí (handoff 2026-12-07)
 
@@ -190,7 +192,8 @@ Lo inmediato, en orden:
    visita al canal. Detalle en [medicion/03-youtube.md](medicion/03-youtube.md).
 7. **SPEC 22 implementada en código (2026-12-07):** fachada de YouTube,
    `push` de AdSense por viewport, portada optimizada y `npm run perf:audit`.
-   Quedan manuales: desactivar Auto Ads/anclas y verificar `/about/`, enviar
+   Quedan manuales: verificar la propagación de Auto Ads ya desactivados y
+   `/about/`, enviar
    `/sitemap.xml`, aplicar el filtro de tráfico interno y medir la mediana de 3
    después del despliegue.
 8. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot

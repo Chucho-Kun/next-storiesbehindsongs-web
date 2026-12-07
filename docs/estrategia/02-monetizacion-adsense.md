@@ -79,16 +79,16 @@ revierte el `push` diferido.
 | Política de privacidad | ✅ `/notice-of-privacy/` con contenido real. |
 | CMP europea | ❓ Por confirmar: no se ha validado con una sesión europea que el mensaje esté publicado. |
 | Bloques manuales | ✅ Cuatro unidades activas: display (home), in-article y multiplex (ficha) e in-feed (home). Renderizan con `AdSlot` y carga diferida. |
-| Auto Ads / anclas | ❌ Siguen activos (verificado 2026-12-07: `/about/` inyecta `ins.adsbygoogle-noablate` con `data-ad-status="unfilled"`). Hay que apagarlos en AdSense → Sitios → Auto ads. |
+| Auto Ads / anclas | 🕒 Desactivados el 2026-12-07; pendiente de propagación. Verificar que `/about/` ya no inyecta `ins.adsbygoogle-noablate` ni pide anuncio. |
 | Dominio apuntando al sitio nuevo | ✅ `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. |
 
 **Conclusión (2026-12-07):** el dominio ya sirve el sitio Next, los cuatro
 bloques manuales están definidos en `.env`/Railway y renderizan con `AdSlot`
 (`push` diferido por viewport). Home y ficha muestran sus `data-ad-slot`;
-`/about/` no renderiza ninguno. **Auto Ads y anclas siguen activos** y son el
-coste pendiente: se apagan en AdSense → Sitios → Auto ads después de confirmar
-que los bloques manuales sirven. Si al apagarlos la petición automática
-persiste, la SPEC 22 indica revertir el `push` diferido.
+`/about/` no renderiza ninguno. **Auto Ads y anclas quedaron desactivados el
+2026-12-07**; queda esperar la propagación y verificar que `/about/` deja de
+pedir anuncio. Si al apagarlos la petición automática persiste, la SPEC 22
+indica revertir el `push` diferido.
 
 ## Anuncios no personalizados (modo legacy)
 

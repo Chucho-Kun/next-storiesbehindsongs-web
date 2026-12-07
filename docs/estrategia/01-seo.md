@@ -104,7 +104,8 @@ como WebP de 262 KB para un hueco de 82×62 px.
 
 La estrategia y el presupuesto objetivo (Performance ≥ 75 en ficha, LCP ≤ 2,5 s,
 TBT ≤ 300 ms) están en la SPEC 22. El grilling del 2026-12-07 fijó que primero
-se desactivan Auto Ads y anclas (hoy `/about/` pide anuncio sin tener bloques),
+se desactivaron Auto Ads y anclas (antes `/about/` pedía anuncio sin tener
+bloques),
 que el cargador de AdSense se queda temprano por el CMP y que solo se difiere la
 inicialización de cada bloque; GA4 no se toca y no se reescriben títulos ya
 optimizados. La regla de negocio no cambia: si AdSense deja de servir, se
@@ -147,9 +148,9 @@ terceros.
   herramienta se validó en local con una corrida (reporta las seis métricas y
   devuelve exit 1 fuera de presupuesto); localhost no se usa como resultado.
 
-Queda manual y pendiente de verificación en producción: desactivar Auto Ads y
-anclas en AdSense y confirmar que `/about/` deja de pedir anuncio. Si esa
-petición persiste, se revierte el `push` diferido.
+Auto Ads y anclas se desactivaron el 2026-12-07; queda esperar la propagación y
+confirmar en producción que `/about/` ya no pide anuncio. Si esa petición
+persiste, se revierte el `push` diferido.
 
 ### Línea base de posición (ventana 2026-11-09 → 2026-12-06)
 
