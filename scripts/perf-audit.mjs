@@ -58,43 +58,54 @@ export function median(values) {
   return (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
+export function medianOfRuns(runs, metric) {
+  const values = runs.map((run) => run[metric]);
+  if (values.some((value) => value == null)) return null;
+  return median(values);
+}
+
 export function unwrapLighthouseReport(report) {
   return report?.lighthouseResult ?? report;
 }
 
 export function summarize(lighthouseResult) {
-  const numeric = (auditId) =>
-    lighthouseResult?.audits?.[auditId]?.numericValue ?? 0;
+  const numeric = (auditId) => {
+    const value = lighthouseResult?.audits?.[auditId]?.numericValue;
+    return typeof value === "number" ? value : null;
+  };
+  const rawScore = lighthouseResult?.categories?.performance?.score;
 
   return {
-    performance: Math.round((lighthouseResult?.categories?.performance?.score ?? 0) * 100),
+    performance: typeof rawScore === "number" ? Math.round(rawScore * 100) : null,
     lcp: numeric("largest-contentful-paint"),
     tbt: numeric("total-blocking-time"),
     cls: numeric("cumulative-layout-shift"),
     weight: numeric("total-byte-weight"),
-    requests: lighthouseResult?.audits?.["network-requests"]?.details?.items?.length ?? 0,
+    requests: lighthouseResult?.audits?.["network-requests"]?.details?.items?.length ?? null,
   };
 }
 
 export function evaluateBudget(summary, budget) {
   const failures = [];
 
-  if (summary.performance < budget.performance) {
+  if (summary.performance == null || summary.performance < budget.performance) {
     failures.push({
       metric: "performance",
       actual: summary.performance,
       limit: budget.performance,
       rule: ">=",
+      missing: summary.performance == null,
     });
   }
 
   for (const metric of METRICS.filter((name) => name !== "performance")) {
-    if (summary[metric] > budget[metric]) {
+    if (summary[metric] == null || summary[metric] > budget[metric]) {
       failures.push({
         metric,
         actual: summary[metric],
         limit: budget[metric],
         rule: "<=",
+        missing: summary[metric] == null,
       });
     }
   }
@@ -103,6 +114,7 @@ export function evaluateBudget(summary, budget) {
 }
 
 function formatValue(metric, value) {
+  if (value == null) return "sin datos";
   if (metric === "weight") return `${(value / 1_048_576).toFixed(2)} MiB`;
   if (metric === "lcp" || metric === "tbt") return `${Math.round(value)} ms`;
   if (metric === "cls") return value.toFixed(3);
@@ -173,7 +185,8 @@ function printHelp() {
   --json            Imprime el resultado completo en JSON
   --help            Muestra esta ayuda
 
-Falla con código 1 si una ruta supera el presupuesto de la SPEC 22.`);
+Falla con código 1 si una ruta supera el presupuesto y con 2 si Lighthouse no
+puede ejecutarse (falta Chrome, red o argumentos).`);
 }
 
 function main() {
@@ -226,7 +239,7 @@ function main() {
       }
 
       const summary = Object.fromEntries(
-        METRICS.map((metric) => [metric, median(runs.map((run) => run[metric]))]),
+        METRICS.map((metric) => [metric, medianOfRuns(runs, metric)]),
       );
       const result = evaluateBudget(summary, budget);
 
@@ -245,7 +258,8 @@ function main() {
         for (const failure of result.failures) {
           log(
             `  ✗ ${LABELS[failure.metric]}: ${formatValue(failure.metric, failure.actual)} ` +
-              `no cumple ${failure.rule} ${formatValue(failure.metric, failure.limit)}`,
+              `${failure.missing ? "sin dato" : "no cumple"} ${failure.rule} ` +
+              `${formatValue(failure.metric, failure.limit)}`,
           );
         }
         log("");

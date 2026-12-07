@@ -65,9 +65,12 @@ definido **antes del build**.
 6. Pedir indexación de las URLs nuevas desde Inspección de URL.
 7. Rendimiento: `npm run perf:audit` (móvil simulado, mediana de 3). Falla si
    la ficha o el home superan el presupuesto de la SPEC 22.
-8. Fachada de YouTube: `curl -s <ficha> | grep -c 'youtube-nocookie.com/embed'`
-   debe dar 0 en el HTML inicial; al hacer clic en la miniatura, el iframe
-   aparece y GA4 registra `video_play`.
+8. Fachada de YouTube:
+   `curl -s <ficha sin iframe heredado> | grep -cE 'youtube(-nocookie)?\.com/embed'`
+   debe dar 0 en el HTML inicial. Hoy 23 de 75 fichas conservan un `<iframe>`
+   dentro de `body_html`; para esas el criterio no aplica hasta reaplicar su
+   contenido. Al hacer clic en la miniatura, el iframe aparece y GA4 registra
+   `video_play`.
 
 ## 4. Verificación de MCPs
 

@@ -20,6 +20,24 @@
 > home, in-article tras Quick facts, in-feed dentro de «Recent Articles» y
 > multiplex al cierre de la ficha. Esto reemplaza la decisión previa de no
 > añadir placements.
+>
+> **Cierre de implementación (2026-12-07):**
+>
+> - **Fachada de YouTube:** aplica al video del hero, al álbum y a
+>   `/videos/`. 23 de las 75 fichas conservan un `<iframe>` de YouTube dentro de
+>   `body_html`, heredado del sitio anterior. Reescribir cuerpos está fuera de
+>   alcance, así que el criterio «el HTML inicial de una ficha no contiene
+>   `youtube.com/embed`» se cumple en las 52 fichas sin ese iframe heredado y
+>   queda pendiente en las 23 restantes (SPEC 18).
+> - **AdSense:** el criterio «exactamente un `<ins>` por página» queda superado
+>   por la actualización del 2026-12-07: el sitio renderiza cuatro unidades, dos
+>   en home (display e in-feed) y dos en ficha (in-article y multiplex).
+>   `/about/` no renderiza ninguna.
+> - **Imágenes de cuerpo:** 367 de 368 con `alt`, `width`, `height` y
+>   `loading`; queda un `<img />` vacío en `pearl-jam/daughter`.
+> - **Pendiente manual:** desactivar Auto Ads/anclas, enviar `/sitemap.xml`,
+>   retirar los sitemaps legacy, filtrar tráfico interno y medir la mediana de 3
+>   en producción.
 
 ## Por qué existe esta spec
 

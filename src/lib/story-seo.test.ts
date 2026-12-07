@@ -18,7 +18,7 @@ function story(overrides: Partial<StoryDetail> = {}): StoryDetail {
     factSheet: null,
     contentUpdatedAt: null,
     faqs: null,
-    coverPath: "/stories/patience.webp",
+    coverPath: "/covers/guns-n-roses-patience.webp",
     views: 10,
     publishedAt: new Date("2026-09-18T00:00:00.000Z"),
     band: { slug: "guns-n-roses", name: "Guns N' Roses", logoPath: "/bands/guns-n-roses.webp" },

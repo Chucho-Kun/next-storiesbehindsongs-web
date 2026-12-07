@@ -20,7 +20,7 @@ type AdSlotProps = {
   layoutKey?: string;
   className?: string;
   label?: string;
-  /** Altura reservada mientras el bloque no llena. Se colapsa si sigue vacío. */
+  /** Altura reservada mientras el bloque no llena. Se conserva para evitar CLS. */
   minHeight?: string;
 };
 

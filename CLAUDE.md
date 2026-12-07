@@ -585,24 +585,29 @@ Implementado:
 - `src/shared/ui/VideoFacade.tsx` sustituye a `VideoEmbed` en ficha, álbum y
   `/videos/`. El HTML inicial solo lleva la miniatura (`maxresdefault` con
   respaldo `hqdefault`), un enlace real y `aria-label`; el iframe
-  `youtube-nocookie.com/embed/{id}?autoplay=1` se inserta al clic y emite
-  `video_play` (`{ youtube_id, location }`). Lógica pura y pruebas en
-  `src/lib/video-facade.ts` y `src/lib/video-facade.test.ts`.
+  `youtube-nocookie.com/embed/{id}?autoplay=1` se inserta al clic (o con
+  Espacio) y emite `video_play` (`{ youtube_id, location }`). Lógica pura y
+  pruebas en `src/lib/video-facade.ts` y `src/lib/video-facade.test.ts`. **23 de
+  75 fichas conservan un `<iframe>` heredado dentro de `body_html`**; se
+  corregirán al reaplicar su contenido (SPEC 18), no en esta spec.
 - `AdSlot` ya no hace `push({})` al montar: observa el viewport con
-  `rootMargin: 200px`, reserva altura y hace un solo `push`. Home y ficha
-  renderizan cuatro bloques manuales (display, in-article, in-feed y multiplex)
-  con sus `data-ad-slot`; `/about/` no renderiza ninguno. El cargador
-  `adsbygoogle.js` y el CMP no cambian.
+  `rootMargin: 200px`, reserva altura y hace un solo `push`. El sitio renderiza
+  los cuatro bloques manuales: dos en home (display e in-feed) y dos en ficha
+  (in-article y multiplex), con sus `data-ad-slot`; `/about/` no renderiza
+  ninguno. El cargador `adsbygoogle.js` y el CMP no cambian.
 - `AlbumCover` usa `next/image` sin `unoptimized`; `sizes="82px"` en la ficha
-  genera 96–256 px. `next.config.ts` fija `images.minimumCacheTTL` a 30 días y
-  declara `localPatterns` (Next 16 exige el patrón para el `?v=` de
+  hace que el navegador elija 96 px (DPR 1) o 256 px (DPR 2) de un srcset de
+  32–3840 px. `next.config.ts` fija `images.minimumCacheTTL` a 30 días y declara
+  `localPatterns` (Next 16 exige el patrón para el `?v=` de
   `/media/albums/**`). Verificado en local: 96 px → 3,6 KiB, 256 px → 17,8 KiB y
   *self-fetch* a la ruta de Postgres correcto; falta confirmarlo en preview.
 - `scripts/perf-audit.mjs` + `npm run perf:audit`: Lighthouse 12 móvil
-  simulado, mediana de 3 corridas y fallo (exit 1) fuera de presupuesto. Las
-  funciones puras se prueban en `scripts/perf-audit.test.mjs`.
-- Las 388 imágenes del HTML de origen de las 75 fichas tienen `alt`, `width`,
-  `height` y `loading`; `scripts/normalize-content.ts` conserva los atributos.
+  simulado, mediana de 3 corridas y fallo (exit 1) fuera de presupuesto. Si una
+  métrica no viene en el reporte, falla en vez de asumir 0. Las funciones puras
+  se prueban en `scripts/perf-audit.test.mjs`.
+- De las 368 imágenes servidas en `body_html` de las 75 fichas, 367 tienen
+  `alt`, `width`, `height` y `loading`; queda un `<img />` vacío en
+  `pearl-jam/daughter`. `scripts/normalize-content.ts` conserva los atributos.
 - `src/lib/story-seo.test.ts` valida los campos obligatorios de `BlogPosting`
   y su `dateModified`; la validación final en Rich Results Test sigue siendo
   manual sobre la URL desplegada.

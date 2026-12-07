@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import {
   videoPlayParams,
@@ -28,13 +28,13 @@ export function VideoFacade({
   const [thumbnailIndex, setThumbnailIndex] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  useEffect(() => {
-    if (!playing) return;
-    iframeRef.current?.focus();
-  }, [playing]);
-
   const thumbnails = youtubeThumbnails(youtubeId);
   const thumbnail = thumbnails[thumbnailIndex];
+
+  function startPlayback() {
+    trackEvent("video_play", videoPlayParams(youtubeId, location));
+    setPlaying(true);
+  }
 
   if (playing) {
     return (
@@ -45,6 +45,7 @@ export function VideoFacade({
           title={title}
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
+          onLoad={() => iframeRef.current?.focus()}
           className="absolute inset-0 h-full w-full border-0"
         />
       </div>
@@ -61,8 +62,12 @@ export function VideoFacade({
             return;
           }
           event.preventDefault();
-          trackEvent("video_play", videoPlayParams(youtubeId, location));
-          setPlaying(true);
+          startPlayback();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== " " && event.key !== "Spacebar") return;
+          event.preventDefault();
+          startPlayback();
         }}
         className="group absolute inset-0 block"
       >
@@ -77,7 +82,11 @@ export function VideoFacade({
             height={720}
             loading="lazy"
             decoding="async"
-            onError={() => setThumbnailIndex((current) => current + 1)}
+            onError={() =>
+              setThumbnailIndex((current) =>
+                current + 1 < thumbnails.length ? current + 1 : current,
+              )
+            }
             className="h-full w-full object-cover"
           />
         )}

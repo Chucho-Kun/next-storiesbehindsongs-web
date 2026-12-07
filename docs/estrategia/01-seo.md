@@ -117,19 +117,27 @@ terceros.
   El HTML inicial solo lleva la miniatura (`maxresdefault`, con `hqdefault` de
   respaldo), un enlace real y `video_play` al hacer clic. El iframe
   `youtube-nocookie.com` se inserta después; se elimina ~1 MB de descarga del
-  camino crítico.
-- **AdSense:** cuatro bloques manuales (display en home, in-article tras Quick
-  facts, in-feed en «Recent Articles» y multiplex al cierre). `AdSlot` reserva
-  altura y hace el `push` una sola vez, cuando el bloque entra en el margen de
-  viewport (200 px). El cargador y el CMP no cambian.
+  camino crítico en las 52 fichas sin iframe heredado dentro del cuerpo.
+  **Brecha conocida:** 23 de las 75 fichas conservan un `<iframe>` de YouTube
+  dentro de `body_html` (heredado del sitio anterior). Queda fuera de alcance
+  porque reescribir cuerpos no entra en esta spec; se corregirá al reaplicar el
+  contenido de la SPEC 18.
+- **AdSense:** el sitio renderiza cuatro bloques manuales: dos en home (display
+  e in-feed) y dos en ficha (in-article tras Quick facts y multiplex al cierre).
+  `AdSlot` reserva altura y hace el `push` una sola vez, cuando el bloque entra
+  en el margen de viewport (200 px). El cargador y el CMP no cambian. Esto
+  reemplaza el criterio anterior de «un bloque por página».
 - **Portada de álbum:** `AlbumCover` ya no usa `unoptimized`. La imagen pasa por
-  `/_next/image` con el ancho del hueco (`sizes="82px"`, 96–256 px en srcset) y
+  `/_next/image` con el ancho del hueco (`sizes="82px"`; el srcset va de 32 a
+  3840 px y el navegador elige 96 px a DPR 1 y 256 px a DPR 2) y
   `images.minimumCacheTTL` de 30 días. En local, 96 px pesa 3,6 KiB y 256 px
   17,8 KiB; el *self-fetch* a `/media/albums/{id}/cover/` funciona, pero falta
   confirmarlo en un preview de Railway.
-- **Imágenes de cuerpo:** las 388 imágenes del HTML de origen llevan `alt`,
-  `width`, `height` y `loading="lazy"`; el pipeline de normalización conserva
-  los atributos.
+- **Imágenes de cuerpo:** de las 368 imágenes servidas en `body_html`, 367
+  llevan `alt`, `width`, `height` y `loading="lazy"`. Queda una etiqueta
+  `<img />` sin atributos en `pearl-jam/daughter`, heredada del contenido
+  anterior; se corrige al reaplicar esa ficha. El pipeline de normalización
+  conserva los atributos.
 - **Presupuesto:** `npm run perf:audit` mide producción en móvil simulado,
   mediana de 3 corridas, y falla si una ruta supera el presupuesto. La
   herramienta se validó en local con una corrida (reporta las seis métricas y
@@ -183,9 +191,12 @@ Huecos conocidos:
   `content_updated_at`.
 - `/about/` sigue siendo un placeholder; la confianza descansa en la página de
   autor, que aún no publica foto ni credenciales.
-- Las fuentes de los hechos se citan en la tabla; la auditoría de `alt` de las
-  imágenes de cuerpo está cerrada (388/388 con `alt`, `width`, `height` y
-  `loading`).
+- Las fuentes de los hechos se citan en la tabla; la auditoría de imágenes de
+  cuerpo queda casi cerrada: 367 de 368 con `alt`, `width`, `height` y
+  `loading`; falta la etiqueta vacía de `pearl-jam/daughter`.
+- 23 fichas conservan un `<iframe>` de YouTube dentro de `body_html`; el cuerpo
+  no se reescribe en esta spec, así que la fachada solo cubre el video del
+  hero.
 
 
 ## Prioridades
@@ -260,13 +271,14 @@ supera, se abre una spec aparte con traducción completa y canónicas recíproca
 - El `title` no promete algo que el cuerpo no responda en los primeros párrafos.
 - Las fuentes de hechos se citan en el cuerpo; nada de «se dice que».
 - Las imágenes de cuerpo llevan `alt` descriptivo, `width`, `height` y
-  `loading` (auditado el 2026-12-07).
+  `loading` (367 de 368 auditadas el 2026-12-07).
 - No se indexan páginas de búsqueda, filtros vacíos ni páginas de error.
 
 ## Backlog SEO (orden tentativo)
 
-1. ~~Auditar `alt` y tamaños de imagen en las 75 historias.~~ Cerrado el
-   2026-12-07: 388/388 imágenes con los cuatro atributos.
+1. ~~Auditar `alt` y tamaños de imagen en las 75 historias.~~ Casi cerrado el
+   2026-12-07: 367 de 368 imágenes con los cuatro atributos; falta la etiqueta
+   vacía de `pearl-jam/daughter` (se corrige al reaplicar esa ficha).
 2. Releer la posición de las 5 fichas más impresionadas el 2027-01-04 y cerrar
    la medición del lote 1.
 3. Aplicar los lotes 2–4 de la SPEC 18 sin solaparlos.

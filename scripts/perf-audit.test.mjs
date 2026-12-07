@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { PERF_BUDGET, evaluateBudget, median, summarize, unwrapLighthouseReport } from "./perf-audit.mjs";
+import {
+  PERF_BUDGET,
+  evaluateBudget,
+  median,
+  medianOfRuns,
+  summarize,
+  unwrapLighthouseReport,
+} from "./perf-audit.mjs";
 
 const storyBudget = PERF_BUDGET.find((budget) => budget.route.includes("/read/"));
 
@@ -51,6 +58,40 @@ test("summarize reads the Lighthouse metrics and the request count", () => {
     weight: 900_000,
     requests: 3,
   });
+});
+
+test("summarize keeps missing audits as null instead of zero", () => {
+  const summary = summarize({ categories: { performance: { score: null } }, audits: {} });
+
+  assert.deepEqual(summary, {
+    performance: null,
+    lcp: null,
+    tbt: null,
+    cls: null,
+    weight: null,
+    requests: null,
+  });
+});
+
+test("medianOfRuns is null when any run lacks the metric", () => {
+  const runs = [{ lcp: 2000 }, { lcp: null }, { lcp: 2100 }];
+
+  assert.equal(medianOfRuns(runs, "lcp"), null);
+  assert.equal(medianOfRuns([{ lcp: 2000 }, { lcp: 2100 }], "lcp"), 2050);
+});
+
+test("budget fails when a metric is missing instead of treating it as zero", () => {
+  const result = evaluateBudget(
+    { performance: 80, lcp: 2000, tbt: 200, cls: null, weight: null, requests: null },
+    storyBudget,
+  );
+
+  assert.equal(result.ok, false);
+  assert.deepEqual(
+    result.failures.map((failure) => failure.metric),
+    ["cls", "weight", "requests"],
+  );
+  assert.equal(result.failures.every((failure) => failure.missing === true), true);
 });
 
 test("budget passes when every metric is at or inside the limit", () => {
