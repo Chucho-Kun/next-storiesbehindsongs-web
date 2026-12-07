@@ -76,8 +76,9 @@ inspeccionadas (home, `patience`, `we-are-the-world`) devuelven
 Queda pendiente que Search Console sustituya los sitemaps legacy
 (`/sitemaps/stories.xml`, `sitemapImg.xml`, `sitemapNews.xml`,
 `sitemapVideo.xml`) por el `/sitemap.xml` de 249 URLs. Hasta entonces, la
-inspección de una ficha sigue mostrando los sitemaps del sitio anterior. Es un
-paso manual de la SPEC 22.
+inspección de una ficha sigue mostrando los sitemaps del sitio anterior. El
+procedimiento manual está en
+[../operacion/05-indices-y-capa-ia.md](../operacion/05-indices-y-capa-ia.md).
 
 Caché del router: medido con el header `x-nextjs-stale-time` en la ficha con
 Next.js 16.3.5, el cliente reutiliza payloads RSC hasta **300 s**. Por eso, en
@@ -110,6 +111,61 @@ optimizados. La regla de negocio no cambia: si AdSense deja de servir, se
 revierte el `push` diferido y se conservan las mejoras que no dependen de
 terceros.
 
+### Cambios aplicados (2026-12-07)
+
+- **YouTube:** `VideoFacade` sustituye al iframe en ficha, álbum y `/videos/`.
+  El HTML inicial solo lleva la miniatura (`maxresdefault`, con `hqdefault` de
+  respaldo), un enlace real y `video_play` al hacer clic. El iframe
+  `youtube-nocookie.com` se inserta después; se elimina ~1 MB de descarga del
+  camino crítico.
+- **AdSense:** cuatro bloques manuales (display en home, in-article tras Quick
+  facts, in-feed en «Recent Articles» y multiplex al cierre). `AdSlot` reserva
+  altura y hace el `push` una sola vez, cuando el bloque entra en el margen de
+  viewport (200 px). El cargador y el CMP no cambian.
+- **Portada de álbum:** `AlbumCover` ya no usa `unoptimized`. La imagen pasa por
+  `/_next/image` con el ancho del hueco (`sizes="82px"`, 96–256 px en srcset) y
+  `images.minimumCacheTTL` de 30 días. En local, 96 px pesa 3,6 KiB y 256 px
+  17,8 KiB; el *self-fetch* a `/media/albums/{id}/cover/` funciona, pero falta
+  confirmarlo en un preview de Railway.
+- **Imágenes de cuerpo:** las 388 imágenes del HTML de origen llevan `alt`,
+  `width`, `height` y `loading="lazy"`; el pipeline de normalización conserva
+  los atributos.
+- **Presupuesto:** `npm run perf:audit` mide producción en móvil simulado,
+  mediana de 3 corridas, y falla si una ruta supera el presupuesto. La
+  herramienta se validó en local con una corrida (reporta las seis métricas y
+  devuelve exit 1 fuera de presupuesto); localhost no se usa como resultado.
+
+Queda manual y pendiente de verificación en producción: desactivar Auto Ads y
+anclas en AdSense y confirmar que `/about/` deja de pedir anuncio. Si esa
+petición persiste, se revierte el `push` diferido.
+
+### Línea base de posición (ventana 2026-11-09 → 2026-12-06)
+
+Fuente: Search Console, dimensión `page`, propiedad
+`https://storiesbehindsongs.com/`. Las cinco fichas con más impresiones:
+
+| Ficha | Impresiones | Clics | CTR | Posición media |
+| --- | --- | --- | --- | --- |
+| `/read/guns-n-roses/patience/` | 501 | 1 | 0,20 % | 16,10 |
+| `/read/michael-jackson/we-are-the-world/` | 314 | 1 | 0,32 % | 17,79 |
+| `/read/guns-n-roses/estranged/` | 101 | 0 | 0 % | 35,33 |
+| `/read/pearl-jam/better-man/` | 78 | 0 | 0 % | 20,46 |
+| `/read/michael-jackson/smooth-criminal/` | 68 | 0 | 0 % | 26,10 |
+
+No se reescriben sus metadatos: ya están dentro de límites y el problema es la
+posición. La lectura a 28 días se hace el **2027-01-04** con la misma ventana de
+28 días y se compara contra esta tabla. La decisión de contenido o enlazado pasa
+a la SPEC 18 después del cierre del lote 1 (2026-12-31).
+
+### Datos estructurados
+
+`BlogPosting` cubre los campos que Rich Results exige (`headline`, `image`,
+`datePublished`, `dateModified`, `author`, `publisher`, `mainEntityOfPage`) y
+`src/lib/story-seo.test.ts` los vigila. La validación final con el Rich Results
+Test es manual sobre la URL desplegada. `FAQPage` se conserva por semántica y
+para asistentes de IA, pero no se espera *rich result*: Google lo reserva a
+salud y gobierno desde 2023.
+
 Huecos conocidos:
 
 - Solo 5 de las 22 fichas de la SPEC 18 están aplicadas; las otras 17 ya tienen
@@ -127,8 +183,9 @@ Huecos conocidos:
   `content_updated_at`.
 - `/about/` sigue siendo un placeholder; la confianza descansa en la página de
   autor, que aún no publica foto ni credenciales.
-- Las fuentes de los hechos se citan en la tabla, pero la auditoría de `alt` de
-  las imágenes de cuerpo sigue pendiente.
+- Las fuentes de los hechos se citan en la tabla; la auditoría de `alt` de las
+  imágenes de cuerpo está cerrada (388/388 con `alt`, `width`, `height` y
+  `loading`).
 
 
 ## Prioridades
@@ -202,13 +259,16 @@ supera, se abre una spec aparte con traducción completa y canónicas recíproca
 - Una URL por canción y banda. No se duplica contenido para variantes de título.
 - El `title` no promete algo que el cuerpo no responda en los primeros párrafos.
 - Las fuentes de hechos se citan en el cuerpo; nada de «se dice que».
-- Las imágenes de cuerpo llevan `alt` descriptivo (pendiente de auditoría).
+- Las imágenes de cuerpo llevan `alt` descriptivo, `width`, `height` y
+  `loading` (auditado el 2026-12-07).
 - No se indexan páginas de búsqueda, filtros vacíos ni páginas de error.
 
 ## Backlog SEO (orden tentativo)
 
-1. Auditar `alt` y tamaños de imagen en las 75 historias.
-2. Exportar de GSC el baseline por URL del lote 1 y cerrar su medición a 28 días.
+1. ~~Auditar `alt` y tamaños de imagen en las 75 historias.~~ Cerrado el
+   2026-12-07: 388/388 imágenes con los cuatro atributos.
+2. Releer la posición de las 5 fichas más impresionadas el 2027-01-04 y cerrar
+   la medición del lote 1.
 3. Aplicar los lotes 2–4 de la SPEC 18 sin solaparlos.
 4. Evaluar páginas de lista por banda («Best songs», «Stories behind»).
 5. Validar JSON-LD con el validador de schema.org.

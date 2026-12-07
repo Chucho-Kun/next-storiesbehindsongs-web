@@ -220,7 +220,7 @@ Completado:
 - `src/lib/album-cover.ts`: firma de bytes JPEG/PNG/WebP/AVIF y pipeline `sharp` (`rotate`, máx. 1200 px, WebP calidad 82, reintento a 75, máximo 1 MiB). Lo usan el formulario y el backfill.
 - Consultas nuevas en `src/db/queries.ts`: `coverUrl`, `getAlbumBySlugs`, `getAlbumByBandSlugAndName`, `getAllAlbumSlugs`, `getAllAlbumsForSitemap`, `getBandOptions`, `getAlbumsForAdmin`; `getAlbumsByBand` devuelve `slug`/`coverUrl` y nunca selecciona `cover_data`.
 - `GET /media/albums/[id]/cover/` sirve el WebP desde Postgres con `nosniff`, CSP `default-src 'none'` y caché inmutable versionada por `updated_at`; sin portada responde `404`.
-- `/albums/[band]/[album]/` (ISR 60 s) con `AlbumDetail`, `AlbumCover` cuadrado, `VideoEmbed`, contexto en párrafos, canonical, Open Graph `music.album`, JSON-LD `MusicAlbum` + `BreadcrumbList`. Si `parseYouTubeId` falla, muestra «This album video is not available yet.» y ningún enlace externo.
+- `/albums/[band]/[album]/` (ISR 60 s) con `AlbumDetail`, `AlbumCover` cuadrado, `VideoFacade` (desde la SPEC 22; antes `VideoEmbed`), contexto en párrafos, canonical, Open Graph `music.album`, JSON-LD `MusicAlbum` + `BreadcrumbList`. Si `parseYouTubeId` falla, muestra «This album video is not available yet.» y ningún enlace externo.
 - `AlbumShelf` enlaza con `next/link` a la página interna, sin pestaña nueva ni contexto; `StoryHero` acepta `albumHref` y cae a la búsqueda de YouTube para los álbumes que solo existen en `stories.album`.
 - Sitemap con las 32 páginas de álbum (`lastModified = updated_at`, prioridad 0.7) y `revalidate = 60`; `robots.txt` añade `Disallow: /admin/`.
 - `/admin/albums/` (`force-dynamic`, `noindex, nofollow, noarchive`) con Basic Auth en `src/proxy.ts` (`ALBUM_ADMIN_USER`/`ALBUM_ADMIN_PASSWORD`, fail closed `503`), CSRF (`X-Admin-Request: 1` + `Origin`), formulario cliente por banda y `POST /api/admin/albums/` transaccional con validación completa, slugs inmutables al editar y `revalidatePath` de banda, álbum y sitemap.
@@ -542,7 +542,7 @@ Pendiente:
 
 ### SPEC 22 — Velocidad en las fichas, CMP intacto y señal SEO ordenada
 
-**Estado: Aprobado (grilling 2026-12-07; pendiente de implementar)**
+**Estado: Implementado en código (2026-12-07, rama `feature/spec-22-rendimiento-seo`); quedan pasos manuales en AdSense y Search Console**
 
 - MCP de GA4 y Search Console movidos del archivo global al `opencode.jsonc` del
   repo, con nombres `sbs-google-analytics` y `sbs-search-console`. Verificado:
@@ -568,9 +568,48 @@ Pendiente:
 
 Pendiente:
 
-- Implementar la spec (flujo `/spec-impl`).
-- Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console.
-- Activar el filtro de tráfico interno en GA4 (`localhost`/`127.0.0.1`).
+- Desactivar Auto Ads y anclas en AdSense y verificar que `/about/` deja de
+  pedir anuncio; si la petición automática persiste, revertir el `push`
+  diferido de `AdSlot`.
+- Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console
+  (procedimiento en `docs/operacion/05-indices-y-capa-ia.md`).
+- Activar el filtro de tráfico interno en GA4 (`localhost`/`127.0.0.1`) y
+  documentarlo; el vínculo AdSense–GA4 y las métricas están en
+  `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
+- Medir la mediana de 3 en producción con `npm run perf:audit` después del
+  despliegue y anotar el resultado; la decisión a 28 días de las 5 fichas es el
+  2027-01-04.
+
+Implementado:
+
+- `src/shared/ui/VideoFacade.tsx` sustituye a `VideoEmbed` en ficha, álbum y
+  `/videos/`. El HTML inicial solo lleva la miniatura (`maxresdefault` con
+  respaldo `hqdefault`), un enlace real y `aria-label`; el iframe
+  `youtube-nocookie.com/embed/{id}?autoplay=1` se inserta al clic y emite
+  `video_play` (`{ youtube_id, location }`). Lógica pura y pruebas en
+  `src/lib/video-facade.ts` y `src/lib/video-facade.test.ts`.
+- `AdSlot` ya no hace `push({})` al montar: observa el viewport con
+  `rootMargin: 200px`, reserva altura y hace un solo `push`. Home y ficha
+  renderizan cuatro bloques manuales (display, in-article, in-feed y multiplex)
+  con sus `data-ad-slot`; `/about/` no renderiza ninguno. El cargador
+  `adsbygoogle.js` y el CMP no cambian.
+- `AlbumCover` usa `next/image` sin `unoptimized`; `sizes="82px"` en la ficha
+  genera 96–256 px. `next.config.ts` fija `images.minimumCacheTTL` a 30 días y
+  declara `localPatterns` (Next 16 exige el patrón para el `?v=` de
+  `/media/albums/**`). Verificado en local: 96 px → 3,6 KiB, 256 px → 17,8 KiB y
+  *self-fetch* a la ruta de Postgres correcto; falta confirmarlo en preview.
+- `scripts/perf-audit.mjs` + `npm run perf:audit`: Lighthouse 12 móvil
+  simulado, mediana de 3 corridas y fallo (exit 1) fuera de presupuesto. Las
+  funciones puras se prueban en `scripts/perf-audit.test.mjs`.
+- Las 388 imágenes del HTML de origen de las 75 fichas tienen `alt`, `width`,
+  `height` y `loading`; `scripts/normalize-content.ts` conserva los atributos.
+- `src/lib/story-seo.test.ts` valida los campos obligatorios de `BlogPosting`
+  y su `dateModified`; la validación final en Rich Results Test sigue siendo
+  manual sobre la URL desplegada.
+- Línea base GSC 2026-11-09 → 2026-12-06 documentada en
+  `docs/estrategia/01-seo.md`: `patience` 501 impresiones / posición 16,1,
+  `we-are-the-world` 314 / 17,8, `estranged` 101 / 35,3, `better-man` 78 / 20,5
+  y `smooth-criminal` 68 / 26,1.
 
 ### Medición de YouTube (2026-12-07)
 

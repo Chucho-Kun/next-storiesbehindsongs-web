@@ -1,7 +1,7 @@
 # Índices públicos y capa para agentes de IA
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-04
+> **Última actualización:** 2026-12-07
 > **Responsable:** Desarrollo web / SEO
 
 ## Contexto
@@ -35,6 +35,30 @@ El sitio usa `trailingSlash: true`. Las rutas con extensión se comportan distin
 
 No hay rewrite en `next.config.ts` para estas rutas y no hace falta. Si en el
 futuro se añade uno, comprobar que no se crea un bucle de redirecciones.
+
+## Sitemaps en Search Console (paso manual, SPEC 22)
+
+`/sitemap.xml` lo genera `src/app/sitemap.ts` desde la base (hoy ~249 URLs:
+home, índices, estáticas, bandas, tags, historias, videos y álbumes). El MCP de
+Search Console es de **solo lectura**: no puede enviar ni retirar sitemaps, así
+que este paso se hace en la interfaz.
+
+1. **Search Console → Sitemaps → Añadir un sitemap nuevo:** enviar
+   `https://storiesbehindsongs.com/sitemap.xml` (sin barra final).
+2. En la lista de sitemaps, retirar los cuatro del sitio anterior:
+   - `https://storiesbehindsongs.com/sitemaps/stories.xml`
+   - `https://storiesbehindsongs.com/sitemapImg.xml`
+   - `https://storiesbehindsongs.com/sitemapNews.xml`
+   - `https://storiesbehindsongs.com/sitemapVideo.xml`
+3. Guardar una captura del reporte con **solo** `/sitemap.xml` y adjuntarla en
+   `docs/operacion/` cuando se ejecute (hoy queda pendiente; el 2026-12-07 la
+   inspección de `patience` aún mostraba los sitemaps legacy).
+4. A los pocos días, volver a inspeccionar una ficha: el campo de sitemaps debe
+   apuntar a `/sitemap.xml`. La retirada del índice de las URLs viejas se vigila
+   con la inspección de URLs y el reporte de cobertura; los 301 ya responden.
+
+No se edita `sitemap.ts` para este paso: el sitemap nuevo ya existe y responde
+200; lo que falta es que Search Console lo adopte como fuente.
 
 ## Verificación rápida
 
@@ -96,8 +120,8 @@ Se verifica con una petición real por `User-Agent`; no basta con leer el
 
 ## Pendiente
 
-- Verificar las rutas y `robots.txt` en el dominio cuando Hospedalia cierre el
-  DNS.
+- Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy (sección manual de
+  arriba). El dominio ya sirve el sitio Next desde el 2026-12-07.
 - Revisar en Cloudflare, si aplica, que los crawlers de recuperación no reciban
   un challenge.
 - Revisar a los 30 días los logs de user-agents para confirmar qué agentes

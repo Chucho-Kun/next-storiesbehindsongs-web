@@ -60,8 +60,14 @@ definido **antes del build**.
 2. Abrir `https://storiesbehindsongs.com/robots.txt` y el sitemap.
 3. En GA4 > Tiempo real, navegar el sitio y confirmar `page_view`.
 4. En AdSense > Anuncios, confirmar que los bloques aparecen como «Activos».
-5. En Search Console > Sitemaps, enviar `https://storiesbehindsongs.com/sitemap.xml`.
+5. En Search Console > Sitemaps, enviar `https://storiesbehindsongs.com/sitemap.xml`
+   y retirar los cuatro legacy (ver `05-indices-y-capa-ia.md`).
 6. Pedir indexación de las URLs nuevas desde Inspección de URL.
+7. Rendimiento: `npm run perf:audit` (móvil simulado, mediana de 3). Falla si
+   la ficha o el home superan el presupuesto de la SPEC 22.
+8. Fachada de YouTube: `curl -s <ficha> | grep -c 'youtube-nocookie.com/embed'`
+   debe dar 0 en el HTML inicial; al hacer clic en la miniatura, el iframe
+   aparece y GA4 registra `video_play`.
 
 ## 4. Verificación de MCPs
 

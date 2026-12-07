@@ -91,8 +91,15 @@ solo **2 sesiones** desde YouTube: sin UTM no hay atribución por canal. Los dos
 | LCP (móvil, p75) | ≤ 2,5 s | CrUX / Search Console |
 | CLS (móvil, p75) | ≤ 0,1 | CrUX / Search Console |
 | INP (móvil, p75) | ≤ 200 ms | CrUX / Search Console |
+| Performance móvil en ficha | ≥ 75 | Lighthouse (`npm run perf:audit`) |
+| TBT móvil en ficha | ≤ 300 ms | Lighthouse (`npm run perf:audit`) |
+| Peso/peticiones de ficha | ≤ 1,2 MB / ≤ 45 | Lighthouse (`npm run perf:audit`) |
 | SEO Lighthouse | 100 | Lighthouse local |
 | Accesibilidad Lighthouse | 100 | Lighthouse local |
+
+El presupuesto completo (ficha y home) vive en la SPEC 22 y lo verifica
+`npm run perf:audit` con mediana de 3 corridas. Si CrUX no tiene datos para el
+origen, se reporta «sin datos» y se usa laboratorio + GA4; no se inventa un p75.
 
 ## Línea base y metas
 
@@ -133,9 +140,11 @@ Desglose de adquisición del 2026-12-07:
   del total es un artefacto de 388 sesiones directas, 26 de `localhost` y 237 de
   Singapur/China; hay que filtrar tráfico interno y de centro de datos antes de
   leer dispositivos. GA4 sirve para eventos, no para sesiones.
-- Calidad técnica (Lighthouse 12 móvil, 2026-12-07): ficha `patience`
-  Performance 26, LCP 14,2 s, TBT 2.700 ms; home Performance 69, LCP 2,6 s.
-  Objetivo y plan en la SPEC 22.
+- Calidad técnica (Lighthouse 12 móvil, 2026-12-07, una corrida): ficha
+  `patience` Performance 26, LCP 14,2 s, TBT 2.700 ms; home Performance 69,
+  LCP 2,6 s. La SPEC 22 ya aplicó la fachada de YouTube, el `push` diferido de
+  anuncios y la portada optimizada; la mediana de 3 corridas se toma con
+  `npm run perf:audit` después del despliegue.
 
 **Advertencia:** la ventana de GSC y la de GA4 no son comparables entre sí y la
 lectura del 2026-12-02 incluye tráfico del sitio legacy. A partir del

@@ -54,6 +54,23 @@
   secundario, no una conversión. El parámetro `location` separa el banner de
   marca del home de la promo contextual del artículo.
 
+### `video_play`
+
+- **Origen:** `src/shared/ui/VideoFacade.tsx` (fachada de YouTube de la SPEC 22).
+- **Cuándo:** el usuario pulsa la miniatura y el iframe `youtube-nocookie.com`
+  se inserta. No se emite desde el reproductor de favoritos, que ya se abre por
+  una acción explícita.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `youtube_id` | string | ID de 11 caracteres del video. |
+  | `location` | string | `story_video` (ficha), `album_video` (álbum) o `video_page` (`/videos/`). |
+
+- **Uso:** mide cuánta gente reproduce desde la fachada. Sin JavaScript el clic
+  abre YouTube y el evento no se emite; esa diferencia es esperada, no una
+  pérdida de datos que se pueda corregir en el cliente.
+
 ### `add_to_favorites`
 
 - **Origen:** `src/shared/favorites/FavoriteButton.tsx`.
@@ -160,7 +177,7 @@ código:
 | `site_search` | Parámetro de consulta `q` | Mide qué busca la gente dentro del sitio. |
 | `form_submit` | Formulario de contacto | Detecta si el formulario funciona. |
 | `file_download` | Desactivado | No hay descargas. |
-| `video_engagement` | Activado si se embeben videos propios | Hoy los videos son iframes de YouTube. |
+| `video_engagement` | Activado si se embeben videos propios | Hoy los videos usan la fachada de `VideoFacade`; el clic se mide con `video_play`. |
 
 ## Eventos propuestos (no implementados)
 

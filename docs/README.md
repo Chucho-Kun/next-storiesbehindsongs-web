@@ -64,7 +64,7 @@ explícita. Nunca se resuelve en silencio dentro del código.
 - Los secretos no entran aquí. Solo nombres de variables y rutas; los valores
   viven en `.env` local, Railway o `~/.config/gcloud/`.
 
-## Estado actual del proyecto (2026-12-04)
+## Estado actual del proyecto (2026-12-07)
 
 - **Contenido:** 75 historias, 8 bandas, 51 tags y 32 álbumes en PostgreSQL
   (Railway). Los **32 tienen portada WebP local y 0 placeholders**: 24 se
@@ -129,11 +129,14 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `/api/`, `/admin/` ni `/search/`. Procedimiento en
   [operacion/07-pwa.md](operacion/07-pwa.md).
 - **Monetización:** cuatro bloques manuales activos (display, in-article,
-  in-feed y multiplex) con carga diferida; Auto Ads/anclas siguen encendidos y
-  son el principal coste de rendimiento. El vínculo AdSense–GA4 está activo
-  desde el 2026-12-02: 23 impresiones, 0 clics y MXN 0,41 al 2026-12-06. El
-  volumen es mínimo; la prioridad sigue siendo tráfico y *fill*, no el RPM. La
-  política de privacidad está en `/notice-of-privacy/` y los videos usan
+  in-feed y multiplex) con `push` diferido por `IntersectionObserver` y altura
+  reservada; el cargador y el CMP no cambian. Auto Ads/anclas siguen encendidos
+  y son el coste pendiente de desactivar en la consola de AdSense. El vínculo
+  AdSense–GA4 está activo desde el 2026-12-02: 23 impresiones, 0 clics y MXN
+  0,41 al 2026-12-06. El volumen es mínimo; la prioridad sigue siendo tráfico y
+  *fill*, no el RPM. Detalle en
+  [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md).
+  La política de privacidad está en `/notice-of-privacy/` y los videos usan
   `youtube-nocookie.com`.
 - **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;
   Google Ads pausado. Se cargan **solo en este proyecto** desde
@@ -150,11 +153,13 @@ explícita. Nunca se resuelve en silencio dentro del código.
   [medicion/03-youtube.md](medicion/03-youtube.md).
 - **Dominio y rendimiento (2026-12-07):** `storiesbehindsongs.com` ya sirve el
   sitio Next y las URLs principales están indexadas con canónica propia. La
-  ficha `patience` mide Performance 26 y LCP 14,2 s en móvil; el plan de
-  corrección y el presupuesto están en la SPEC 22
-  ([`specs/22-rendimiento-seo-next-y-medicion-por-proyecto.md`](../specs/22-rendimiento-seo-next-y-medicion-por-proyecto.md)).
+  ficha `patience` medía Performance 26 y LCP 14,2 s en móvil antes de la
+  SPEC 22. Ya están aplicados `VideoFacade` (sin iframe en el HTML inicial),
+  `AdSlot` con `push` por viewport y la portada de álbum por `next/image`; el
+  presupuesto se comprueba con `npm run perf:audit` (mediana de 3, móvil
+  simulado). Auto Ads y el envío de sitemaps siguen pendientes de la consola.
 
-## Continuar aquí (handoff 2026-12-04)
+## Continuar aquí (handoff 2026-12-07)
 
 Lo inmediato, en orden:
 
@@ -180,10 +185,11 @@ Lo inmediato, en orden:
 6. **Etiquetar con UTM los enlaces de los 10 videos más vistos de cada canal**
    (`utm_campaign=stories-en|what-a-show-es`). Sin eso no se puede atribuir una
    visita al canal. Detalle en [medicion/03-youtube.md](medicion/03-youtube.md).
-7. **Implementar la SPEC 22:** fachada de YouTube, AdSense/GA4 fuera del camino
-   crítico, portada de álbum optimizada y presupuesto de rendimiento. Es lo
-   inmediato después de esta lectura: la ficha que recibe la búsqueda tarda
-   14,2 s en pintar en móvil.
+7. **SPEC 22 implementada en código (2026-12-07):** fachada de YouTube,
+   `push` de AdSense por viewport, portada optimizada y `npm run perf:audit`.
+   Quedan manuales: desactivar Auto Ads/anclas y verificar `/about/`, enviar
+   `/sitemap.xml`, aplicar el filtro de tráfico interno y medir la mediana de 3
+   después del despliegue.
 8. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
    Fight Mode para los crawlers de recuperación y probar con user-agent real.
 
@@ -199,6 +205,7 @@ Lo inmediato, en orden:
 - [medicion/01-taxonomia-eventos.md](medicion/01-taxonomia-eventos.md)
 - [medicion/02-mcp-y-credenciales.md](medicion/02-mcp-y-credenciales.md)
 - [medicion/03-youtube.md](medicion/03-youtube.md)
+- [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
 - [operacion/00-runbook-medicion.md](operacion/00-runbook-medicion.md)
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
 - [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)

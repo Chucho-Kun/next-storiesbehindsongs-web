@@ -113,7 +113,8 @@ canales de YouTube está en [03-youtube.md](03-youtube.md).
 - **AdSense:** las métricas del vínculo (`publisherAdImpressions`,
   `publisherAdClicks`, `totalAdRevenue`) son la fuente canónica para agentes.
   El ingreso empieza el 2026-12-02 y el volumen es bajo: el RPM se reporta,
-  todavía no se usa como umbral.
+  todavía no se usa como umbral. Consulta y filtro de tráfico interno en
+  [04-adsense-ga4-y-trafico-interno.md](04-adsense-ga4-y-trafico-interno.md).
 - **YouTube vs sitio:** YouTube Analytics no reporta clics salientes y el
   referrer llega como `https://www.youtube.com/` sin ID de video. La atribución
   por canal exige UTM en las descripciones; sin UTM, las sesiones de GA4 no se

@@ -1,6 +1,11 @@
 # SPEC 22 — Velocidad en las fichas, CMP intacto y señal SEO ordenada
 
-> **Estado:** Aprobado (grilling 2026-12-07)
+> **Estado:** Implementado en código (2026-12-07, rama
+> `feature/spec-22-rendimiento-seo`). Los pasos que dependen de consolas
+> externas quedan registrados como pendientes manuales: desactivar Auto Ads y
+> anclas, enviar `/sitemap.xml`, retirar los sitemaps legacy, aplicar el filtro
+> de tráfico interno en GA4 y medir la mediana de 3 en producción. Verificación
+> en `CLAUDE.md` y en `docs/estrategia/01-seo.md`.
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 17 (plataforma SEO), SPEC 18
 > (contenido editorial), SPEC 21 (PWA)
 > **Fecha:** 2026-12-07

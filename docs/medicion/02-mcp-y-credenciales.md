@@ -191,6 +191,9 @@ Si más adelante se necesita automatizar el detalle por bloque o la visibilidad,
 la vía es la **AdSense Management API** (requiere OAuth y aprobación de la
 cuenta) y un servidor MCP propio; no se confunde con Google Ads.
 
+El detalle de las métricas, su lectura y el filtro de tráfico interno están en
+[04-adsense-ga4-y-trafico-interno.md](04-adsense-ga4-y-trafico-interno.md).
+
 ## Seguridad
 
 - Los JSON de credenciales viven fuera del repo, en `~/.config/gcloud/`.
