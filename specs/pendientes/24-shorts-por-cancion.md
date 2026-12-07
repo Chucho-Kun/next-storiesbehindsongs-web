@@ -69,8 +69,12 @@ largo.
 
 - Migración de `stories` con `short_title`, `short_published_at` y
   `short_duration_seconds` (se reutiliza `short_id`).
-- Inventario curado `content/shorts/en.json` y script `scripts/seed-shorts.ts`
-  con `--dry-run` (por defecto), `--apply`, backup y manifiesto.
+- `scripts/seed.ts`: en la rama de update deja de sobrescribir `short_id`, para
+  que un re-seed base no borre los shorts curados.
+- Inventario curado `content/shorts/en.json`, script one-off
+  `scripts/inventory-shorts.ts` (YouTube Data API v3, solo lectura) y script
+  `scripts/seed-shorts.ts` con `--dry-run` (por defecto), `--apply`, backup y
+  manifiesto.
 - Ruta `src/app/videoclip/[band]/[song]/page.tsx` con ISR de 60 s.
 - `src/lib/short-seo.ts`: `shortPath`, metadata, breadcrumb y `VideoObject`.
 - Fachada vertical en `VideoFacade` (`orientation="portrait"`) y nueva
@@ -78,7 +82,8 @@ largo.
 - Enlaces internos desde `/videos/{banda}/{canción}/` y desde
   `/read/{banda}/{canción}/` cuando exista short.
 - `/sitemap.xml` con las URLs de short.
-- Documentación: runbook nuevo, `docs/estrategia/01-seo.md`,
+- Documentación: runbook nuevo
+  `docs/operacion/08-shorts-por-cancion.md`, `docs/estrategia/01-seo.md`,
   `docs/README.md` y `CLAUDE.md`.
 - Pruebas de validación del JSON, de `short-seo` y del cambio de redirects.
 
@@ -89,6 +94,7 @@ largo.
 - Sincronización automática con YouTube, admin de shorts o cron.
 - Cambiar `/videos/...`, su `VideoObject` o su `contentUrl` actual.
 - Alojar los MP4 en el sitio, un CDN o un servicio de transcodificación.
+- Llamar a YouTube en build o en runtime; el inventario es one-off.
 - Tocar el artículo `/read/...` más allá de añadir el botón al short.
 - Sitemap de vídeo, `<video:video>` o Publisher Center.
 - Editar títulos/descripciones de YouTube o añadir UTM.
@@ -103,7 +109,7 @@ largo.
 | Canción con short curado | `200` en `/videoclip/{banda}/{canción}/` |
 | Canción sin short | `308` a `/videos/{banda}/{canción}/` |
 | Banda o canción inexistente | `404` |
-| `/videoclip/{banda}/{canción}` sin barra | `308` a la versión con barra y `200` |
+| `/videoclip/{banda}/{canción}` sin barra | `308` a la versión con barra; después, `200` (con short) o `308` a `/videos/...` (sin short) |
 
 Se elimina la regla `/videoclip/:band/:song/` de
 `src/lib/legacy-redirects.ts` y su aserción en
@@ -133,10 +139,33 @@ shortDurationSeconds: integer("short_duration_seconds"),
 - Una historia es elegible si los cuatro campos están completos. Un `short_id`
   legacy sin metadata no abre página; sigue redirigiendo a `/videos/`.
 
+`scripts/seed.ts` escribe hoy `shortId` en el insert y en el update. Se cambia
+para que el update **no toque** `short_id`: un re-seed base sigue poblando los
+15 shorts legacy al insertar una historia nueva, pero no borra los shorts
+curados. A partir de esta spec, el short es propiedad de
+`scripts/seed-shorts.ts`.
+
 Migración generada con `npx drizzle-kit generate` y aplicada con
 `npx drizzle-kit migrate`.
 
 ### Inventario curado
+
+El inventario se genera con `scripts/inventory-shorts.ts`, un script **one-off**
+que no se ejecuta en build ni en runtime:
+
+- Lee `YOUTUBE_API_KEY` (YouTube Data API v3, solo lectura) y el canal inglés.
+- Lista la playlist de subidas paginando `playlistItems.list` y pide
+  `videos.list(part=snippet,contentDetails)` en lotes de 50 para obtener
+  título, `publishedAt` y duración ISO 8601.
+- Escribe `scripts/.backups/shorts-inventory-{timestamp}.json` (ignorado por
+  git). Ese archivo es la materia prima, no el inventario final.
+- La selección de un short por canción y el mapeo a los slugs es manual; se
+  congela en `content/shorts/en.json`.
+- `package.json`: `"shorts:inventory": "tsx scripts/inventory-shorts.ts"`.
+- `YOUTUBE_API_KEY` se documenta en `.env.example` como variable one-off; no se
+  sube a Railway ni se usa en producción.
+- Si no hay key, el mismo JSON se puede llenar a mano desde YouTube Studio; el
+  script es una ayuda, no un requisito de runtime.
 
 `content/shorts/en.json`:
 
@@ -169,8 +198,8 @@ Reglas del inventario:
 - Las 15 filas legacy con `short_id` son el mínimo de partida; su duración
   puede tomarse de la parte izquierda de `short_range` (`00:49` → 49 s) y
   confirmarse en YouTube.
-- El inventario se construye una vez con apoyo del MCP de YouTube Analytics
-  (solo lectura) y se congela. No se consulta YouTube en build ni en runtime.
+- El inventario se construye una vez con el script de inventario o a mano desde
+  YouTube Studio, y se congela. No se consulta YouTube en build ni en runtime.
 
 `scripts/seed-shorts.ts`:
 
@@ -260,12 +289,14 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 
 ## Plan de implementación
 
-1. **Inventario:** listar las 75 canciones, revisar el canal inglés y elegir un
-   short por canción. Congelar `content/shorts/en.json`; anotar cuántas tienen
-   short.
+1. **Inventario:** generar la lista de vídeos del canal inglés con
+   `shorts:inventory` (o transcribirla de YouTube Studio), listar las 75
+   canciones y elegir un short por canción. Congelar
+   `content/shorts/en.json`; anotar cuántas tienen short.
 2. **Esquema:** añadir las tres columnas, generar y aplicar la migración;
    ampliar `StoryDetail`, `getStoryBySlugs`, `getAllStoriesForSitemap` y
-   `getAllShortSlugs`.
+   `getAllShortSlugs`; ajustar `scripts/seed.ts` para no sobrescribir
+   `short_id` en update.
 3. **Datos:** implementar `scripts/seed-shorts.ts` con validación, `--dry-run`,
    `--apply`, backup y manifiesto; ejecutarlo en local y revisar el reporte.
 4. **SEO:** `src/lib/short-seo.ts` + pruebas de `isoDuration` y del JSON-LD.
@@ -276,7 +307,8 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 7. **Sitemap y enlaces:** añadir las URLs y comprobar que no se duplican.
 8. **Pruebas y build:** `npm test`, `npx tsc --noEmit`, `npm run lint` y
    `npm run build`; actualizar la lista de tests.
-9. **Documentación:** runbook de shorts, estrategia SEO, README y CLAUDE.
+9. **Documentación:** runbook de shorts, estrategia SEO, README, CLAUDE,
+   `.env.example` (`YOUTUBE_API_KEY`) y credenciales de medición.
 10. **Despliegue y medición:** aplicar la migración y el seed en producción,
     inspeccionar dos URLs, pedir indexación y leer GSC el día 28.
 
@@ -286,9 +318,15 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
       caracteres, fechas ISO y duración 1–180 s.
 - [ ] Todas las filas resuelven a una banda y canción existentes; se conservan
       al menos las 15 canciones con `short_id` legacy.
+- [ ] Cada fila de `en.json` tiene `durationSeconds` verificado (script de
+      inventario o YouTube Studio) y una fecha ISO con zona.
+- [ ] Re-ejecutar `scripts/seed.ts` no borra `short_id` ni deja inactivos los
+      shorts curados.
 - [ ] `/videoclip/{banda}/{canción}/` responde 200 para una canción con short,
       308 a `/videos/...` para una sin short y 404 para una inexistente.
-- [ ] No hay bucle ni doble salto en `/videoclip/...` con y sin barra.
+- [ ] No hay bucles. Con barra, una canción con short responde 200 y una sin
+      short un solo 308 a `/videos/...`. Sin barra, se admite el 308 de
+      normalización de `trailingSlash` antes del salto final.
 - [ ] La página declara canónica propia, título y descripción únicos, y
       `VideoObject` con `name`, `thumbnailUrl` (`hqdefault`), `uploadDate`,
       `duration` y `embedUrl`; sin `contentUrl`.
@@ -302,8 +340,9 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 - [ ] A 28 días: al menos 1 impresión de Vídeo en una URL `/videoclip/` y sin
       caída de las impresiones totales de Vídeo frente a la línea base de la
       SPEC 23 (7 en 28 días). El resultado se anota aunque no se cumpla.
-- [ ] No se toca el canal español, `/videos/...`, `/read/...` (salvo el botón),
-      ni se crean sitemaps de medios.
+- [ ] No se cambia el `VideoObject` de `/videos/...` ni el contenido de
+      `/read/...` (solo se añaden enlaces y el botón del short), y no se crean
+      sitemaps de medios ni se toca el canal español.
 
 ## Riesgos y mitigaciones
 
@@ -316,6 +355,8 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 | El short vertical se recorta mal en 16:9 | Contenedor 9:16 y `object-cover`; no se reutiliza el marco horizontal. |
 | Un short mal mapeado a la canción | JSON curado, validación de slugs, revisión manual de una muestra y manifiesto del seed. |
 | El retiro del 301 pierde señal legacy | Solo se retira para canciones con short; el resto conserva 308 a `/videos/...`. |
+| Un re-seed base borra `short_id` | `scripts/seed.ts` deja de escribir `short_id` en update; el short pasa a ser propiedad de `seed-shorts`. |
+| La API key del inventario no está disponible | Se transcribe a mano desde YouTube Studio; el script es una ayuda one-off, no un requisito de runtime. |
 | GSC mantiene asociado el vídeo largo a la URL legacy | El `VideoObject` nuevo es explícito y la canónica es propia; se reinspecciona al re-rastrear y se anota si el cambio tarda. |
 | GSC tarda en indexar o en asociar el vídeo | Sitemap, enlaces internos, inspección y lectura a 28 días; no se promete resultado inmediato. |
 | El inventario se queda viejo | Es deliberado: una nueva subida no crea página hasta actualizar el JSON y ejecutar el seed; se documenta el procedimiento. |
@@ -346,6 +387,7 @@ SEO:
   /sitemap.xml: una URL /videoclip/... por short
 
 Datos:
+  npm run shorts:inventory       # one-off; requiere YOUTUBE_API_KEY
   npm run shorts:seed            # dry-run
   npm run shorts:seed -- --apply
 
