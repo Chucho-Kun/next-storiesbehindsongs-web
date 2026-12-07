@@ -4,10 +4,11 @@
 > **Depende de:** SPEC 05 (página de video), SPEC 17 (plataforma SEO), SPEC 22
 > (fachada de YouTube), SPEC 23 (sitemaps)
 > **Fecha:** 2026-12-07
-> **Objetivo:** Dar a cada una de las 75 canciones del sitio, cuando exista, un
-> short del canal inglés con una *watch page* propia en
+> **Objetivo:** Dar a las 8 canciones de Michael Jackson del sitio, cuando
+> exista, un short del canal inglés con una *watch page* propia en
 > `/videoclip/{banda}/{canción}/`, con `VideoObject` completo, enlaces internos
-> y entrada en el sitemap. **No se crea una página por cada short ni se toca el
+> y entrada en el sitemap. Es una primera entrega con la arquitectura lista
+> para el resto de bandas. **No se crea una página por cada short ni se toca el
 > canal español.**
 
 ## Por qué existe esta spec
@@ -26,10 +27,15 @@ El material ya existe, pero está disperso:
   esos campos.
 - Los canales publican shorts casi a diario. En la ventana 2026-11-09 →
   2026-12-06, el canal inglés tuvo **al menos 50** vídeos con vistas; los 15
-  shorts legacy son solo una parte del corpus.
+  shorts legacy son solo una parte del corpus y **ninguno es de Michael
+  Jackson**.
 - `/videoclip/{banda}/{canción}/` existe en Google como URL legacy con
   impresiones de Vídeo (7 en 28 días, SPEC 23), pero hoy es un **301** a
   `/videos/...`. Es la única URL del sitio que ya tiene señal de vídeo madura.
+
+La primera entrega se limita a **Michael Jackson (8 canciones)** para validar el
+flujo con una playlist curada antes de replicarlo en las otras siete bandas.
+Los shorts de esta fase salen de esa playlist, no de un barrido del canal.
 
 La página `/videos/{banda}/{canción}/` ya cubre el vídeo largo y su
 `VideoObject`. Esta spec añade la pieza corta sin duplicar el artículo: la
@@ -38,8 +44,9 @@ largo.
 
 ## Decisiones cerradas en el grilling (2026-12-07)
 
-1. **Alcance:** solo shorts que corresponden a las 75 canciones del sitio y solo
-   del canal inglés (`Stories behind the Songs`).
+1. **Alcance de la primera entrega:** las 8 canciones de Michael Jackson y solo
+   el canal inglés (`Stories behind the Songs`). El resto de las 75 canciones
+   queda para una fase posterior, sin cambiar la arquitectura.
 2. **Enfoque A:** una página por canción en `/videoclip/{banda}/{canción}/` con
    un short principal curado. Los demás shorts de esa canción no tienen página
    propia en esta spec.
@@ -49,9 +56,10 @@ largo.
 4. **Un solo short por canción:** se reutiliza `stories.short_id` como short
    principal. No se crea `story_shorts`; si en el futuro hacen falta varios
    shorts por canción, se abre otra spec.
-5. **Inventario curado, no sync automática:** el short principal se elige a
-   mano y se congela en `content/shorts/en.json`. No hay llamadas a YouTube en
-   runtime ni cron.
+5. **Inventario desde playlist:** una playlist de YouTube **no listada**, curada
+   por el usuario, es la fuente de selección. El mapeo a banda/canción se revisa
+   con él antes de congelar `content/shorts/en.json`. No hay sync automática ni
+   llamadas a YouTube en runtime.
 6. **Miniatura `hqdefault.jpg` siempre:** evita los 404 de `maxresdefault`
    (decisión de la SPEC 23).
 7. **Sin `contentUrl`:** el archivo vive en YouTube; `embedUrl` es la fuente
@@ -62,6 +70,8 @@ largo.
    (SPEC 23).
 10. **El short se incrusta desde YouTube:** no se aloja el archivo MP4 en el
     sitio ni se añade almacenamiento o CDN.
+11. **La playlist no se indexa:** es la bandeja de entrada editorial; la señal
+    SEO vive en las páginas `/videoclip/` y en el sitemap.
 
 ## Alcance
 
@@ -71,10 +81,12 @@ largo.
   `short_duration_seconds` (se reutiliza `short_id`).
 - `scripts/seed.ts`: en la rama de update deja de sobrescribir `short_id`, para
   que un re-seed base no borre los shorts curados.
-- Inventario curado `content/shorts/en.json`, script one-off
-  `scripts/inventory-shorts.ts` (YouTube Data API v3, solo lectura) y script
-  `scripts/seed-shorts.ts` con `--dry-run` (por defecto), `--apply`, backup y
-  manifiesto.
+- Playlist de YouTube **no listada**, curada por el usuario, como fuente de
+  selección; su ID vive en `content/shorts/source.json`.
+- Inventario `content/shorts/en.json` para las 8 canciones de Michael Jackson,
+  script one-off `scripts/inventory-shorts.ts` (YouTube Data API v3, solo
+  lectura) y script `scripts/seed-shorts.ts` con `--dry-run` (por defecto),
+  `--apply`, backup y manifiesto.
 - Ruta `src/app/videoclip/[band]/[song]/page.tsx` con ISR de 60 s.
 - `src/lib/short-seo.ts`: `shortPath`, metadata, breadcrumb y `VideoObject`.
 - Fachada vertical en `VideoFacade` (`orientation="portrait"`) y nueva
@@ -90,6 +102,8 @@ largo.
 **Fuera de alcance:**
 
 - Una página por cada short o por cada subida nueva.
+- Shorts de las otras siete bandas en esta primera entrega.
+- Varias playlists por banda; esta entrega usa una sola.
 - Canal español, `/es/`, `hreflang` o traducción.
 - Sincronización automática con YouTube, admin de shorts o cron.
 - Cambiar `/videos/...`, su `VideoObject` o su `contentUrl` actual.
@@ -148,24 +162,39 @@ curados. A partir de esta spec, el short es propiedad de
 Migración generada con `npx drizzle-kit generate` y aplicada con
 `npx drizzle-kit migrate`.
 
-### Inventario curado
+### Inventario desde la playlist
 
-El inventario se genera con `scripts/inventory-shorts.ts`, un script **one-off**
-que no se ejecuta en build ni en runtime:
+`content/shorts/source.json` guarda la fuente:
 
-- Lee `YOUTUBE_API_KEY` (YouTube Data API v3, solo lectura) y el canal inglés.
-- Lista la playlist de subidas paginando `playlistItems.list` y pide
+```json
+{
+  "channel": "UCn2pVT9umoWZ8pZxUcsbwXA",
+  "playlistId": "PL...",
+  "scope": "michael-jackson"
+}
+```
+
+El usuario crea en YouTube Studio una **Nueva playlist** (no un podcast), la
+pone **no listada** y agrega solo shorts de las 8 canciones de Michael Jackson.
+No hace falta una playlist por banda ni que la lista sea pública.
+
+`scripts/inventory-shorts.ts`, one-off, no se ejecuta en build ni en runtime:
+
+- Lee `content/shorts/source.json` y `YOUTUBE_API_KEY`.
+- Pagina `playlistItems.list` de esa playlist y pide
   `videos.list(part=snippet,contentDetails)` en lotes de 50 para obtener
-  título, `publishedAt` y duración ISO 8601.
+  título, `publishedAt`, canal y duración ISO 8601.
+- Filtra duración > 180 s o vídeos de otro canal y los marca como `SKIP`; no
+  los mete en el inventario.
 - Escribe `scripts/.backups/shorts-inventory-{timestamp}.json` (ignorado por
-  git). Ese archivo es la materia prima, no el inventario final.
-- La selección de un short por canción y el mapeo a los slugs es manual; se
-  congela en `content/shorts/en.json`.
+  git) y una tabla de revisión `videoId | título | fecha | duración`.
+- El mapeo a `band`/`song` es manual: se propone, se revisan las dudas con el
+  usuario y se congela en `content/shorts/en.json`.
 - `package.json`: `"shorts:inventory": "tsx scripts/inventory-shorts.ts"`.
 - `YOUTUBE_API_KEY` se documenta en `.env.example` como variable one-off; no se
   sube a Railway ni se usa en producción.
-- Si no hay key, el mismo JSON se puede llenar a mano desde YouTube Studio; el
-  script es una ayuda, no un requisito de runtime.
+- Si no hay key, la playlist se puede exportar a mano; el script es una ayuda,
+  no un requisito de runtime.
 
 `content/shorts/en.json`:
 
@@ -175,29 +204,31 @@ que no se ejecuta en build ni en runtime:
   "channel": "UCn2pVT9umoWZ8pZxUcsbwXA",
   "shorts": [
     {
-      "band": "guns-n-roses",
-      "song": "patience",
-      "youtubeId": "PynHCsv4APo",
-      "title": "\"Patience\" by #gunsnroses is based on Axl Rose's toxic relationship with his girlfriend",
-      "publishedAt": "2024-03-23T00:25:57Z",
-      "durationSeconds": 49
+      "band": "michael-jackson",
+      "song": "billie-jean",
+      "youtubeId": "2TLchAQty_Q",
+      "title": "Everything You Didn't Know About Billie Jean 🤯🎵 #michaeljackson #mj #musicfacts",
+      "publishedAt": "2026-11-19T01:11:02Z",
+      "durationSeconds": 60
     }
   ]
 }
 ```
 
+La duración del ejemplo es ilustrativa; la real sale del inventario.
+
 Reglas del inventario:
 
-- Una fila por canción como máximo; `band` y `song` son los slugs de la base.
+- Una fila por canción de Michael Jackson como máximo; `band` y `song` son los
+  slugs de la base.
 - `youtubeId` de 11 caracteres; `publishedAt` ISO 8601 con zona; `durationSeconds`
   entre 1 y 180 (Shorts admite hasta 3 minutos).
 - `title` único y no vacío; se usa como `VideoObject.name`.
-- Solo shorts del canal inglés y de la canción correspondiente. Si hay varios,
-  se elige el de mejor encaje editorial (más vistas o más reciente), no el
-  primero que aparezca.
-- Las 15 filas legacy con `short_id` son el mínimo de partida; su duración
-  puede tomarse de la parte izquierda de `short_range` (`00:49` → 49 s) y
-  confirmarse en YouTube.
+- Solo shorts de Michael Jackson. Si la playlist trae otro artista o un vídeo
+  de otro canal, se marca `SKIP` y se avisa. Si hay varios de la misma canción,
+  se elige uno como principal y se pregunta al usuario.
+- En esta fase no hay shorts legacy de Michael Jackson: las 8 filas salen de la
+  playlist. Las 15 legacy de otras bandas se retomarán en la fase general.
 - El inventario se construye una vez con el script de inventario o a mano desde
   YouTube Studio, y se congela. No se consulta YouTube en build ni en runtime.
 
@@ -289,10 +320,11 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 
 ## Plan de implementación
 
-1. **Inventario:** generar la lista de vídeos del canal inglés con
-   `shorts:inventory` (o transcribirla de YouTube Studio), listar las 75
-   canciones y elegir un short por canción. Congelar
-   `content/shorts/en.json`; anotar cuántas tienen short.
+1. **Playlist e inventario:** crear la playlist **no listada** de Michael
+   Jackson, guardar su ID en `content/shorts/source.json`, ejecutar
+   `shorts:inventory` (o exportar a mano), mapear las 8 canciones con el
+   usuario y congelar `content/shorts/en.json`. Anotar qué canciones no tienen
+   short.
 2. **Esquema:** añadir las tres columnas, generar y aplicar la migración;
    ampliar `StoryDetail`, `getStoryBySlugs`, `getAllStoriesForSitemap` y
    `getAllShortSlugs`; ajustar `scripts/seed.ts` para no sobrescribir
@@ -314,10 +346,12 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 
 ## Criterios de aceptación
 
-- [ ] `content/shorts/en.json` valida: una fila por canción, IDs de 11
-      caracteres, fechas ISO y duración 1–180 s.
-- [ ] Todas las filas resuelven a una banda y canción existentes; se conservan
-      al menos las 15 canciones con `short_id` legacy.
+- [ ] `content/shorts/en.json` valida: una fila por canción de Michael
+      Jackson, IDs de 11 caracteres, fechas ISO y duración 1–180 s.
+- [ ] `content/shorts/source.json` apunta a una playlist no listada y ninguna
+      fila proviene de otro artista ni de otro canal.
+- [ ] Las 8 canciones de Michael Jackson se revisaron con el usuario: las que
+      tienen short se publican y las que no siguen con 308 a `/videos/...`.
 - [ ] Cada fila de `en.json` tiene `durationSeconds` verificado (script de
       inventario o YouTube Studio) y una fecha ISO con zona.
 - [ ] Re-ejecutar `scripts/seed.ts` no borra `short_id` ni deja inactivos los
@@ -341,8 +375,9 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
       caída de las impresiones totales de Vídeo frente a la línea base de la
       SPEC 23 (7 en 28 días). El resultado se anota aunque no se cumpla.
 - [ ] No se cambia el `VideoObject` de `/videos/...` ni el contenido de
-      `/read/...` (solo se añaden enlaces y el botón del short), y no se crean
-      sitemaps de medios ni se toca el canal español.
+      `/read/...` (solo se añaden enlaces y el botón del short), no se publican
+      shorts de otras bandas, no se crean sitemaps de medios y no se toca el
+      canal español.
 
 ## Riesgos y mitigaciones
 
@@ -357,15 +392,19 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 | El retiro del 301 pierde señal legacy | Solo se retira para canciones con short; el resto conserva 308 a `/videos/...`. |
 | Un re-seed base borra `short_id` | `scripts/seed.ts` deja de escribir `short_id` en update; el short pasa a ser propiedad de `seed-shorts`. |
 | La API key del inventario no está disponible | Se transcribe a mano desde YouTube Studio; el script es una ayuda one-off, no un requisito de runtime. |
+| La playlist se crea privada y la API key no la lee | Debe ser **no listada** (o pública), no privada; se comprueba con una llamada de prueba. |
+| La playlist mezcla otros artistas o vídeos largos | El script marca `SKIP` por canal/duración y la revisión manual no congela esas filas. |
+| Dos shorts de la misma canción en la playlist | Se elige uno como principal con el usuario; el otro queda fuera de esta entrega (A = una página por canción). |
 | GSC mantiene asociado el vídeo largo a la URL legacy | El `VideoObject` nuevo es explícito y la canónica es propia; se reinspecciona al re-rastrear y se anota si el cambio tarda. |
 | GSC tarda en indexar o en asociar el vídeo | Sitemap, enlaces internos, inspección y lectura a 28 días; no se promete resultado inmediato. |
 | El inventario se queda viejo | Es deliberado: una nueva subida no crea página hasta actualizar el JSON y ejecutar el seed; se documenta el procedimiento. |
 
 ## Reapertura futura
 
-Si los datos muestran que una canción tiene varios shorts con demanda (o que
-las páginas de short reciben impresiones y clics), se abre otra spec para:
+Si los datos del piloto de Michael Jackson justifican ampliar, se abre otra
+spec para:
 
+- Replicar esta entrega en las otras siete bandas (67 canciones).
 - `story_shorts` con `is_primary` y una página por short en
   `/videoclip/{banda}/{canción}/{videoId}/`.
 - Sync automática con YouTube o admin de shorts.
@@ -376,13 +415,13 @@ las páginas de short reciben impresiones y clics), se abre otra spec para:
 
 ```text
 HTTP:
-  /videoclip/guns-n-roses/patience/            → 200
-  /videoclip/guns-n-roses/patience              → 308 → .../patience/
-  /videoclip/{banda}/{canción-sin-short}/      → 308 → /videos/...
-  /videoclip/no-existe/no-existe/              → 404
+  /videoclip/michael-jackson/we-are-the-world/  → 200
+  /videoclip/michael-jackson/we-are-the-world   → 308 → .../we-are-the-world/
+  /videoclip/{banda}/{canción-sin-short}/       → 308 → /videos/...
+  /videoclip/no-existe/no-existe/               → 404
 
 SEO:
-  curl -s .../videoclip/guns-n-roses/patience/ | grep 'rel="canonical"'
+  curl -s .../videoclip/michael-jackson/we-are-the-world/ | grep 'rel="canonical"'
   Rich Results Test: VideoObject válido, sin contentUrl
   /sitemap.xml: una URL /videoclip/... por short
 
