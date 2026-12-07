@@ -36,36 +36,75 @@ El sitio usa `trailingSlash: true`. Las rutas con extensión se comportan distin
 No hay rewrite en `next.config.ts` para estas rutas y no hace falta. Si en el
 futuro se añade uno, comprobar que no se crea un bucle de redirecciones.
 
-## Sitemaps en Search Console (paso manual, SPEC 22/23)
+## Sitemaps en Search Console (paso manual, SPEC 23)
 
 > **Decisión del grilling (2026-12-07):** retirar los cuatro sitemaps legacy
 > **ahora**, como limpieza, y dejar `/sitemap.xml` como único sitemap. No se
 > construye un sitemap de imágenes ni de vídeos: la exposición medida es mínima
-> (83 impresiones de Imagen y 7 de Vídeo en 28 días) y Google ya detecta los
-> medios por el HTML y `VideoObject`. La reapertura y sus condiciones están en
-> [`specs/pendientes/23-retiro-sitemaps-legacy.md`](../../specs/pendientes/23-retiro-sitemaps-legacy.md).
+> y Google ya detecta los medios por el HTML y `VideoObject`. La reapertura y
+> sus condiciones están en la spec archivada
+> [`specs/implementados/23-retiro-sitemaps-legacy.md`](../../specs/implementados/23-retiro-sitemaps-legacy.md).
 
 `/sitemap.xml` lo genera `src/app/sitemap.ts` desde la base (hoy ~249 URLs:
 home, índices, estáticas, bandas, tags, historias, videos y álbumes). El MCP de
 Search Console es de **solo lectura**: no puede enviar ni retirar sitemaps, así
 que este paso se hace en la interfaz.
 
-1. **Search Console → Sitemaps → Añadir un sitemap nuevo:** enviar
+Comprobado en producción el **2026-12-07**:
+
+| Sitemap | Respuesta |
+| --- | --- |
+| `/sitemap.xml` | **200** |
+| `/sitemaps/stories.xml` | **301** → `/sitemap.xml` |
+| `/sitemapImg.xml` | **404** |
+| `/sitemapNews.xml` | **404** |
+| `/sitemapVideo.xml` | **404** |
+
+**Pendiente de ejecución manual en Search Console:**
+
+1. **Sitemaps → Añadir un sitemap nuevo:** enviar
    `https://storiesbehindsongs.com/sitemap.xml` (sin barra final).
 2. En la lista de sitemaps, retirar los cuatro del sitio anterior:
    - `https://storiesbehindsongs.com/sitemaps/stories.xml`
    - `https://storiesbehindsongs.com/sitemapImg.xml`
    - `https://storiesbehindsongs.com/sitemapNews.xml`
    - `https://storiesbehindsongs.com/sitemapVideo.xml`
-3. Guardar una captura del reporte con **solo** `/sitemap.xml` y adjuntarla en
-   `docs/operacion/` cuando se ejecute (hoy queda pendiente; el 2026-12-07 la
-   inspección de `patience` aún mostraba los sitemaps legacy).
-4. A los pocos días, volver a inspeccionar una ficha: el campo de sitemaps debe
-   apuntar a `/sitemap.xml`. La retirada del índice de las URLs viejas se vigila
-   con la inspección de URLs y el reporte de cobertura; los 301 ya responden.
+3. Guardar una captura del reporte con **solo** `/sitemap.xml`, adjuntarla en
+   `docs/operacion/` y anotar la fecha.
+4. A los pocos días, volver a inspeccionar una ficha y `/videos/`: el campo de
+   sitemaps debe apuntar a `/sitemap.xml`. La retirada del índice de las URLs
+   viejas se vigila con la inspección de URLs y el reporte de cobertura; los 301
+   ya responden. Hoy la inspección del 2026-12-07 sigue mostrando
+   `sitemapVideo.xml` (último rastreo del 2026-11-30); es caché de GSC y se
+   corrige cuando Google vuelve a rastrear.
 
 No se edita `sitemap.ts` para este paso: el sitemap nuevo ya existe y responde
-200; lo que falta es que Search Console lo adopte como fuente.
+200; lo que falta es que Search Console lo adopte como fuente. No hay cambios de
+URLs ni de canónicas.
+
+### Línea base de medios y criterio a 28 días
+
+Fuente: Search Console vía MCP, propiedad `https://storiesbehindsongs.com/`,
+ventana **2026-11-09 → 2026-12-06**, lectura del **2026-12-07**.
+
+| Tipo de búsqueda | Impresiones | Clics | Posición media | Detalle |
+| --- | --- | --- | --- | --- |
+| Imagen | 84 | 0 | 48,8 | 63 desde `/`, 11 desde `/en/` y 2 desde `/es/` legacy; las fichas nuevas suman 5. |
+| Vídeo | 7 | 0 | 57,0 | Solo la URL legacy `/videoclip/michael-jackson/we-are-the-world/`. |
+| Noticias | 0 | — | — | Sin datos; el sitio no está en Publisher Center. |
+| Discover | 0 | — | — | Sin datos. |
+
+La spec anotó **83** impresiones de Imagen en la misma ventana; la relectura del
+2026-12-07 devuelve 84 por la revisión habitual de datos de GSC. El umbral se
+mantiene en ≥ 83.
+
+Criterio de lectura el **2027-01-04** (28 días):
+
+- Imagen ≥ 83 impresiones y Vídeo ≥ 7.
+- Al menos **1 impresión en una URL nueva de `/videos/`**.
+- El resultado se anota aunque no se cumpla. Si Vídeo sigue en 0 en las URLs
+  nuevas, la siguiente palanca es contenido y enlazado interno de `/videos/`,
+  no reabrir el sitemap de medios.
 
 ## Verificación rápida
 
@@ -127,8 +166,11 @@ Se verifica con una petición real por `User-Agent`; no basta con leer el
 
 ## Pendiente
 
-- Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy (sección manual de
-  arriba). El dominio ya sirve el sitio Next desde el 2026-12-07.
+- Ejecutar en Search Console el envío de `/sitemap.xml` y la retirada de los
+  cuatro sitemaps legacy, y guardar la captura (sección manual de arriba). El
+  dominio ya sirve el sitio Next desde el 2026-12-07.
+- Leer GSC por tipo de búsqueda el 2027-01-04 y comparar con la línea base de
+  medios.
 - Revisar en Cloudflare, si aplica, que los crawlers de recuperación no reciban
   un challenge.
 - Revisar a los 30 días los logs de user-agents para confirmar qué agentes

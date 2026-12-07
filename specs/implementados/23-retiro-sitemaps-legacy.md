@@ -1,6 +1,8 @@
 # SPEC 23 — Retiro de los sitemaps legacy y limpieza de la señal SEO
 
-> **Estado:** Aprobada en el grilling del 2026-12-07; ejecución manual pendiente
+> **Estado:** Documentación y verificación ejecutadas (2026-12-07, rama
+> `spec-23-retiro-sitemaps-legacy`). La retirada en Search Console queda como
+> paso manual y la lectura a 28 días es el 2027-01-04.
 > **Depende de:** SPEC 09 (medición), SPEC 17 (plataforma SEO), SPEC 22
 > (orden de sitemaps)
 > **Fecha:** 2026-12-07
@@ -8,6 +10,27 @@
 > `/sitemap.xml` como único sitemap y dejar una lectura a 28 días que diga si la
 > exposición de Imágenes y Vídeos se mantiene. **No se construye un sitemap de
 > imágenes ni de vídeos en esta spec.**
+
+## Ejecución (2026-12-07)
+
+- Rama: `spec-23-retiro-sitemaps-legacy`. Sin cambios de código:
+  `src/app/sitemap.ts` no se toca.
+- Producción verificada con `curl`: `/sitemap.xml` **200**;
+  `/sitemaps/stories.xml` **301** → `/sitemap.xml`; `sitemapImg.xml`,
+  `sitemapNews.xml` y `sitemapVideo.xml` **404**.
+- Línea base releída por MCP (solo lectura), ventana 2026-11-09 → 2026-12-06:
+  Imagen **84** impresiones / 0 clics / posición 48,8; Vídeo **7** / 0 / 57,
+  solo desde la URL legacy. Noticias y Discover en 0. La spec había anotado 83
+  de Imagen; GSC revisó el dato a 84 el mismo día. El umbral se mantiene en
+  ≥ 83.
+- Inspección de `/videos/michael-jackson/we-are-the-world/`: indexada con
+  `Videos` en Rich Results, pero aún asocia `sitemapVideo.xml` (último rastreo
+  2026-11-30); `patience` lo lista en `referring_urls`. Es caché de GSC.
+- Documentación actualizada: `docs/operacion/05-indices-y-capa-ia.md`
+  (procedimiento, estado HTTP, línea base y criterio a 28 días),
+  `docs/estrategia/01-seo.md`, `docs/README.md` y `CLAUDE.md`.
+- Pendiente manual: enviar `/sitemap.xml`, retirar los cuatro legacy y guardar
+  la captura; reinspeccionar a los pocos días; leer GSC el 2027-01-04.
 
 ## Por qué existe esta spec
 
@@ -142,16 +165,20 @@ Lo que cambia es qué archivo queda enviado en GSC.
 
 ## Criterios de aceptación
 
-- [ ] `/sitemap.xml` es el único sitemap enviado en la propiedad.
-- [ ] Los cuatro sitemaps legacy ya no están enviados.
-- [ ] El reporte de sitemaps no muestra errores de cobertura.
+- [ ] `/sitemap.xml` es el único sitemap enviado en la propiedad. *(pendiente
+      manual)*
+- [ ] Los cuatro sitemaps legacy ya no están enviados. *(pendiente manual)*
+- [ ] El reporte de sitemaps no muestra errores de cobertura. *(pendiente
+      manual; se comprueba tras el envío)*
 - [ ] La inspección de una ficha y de `/videos/` deja de asociar
-      `sitemapVideo.xml` (puede requerir días).
-- [ ] La línea base queda documentada con fuente (GSC), ventana
+      `sitemapVideo.xml` (puede requerir días). *(pendiente; el 2026-12-07 aún
+      lo asocia por caché)*
+- [x] La línea base queda documentada con fuente (GSC), ventana
       (2026-11-09 → 2026-12-06) y fecha de lectura.
 - [ ] A 28 días: Imagen ≥ 83 impresiones, Vídeo ≥ 7 y al menos 1 impresión en
       una URL nueva de `/videos/`; el resultado se anota aunque no se cumpla.
-- [ ] No hay cambios de código, URLs ni canónicas.
+      *(lectura el 2027-01-04)*
+- [x] No hay cambios de código, URLs ni canónicas.
 
 ## Riesgos y mitigaciones
 

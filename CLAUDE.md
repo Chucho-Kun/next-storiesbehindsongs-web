@@ -146,7 +146,10 @@ Pendiente:
 - **AdSense en producción:** 23 impresiones, 0 clics y MXN 0,41 entre el 2026-12-02 y el 2026-12-06, leídos por el vínculo AdSense–GA4. Cuatro bloques manuales activos con `AdSlot` (display, in-article, in-feed y multiplex) y carga diferida; Auto Ads y anclas se desactivaron el 2026-12-07 y queda esperar la propagación y verificar `/about/`.
 - **Dominio:** `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. Las URLs inspeccionadas están indexadas con canónica propia; los 301 legacy responden.
 - **CMP:** confirmar en AdSense que el mensaje europeo está publicado y probarlo con una sesión del EEE. La política está en `/notice-of-privacy/`, con botón para reabrir el consentimiento.
-- **Sitemaps:** Search Console sigue asociando las URLs a los sitemaps legacy. Enviar `/sitemap.xml` y retirar los cuatro antiguos (SPEC 22).
+- **Sitemaps:** Search Console sigue asociando las URLs a los sitemaps legacy.
+  Enviar `/sitemap.xml`, retirar los cuatro antiguos y guardar la captura
+  (SPEC 23, archivada en
+  `specs/implementados/23-retiro-sitemaps-legacy.md`).
 - Google Ads queda pausado (`enabled: false`) hasta tener cuenta y developer token.
 - Cargar las variables en Railway y redeployar (las `NEXT_PUBLIC_*` se inyectan en el build).
 - Commit y push del código de medición; producción aún corre el commit anterior.
@@ -582,7 +585,8 @@ Pendiente:
   (procedimiento en `docs/operacion/05-indices-y-capa-ia.md`). El grilling del
   2026-12-07 decidió no construir sitemap de medios: la exposición medida es
   mínima y Google ya detecta imágenes y videos por el HTML y `VideoObject`
-  (SPEC 23 en `specs/pendientes/23-retiro-sitemaps-legacy.md`).
+  (SPEC 23, archivada en
+  `specs/implementados/23-retiro-sitemaps-legacy.md`).
 - Activar el filtro de tráfico interno en GA4 (`localhost`/`127.0.0.1`) y
   documentarlo; el vínculo AdSense–GA4 y las métricas están en
   `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
@@ -625,6 +629,38 @@ Implementado:
   `docs/estrategia/01-seo.md`: `patience` 501 impresiones / posición 16,1,
   `we-are-the-world` 314 / 17,8, `estranged` 101 / 35,3, `better-man` 78 / 20,5
   y `smooth-criminal` 68 / 26,1.
+
+### SPEC 23 — Retiro de los sitemaps legacy y limpieza de la señal SEO
+
+**Estado: Documentación y verificación ejecutadas (2026-12-07, rama
+`spec-23-retiro-sitemaps-legacy`); la retirada en Search Console queda como paso
+manual y la lectura a 28 días es el 2027-01-04. Sin cambios de código.**
+
+- Producción comprobada el 2026-12-07: `/sitemap.xml` 200 (249 URLs),
+  `/sitemaps/stories.xml` 301 al nuevo, y `sitemapImg.xml`, `sitemapNews.xml` y
+  `sitemapVideo.xml` 404. No se edita `src/app/sitemap.ts`.
+- Línea base GSC (MCP, ventana 2026-11-09 → 2026-12-06, lectura 2026-12-07):
+  Imagen 84 impresiones / 0 clics (63 desde `/`, 11 desde `/en/`, 2 desde `/es/`
+  legacy y 5 en fichas nuevas) y Vídeo 7 / 0, solo desde la URL legacy
+  `/videoclip/michael-jackson/we-are-the-world/`; Noticias y Discover en 0. La
+  spec anotó 83 de Imagen; la relectura da 84 por la revisión de datos.
+- La inspección de `/videos/michael-jackson/we-are-the-world/` sigue asociando
+  `sitemapVideo.xml` (último rastreo 2026-11-30) y la ficha `patience` lo lista
+  en `referring_urls`; es caché de GSC y debe cambiar tras la retirada y el
+  re-rastreo.
+- Criterio a 28 días (2027-01-04): Imagen ≥ 83, Vídeo ≥ 7 y al menos 1
+  impresión en una URL nueva de `/videos/`. Si Vídeo sigue en 0, la siguiente
+  palanca es contenido y enlazado interno, no reabrir un sitemap de medios.
+- Documentado en `docs/operacion/05-indices-y-capa-ia.md` (procedimiento,
+  estado HTTP, línea base y criterio), `docs/estrategia/01-seo.md`,
+  `docs/README.md` y este archivo.
+
+Pendiente manual:
+
+- Enviar `https://storiesbehindsongs.com/sitemap.xml`, retirar los cuatro legacy
+  y guardar la captura con solo `/sitemap.xml` en `docs/operacion/`.
+- Reinspeccionar `/videos/` y una ficha a los pocos días.
+- Leer GSC por tipo de búsqueda el 2027-01-04 y anotar el resultado.
 
 ### Medición de YouTube (2026-12-07)
 
