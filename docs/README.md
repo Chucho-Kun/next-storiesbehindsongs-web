@@ -128,11 +128,12 @@ explícita. Nunca se resuelve en silencio dentro del código.
   páginas visitadas y RSC; nunca AdSense, GA4, GTM, CMP, Translate, YouTube,
   `/api/`, `/admin/` ni `/search/`. Procedimiento en
   [operacion/07-pwa.md](operacion/07-pwa.md).
-- **Monetización:** AdSense sirve en el sitio nuevo por **Auto Ads**; los bloques
-  manuales tienen los IDs vacíos y no renderizan. El vínculo AdSense–GA4 está
-  activo desde el 2026-12-02: 23 impresiones, 0 clics y MXN 0,41 al 2026-12-06.
-  El volumen es mínimo; la prioridad sigue siendo tráfico y *fill*, no el RPM.
-  La política de privacidad está en `/notice-of-privacy/` y los videos usan
+- **Monetización:** cuatro bloques manuales activos (display, in-article,
+  in-feed y multiplex) con carga diferida; Auto Ads/anclas siguen encendidos y
+  son el principal coste de rendimiento. El vínculo AdSense–GA4 está activo
+  desde el 2026-12-02: 23 impresiones, 0 clics y MXN 0,41 al 2026-12-06. El
+  volumen es mínimo; la prioridad sigue siendo tráfico y *fill*, no el RPM. La
+  política de privacidad está en `/notice-of-privacy/` y los videos usan
   `youtube-nocookie.com`.
 - **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;
   Google Ads pausado. Se cargan **solo en este proyecto** desde

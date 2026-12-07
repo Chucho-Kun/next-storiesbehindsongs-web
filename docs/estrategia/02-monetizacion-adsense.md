@@ -78,8 +78,8 @@ implementar el `push` diferido de la SPEC 22.
 | `ads.txt` | ✅ 200 con `pub-1429265610923949`. |
 | Política de privacidad | ✅ `/notice-of-privacy/` con contenido real. |
 | CMP europea | ❓ Por confirmar: no se ha validado con una sesión europea que el mensaje esté publicado. |
-| Bloques manuales | ❌ IDs vacíos: home y ficha renderizan 0 `<ins>`. Las 23 impresiones son de Auto Ads. |
-| Auto Ads / anclas | ❌ Activos: `/about/` pide anuncio sin bloques. Hay que desactivarlos y verificar. |
+| Bloques manuales | ✅ Cuatro unidades activas: display (home), in-article y multiplex (ficha) e in-feed (home). Renderizan con `AdSlot` y carga diferida. |
+| Auto Ads / anclas | ❌ Siguen activos (verificado 2026-12-07: `/about/` inyecta `ins.adsbygoogle-noablate` con `data-ad-status="unfilled"`). Hay que apagarlos en AdSense → Sitios → Auto ads. |
 | Dominio apuntando al sitio nuevo | ✅ `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. |
 
 **Conclusión (2026-12-07):** el dominio ya sirve el sitio Next y AdSense genera
