@@ -1,7 +1,7 @@
 # Inventario de datos
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-02
+> **Última actualización:** 2026-12-07
 > **Responsable:** analítica
 
 ## Contexto
@@ -15,14 +15,14 @@ tomar decisiones.
 | Fuente | Qué responde | Dónde | Retraso | Acceso |
 | --- | --- | --- | --- | --- |
 | PostgreSQL (Railway) | Contenido, tags, bandas, vistas guardadas | Servicio Postgres del proyecto `stories-behind-songs` | Tiempo real | `DATABASE_URL` (endpoint público del proxy TCP) |
-| Google Search Console | Clics, impresiones, CTR, posición, indexación | Propiedad `storiesbehindsongs.com` | 2–3 días | MCP `google-search-console` |
-| Google Analytics 4 | Sesiones, usuarios, engagement, eventos | Propiedad GA4 del sitio | 24–48 h | MCP `google-analytics` |
-| Google AdSense | Ingresos, RPM, impresiones, visibilidad | Cuenta `ca-pub-1429265610923949` | 1–2 días | Interfaz (API pendiente) |
+| Google Search Console | Clics, impresiones, CTR, posición, indexación | Propiedad `storiesbehindsongs.com` | 2–3 días | MCP `sbs-search-console` |
+| Google Analytics 4 | Sesiones, usuarios, engagement, eventos | Propiedad GA4 del sitio | 24–48 h | MCP `sbs-google-analytics` |
+| Google AdSense | Ingresos, impresiones y clics | Vínculo AdSense–GA4 (`publisherAdImpressions`, `publisherAdClicks`, `totalAdRevenue`) y cuenta `ca-pub-1429265610923949` | 1–2 días | MCP `sbs-google-analytics`; interfaz para visibilidad y RPM detallado |
 | Railway | Despliegues, logs, uso de recursos | Proyecto `stories-behind-songs` | Tiempo real | MCP `railway` / CLI |
 | Google Ads | Campañas pagadas (si existen) | Cuenta por confirmar | 1 día | MCP `google-ads` (deshabilitado) |
 | Lighthouse / CrUX | Core Web Vitals de laboratorio y campo | Local y Search Console | 28 días (campo) | CLI / GSC |
 
-## IDs verificados (2026-12-02)
+## IDs verificados (2026-12-07)
 
 | Identificador | Valor | No confundir con |
 | --- | --- | --- |
@@ -33,7 +33,10 @@ tomar decisiones.
 | Publisher AdSense | `pub-1429265610923949` | — |
 
 La propiedad GA4 y el flujo se validaron contra la Admin API; la propiedad GSC,
-contra `list_sites`; el publisher, contra `.env`, `ads.txt` y el script.
+contra `list_sites`; el publisher, contra `.env`, `ads.txt` y el script. El
+vínculo AdSense–GA4 se validó el 2026-12-07 con las métricas
+`publisherAdImpressions` (23), `publisherAdClicks` (0) y `totalAdRevenue`
+(MXN 0,410949) en la ventana 2026-11-09 → 2026-12-06.
 
 ## Datos de contenido (PostgreSQL)
 
@@ -85,7 +88,8 @@ Ver la definición completa en
 | `search` | Medición mejorada de GA4 (parámetro `q`) | Activar en GA4 |
 | `scroll` (90 %) | Medición mejorada de GA4 | Activar en GA4 |
 | `outbound_click` | Medición mejorada de GA4 | Activar en GA4 |
-| `ad_impression` | AdSense (no GA4) | Se lee en AdSense |
+| `ad_impression` | AdSense, reenviado a GA4 | Activo (23 en 28 días al 2026-12-07) |
+| `video_play` | `VideoFacade` (SPEC 22) | Pendiente de implementar |
 
 ## Calidad de los datos
 
@@ -97,6 +101,15 @@ Ver la definición completa en
   en los informes de contenido.
 - **Tráfico de bots:** GA4 filtra parte, no todo. Picos raros se contrastan con
   logs de Railway antes de celebrar.
+- **Tráfico interno y de centro de datos:** al 2026-12-07 había 26 sesiones de
+  `localhost`/`127.0.0.1`, 195 de Singapur y 42 de China, todas directas. Es
+  patrón de crawler o desarrollo, no de lectores. Se activa una regla de
+  tráfico interno en GA4, se revisa el tráfico de centros de datos y se lee el
+  orgánico por separado; no se borra historial ni se cambia la propiedad.
+- **AdSense:** las métricas del vínculo (`publisherAdImpressions`,
+  `publisherAdClicks`, `totalAdRevenue`) son la fuente canónica para agentes.
+  El ingreso empieza el 2026-12-02 y el volumen es bajo: el RPM se reporta,
+  todavía no se usa como umbral.
 - **Zona horaria:** fijar todos los informes a `America/Mexico_City` o UTC, pero
   no mezclar.
 

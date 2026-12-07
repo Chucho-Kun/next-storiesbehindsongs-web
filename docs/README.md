@@ -128,13 +128,22 @@ explícita. Nunca se resuelve en silencio dentro del código.
   páginas visitadas y RSC; nunca AdSense, GA4, GTM, CMP, Translate, YouTube,
   `/api/`, `/admin/` ni `/search/`. Procedimiento en
   [operacion/07-pwa.md](operacion/07-pwa.md).
-- **Monetización:** AdSense estaba activo solo en el sitio legacy. El sitio
-  nuevo ya tiene el script, `ads.txt` y dos bloques manuales (home y artículo),
-  pendientes de IDs de bloque. La política de privacidad real está implementada
-  en `/notice-of-privacy/` y los videos usan `youtube-nocookie.com`.
+- **Monetización:** AdSense sirve en el sitio nuevo por **Auto Ads**; los bloques
+  manuales tienen los IDs vacíos y no renderizan. El vínculo AdSense–GA4 está
+  activo desde el 2026-12-02: 23 impresiones, 0 clics y MXN 0,41 al 2026-12-06.
+  El volumen es mínimo; la prioridad sigue siendo tráfico y *fill*, no el RPM.
+  La política de privacidad está en `/notice-of-privacy/` y los videos usan
+  `youtube-nocookie.com`.
 - **MCPs:** Railway, Search Console y GA4 operativos y devolviendo datos;
-  Google Ads pausado. Propiedad GA4 `443516093`, flujo `8205413700`, medición
+  Google Ads pausado. GA4 y GSC se cargan **solo en este proyecto** desde
+  `opencode.jsonc` (`sbs-google-analytics`, `sbs-search-console`) y cada uno ve
+  una sola propiedad. Propiedad GA4 `443516093`, flujo `8205413700`, medición
   `G-G0V37QYLQG`; GSC `https://storiesbehindsongs.com/`.
+- **Dominio y rendimiento (2026-12-07):** `storiesbehindsongs.com` ya sirve el
+  sitio Next y las URLs principales están indexadas con canónica propia. La
+  ficha `patience` mide Performance 26 y LCP 14,2 s en móvil; el plan de
+  corrección y el presupuesto están en la SPEC 22
+  ([`specs/22-rendimiento-seo-next-y-medicion-por-proyecto.md`](../specs/22-rendimiento-seo-next-y-medicion-por-proyecto.md)).
 
 ## Continuar aquí (handoff 2026-12-04)
 
@@ -154,10 +163,16 @@ Lo inmediato, en orden:
    primaria + secundaria de
    [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) queda como
    mejora.
-5. **Verificar en el dominio** (cuando Hospedalia cierre el DNS): `/bands/`,
-   `/videos/`, `/llms.txt`, `/feed.xml`, `robots.txt` y los 301 legacy. Guía:
+5. **Dominio verificado (2026-12-07):** `robots.txt`, los 301 legacy y las
+   canónicas responden bien; las tres URLs inspeccionadas están indexadas. Falta
+   enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console
+   (paso manual de la SPEC 22). Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
-6. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
+6. **Implementar la SPEC 22:** fachada de YouTube, AdSense/GA4 fuera del camino
+   crítico, portada de álbum optimizada y presupuesto de rendimiento. Es lo
+   inmediato después de esta lectura: la ficha que recibe la búsqueda tarda
+   14,2 s en pintar en móvil.
+7. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
    Fight Mode para los crawlers de recuperación y probar con user-agent real.
 
 ## Documentos

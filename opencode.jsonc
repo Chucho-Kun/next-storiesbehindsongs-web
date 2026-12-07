@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Medición de este proyecto únicamente.
+  //
+  // Estos dos servidores estaban en `~/.config/opencode/opencode.jsonc`, así que
+  // cualquier proyecto abierto en la máquina podía consultar la propiedad de
+  // storiesbehindsongs.com. Al moverlos aquí, OpenCode solo los carga cuando la
+  // raíz del proyecto es este repositorio.
+  //
+  // Credenciales: viven fuera del repo (`~/.config/gcloud/`), nunca aquí.
+  // Propiedad GA4: 443516093 (cuenta 315894079). Flujo: 8205413700.
+  // Propiedad GSC: https://storiesbehindsongs.com/ (permiso siteFullUser).
+  // Regla: este proyecto no consulta viajabus.com.mx ni ninguna otra cuenta.
+  "mcp": {
+    "servers": {
+      "sbs-google-analytics": {
+        "type": "local",
+        "command": [
+          "/Users/desarrolloweb2/.local/bin/analytics-mcp"
+        ],
+        "enabled": true,
+        "timeout": {
+          "startup": 60000,
+          "catalog": 30000
+        },
+        "environment": {
+          "GOOGLE_APPLICATION_CREDENTIALS": "/Users/desarrolloweb2/.config/gcloud/sbs-ga-mcp.json",
+          "GOOGLE_CLOUD_PROJECT": "sbs-analytics-mcp",
+          "GA4_PROPERTY_ID": "443516093"
+        }
+      },
+      "sbs-search-console": {
+        "type": "local",
+        "command": [
+          "/Users/desarrolloweb2/.local/bin/gsc-mcp"
+        ],
+        "enabled": true,
+        "timeout": {
+          "startup": 60000,
+          "catalog": 30000
+        },
+        "environment": {
+          "GOOGLE_APPLICATION_CREDENTIALS": "/Users/desarrolloweb2/.config/gcloud/sbs-gsc-mcp.json",
+          "GOOGLE_CLOUD_PROJECT": "sbs-analytics-mcp",
+          "GSC_SITE_URL": "https://storiesbehindsongs.com/"
+        }
+      }
+    }
+  }
+}

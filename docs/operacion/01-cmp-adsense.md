@@ -1,7 +1,8 @@
 # Runbook: CMP de AdSense para EEE, Reino Unido y Suiza
 
-> **Estado:** Listo para activar (pendiente de despliegue)
-> **Última actualización:** 2026-12-02
+> **Estado:** Activo en producción (script y política); falta confirmar que el
+> mensaje europeo esté **Publicado** en AdSense
+> **Última actualización:** 2026-12-07
 > **Responsable:** monetización
 
 ## Por qué es obligatorio
@@ -20,14 +21,15 @@ sitio: no requiere código ni un proveedor externo.
 
 | Requisito | Estado actual |
 | --- | --- |
-| Código de AdSense publicado en el sitio | ❌ El código existe, pero producción aún corre el commit anterior. Hay que desplegar la SPEC 09. |
+| Código de AdSense publicado en el sitio | ✅ Activo: el vínculo AdSense–GA4 registra impresiones desde el 2026-12-02. |
 | Política de privacidad real | ✅ Implementada en `/notice-of-privacy/` con datos del responsable, cookies, GA4, AdSense, YouTube, traducción y derechos. Incluye botón «Open privacy settings» para reabrir la CMP. |
 | `Referrer-Policy` que comparta el referer cross-origin | ✅ Añadido en `next.config.ts`: `strict-origin-when-cross-origin`. |
 | Sitio verificado en AdSense | ✅ `storiesbehindsongs.com` |
 
-**Único bloqueo restante:** desplegar el código nuevo para que el script de
-AdSense y la política estén vivos en producción. La política ya no es un
-placeholder.
+**Único punto abierto:** confirmar en AdSense que el mensaje europeo está
+publicado. En la ventana de noviembre–diciembre hay tráfico europeo (Alemania,
+España, Reino Unido, Bulgaria), pero ninguna prueba desde el EEE puede darse por
+hecha sin una sesión real con IP europea.
 
 ## Pasos en AdSense
 

@@ -1,7 +1,7 @@
 # Objetivos y KPIs
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-02
+> **Última actualización:** 2026-12-07
 > **Responsable:** producto / SEO
 
 ## Contexto
@@ -94,23 +94,41 @@ que exista, las metas son provisionales y se marcan como hipótesis.
 **Regla de decisión:** ningún cambio de monetización se evalúa solo por ingreso.
 Si sube el RPM pero cae la tasa de interacción o empeora CLS/LCP, se revierte.
 
-### Primera lectura (provisional, 2026-12-02)
+### Lecturas registradas
 
 | Fuente | Ventana | Dato |
 | --- | --- | --- |
-| Search Console | 2026-11-01 → 2026-12-01 (PT) | 22 clics, 1.708 impresiones, CTR 1,29 %, posición media ≈ 20,2 |
-| GA4 | últimos 28 días al 2026-12-02 | 439 sesiones, 428 usuarios, 465 páginas vistas |
-| AdSense | — | Pendiente: la API no está conectada; revisar en la interfaz |
-| Railway | 2026-12-02 | Servicio `next-storiesbehindsongs-web` online |
+| Search Console (provisional) | 2026-11-01 → 2026-12-01 | 22 clics, 1.708 impresiones, CTR 1,29 %, posición media ≈ 20,2 |
+| GA4 (provisional) | 28 días al 2026-12-02 | 439 sesiones, 428 usuarios, 465 páginas vistas |
+| **Search Console (dominio nuevo)** | **2026-11-09 → 2026-12-06** | **25 clics, 1.749 impresiones, CTR 1,43 %, posición media ≈ 18** |
+| **GA4 (dominio nuevo)** | **2026-11-09 → 2026-12-06** | **448 `session_start`, 412 primeras visitas, 663 páginas vistas. 388 directas y 36 orgánicas; 26 desde `localhost`/`127.0.0.1`, 195 de Singapur y 42 de China (patrón de crawler)** |
+| **AdSense vía GA4** | **2026-12-02 → 2026-12-06** | **23 impresiones, 0 clics, MXN 0,410949** |
 
-**Advertencia:** estos datos provienen de la propiedad y del dominio actuales
-(sitio legacy y despliegue previo). El código nuevo aún no está desplegado con
-la etiqueta de GA4. La lectura sirve para fijar el punto de partida, no para
-atribuir mejoras al rediseño. Las ventanas de GSC (30 días) y GA4 (28 días) no
-son comparables entre sí.
+Desglose de adquisición del 2026-12-07:
 
-La línea base definitiva se toma con 28 días completos **después** de desplegar
-la medición nueva.
+- Home: 20 clics, 289 impresiones, CTR 6,9 %, posición 7,1 (búsqueda de marca).
+- Fichas con más impresiones y casi sin clics: `patience` 501/1 (posición 16,1),
+  `we-are-the-world` 314/1 (17,8), `estranged` 101/0 (35,3), `better-man` 78/0
+  (20,5), `smooth-criminal` 68/0 (26,1).
+- Móvil: 564 impresiones, CTR 2,66 %, posición 12,8. Escritorio: 1.175
+  impresiones, CTR 0,85 %, posición 20,7. En orgánico de GA4 son del orden de 20
+  sesiones móvil y 24 escritorio (los cortes no suman exacto): el móvil no está
+  infrarrepresentado. El “~8 % móvil”
+  del total es un artefacto de 388 sesiones directas, 26 de `localhost` y 237 de
+  Singapur/China; hay que filtrar tráfico interno y de centro de datos antes de
+  leer dispositivos. GA4 sirve para eventos, no para sesiones.
+- Calidad técnica (Lighthouse 12 móvil, 2026-12-07): ficha `patience`
+  Performance 26, LCP 14,2 s, TBT 2.700 ms; home Performance 69, LCP 2,6 s.
+  Objetivo y plan en la SPEC 22.
+
+**Advertencia:** la ventana de GSC y la de GA4 no son comparables entre sí y la
+lectura del 2026-12-02 incluye tráfico del sitio legacy. A partir del
+2026-12-07 el dominio ya sirve el sitio Next; la línea base definitiva se toma
+con 28 días completos después de ese cambio y sirve para la SPEC 22, no para
+atribuir el rediseño. Antes de leer dispositivos hay que activar el filtro de
+tráfico interno (`localhost`/`127.0.0.1`). AdSense se lee desde el vínculo con
+GA4 (`publisherAdImpressions`, `publisherAdClicks`, `totalAdRevenue`) desde el
+2026-12-02; el volumen todavía no permite un umbral de RPM.
 
 ## Anti-objetivos
 

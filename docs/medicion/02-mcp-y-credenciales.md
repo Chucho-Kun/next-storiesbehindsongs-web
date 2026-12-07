@@ -1,7 +1,7 @@
 # MCPs y credenciales
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-02
+> **Última actualización:** 2026-12-07
 > **Responsable:** desarrollo / analítica
 
 ## Contexto
@@ -78,25 +78,47 @@ scope `adwords`.
 
 ## Configuración de OpenCode
 
-Archivo global: `~/.config/opencode/opencode.jsonc`.
+Los servidores de este sitio se cargan **solo en este proyecto**, desde
+`opencode.jsonc` en la raíz del repositorio. Antes vivían en el archivo global,
+así que cualquier proyecto abierto en la máquina podía consultar la propiedad
+de storiesbehindsongs.com.
 
-| Servidor | Estado | Comando |
+Configuración global (`~/.config/opencode/opencode.jsonc`): `railway`, `context7`,
+`mercadopago` y el servidor de viajabus. Ya **no** contiene GA4 ni Search Console
+de este sitio.
+
+Configuración del proyecto (`next-storiesbehindsongs-web/opencode.jsonc`):
+
+| Servidor | Estado | Comando | Credencial |
+| --- | --- | --- | --- |
+| `sbs-google-analytics` | Activo | `~/.local/bin/analytics-mcp` | `~/.config/gcloud/sbs-ga-mcp.json` |
+| `sbs-search-console` | Activo | `~/.local/bin/gsc-mcp` | `~/.config/gcloud/sbs-gsc-mcp.json` |
+
+El prefijo `sbs-` evita colisiones con servidores de otros proyectos y deja
+claro el dueño del dato en la interfaz. El `opencode.jsonc` del repo solo
+contiene rutas y IDs públicos; ninguna llave se commitea.
+
+### Verificación (2026-12-07)
+
+| Dato | Resultado | Herramienta |
 | --- | --- | --- |
-| `railway` | Activo | `railway mcp` (reutiliza `railway login`) |
-| `google-search-console` | Activo | `~/.local/bin/gsc-mcp` con `sbs-gsc-mcp.json` |
-| `google-analytics` | Activo | `~/.local/bin/analytics-mcp` con `sbs-ga-mcp.json` |
-| `google-ads` | Pausado | `uvx --from google-ads-mcp==0.0.6 google-ads-mcp` (`enabled: false`) |
+| Cuentas GA4 visibles | 1 (`accounts/315894079`) | `sbs-google-analytics.get_account_summaries` |
+| Propiedades GA4 visibles | 1 (`properties/443516093`) | idem |
+| Propiedades GSC visibles | 1 (`https://storiesbehindsongs.com/`) | `sbs-search-console.list_sites` |
+| Permiso GSC | `siteFullUser` | idem |
+| Métricas AdSense vía GA4 | `publisherAdImpressions` = 23, `publisherAdClicks` = 0, `totalAdRevenue` = MXN 0,410949 (2026-12-02 → 2026-12-06) | `sbs-google-analytics.run_report` |
+| Propiedades de viajabus | Siguen en el servidor global `google-search-console-viajabus`; este repo no las consulta | `opencode mcp list` |
 
-Railway además está vinculado al proyecto y al servicio desde la raíz del repo:
+Después de cambiar `opencode.jsonc` hay que reiniciar OpenCode para que el
+catálogo de herramientas se regenere con los nombres nuevos. El servidor de
+Analytics ya quedó validado en la sesión con `get_account_summaries` y
+`sbs-search-console` con `list_sites`.
+
+Railway sigue vinculado al proyecto y al servicio desde la raíz del repo:
 
 ```bash
 railway link -p 6cc72bd4-5172-49ee-8722-374bc48858cf -e production -s next-storiesbehindsongs-web
 ```
-
-Después de cambiar `opencode.jsonc` hay que reiniciar OpenCode para que el
-catálogo de herramientas se regenere. El servidor de Analytics ya quedó expuesto
-y validado en la sesión con `get_account_summaries`, `get_property_details` y
-`run_report` (propiedad `443516093`).
 
 ## Google Ads: qué falta
 
@@ -115,10 +137,15 @@ bloquea el resto.
 
 ## AdSense
 
-No existe un MCP oficial de AdSense. Los datos de ingreso se consultan en la
-interfaz. Si se necesita automatizar, la vía es la **AdSense Management API**
-(requiere OAuth y aprobación de la cuenta) y un servidor MCP propio; no se
-confunde con Google Ads.
+No existe un MCP oficial de AdSense, pero **la propiedad GA4 tiene el vínculo
+con AdSense** y el MCP de Analytics ya devuelve `publisherAdImpressions`,
+`publisherAdClicks` y `totalAdRevenue`. Para impresiones, clics e ingreso no
+hace falta la interfaz ni un servidor propio; la interfaz sigue siendo la vía
+para visibilidad y desglose de bloques.
+
+Si más adelante se necesita automatizar el detalle por bloque o la visibilidad,
+la vía es la **AdSense Management API** (requiere OAuth y aprobación de la
+cuenta) y un servidor MCP propio; no se confunde con Google Ads.
 
 ## Seguridad
 

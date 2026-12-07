@@ -140,14 +140,13 @@ Pendiente:
 
 Pendiente:
 
-- IDs validados el 2026-12-02: propiedad GA4 `443516093` (el `8205413700` era el ID del flujo), medición `G-G0V37QYLQG`, GSC `https://storiesbehindsongs.com/`, AdSense `pub-1429265610923949`. Los MCP de GSC y GA4 ya devuelven datos.
+- IDs validados el 2026-12-07: propiedad GA4 `443516093` (el `8205413700` era el ID del flujo), medición `G-G0V37QYLQG`, GSC `https://storiesbehindsongs.com/`, AdSense `pub-1429265610923949`. Los MCP de GSC y GA4 ya devuelven datos.
 - Railway tenía valores de ejemplo; se alinearon con `.env` sin disparar despliegue. GTM queda vacío para no duplicar page views.
 - Modo de anuncios no personalizados implementado como interruptor: `NEXT_PUBLIC_ADSENSE_NPA=true` (off por defecto). Sin CMP, AdSense ya sirve NPA en el EEE.
-- **Bloqueo para mostrar anuncios:** `storiesbehindsongs.com` sigue sirviendo el sitio legacy en PHP/Plesk; el sitio nuevo está solo en `next-storiesbehindsongs-web-production.up.railway.app`. Además, los slots de AdSense están vacíos y no se puede verificar Auto Ads por API.
-- Proveer los IDs de bloque de AdSense (`NEXT_PUBLIC_ADSENSE_SLOT_*`) o activar Auto Ads; los slots están vacíos.
-- Cambiar el DNS del dominio al sitio nuevo en Railway. Hoy el dominio sirve el legacy en PHP/Plesk.
-- Hacer commit y push del interruptor NPA y del resto de cambios locales; producción corre el commit del deploy 8ea42e44.
-- Activar la CMP de AdSense para tráfico de EEE/Reino Unido/Suiza. Pasos en `docs/operacion/01-cmp-adsense.md`. La política de privacidad ya está redactada e implementada en `/notice-of-privacy/` (Jesus Peralta, gameroapp@gmail.com, México, inglés) con botón para reabrir el consentimiento. Único bloqueo: desplegar el código nuevo. La cabecera `Referrer-Policy` ya quedó configurada.
+- **AdSense en producción:** 23 impresiones, 0 clics y MXN 0,41 entre el 2026-12-02 y el 2026-12-06, leídos por el vínculo AdSense–GA4. Los bloques de home y artículo **no** renderizan (IDs vacíos): lo que sirve hoy es Auto Ads, y `/about/` pide anuncio sin tener bloques. El orden de la SPEC 22 es crear los bloques, redesplegar, verificar y después apagar Auto Ads.
+- **Dominio:** `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. Las URLs inspeccionadas están indexadas con canónica propia; los 301 legacy responden.
+- **CMP:** confirmar en AdSense que el mensaje europeo está publicado y probarlo con una sesión del EEE. La política está en `/notice-of-privacy/`, con botón para reabrir el consentimiento.
+- **Sitemaps:** Search Console sigue asociando las URLs a los sitemaps legacy. Enviar `/sitemap.xml` y retirar los cuatro antiguos (SPEC 22).
 - Google Ads queda pausado (`enabled: false`) hasta tener cuenta y developer token.
 - Cargar las variables en Railway y redeployar (las `NEXT_PUBLIC_*` se inyectan en el build).
 - Commit y push del código de medición; producción aún corre el commit anterior.
@@ -540,3 +539,35 @@ Pendiente:
 - `src/lib/pwa.test.ts` valida manifest e iconos; añadido a `npm test`.
 - `robots.ts` excluye `/offline/` y `/serwist/`; `next.config.ts` sirve
   `/serwist/*` con `no-store`, `nosniff` y `noindex`.
+
+### SPEC 22 — Velocidad en las fichas, CMP intacto y señal SEO ordenada
+
+**Estado: Aprobado (grilling 2026-12-07; pendiente de implementar)**
+
+- MCP de GA4 y Search Console movidos del archivo global al `opencode.jsonc` del
+  repo, con nombres `sbs-google-analytics` y `sbs-search-console`. Verificado:
+  una sola cuenta y una sola propiedad visibles en cada uno.
+- La propiedad GA4 tiene el vínculo con AdSense: `publisherAdImpressions`,
+  `publisherAdClicks` y `totalAdRevenue` se consultan por el mismo MCP. Al
+  2026-12-07: 23 impresiones, 0 clics, MXN 0,41 desde el 2026-12-02.
+- Línea base de rendimiento en producción (Lighthouse 12 móvil): ficha
+  `/read/guns-n-roses/patience/` Performance 26, LCP 14,2 s (95 % render delay),
+  TBT 2.700 ms, 2,26 MB; home Performance 69, LCP 2,6 s.
+- Causas medidas: AdSense 2.642 ms de bloqueo, YouTube ~1 MB de descarga (su CPU
+  no se aisló), GA4 970 ms de bootup y portada de álbum WebP de 262 KB para
+  82×62 px.
+- El grilling corrigió: el móvil no está infrarrepresentado (36 sesiones
+  orgánicas, 20 móvil / 24 escritorio; 388 directas y 26 de `localhost`), las 5
+  fichas ya tienen título optimizado, el CMP lo entrega el tag de AdSense y
+  `content-visibility` rompería `#lyrics`.
+- Plan: fachada de YouTube, desactivar Auto Ads y verificar que `/about/` deja
+  de pedir anuncio, `AdSlot` con inicialización por viewport (el cargador de
+  AdSense no se toca), portada optimizada, presupuesto en `npm run perf:audit`,
+  envío de `/sitemap.xml` y línea base de posición de las 5 fichas sin
+  reescribir títulos.
+
+Pendiente:
+
+- Implementar la spec (flujo `/spec-impl`).
+- Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console.
+- Activar el filtro de tráfico interno en GA4 (`localhost`/`127.0.0.1`).

@@ -1,7 +1,7 @@
 # Monetización con AdSense
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-02
+> **Última actualización:** 2026-12-07
 > **Responsable:** producto / monetización
 
 ## Contexto
@@ -25,8 +25,17 @@ que produce las impresiones.
 | Bloque en sidebar | Reservado, aún sin montar | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
 | `ads.txt` | `public/ads.txt` | valor fijo `pub-1429265610923949` |
 
-Los bloques no se renderizan si falta su variable. Esto permite activar la
-medición sin anuncios y encender AdSense cuando los IDs estén aprobados.
+Los bloques no se renderizan si falta su variable. Al 2026-12-07 las tres
+variables están vacías en `.env` y en producción no hay ningún `<ins>`: los
+anuncios que sirven hoy son de Auto Ads. Esto permite activar la medición sin
+anuncios y encender AdSense cuando los IDs estén aprobados.
+
+**Hallazgo del 2026-12-07:** el tag pide un anuncio aunque la página no tenga
+bloques. `/about/` no incluye ningún `<ins class="adsbygoogle">`, pero descarga
+`show_ads_impl` (167 KB) y hace una petición a `googleads.g.doubleclick.net`. La
+causa más probable es **Auto Ads o formatos de ancla activos** en la cuenta. Se
+desactivan en AdSense y se verifica que `/about/` deje de pedir anuncio antes de
+implementar el `push` diferido de la SPEC 22.
 
 ## Reglas de ubicación
 
@@ -46,8 +55,8 @@ medición sin anuncios y encender AdSense cuando los IDs estén aprobados.
   Hasta activarla, el tráfico europeo puede recibir anuncios no personalizados o
   ninguno. El procedimiento exacto está en
   [operacion/01-cmp-adsense.md](../operacion/01-cmp-adsense.md). La política de
-  privacidad ya está implementada; el único bloqueo es desplegar el código
-  nuevo para que el script de AdSense esté vivo en producción.
+  privacidad y el script ya están en producción; falta confirmar que el mensaje
+  europeo esté publicado y probarlo con una sesión del EEE.
 - **`ads.txt`:** debe servirse en `https://storiesbehindsongs.com/ads.txt` con
   HTTP 200 y sin redirecciones. Hoy es un archivo estático.
 - **Contenido:** el contenido editorial es original y cita fuentes; no se
@@ -56,21 +65,22 @@ medición sin anuncios y encender AdSense cuando los IDs estén aprobados.
   contenido engañoso. Las historias de canciones pueden tocar temas sensibles;
   revisar caso por caso.
 
-## Checklist para mostrar anuncios (2026-12-02)
+## Checklist para mostrar anuncios (2026-12-07)
 
 | Requisito | Estado |
 | --- | --- |
-| Código de AdSense en el sitio nuevo | ✅ Presente en el deploy de Railway (`ca-pub-1429265610923949`). |
+| Código de AdSense en el sitio nuevo | ✅ Activo; impresiones desde el 2026-12-02. |
 | `ads.txt` | ✅ 200 con `pub-1429265610923949`. |
 | Política de privacidad | ✅ `/notice-of-privacy/` con contenido real. |
-| CMP europea | ⏳ No publicada. Se puede operar sin ella sirviendo anuncios no personalizados. |
-| Bloques manuales | ❌ `NEXT_PUBLIC_ADSENSE_SLOT_*` vacíos. |
-| Auto Ads | ❓ Depende de la configuración de la cuenta; no se puede verificar por API. |
-| Dominio apuntando al sitio nuevo | ❌ `storiesbehindsongs.com` sigue sirviendo el sitio legacy en PHP/Plesk. El sitio nuevo vive en `next-storiesbehindsongs-web-production.up.railway.app`. |
+| CMP europea | ❓ Por confirmar: no se ha validado con una sesión europea que el mensaje esté publicado. |
+| Bloques manuales | ❌ IDs vacíos: home y ficha renderizan 0 `<ins>`. Las 23 impresiones son de Auto Ads. |
+| Auto Ads / anclas | ❌ Activos: `/about/` pide anuncio sin bloques. Hay que desactivarlos y verificar. |
+| Dominio apuntando al sitio nuevo | ✅ `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. |
 
-**Conclusión:** el código está listo, pero no hay anuncios visibles todavía por
-dos razones operativas: el dominio aún no apunta al sitio nuevo y no hay
-bloques configurados (o Auto Ads activo).
+**Conclusión (2026-12-07):** el dominio ya sirve el sitio Next y AdSense genera
+impresiones por **Auto Ads**. Faltan los bloques manuales: sus IDs están vacíos
+y no renderizan. Antes de apagar Auto Ads hay que crear los bloques y
+redesplegar (SPEC 22); apagarlo antes deja el sitio sin anuncios.
 
 ## Anuncios no personalizados (modo legacy)
 
@@ -100,11 +110,13 @@ no se considera evaluado.
 | --- | --- | --- | --- | --- |
 | 1 | Un bloque in-article aumenta RPM sin bajar lectura | Activar `SLOT_IN_ARTICLE` | RPM, engagement rate | Pendiente de IDs |
 | 2 | El sidebar monetiza sin competir con el contenido | Montar `SLOT_SIDEBAR` en `/read/` | RPM, profundidad | Pendiente de IDs |
-| 3 | Auto Ads en móvil supera a bloques manuales | Activar Auto Ads solo móvil | RPM móvil, CLS | Pendiente de línea base |
+| 3 | Apagar Auto Ads no reduce impresiones y mejora LCP | Auto Ads off + bloques manuales lazy (SPEC 22) | Impresiones, RPM, LCP | Aprobado en la SPEC 22 (2026-12-07) |
 | 4 | Un ancla inferior agrega ingreso sin dañar UX | Activar anchor ad | RPM, rebote | Pendiente de línea base |
 
 **Regla:** un experimento dura mínimo 14 días o 10.000 impresiones, lo que
 llegue primero. Se compara contra el periodo anterior completo, no contra un día.
+Mientras el sitio no llegue a 1.000 impresiones/mes, las lecturas se documentan
+como observación, no como experimento con significancia.
 
 ## Métricas de decisión
 

@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-03
+> **Última actualización:** 2026-12-07
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -67,11 +67,17 @@ responden a la consulta «[álbum] full album». El contexto se completará desp
 desde el formulario. Si Search Console muestra contenido delgado, se puede
 pasar ese tipo de página a `noindex` en una spec posterior.
 
-Verificación pendiente: el SSG con ISR está implementado y verificado en el
-build local, pero `storiesbehindsongs.com` sigue sirviendo el sitio legacy en
-PHP/Plesk; el sitio nuevo solo responde en Railway. La verificación de estas
-rutas en Search Console (indexación, canónicas y renderizado) queda pendiente
-hasta cambiar el DNS del dominio.
+Verificación en el dominio (2026-12-07): `storiesbehindsongs.com` ya sirve el
+sitio Next (`server: railway-hikari`, `x-nextjs-cache: HIT`). Las tres URLs
+inspeccionadas (home, `patience`, `we-are-the-world`) devuelven
+`Submitted and indexed`, canónica de Google igual a la del usuario y
+`robots.txt` permitido. Los 301 legacy responden en un solo salto.
+
+Queda pendiente que Search Console sustituya los sitemaps legacy
+(`/sitemaps/stories.xml`, `sitemapImg.xml`, `sitemapNews.xml`,
+`sitemapVideo.xml`) por el `/sitemap.xml` de 249 URLs. Hasta entonces, la
+inspección de una ficha sigue mostrando los sitemaps del sitio anterior. Es un
+paso manual de la SPEC 22.
 
 Caché del router: medido con el header `x-nextjs-stale-time` en la ficha con
 Next.js 16.3.5, el cliente reutiliza payloads RSC hasta **300 s**. Por eso, en
@@ -79,6 +85,30 @@ navegación cliente, las vistas de las tarjetas pueden ir hasta 5 minutos
 atrasadas; una recarga completa respeta el ISR de 60 s. No se ajusta
 `experimental.staleTimes`: afectaría a todo el sitio y multiplicaría las
 peticiones RSC por un dato secundario.
+
+### Rendimiento (línea base 2026-12-07)
+
+Lighthouse 12 en móvil simulado sobre producción. La ficha con más impresiones
+es también la más lenta, y el culpable no es el servidor (TTFB simulado 659 ms,
+respuesta del servidor 80 ms): es el *render delay* de los terceros.
+
+| Ruta | Performance | LCP | TBT | CLS | Peso | Peticiones |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/read/guns-n-roses/patience/` | 26 | 14,2 s | 2.700 ms | 0,08 | 2,26 MB | 76 |
+| `/` | 69 | 2,6 s | 1.560 ms | 0 | 1,78 MB | 127 |
+
+Reparto del bloqueo en la ficha: AdSense 2.642 ms, YouTube ~1 MB de descarga
+(su CPU no se aisló) y GA4 970 ms de *bootup*. La portada del álbum se sirve
+como WebP de 262 KB para un hueco de 82×62 px.
+
+La estrategia y el presupuesto objetivo (Performance ≥ 75 en ficha, LCP ≤ 2,5 s,
+TBT ≤ 300 ms) están en la SPEC 22. El grilling del 2026-12-07 fijó que primero
+se desactivan Auto Ads y anclas (hoy `/about/` pide anuncio sin tener bloques),
+que el cargador de AdSense se queda temprano por el CMP y que solo se difiere la
+inicialización de cada bloque; GA4 no se toca y no se reescriben títulos ya
+optimizados. La regla de negocio no cambia: si AdSense deja de servir, se
+revierte el `push` diferido y se conservan las mejoras que no dependen de
+terceros.
 
 Huecos conocidos:
 
