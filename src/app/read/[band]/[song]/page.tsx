@@ -80,11 +80,19 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             <StoryFacts factSheet={story.factSheet} />
             <AdSlot
               slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE}
+              format="fluid"
+              layout="in-article"
               className="my-2"
             />
             <StoryLyrics lyrics={story.lyrics} />
             <RelatedSongs story={story} />
             <StoryFaq story={story} />
+            <AdSlot
+              slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX}
+              format="autorelaxed"
+              minHeight="360px"
+              className="my-2"
+            />
           </div>
           <div>
             <PopularStoriesSidebar excludeId={story.id} />

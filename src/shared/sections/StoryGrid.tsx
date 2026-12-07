@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { Fragment, useRef, useState, useTransition } from "react";
 import type { StoryCard as StoryCardData } from "@/db/queries";
 import { trackEvent } from "@/lib/analytics";
+import { AdSlot } from "@/shared/analytics/AdSlot";
 import { StoryCard } from "@/shared/ui/StoryCard";
 
 const PAGE_SIZE = 20;
@@ -13,6 +14,9 @@ export function StoryGrid({
   baseUrl,
   initialStories,
   emptyMessage,
+  inFeedSlot,
+  inFeedLayoutKey,
+  inFeedAfter = 10,
 }: {
   title: string;
   subtitle?: string;
@@ -21,6 +25,11 @@ export function StoryGrid({
   baseUrl: string;
   initialStories: StoryCardData[];
   emptyMessage?: string;
+  /** Bloque in-feed de AdSense; se inserta como una tarjeta más del grid. */
+  inFeedSlot?: string;
+  inFeedLayoutKey?: string;
+  /** Posición después de la cual aparece el in-feed (1-based). */
+  inFeedAfter?: number;
 }) {
   const [stories, setStories] = useState(initialStories);
   const [hasMore, setHasMore] = useState(initialStories.length === PAGE_SIZE);
@@ -69,8 +78,19 @@ export function StoryGrid({
         <p className="mt-6 text-muted">{emptyMessage ?? "No results found."}</p>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 xl:grid-cols-5">
-          {stories.map((story) => (
-            <StoryCard key={story.id} story={story} />
+          {stories.map((story, index) => (
+            <Fragment key={story.id}>
+              <StoryCard story={story} />
+              {inFeedSlot && index === inFeedAfter - 1 && (
+                <AdSlot
+                  slot={inFeedSlot}
+                  layoutKey={inFeedLayoutKey}
+                  format="fluid"
+                  minHeight="320px"
+                  className="col-span-2 sm:col-span-1"
+                />
+              )}
+            </Fragment>
           ))}
         </div>
       )}

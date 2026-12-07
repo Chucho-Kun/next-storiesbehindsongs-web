@@ -75,6 +75,8 @@ export default async function Home() {
         subtitle="Latest Song Articles Uploaded"
         baseUrl="/api/stories/?section=recent"
         initialStories={recentStories}
+        inFeedSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED}
+        inFeedLayoutKey={process.env.NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY}
       />
       <StoryGrid
         title="Most Popular Songs"

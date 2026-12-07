@@ -8,6 +8,13 @@
 > inicialización de anuncios del camino crítico, sin tocar el CMP ni la
 > medición; ordenar la señal SEO (sitemaps) y dejar medida la posición de las
 > fichas con más impresiones para decidir su contenido en la SPEC 18.
+>
+> **Actualización 2026-12-07 (post-grilling):** el usuario aportó cuatro
+> unidades de AdSense (display, in-article, in-feed y multiplex). Se activan las
+> cuatro con `AdSlot` (`layout`/`layoutKey` + `IntersectionObserver`): display en
+> home, in-article tras Quick facts, in-feed dentro de «Recent Articles» y
+> multiplex al cierre de la ficha. Esto reemplaza la decisión previa de no
+> añadir placements.
 
 ## Por qué existe esta spec
 

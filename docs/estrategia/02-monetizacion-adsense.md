@@ -20,9 +20,11 @@ que produce las impresiones.
 | Pieza | Dónde | Variable |
 | --- | --- | --- |
 | Script de AdSense | `src/shared/analytics/AdSenseScript.tsx` en el layout | `NEXT_PUBLIC_ADSENSE_CLIENT` |
-| Bloque en home | Entre «Bands More Popular» y «Recent Articles» | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
-| Bloque en artículo | Después del cuerpo, antes de la letra | `NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE` |
-| Bloque en sidebar | Reservado, aún sin montar | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
+| Display en home | Entre «Bands More Popular» y «Recent Articles» | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
+| In-article | Después de «Quick facts», antes de la letra | `NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE` |
+| In-feed | Dentro de «Recent Articles», después de la tarjeta 10 | `NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED` + `NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY` |
+| Multiplex | Cierre de la ficha, después del FAQ | `NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX` |
+| Sidebar | Reservado, aún sin montar | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
 | `ads.txt` | `public/ads.txt` | valor fijo `pub-1429265610923949` |
 
 Los bloques no se renderizan si falta su variable. Al 2026-12-07 las tres
@@ -44,7 +46,10 @@ implementar el `push` diferido de la SPEC 22.
 - El bloque de artículo va después de al menos dos párrafos de cuerpo.
 - El bloque no debe ser el primer elemento visible en móvil (empuja el LCP).
 - Reservar altura mínima para evitar CLS; si el bloque es `auto`, usar un
-  contenedor con `min-height` estable.
+  contenedor con `min-height` estable. El `AdSlot` reserva 280 px (320–360 px
+  para in-feed/multiplex) y la retira si AdSense no llena en 5 s.
+- El `push({})` se hace con `IntersectionObserver` (200 px de margen): ningún
+  bloque se inicializa hasta que se acerca al viewport.
 - Máximo un bloque manual por viewport inicial; el resto, fuera de pantalla.
 
 ## Cumplimiento
