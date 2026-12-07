@@ -77,9 +77,11 @@ Queda pendiente que Search Console sustituya los sitemaps legacy
 (`/sitemaps/stories.xml`, `sitemapImg.xml`, `sitemapNews.xml`,
 `sitemapVideo.xml`) por el `/sitemap.xml` de 249 URLs. Estado verificado el
 2026-12-07: `stories.xml` redirige 301 al nuevo y los otros tres responden 404.
-El `/sitemap.xml` actual no declara imágenes ni videos, así que la retirada se
-hará después de añadir esas extensiones en la SPEC 23
-([`specs/pendientes/23-sitemaps-imagenes-videos.md`](../../specs/pendientes/23-sitemaps-imagenes-videos.md)).
+La decisión del grilling es retirarlos ahora como limpieza, sin construir un
+sitemap de medios: Google ya detecta imágenes y videos por el HTML y
+`VideoObject`, y la exposición medida es mínima (83 impresiones de Imagen y 7 de
+Vídeo en 28 días). La línea base y el criterio a 28 días están en la SPEC 23
+([`specs/pendientes/23-retiro-sitemaps-legacy.md`](../../specs/pendientes/23-retiro-sitemaps-legacy.md)).
 El procedimiento manual está en
 [../operacion/05-indices-y-capa-ia.md](../operacion/05-indices-y-capa-ia.md).
 

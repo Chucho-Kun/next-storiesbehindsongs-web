@@ -579,7 +579,10 @@ Pendiente:
   persiste, revertir el `push`
   diferido de `AdSlot`.
 - Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console
-  (procedimiento en `docs/operacion/05-indices-y-capa-ia.md`).
+  (procedimiento en `docs/operacion/05-indices-y-capa-ia.md`). El grilling del
+  2026-12-07 decidió no construir sitemap de medios: la exposición medida es
+  mínima y Google ya detecta imágenes y videos por el HTML y `VideoObject`
+  (SPEC 23 en `specs/pendientes/23-retiro-sitemaps-legacy.md`).
 - Activar el filtro de tráfico interno en GA4 (`localhost`/`127.0.0.1`) y
   documentarlo; el vínculo AdSense–GA4 y las métricas están en
   `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.

@@ -183,12 +183,12 @@ Lo inmediato, en orden:
    [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) queda como
    mejora.
 5. **Dominio verificado (2026-12-07):** `robots.txt`, los 301 legacy y las
-   canónicas responden bien; las tres URLs inspeccionadas están indexadas. Antes
-   de retirar los cuatro sitemaps legacy en Search Console hay que añadir
-   imágenes y videos a `/sitemap.xml` (SPEC 23, en
-   [`specs/pendientes/23-sitemaps-imagenes-videos.md`](../specs/pendientes/23-sitemaps-imagenes-videos.md));
-   los legacy ya están muertos o redirigidos, pero el sitemap nuevo no declara
-   medios. Guía:
+   canónicas responden bien; las tres URLs inspeccionadas están indexadas. Los
+   cuatro sitemaps legacy ya están muertos o redirigidos (tres 404 y uno 301) y
+   no sostienen exposición medible; se retiran ahora como limpieza y se deja
+   `/sitemap.xml` como único sitemap. No se construye sitemap de medios (SPEC 23,
+   [`specs/pendientes/23-retiro-sitemaps-legacy.md`](../specs/pendientes/23-retiro-sitemaps-legacy.md)).
+   Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
 6. **Etiquetar con UTM los enlaces de los 10 videos más vistos de cada canal**
    (`utm_campaign=stories-en|what-a-show-es`). Sin eso no se puede atribuir una

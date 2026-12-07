@@ -36,14 +36,14 @@ El sitio usa `trailingSlash: true`. Las rutas con extensión se comportan distin
 No hay rewrite en `next.config.ts` para estas rutas y no hace falta. Si en el
 futuro se añade uno, comprobar que no se crea un bucle de redirecciones.
 
-## Sitemaps en Search Console (paso manual, SPEC 22)
+## Sitemaps en Search Console (paso manual, SPEC 22/23)
 
-> **Orden actualizado por la SPEC 23:** no retirar los cuatro sitemaps legacy
-> hasta que `/sitemap.xml` declare imágenes (`<image:image>`) y videos
-> (`<video:video>`). Hoy los legacy están muertos o redirigidos, pero el sitemap
-> nuevo solo tiene URLs. La SPEC 23
-> ([`specs/pendientes/23-sitemaps-imagenes-videos.md`](../../specs/pendientes/23-sitemaps-imagenes-videos.md))
-> añade esas extensiones y fija el retiro como paso posterior a la verificación.
+> **Decisión del grilling (2026-12-07):** retirar los cuatro sitemaps legacy
+> **ahora**, como limpieza, y dejar `/sitemap.xml` como único sitemap. No se
+> construye un sitemap de imágenes ni de vídeos: la exposición medida es mínima
+> (83 impresiones de Imagen y 7 de Vídeo en 28 días) y Google ya detecta los
+> medios por el HTML y `VideoObject`. La reapertura y sus condiciones están en
+> [`specs/pendientes/23-retiro-sitemaps-legacy.md`](../../specs/pendientes/23-retiro-sitemaps-legacy.md).
 
 `/sitemap.xml` lo genera `src/app/sitemap.ts` desde la base (hoy ~249 URLs:
 home, índices, estáticas, bandas, tags, historias, videos y álbumes). El MCP de
