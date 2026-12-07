@@ -1,6 +1,7 @@
 # SPEC 24 — Página de short por canción para la señal de vídeo
 
-> **Estado:** Borrador para aprobación (2026-12-07)
+> **Estado:** Borrador para aprobación; playlist recibida el 2026-12-07,
+> mapeo de canciones en revisión.
 > **Depende de:** SPEC 05 (página de video), SPEC 17 (plataforma SEO), SPEC 22
 > (fachada de YouTube), SPEC 23 (sitemaps)
 > **Fecha:** 2026-12-07
@@ -169,7 +170,7 @@ Migración generada con `npx drizzle-kit generate` y aplicada con
 ```json
 {
   "channel": "UCn2pVT9umoWZ8pZxUcsbwXA",
-  "playlistId": "PL...",
+  "playlistId": "PLZhuyGr2t7T8",
   "scope": "michael-jackson"
 }
 ```
@@ -231,6 +232,34 @@ Reglas del inventario:
   playlist. Las 15 legacy de otras bandas se retomarán en la fase general.
 - El inventario se construye una vez con el script de inventario o a mano desde
   YouTube Studio, y se congela. No se consulta YouTube en build ni en runtime.
+
+### Inventario recibido (2026-12-07)
+
+Playlist `PLZhuyGr2t7T8` — «WebSite Shorts», 8 elementos, todos del canal
+inglés (`UCn2pVT9umoWZ8pZxUcsbwXA`), duraciones entre 51 y 87 s. Mapeo propuesto,
+pendiente de confirmar:
+
+| videoId | Título | Publicado | Dur. | Canción propuesta |
+| --- | --- | --- | --- | --- |
+| `-4K4l6vauiU` | The Accident That Changed Michael Jackson Forever (Pepsi) | 2025-11-05 | 87 s | `billie-jean` |
+| `RMSiPKUOzMc` | «Annie, are you OK?» en Smooth Criminal | 2025-09-03 | 59 s | `smooth-criminal` |
+| `VNEtELE2mGk` | Los golpes de madera en Beat It | 2025-08-29 | 61 s | `beat-it` |
+| `Z66ERflv8R4` | Moonwalker Mania | 2025-10-07 | 58 s | `smooth-criminal` (duda) |
+| `_x3Wm1byNNY` | El breakdown de Black or White | 2025-09-20 | 60 s | `black-or-white` |
+| `cXX6VJj07SQ` | La letra de Billie Jean | 2025-09-05 | 59 s | `billie-jean` |
+| `jhjjuoS5kMQ` | El error de 20.000 dólares en Thriller | 2025-10-02 | 60 s | `thriller` |
+| `kv5KTtoUEsQ` | La influencia detrás de los bailes de MJ | 2025-10-23 | 51 s | sin canción clara |
+
+Dudas a revisar con el usuario:
+
+- **Billie Jean:** `-4K4l6vauiU` (accidente de Pepsi) o `cXX6VJj07SQ` (letra).
+  Las dos mencionan Billie Jean; hay que elegir una principal.
+- **Smooth Criminal:** `RMSiPKUOzMc` («Annie, are you OK?») o `Z66ERflv8R4`
+  (Moonwalker). La segunda es más de película/merchandising.
+- **`kv5KTtoUEsQ`:** no nombra canción en su descripción; probablemente sobra
+  o hay que asignarla.
+- **Faltan** `man-in-the-mirror`, `i-just-cant-stop-loving-you` y
+  `we-are-the-world`: si no se añaden shorts, sus URLs siguen con 308.
 
 `scripts/seed-shorts.ts`:
 
