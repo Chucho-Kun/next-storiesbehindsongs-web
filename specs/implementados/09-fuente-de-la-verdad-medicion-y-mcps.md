@@ -1,6 +1,6 @@
 # SPEC 09 — Fuente de la verdad, medición y MCPs por proyecto
 
-> **Estado:** Implemented
+> **Estado:** Implementado (2026-12-02; actualizado 2026-12-07)
 > **Depende de:** SPEC 01–08
 > **Fecha:** 2026-12-02
 > **Objetivo:** Crear `docs/` como fuente única de estrategia, conectar GA4,
@@ -100,6 +100,8 @@ OpenCode sin developer token.
 11. Crear el proyecto `sbs-analytics-mcp`, habilitar APIs y generar cuentas de
     servicio y llaves para GSC y GA4.
 12. Actualizar `~/.config/opencode/opencode.jsonc` y vincular Railway.
+    (Posteriormente los MCP de este sitio se movieron al `opencode.jsonc` del
+    proyecto; ver «Actualización 2026-12-07».)
 13. Verificar build, rutas SEO, sitemap y ausencia de secretos en git.
 
 ## Criterios de aceptación
@@ -146,9 +148,31 @@ OpenCode sin developer token.
 - Modo NPA opcional (`NEXT_PUBLIC_ADSENSE_NPA=true`): fija
   `requestNonPersonalizedAds=1` antes de cargar AdSense. Off por defecto.
 - Validación de producción (2026-12-02): el deploy de Railway tiene AdSense,
-  GA4, `ads.txt`, privacidad y 214 URLs en el sitemap. El dominio sigue
-  sirviendo el legacy en PHP/Plesk, así que el sitio nuevo aún no es público en
-  `storiesbehindsongs.com`.
+  GA4, `ads.txt`, privacidad y 214 URLs en el sitemap. El dominio seguía
+  sirviendo el legacy en PHP/Plesk; **esto quedó superado el 2026-12-07** (ver
+  «Actualización 2026-12-07»).
+
+## Actualización 2026-12-07
+
+La spec se cierra con estos cambios respecto a la redacción original:
+
+- **MCPs por proyecto.** GA4 y Search Console dejaron de estar en la
+  configuración global y se cargan solo desde el `opencode.jsonc` de este repo
+  (`sbs-google-analytics`, `sbs-search-console`). Se añadió
+  `sbs-youtube-analytics` para los dos canales del sitio.
+- **AdSense sin MCP propio.** La propiedad GA4 tiene el vínculo con AdSense y
+  expone `publisherAdImpressions`, `publisherAdClicks` y `totalAdRevenue`; no
+  se construyó un servidor de AdSense.
+- **Dominio.** `storiesbehindsongs.com` ya sirve el sitio Next desde el
+  2026-12-07; la frase sobre el legacy de la verificación anterior quedó
+  obsoleta.
+- **Sitemap.** Pasó de 214 a 249 URLs por los índices y las páginas de álbum.
+- **Monetización.** Cuatro unidades manuales activas (display, in-article,
+  in-feed y multiplex) con carga diferida. Auto Ads/anclas siguen pendientes de
+  apagar y el rendimiento se sigue en la SPEC 22.
+- **Pendientes que salen de esta spec.** Enviar `/sitemap.xml` y retirar los
+  sitemaps legacy en Search Console; medir retención de las fichas; decidir el
+  sidebar. Todo vive en la SPEC 22 y en `docs/`.
 
 ## Decisiones
 
