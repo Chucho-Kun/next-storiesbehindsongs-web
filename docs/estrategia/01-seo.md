@@ -75,9 +75,12 @@ inspeccionadas (home, `patience`, `we-are-the-world`) devuelven
 
 Queda pendiente que Search Console sustituya los sitemaps legacy
 (`/sitemaps/stories.xml`, `sitemapImg.xml`, `sitemapNews.xml`,
-`sitemapVideo.xml`) por el `/sitemap.xml` de 249 URLs. Hasta entonces, la
-inspección de una ficha sigue mostrando los sitemaps del sitio anterior. El
-procedimiento manual está en
+`sitemapVideo.xml`) por el `/sitemap.xml` de 249 URLs. Estado verificado el
+2026-12-07: `stories.xml` redirige 301 al nuevo y los otros tres responden 404.
+El `/sitemap.xml` actual no declara imágenes ni videos, así que la retirada se
+hará después de añadir esas extensiones en la SPEC 23
+([`specs/pendientes/23-sitemaps-imagenes-videos.md`](../../specs/pendientes/23-sitemaps-imagenes-videos.md)).
+El procedimiento manual está en
 [../operacion/05-indices-y-capa-ia.md](../operacion/05-indices-y-capa-ia.md).
 
 Caché del router: medido con el header `x-nextjs-stale-time` en la ficha con

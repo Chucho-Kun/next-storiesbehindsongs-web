@@ -38,6 +38,13 @@ futuro se añade uno, comprobar que no se crea un bucle de redirecciones.
 
 ## Sitemaps en Search Console (paso manual, SPEC 22)
 
+> **Orden actualizado por la SPEC 23:** no retirar los cuatro sitemaps legacy
+> hasta que `/sitemap.xml` declare imágenes (`<image:image>`) y videos
+> (`<video:video>`). Hoy los legacy están muertos o redirigidos, pero el sitemap
+> nuevo solo tiene URLs. La SPEC 23
+> ([`specs/pendientes/23-sitemaps-imagenes-videos.md`](../../specs/pendientes/23-sitemaps-imagenes-videos.md))
+> añade esas extensiones y fija el retiro como paso posterior a la verificación.
+
 `/sitemap.xml` lo genera `src/app/sitemap.ts` desde la base (hoy ~249 URLs:
 home, índices, estáticas, bandas, tags, historias, videos y álbumes). El MCP de
 Search Console es de **solo lectura**: no puede enviar ni retirar sitemaps, así
