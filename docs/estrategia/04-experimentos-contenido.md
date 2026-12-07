@@ -1,7 +1,7 @@
 # Experimentos de contenido
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-04
+> **Última actualización:** 2026-12-07
 > **Responsable:** lead editorial / implementador
 
 ## Regla
@@ -73,7 +73,28 @@ exportado y el manifiesto de `content/seo/manifest.json`.
 - **Decisión:** pendiente de la ventana completa.
 - **Estado:** en medición. No se aplica el lote 2 hasta cerrar este.
 
-## Lote 2 — preparado, sin aplicar (2026-12-04)
+### Nota de plataforma dentro de la ventana (2026-12-07)
+
+La SPEC 22 se cerró el 2026-12-07 con cambios que tocan la plantilla de ficha:
+fachada de YouTube (`VideoFacade`), cuatro bloques manuales de AdSense (dos en
+ficha: in-article tras Quick facts y multiplex al cierre) y portada de álbum por
+`next/image`.
+
+- **Qué no cambia:** la decisión del lote 1 se toma con **CTR, posición e
+  impresiones de GSC**, que se miden en la SERP y no dependen de la plantilla.
+  No se reinicia la ventana.
+- **Qué no se compara:** engagement, CWV y comportamiento de esta ventana no se
+  comparan con los días anteriores al 2026-12-07. La SPEC 22 ya advirtió que no
+  promete subir posiciones con CWV.
+- **Si la posición a 28 días es ambigua:** se documenta el confundidor y se
+  extiende la lectura 14 días antes de decidir revertir. El CTR sigue siendo el
+  criterio principal.
+
+La tabla de posición 2026-11-09 → 2026-12-06 de
+[01-seo.md](01-seo.md) es la línea base de la SPEC 22; no sustituye la línea
+base por URL del lote 1 (2026-11-01 → 2026-11-30).
+
+## Lote 2 — preparado, sin aplicar (2026-12-04; verificado 2026-12-07)
 
 - **Fichas (6):**
   - `the-rolling-stones/gimme-shelter`
@@ -90,16 +111,28 @@ exportado y el manifiesto de `content/seo/manifest.json`.
   palabras de cuerpo, `seoTitle` de 40–52 caracteres, `seoDescription` de
   130–139, 3 enlaces internos contextuales, FAQ de 43–57 palabras por respuesta
   y `factSheet` con 3–4 fuentes. Las 19 URLs de fuentes respondieron 200 el
-  2026-12-04.
+  2026-12-04 y se volvieron a verificar el 2026-12-07 (19/19).
 - **Dry-run:** `npm run content:apply` muestra 6 `update` y ningún `conflict`.
   **No se aplicó**: la base sigue con 5 fichas y `content_updated_at` no cambió.
 - **Pendiente antes de aplicar:** cerrar la ventana del lote 1 (2026-12-31),
   revisar hechos/fuentes/tono con el lead editorial, exportar el baseline por
-  URL de estas 6 fichas con la ventana 2026-12-03 → 2026-12-30, y entonces
-  ejecutar el runbook.
+  URL de estas 6 fichas con la ventana **2026-12-04 → 2026-12-31** (los 28 días
+  inmediatamente anteriores a la aplicación, prevista para el **2027-01-04**
+  tras leer el cierre del lote 1), y entonces ejecutar el runbook.
+- **Verificación (2026-12-07):** dry-run con 6 `update` y 0 `conflict`; la base
+  sigue con 5 fichas y `content_updated_at` sin cambios; 19/19 fuentes del lote
+  responden 200; 65/65 enlaces internos de las 22 fichas apuntan a rutas
+  existentes; `npm run lint`, `npx tsc --noEmit`, `npm test`,
+  `npm run build` y `content:audit -- --strict` en verde.
 - **Álbumes:** los 32 tienen contexto desde el 2026-12-04 (incluidos
   *Bleach* y *Nevermind*) y al menos una fuente en `albums.sources`. Las 64
   fuentes primaria + secundaria son una mejora opcional.
+- **Brecha de la SPEC 22 que cierra el lote 2:** `smooth-criminal` conserva un
+  `<iframe>` de YouTube en `body_html`; al aplicar el lote se sustituye el
+  cuerpo y se elimina. Los otros 3 iframes de las 22 fichas
+  (`i-just-cant-stop-loving-you`, `thriller`, `territorial-pissings`) se limpian
+  en los lotes 3 y 4. Las 19 fichas restantes con iframe quedan fuera de esta
+  spec.
 
 ## Lote 3 — preparado en borradores (2026-12-04)
 
@@ -194,7 +227,7 @@ redactadas en borradores o listas para aplicar.
 
 | Lote | Fichas | Álbumes | Estado |
 | --- | ---: | ---: | --- |
-| 2 | 6 | 7 | Preparado; espera cierre del lote 1 |
+| 2 | 6 | 7 | Preparado y verificado (2026-12-07); espera cierre del lote 1 |
 | 3 | 6 | 7 | Preparado en `content/seo/drafts/lote-3/`; espera cierre del lote 2 |
 | 4 | 5 | 6 | Preparado en `content/seo/drafts/lote-4/`; espera cierre del lote 3 |
 
@@ -205,9 +238,9 @@ Las 53 historias fuera de la SPEC 18 no se reescriben en estos lotes.
 1. **Baseline del lote 1:** hecho (tabla de arriba; exportación GSC del
    2026-11-01 → 2026-11-30 descargada el 2026-12-04).
 2. No tocar el lote 2 antes del 2026-12-31.
-3. **Lote 2 preparado:** las 6 fichas ya tienen JSON; la sexta es
-   `smooth-criminal`. Falta revisión editorial y baseline por URL antes de
-   aplicar.
+3. **Lote 2 preparado y verificado (2026-12-07):** las 6 fichas ya tienen JSON;
+   la sexta es `smooth-criminal`. Falta revisión editorial y exportar el
+   baseline por URL (ventana 2026-12-04 → 2026-12-31) antes de aplicar.
 4. **Lote 3 preparado en borradores:** no se mueve a `stories/` hasta cerrar la
    medición del lote 2.
 5. **Lote 4 preparado en borradores:** no se mueve a `stories/` hasta cerrar la

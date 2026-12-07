@@ -428,13 +428,19 @@ Pendiente:
   `--apply` aplique dos lotes a la vez.
 - `npm run content:apply` (dry-run) muestra 6 `update` y ningún `conflict`; la
   base sigue con 5 fichas aplicadas. `npm run content:audit`: 75 historias, 5
-  con `seoTitle` y `factSheet`, media de 371 palabras.
+  con `seoTitle` y `factSheet`, media de 370 palabras.
 - Registro y regla de reversión en
   `docs/estrategia/04-experimentos-contenido.md`; procedimiento en
   `docs/operacion/04-contenido-editorial-lotes.md`.
 - Criterio de lote: no se aplica el lote 2 hasta cerrar la ventana
   2026-12-04 → 2026-12-31, revisar hechos/fuentes con el lead y exportar el
-  baseline por URL de las 6 fichas.
+  baseline por URL de las 6 fichas (ventana 2026-12-04 → 2026-12-31).
+- **Cambios de plataforma (2026-12-07):** la SPEC 22 aplicó fachada de YouTube,
+  anuncios manuales y portada optimizada dentro de la ventana del lote 1. La
+  decisión sigue con CTR/posición de GSC; engagement y CWV de esta ventana no se
+  comparan. Verificación del 2026-12-07: 6 `update`/0 `conflict`, 19/19 fuentes
+  del lote 2, 65/65 enlaces internos, 5 fichas en BD y
+  `lint`/`tsc`/`test`/`build`/`audit --strict` en verde.
 - `albums.sources` tiene ya una entrada de **Wikipedia en español** en los 32
   álbumes. La SPEC 18 acepta esa fuente terciaria como mínimo; las **64
   entradas** (2 por álbum, una primaria) de

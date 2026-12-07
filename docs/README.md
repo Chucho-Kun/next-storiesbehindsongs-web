@@ -168,9 +168,12 @@ Lo inmediato, en orden:
    [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md).
    Falta la lectura a 28 días (2026-12-31) y la decisión por URL.
 2. **Esperar la ventana completa:** no aplicar el lote 2 antes del 2026-12-31.
+   La SPEC 22 cambió la plantilla de ficha el 2026-12-07; la medición no se
+   reinicia y se decide con CTR/posición de GSC.
 3. **Preparar el lote 2:** 6 fichas (las 5 más cortas del grupo B + una del
    grupo A pendiente de GSC). Los 32 álbumes ya están completos, así que el
-   lote 2 no tiene trabajo de álbumes pendiente. Procedimiento en
+   lote 2 no tiene trabajo de álbumes pendiente. Falta la revisión editorial y
+   el baseline por URL (ventana 2026-12-04 → 2026-12-31). Procedimiento en
    [operacion/04-contenido-editorial-lotes.md](operacion/04-contenido-editorial-lotes.md).
 4. **Completar `albums.sources` (opcional):** los 32 álbumes ya tienen contexto
    y su entrada de Wikipedia en español, suficiente para la SPEC 18. La

@@ -1,7 +1,7 @@
 # Contenido editorial por lotes
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-04
+> **Última actualización:** 2026-12-07
 > **Responsable:** lead editorial / implementador
 
 ## Contexto
@@ -98,7 +98,9 @@ se publica un hecho que no se pueda rastrear a una fuente listada.
 - **Resultado:** 5/75 con `seoTitle` y `fact_sheet`; cuerpo de 621–716 palabras;
   todas las fuentes verificadas 200; Quick facts y `MusicRecording` visibles.
 - **Medición:** ventana 2026-12-04 → 2026-12-31. No se aplica el lote 2 hasta
-  cerrarla.
+  cerrarla. La SPEC 22 cambió la plantilla de ficha el 2026-12-07 (YouTube,
+  anuncios, portada); la medición no se reinicia y se decide con CTR/posición de
+  GSC. Ver `../estrategia/04-experimentos-contenido.md`.
 - **Registro:** [../estrategia/04-experimentos-contenido.md](../estrategia/04-experimentos-contenido.md).
 
 ## Lote 2: qué falta y cómo prepararlo
@@ -133,16 +135,17 @@ elegida por impresiones de GSC. La sexta es `michael-jackson/smooth-criminal`:
 63 impresiones en la exportación 2026-11-01 → 2026-11-30, la cifra más alta
 entre las pendientes del grupo A.
 
-**Estado (2026-12-04): preparado, sin aplicar.** Los 6 JSON existen en
-`content/seo/stories/` con 638–792 palabras, títulos de 40–52 caracteres,
+**Estado (2026-12-07): preparado, verificado, sin aplicar.** Los 6 JSON existen
+en `content/seo/stories/` con 627–801 palabras, títulos de 40–52 caracteres,
 descripciones de 130–139, 3 enlaces contextuales, FAQ de 43–57 palabras y
 `factSheet` con 3–4 fuentes verificadas 200. `npm run content:apply` (dry-run)
-muestra 6 `update` y ningún `conflict`.
+muestra 6 `update` y ningún `conflict`; la base sigue con 5 fichas.
 
-Procedimiento para aplicar (solo después del 2026-12-31):
+Procedimiento para aplicar (solo después del 2026-12-31; lectura realista del
+cierre el 2027-01-04 por el retraso de GSC):
 
-1. Exportar el baseline por URL de GSC de las 6 fichas y anotarlo en el registro
-   de experimentos.
+1. Exportar el baseline por URL de GSC de las 6 fichas (ventana
+   2026-12-04 → 2026-12-31) y anotarlo en el registro de experimentos.
 2. Pedir al lead editorial la revisión de hechos, fuentes y tono.
 3. `npm run content:apply` (dry-run): deben salir 6 `update`.
 4. `npm run content:apply -- --apply`.
