@@ -11,7 +11,7 @@ import {
 import { VideoHero } from "@/shared/sections/VideoHero";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { LinkButton } from "@/shared/ui/LinkButton";
-import { VideoEmbed } from "@/shared/ui/VideoEmbed";
+import { VideoFacade } from "@/shared/ui/VideoFacade";
 
 type Params = { band: string; song: string };
 
@@ -49,10 +49,10 @@ export default async function VideoPage({ params }: { params: Promise<Params> })
         />
       ))}
       <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-4 sm:px-8">
-        <VideoEmbed
+        <VideoFacade
           youtubeId={story.youtubeId}
           title={`${story.title} by ${story.band.name}`}
-          loading="eager"
+          location="video_page"
         />
         <Breadcrumb
           items={[

@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 
 /** Si la portada no existe o falla la carga, muestra un recuadro neutro con el
- * nombre del álbum. Las portadas locales ya llegan optimizadas en WebP. */
+ * nombre del álbum. La portada pasa por `next/image`: el optimizador sirve el
+ * ancho real del hueco (SPEC 22), no el WebP completo de 1000 px. */
 export function AlbumCover({
   src,
   name,
@@ -33,7 +34,6 @@ export function AlbumCover({
       alt={`${name} cover`}
       fill
       sizes={sizes}
-      unoptimized
       onError={() => setFailed(true)}
       translate="no"
       className="notranslate object-contain"

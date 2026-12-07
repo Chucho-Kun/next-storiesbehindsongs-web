@@ -5,6 +5,20 @@ import { legacyRedirectsForNext } from "./src/lib/legacy-redirects";
 const nextConfig: NextConfig = {
   agentRules: false,
   trailingSlash: true,
+  images: {
+    // Las portadas de álbum llegan desde /media/ con URL versionada; 30 días
+    // evitan revalidar el optimizador en cada visita (SPEC 22).
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Next 16 exige declarar los patrones locales. `/media/albums/**` admite el
+    // `?v=` de cache busting; el resto se sirve sin query.
+    localPatterns: [
+      { pathname: "/media/albums/**" },
+      { pathname: "/stories/**", search: "" },
+      { pathname: "/bands/**", search: "" },
+      { pathname: "/flags/**", search: "" },
+      { pathname: "/brand/**", search: "" },
+    ],
+  },
   experimental: {
     proxyClientMaxBodySize: "20mb",
   },

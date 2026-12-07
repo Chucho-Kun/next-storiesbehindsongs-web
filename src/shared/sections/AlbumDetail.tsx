@@ -4,7 +4,7 @@ import { parseYouTubeId } from "@/lib/youtube";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { StoryCard } from "@/shared/ui/StoryCard";
-import { VideoEmbed } from "@/shared/ui/VideoEmbed";
+import { VideoFacade } from "@/shared/ui/VideoFacade";
 import { YoutubeBanner } from "@/shared/sections/YoutubeBanner";
 
 export function AlbumDetail({
@@ -78,10 +78,10 @@ export function AlbumDetail({
         <div className="mt-6 overflow-hidden rounded-lg">
           <p className="bg-black py-2 text-center font-bold text-white">Full Album</p>
           {youtubeId ? (
-            <VideoEmbed
+            <VideoFacade
               youtubeId={youtubeId}
               title={`${album.name} by ${album.band.name}`}
-              loading="eager"
+              location="album_video"
             />
           ) : (
             <p className="bg-neutral-800 px-4 py-10 text-center text-neutral-200">

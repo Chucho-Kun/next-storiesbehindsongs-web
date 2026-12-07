@@ -14,7 +14,7 @@ import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { LinkButton } from "@/shared/ui/LinkButton";
 import { StoryViews } from "@/shared/ui/StoryViews";
 import { TagPill } from "@/shared/ui/TagPill";
-import { VideoEmbed } from "@/shared/ui/VideoEmbed";
+import { VideoFacade } from "@/shared/ui/VideoFacade";
 
 const publishedFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -180,10 +180,10 @@ export function StoryHero({
 
       <div className="overflow-hidden rounded-lg">
         <p className="bg-black py-2 text-center font-bold text-white">Music Video</p>
-        <VideoEmbed
+        <VideoFacade
           youtubeId={story.youtubeId}
           title={`${story.title} by ${story.band.name}`}
-          loading="lazy"
+          location="story_video"
         />
       </div>
 

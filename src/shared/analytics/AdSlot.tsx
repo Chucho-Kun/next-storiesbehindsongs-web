@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ADSENSE_CLIENT } from "@/lib/analytics";
 
 declare global {
@@ -29,8 +29,8 @@ type AdSlotProps = {
  *
  * El `<ins>` se renderiza en el HTML, pero el `push` se hace cuando el bloque
  * entra en el viewport (200 px de margen). Así AdSense no descarga ni ejecuta
- * el anuncio hasta que hace falta. Si a los 5 s sigue sin llenar, se retira la
- * altura reservada para no dejar un hueco vacío.
+ * el anuncio hasta que hace falta. La altura se reserva siempre: si AdSense no
+ * llena, el hueco se conserva para no provocar CLS (SPEC 22).
  */
 export function AdSlot({
   slot,
@@ -43,50 +43,41 @@ export function AdSlot({
 }: AdSlotProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pushedRef = useRef(false);
-  const [visible, setVisible] = useState(false);
-  const [reserved, setReserved] = useState(true);
 
   useEffect(() => {
     if (!ADSENSE_CLIENT || !slot) return;
     const node = containerRef.current;
     if (!node) return;
 
+    function pushOnce() {
+      if (pushedRef.current) return;
+      pushedRef.current = true;
+
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // El script aún no cargó o el bloque ya se inicializó.
+      }
+    }
+
     if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+      pushOnce();
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
           observer.disconnect();
+          pushOnce();
         }
       },
       { rootMargin: "200px 0px" },
     );
     observer.observe(node);
+
     return () => observer.disconnect();
   }, [slot]);
-
-  useEffect(() => {
-    if (!visible || pushedRef.current) return;
-    pushedRef.current = true;
-
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // El script aún no cargó o el bloque ya se inicializó.
-    }
-
-    const timer = window.setTimeout(() => {
-      const ins = containerRef.current?.querySelector("ins.adsbygoogle");
-      if (ins && ins.getAttribute("data-ad-status") !== "filled") {
-        setReserved(false);
-      }
-    }, 5000);
-    return () => window.clearTimeout(timer);
-  }, [visible]);
 
   if (!ADSENSE_CLIENT || !slot) return null;
 
@@ -94,7 +85,7 @@ export function AdSlot({
     <div
       ref={containerRef}
       className={className}
-      style={reserved ? { minHeight } : undefined}
+      style={{ minHeight }}
       aria-label={label}
       role="complementary"
     >
