@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "../src/db";
 import { bands, stories, storyTags, tags } from "../src/db/schema";
+import { buildStoryUpdate } from "../src/lib/story-seed";
 import { normalizeBodyHtml, normalizeLyrics } from "./normalize-content";
 import { parseLegacySql, type LegacyStoryRow } from "./parse-legacy-sql";
 import { slugify, splitTitle } from "./slug";
@@ -39,6 +40,8 @@ async function upsertStory(row: LegacyStoryRow, bandId: number, bandSlug: string
   const { title, subtitle } = splitTitle(row.titulo);
   const slug = slugify(title);
 
+  // SPEC 24: el short curado es propiedad de `seed-shorts.ts`. En update no se
+  // toca `short_id`; en insert se siguen poblando los 15 shorts legacy.
   const values = {
     legacyId: row.legacyId,
     bandId,
@@ -65,7 +68,7 @@ async function upsertStory(row: LegacyStoryRow, bandId: number, bandSlug: string
   if (existing) {
     const [story] = await db
       .update(stories)
-      .set(values)
+      .set(buildStoryUpdate(values))
       .where(eq(stories.id, existing.id))
       .returning();
     return story;

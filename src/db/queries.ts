@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { AlbumSource } from "@/lib/album-sources";
 import type { StoryFactSheet } from "@/lib/story-facts";
@@ -23,6 +23,11 @@ export type StoryDetail = {
   subtitle: string | null;
   album: string;
   youtubeId: string;
+  shortId: string | null;
+  shortTitle: string | null;
+  shortDescription: string | null;
+  shortPublishedAt: Date | null;
+  shortDurationSeconds: number | null;
   bodyHtml: string;
   lyrics: string | null;
   seoTitle: string | null;
@@ -430,6 +435,11 @@ export async function getStoryBySlugs(
       subtitle: stories.subtitle,
       album: stories.album,
       youtubeId: stories.youtubeId,
+      shortId: stories.shortId,
+      shortTitle: stories.shortTitle,
+      shortDescription: stories.shortDescription,
+      shortPublishedAt: stories.shortPublishedAt,
+      shortDurationSeconds: stories.shortDurationSeconds,
       bodyHtml: stories.bodyHtml,
       lyrics: stories.lyrics,
       seoTitle: stories.seoTitle,
@@ -506,6 +516,23 @@ export async function getAllStorySlugs(): Promise<{ band: string; song: string }
     .select({ band: bands.slug, song: stories.slug })
     .from(stories)
     .innerJoin(bands, eq(stories.bandId, bands.id));
+}
+
+/** Slugs de las historias que abren página propia de short (SPEC 24). */
+export async function getAllShortSlugs(): Promise<{ band: string; song: string }[]> {
+  return db
+    .select({ band: bands.slug, song: stories.slug })
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .where(
+      and(
+        isNotNull(stories.shortId),
+        isNotNull(stories.shortTitle),
+        isNotNull(stories.shortDescription),
+        isNotNull(stories.shortPublishedAt),
+        isNotNull(stories.shortDurationSeconds),
+      ),
+    );
 }
 
 /** Historias de la misma banda para el bloque contextual después del cuerpo. */
@@ -605,13 +632,27 @@ export async function getAlbumsForLlms(): Promise<
 }
 
 export async function getAllStoriesForSitemap(): Promise<
-  { band: string; song: string; publishedAt: Date }[]
+  {
+    band: string;
+    song: string;
+    publishedAt: Date;
+    shortId: string | null;
+    shortTitle: string | null;
+    shortDescription: string | null;
+    shortPublishedAt: Date | null;
+    shortDurationSeconds: number | null;
+  }[]
 > {
   return db
     .select({
       band: bands.slug,
       song: stories.slug,
       publishedAt: stories.publishedAt,
+      shortId: stories.shortId,
+      shortTitle: stories.shortTitle,
+      shortDescription: stories.shortDescription,
+      shortPublishedAt: stories.shortPublishedAt,
+      shortDurationSeconds: stories.shortDurationSeconds,
     })
     .from(stories)
     .innerJoin(bands, eq(stories.bandId, bands.id))
