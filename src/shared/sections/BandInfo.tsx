@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { BandDetail } from "@/db/queries";
+import { ReadMoreText } from "@/shared/ui/ReadMoreText";
 
 export function BandInfo({ band }: { band: BandDetail }) {
   const paragraphs = band.description.split("\n\n").filter((paragraph) => paragraph.length > 0);
@@ -49,13 +50,7 @@ export function BandInfo({ band }: { band: BandDetail }) {
             )}
           </ul>
 
-          {paragraphs.length > 0 && (
-            <div className="space-y-4 leading-relaxed text-neutral-700">
-              {paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          )}
+          {paragraphs.length > 0 && <ReadMoreText paragraphs={paragraphs} />}
         </div>
       </div>
     </section>
