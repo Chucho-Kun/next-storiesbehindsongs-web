@@ -1,7 +1,8 @@
 # SPEC 24 — Página de short por canción para la señal de vídeo
 
-> **Estado:** Borrador para aprobación; playlist recibida el 2026-12-07,
-> mapeo de canciones en revisión.
+> **Estado:** Borrador para aprobación; playlist y mapeo de 7 canciones
+> confirmados el 2026-12-07. Falta decidir si `we-are-the-world` lleva short o
+> se queda con 308.
 > **Depende de:** SPEC 05 (página de video), SPEC 17 (plataforma SEO), SPEC 22
 > (fachada de YouTube), SPEC 23 (sitemaps)
 > **Fecha:** 2026-12-07
@@ -207,10 +208,10 @@ No hace falta una playlist por banda ni que la lista sea pública.
     {
       "band": "michael-jackson",
       "song": "billie-jean",
-      "youtubeId": "2TLchAQty_Q",
-      "title": "Everything You Didn't Know About Billie Jean 🤯🎵 #michaeljackson #mj #musicfacts",
-      "publishedAt": "2026-11-19T01:11:02Z",
-      "durationSeconds": 60
+      "youtubeId": "cXX6VJj07SQ",
+      "title": "Critics claim that this song can affect you physically, emotionally, and even spiritually",
+      "publishedAt": "2025-09-05T01:06:23Z",
+      "durationSeconds": 59
     }
   ]
 }
@@ -235,31 +236,28 @@ Reglas del inventario:
 
 ### Inventario recibido (2026-12-07)
 
-Playlist `PLZhuyGr2t7T8` — «WebSite Shorts», 8 elementos, todos del canal
-inglés (`UCn2pVT9umoWZ8pZxUcsbwXA`), duraciones entre 51 y 87 s. Mapeo propuesto,
-pendiente de confirmar:
+Playlist `PLZhuyGr2t7T8` — «WebSite Shorts», **10 elementos** tras añadir
+Man in the Mirror e I Just Can't Stop Loving You. Todos del canal inglés
+(`UCn2pVT9umoWZ8pZxUcsbwXA`), duraciones entre 51 y 87 s. Mapeo confirmado:
 
-| videoId | Título | Publicado | Dur. | Canción propuesta |
-| --- | --- | --- | --- | --- |
-| `-4K4l6vauiU` | The Accident That Changed Michael Jackson Forever (Pepsi) | 2025-11-05 | 87 s | `billie-jean` |
-| `RMSiPKUOzMc` | «Annie, are you OK?» en Smooth Criminal | 2025-09-03 | 59 s | `smooth-criminal` |
-| `VNEtELE2mGk` | Los golpes de madera en Beat It | 2025-08-29 | 61 s | `beat-it` |
-| `Z66ERflv8R4` | Moonwalker Mania | 2025-10-07 | 58 s | `smooth-criminal` (duda) |
-| `_x3Wm1byNNY` | El breakdown de Black or White | 2025-09-20 | 60 s | `black-or-white` |
-| `cXX6VJj07SQ` | La letra de Billie Jean | 2025-09-05 | 59 s | `billie-jean` |
-| `jhjjuoS5kMQ` | El error de 20.000 dólares en Thriller | 2025-10-02 | 60 s | `thriller` |
-| `kv5KTtoUEsQ` | La influencia detrás de los bailes de MJ | 2025-10-23 | 51 s | sin canción clara |
+| videoId | Título | Publicado | Dur. | Canción | Principal |
+| --- | --- | --- | --- | --- | --- |
+| `-4K4l6vauiU` | Accidente de Pepsi (Billie Jean) | 2025-11-05 | 87 s | `billie-jean` | no |
+| `RMSiPKUOzMc` | «Annie, are you OK?» | 2025-09-03 | 59 s | `smooth-criminal` | **sí** |
+| `VNEtELE2mGk` | Golpes de madera en Beat It | 2025-08-29 | 61 s | `beat-it` | **sí** |
+| `Z66ERflv8R4` | Moonwalker | 2025-10-07 | 58 s | `smooth-criminal` | no |
+| `_x3Wm1byNNY` | Breakdown de Black or White | 2025-09-20 | 60 s | `black-or-white` | **sí** |
+| `cXX6VJj07SQ` | La letra de Billie Jean | 2025-09-05 | 59 s | `billie-jean` | **sí** |
+| `jhjjuoS5kMQ` | Error de 20.000 $ en Thriller | 2025-10-02 | 60 s | `thriller` | **sí** |
+| `kv5KTtoUEsQ` | Bailes icónicos (Billie Jean) | 2025-10-23 | 51 s | `billie-jean` | no |
+| `xJCmh3uPMzQ` | Man in the Mirror | 2024-08-28 | 59 s | `man-in-the-mirror` | **sí** |
+| `lXnXT9Zq0xg` | I Just Can't Stop Loving You | 2024-08-31 | 57 s | `i-just-cant-stop-loving-you` | **sí** |
 
-Dudas a revisar con el usuario:
-
-- **Billie Jean:** `-4K4l6vauiU` (accidente de Pepsi) o `cXX6VJj07SQ` (letra).
-  Las dos mencionan Billie Jean; hay que elegir una principal.
-- **Smooth Criminal:** `RMSiPKUOzMc` («Annie, are you OK?») o `Z66ERflv8R4`
-  (Moonwalker). La segunda es más de película/merchandising.
-- **`kv5KTtoUEsQ`:** no nombra canción en su descripción; probablemente sobra
-  o hay que asignarla.
-- **Faltan** `man-in-the-mirror`, `i-just-cant-stop-loving-you` y
-  `we-are-the-world`: si no se añaden shorts, sus URLs siguen con 308.
+Resultado: **7 canciones con página** (Billie Jean, Smooth Criminal, Beat It,
+Black or White, Thriller, Man in the Mirror e I Just Can't Stop Loving You).
+Billie Jean tiene 3 candidatos y Smooth Criminal 2; se publica solo el marcado
+como principal. `we-are-the-world` no tiene short en la playlist: o se añade un
+ID, o su URL sigue con 308 a `/videos/...`.
 
 `scripts/seed-shorts.ts`:
 
