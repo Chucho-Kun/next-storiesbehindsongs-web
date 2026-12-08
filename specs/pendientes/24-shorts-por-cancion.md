@@ -1,8 +1,7 @@
 # SPEC 24 — Página de short por canción para la señal de vídeo
 
-> **Estado:** Borrador para aprobación; playlist y mapeo de 7 canciones
-> confirmados el 2026-12-07. Falta decidir si `we-are-the-world` lleva short o
-> se queda con 308.
+> **Estado:** Aprobada para implementación (2026-12-07); playlist y mapeo de las
+> 8 canciones de Michael Jackson confirmados.
 > **Depende de:** SPEC 05 (página de video), SPEC 17 (plataforma SEO), SPEC 22
 > (fachada de YouTube), SPEC 23 (sitemaps)
 > **Fecha:** 2026-12-07
@@ -236,8 +235,9 @@ Reglas del inventario:
 
 ### Inventario recibido (2026-12-07)
 
-Playlist `PLZhuyGr2t7T8` — «WebSite Shorts», **10 elementos** tras añadir
-Man in the Mirror e I Just Can't Stop Loving You. Todos del canal inglés
+Playlist `PLZhuyGr2t7T8` — «WebSite Shorts», **10 elementos** en la playlist
+más We Are the World por ID directo (añadirlo a la playlist para que el
+inventario futuro lo mantenga). Todos del canal inglés
 (`UCn2pVT9umoWZ8pZxUcsbwXA`), duraciones entre 51 y 87 s. Mapeo confirmado:
 
 | videoId | Título | Publicado | Dur. | Canción | Principal |
@@ -252,12 +252,10 @@ Man in the Mirror e I Just Can't Stop Loving You. Todos del canal inglés
 | `kv5KTtoUEsQ` | Bailes icónicos (Billie Jean) | 2025-10-23 | 51 s | `billie-jean` | no |
 | `xJCmh3uPMzQ` | Man in the Mirror | 2024-08-28 | 59 s | `man-in-the-mirror` | **sí** |
 | `lXnXT9Zq0xg` | I Just Can't Stop Loving You | 2024-08-31 | 57 s | `i-just-cant-stop-loving-you` | **sí** |
+| `26s6Va_5rqE` | We Are the World | 2026-11-25 | 60 s | `we-are-the-world` | **sí** |
 
-Resultado: **7 canciones con página** (Billie Jean, Smooth Criminal, Beat It,
-Black or White, Thriller, Man in the Mirror e I Just Can't Stop Loving You).
-Billie Jean tiene 3 candidatos y Smooth Criminal 2; se publica solo el marcado
-como principal. `we-are-the-world` no tiene short en la playlist: o se añade un
-ID, o su URL sigue con 308 a `/videos/...`.
+Resultado: **8 canciones con página**. Billie Jean tiene 3 candidatos y Smooth
+Criminal 2; se publica solo el marcado como principal.
 
 `scripts/seed-shorts.ts`:
 
