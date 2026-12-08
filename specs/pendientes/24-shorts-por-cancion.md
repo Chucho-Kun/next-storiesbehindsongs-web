@@ -73,31 +73,61 @@ largo.
     sitio ni se añade almacenamiento o CDN.
 11. **La playlist no se indexa:** es la bandeja de entrada editorial; la señal
     SEO vive en las páginas `/videoclip/` y en el sitemap.
+12. **We Are the World también cambia al short:** se asume el reset de las 7
+    impresiones que hoy tiene la URL legacy con el vídeo largo; se mide a 28
+    días.
+13. **Descripción curada:** cada short lleva `shortDescription` (1–2 frases)
+    que se muestra en la página y alimenta `VideoObject.description` y la meta
+    description. No se reutiliza el subtítulo del artículo.
+14. **Título curado:** `shortTitle` es un título limpio para la página y
+    `VideoObject.name`; el título original de YouTube se guarda como
+    `youtubeTitle` de referencia.
+15. **Inventario manual en esta entrega:** no se implementa
+    `scripts/inventory-shorts.ts` ni se añade `YOUTUBE_API_KEY`; la playlist se
+    revisa a mano y `content/shorts/en.json` es la fuente congelada. El script
+    se difiere a la fase 2.
+16. **Éxito a 28 días:** al menos 1 impresión de Vídeo en `/videoclip/` y al
+    menos 1 clic de la página al artículo, medido con el evento
+    `short_to_story`.
+
+## Lo que el grilling corrigió de la primera redacción
+
+- **Título de YouTube:** no se usa tal cual; `shortTitle` es un título limpio y
+  curado. El original queda en `youtubeTitle` solo como referencia.
+- **Contenido único:** la página no repite el subtítulo del artículo; cada short
+  lleva `shortDescription` de 1–2 frases para la página, la meta description y
+  `VideoObject.description`.
+- **We Are the World:** se cambia también al short, aceptando el reset de las 7
+  impresiones que hoy tiene la URL legacy con el vídeo largo. Se mide y se anota.
+- **Inventario:** el script con YouTube Data API se difiere a la fase 2; esta
+  entrega no añade `YOUTUBE_API_KEY` ni código sin probar.
+- **Éxito:** no basta con impresiones; se exige al menos un clic de la página al
+  artículo, medido con `short_to_story`.
 
 ## Alcance
 
 **Dentro:**
 
-- Migración de `stories` con `short_title`, `short_published_at` y
-  `short_duration_seconds` (se reutiliza `short_id`).
+- Migración de `stories` con `short_title`, `short_description`,
+  `short_published_at` y `short_duration_seconds` (se reutiliza `short_id`).
 - `scripts/seed.ts`: en la rama de update deja de sobrescribir `short_id`, para
   que un re-seed base no borre los shorts curados.
 - Playlist de YouTube **no listada**, curada por el usuario, como fuente de
-  selección; su ID vive en `content/shorts/source.json`.
-- Inventario `content/shorts/en.json` para las 8 canciones de Michael Jackson,
-  script one-off `scripts/inventory-shorts.ts` (YouTube Data API v3, solo
-  lectura) y script `scripts/seed-shorts.ts` con `--dry-run` (por defecto),
-  `--apply`, backup y manifiesto.
+  selección; su ID vive en `content/shorts/source.json` solo como procedencia.
+- Inventario manual `content/shorts/en.json` para las 8 canciones de Michael
+  Jackson y `scripts/seed-shorts.ts` con `--dry-run` (por defecto), `--apply`,
+  backup y manifiesto.
 - Ruta `src/app/videoclip/[band]/[song]/page.tsx` con ISR de 60 s.
 - `src/lib/short-seo.ts`: `shortPath`, metadata, breadcrumb y `VideoObject`.
 - Fachada vertical en `VideoFacade` (`orientation="portrait"`) y nueva
   ubicación `short_page` para `video_play`.
+- Evento `short_to_story` al pulsar **Read the full story**.
 - Enlaces internos desde `/videos/{banda}/{canción}/` y desde
   `/read/{banda}/{canción}/` cuando exista short.
 - `/sitemap.xml` con las URLs de short.
 - Documentación: runbook nuevo
   `docs/operacion/08-shorts-por-cancion.md`, `docs/estrategia/01-seo.md`,
-  `docs/README.md` y `CLAUDE.md`.
+  `docs/README.md`, `CLAUDE.md` y taxonomía de eventos.
 - Pruebas de validación del JSON, de `short-seo` y del cambio de redirects.
 
 **Fuera de alcance:**
@@ -107,9 +137,10 @@ largo.
 - Varias playlists por banda; esta entrega usa una sola.
 - Canal español, `/es/`, `hreflang` o traducción.
 - Sincronización automática con YouTube, admin de shorts o cron.
+- `scripts/inventory-shorts.ts`, `YOUTUBE_API_KEY` y cualquier llamada a la
+  YouTube Data API; se difieren a la fase 2.
 - Cambiar `/videos/...`, su `VideoObject` o su `contentUrl` actual.
 - Alojar los MP4 en el sitio, un CDN o un servicio de transcodificación.
-- Llamar a YouTube en build o en runtime; el inventario es one-off.
 - Tocar el artículo `/read/...` más allá de añadir el botón al short.
 - Sitemap de vídeo, `<video:video>` o Publisher Center.
 - Editar títulos/descripciones de YouTube o añadir UTM.
@@ -141,24 +172,30 @@ En `src/db/schema.ts`, tabla `stories`:
 ```ts
 shortId: varchar("short_id", { length: 32 }),
 shortTitle: varchar("short_title", { length: 255 }),
+shortDescription: text("short_description"),
 shortPublishedAt: timestamp("short_published_at", { withTimezone: true }),
 shortDurationSeconds: integer("short_duration_seconds"),
 ```
 
 - `shortId` ya existe y se conserva. `shortRange` se deja intacto y no se usa:
   su formato no está documentado.
+- `shortTitle` es el título limpio y curado; el título original de YouTube se
+  guarda en el JSON como `youtubeTitle` solo para trazabilidad.
+- `shortDescription` es la descripción curada de 1–2 frases; se muestra en la
+  página y alimenta la meta description y `VideoObject.description`.
 - `shortPublishedAt` es obligatorio para `VideoObject.uploadDate`; no vale
   `stories.publishedAt`, que es la fecha del artículo.
 - `shortDurationSeconds` permite emitir `duration` en ISO 8601. Sin él, el
   short no se publica: evita páginas con markup incompleto.
-- Una historia es elegible si los cuatro campos están completos. Un `short_id`
-  legacy sin metadata no abre página; sigue redirigiendo a `/videos/`.
+- Una historia es elegible si los **cinco** campos están completos. Un
+  `short_id` legacy sin metadata no abre página; sigue redirigiendo a
+  `/videos/`.
 
 `scripts/seed.ts` escribe hoy `shortId` en el insert y en el update. Se cambia
 para que el update **no toque** `short_id`: un re-seed base sigue poblando los
 15 shorts legacy al insertar una historia nueva, pero no borra los shorts
 curados. A partir de esta spec, el short es propiedad de
-`scripts/seed-shorts.ts`.
+`scripts/seed-shorts.ts`, que actualiza los cinco campos.
 
 Migración generada con `npx drizzle-kit generate` y aplicada con
 `npx drizzle-kit migrate`.
@@ -175,27 +212,15 @@ Migración generada con `npx drizzle-kit generate` y aplicada con
 }
 ```
 
-El usuario crea en YouTube Studio una **Nueva playlist** (no un podcast), la
-pone **no listada** y agrega solo shorts de las 8 canciones de Michael Jackson.
-No hace falta una playlist por banda ni que la lista sea pública.
+La playlist es una **Nueva playlist** (no un podcast), **no listada**, con
+shorts de las 8 canciones de Michael Jackson. No hace falta una playlist por
+banda ni que la lista sea pública.
 
-`scripts/inventory-shorts.ts`, one-off, no se ejecuta en build ni en runtime:
-
-- Lee `content/shorts/source.json` y `YOUTUBE_API_KEY`.
-- Pagina `playlistItems.list` de esa playlist y pide
-  `videos.list(part=snippet,contentDetails)` en lotes de 50 para obtener
-  título, `publishedAt`, canal y duración ISO 8601.
-- Filtra duración > 180 s o vídeos de otro canal y los marca como `SKIP`; no
-  los mete en el inventario.
-- Escribe `scripts/.backups/shorts-inventory-{timestamp}.json` (ignorado por
-  git) y una tabla de revisión `videoId | título | fecha | duración`.
-- El mapeo a `band`/`song` es manual: se propone, se revisan las dudas con el
-  usuario y se congela en `content/shorts/en.json`.
-- `package.json`: `"shorts:inventory": "tsx scripts/inventory-shorts.ts"`.
-- `YOUTUBE_API_KEY` se documenta en `.env.example` como variable one-off; no se
-  sube a Railway ni se usa en producción.
-- Si no hay key, la playlist se puede exportar a mano; el script es una ayuda,
-  no un requisito de runtime.
+La revisión es **manual** en esta entrega: no se implementa
+`scripts/inventory-shorts.ts` ni se añade `YOUTUBE_API_KEY`. El usuario mantiene
+la playlist y el equipo congela `content/shorts/en.json`; la fase 2 puede
+automatizar la lectura con la YouTube Data API. La playlist se revisa a mano y
+el mapeo se confirma con el usuario.
 
 `content/shorts/en.json`:
 
@@ -208,7 +233,9 @@ No hace falta una playlist por banda ni que la lista sea pública.
       "band": "michael-jackson",
       "song": "billie-jean",
       "youtubeId": "cXX6VJj07SQ",
-      "title": "Critics claim that this song can affect you physically, emotionally, and even spiritually",
+      "title": "Billie Jean: the story behind the lyrics",
+      "description": "The lyrics follow a woman who claims the narrator is the father of her child, inspired by the fans who followed the Jackson 5.",
+      "youtubeTitle": "Critics claim that this song can affect you physically, emotionally, and even spiritually",
       "publishedAt": "2025-09-05T01:06:23Z",
       "durationSeconds": 59
     }
@@ -216,22 +243,25 @@ No hace falta una playlist por banda ni que la lista sea pública.
 }
 ```
 
-La duración del ejemplo es ilustrativa; la real sale del inventario.
-
 Reglas del inventario:
 
 - Una fila por canción de Michael Jackson como máximo; `band` y `song` son los
   slugs de la base.
 - `youtubeId` de 11 caracteres; `publishedAt` ISO 8601 con zona; `durationSeconds`
   entre 1 y 180 (Shorts admite hasta 3 minutos).
-- `title` único y no vacío; se usa como `VideoObject.name`.
+- `title` es el título limpio y curado, único y ≤ 100 caracteres; se usa en la
+  página y en `VideoObject.name`.
+- `description` es 1–2 frases, única, entre 40 y 300 caracteres; se usa en la
+  página, la meta description y `VideoObject.description`.
+- `youtubeTitle` es opcional y solo guarda el título original de YouTube para
+  trazabilidad.
 - Solo shorts de Michael Jackson. Si la playlist trae otro artista o un vídeo
-  de otro canal, se marca `SKIP` y se avisa. Si hay varios de la misma canción,
-  se elige uno como principal y se pregunta al usuario.
+  de otro canal, se descarta y se avisa. Si hay varios de la misma canción, se
+  elige uno como principal y se pregunta al usuario.
 - En esta fase no hay shorts legacy de Michael Jackson: las 8 filas salen de la
   playlist. Las 15 legacy de otras bandas se retomarán en la fase general.
-- El inventario se construye una vez con el script de inventario o a mano desde
-  YouTube Studio, y se congela. No se consulta YouTube en build ni en runtime.
+- El inventario se mantiene a mano y se congela. No se consulta YouTube en
+  build ni en runtime.
 
 ### Inventario recibido (2026-12-07)
 
@@ -240,7 +270,7 @@ más We Are the World por ID directo (añadirlo a la playlist para que el
 inventario futuro lo mantenga). Todos del canal inglés
 (`UCn2pVT9umoWZ8pZxUcsbwXA`), duraciones entre 51 y 87 s. Mapeo confirmado:
 
-| videoId | Título | Publicado | Dur. | Canción | Principal |
+| videoId | Título de referencia | Publicado | Dur. | Canción | Principal |
 | --- | --- | --- | --- | --- | --- |
 | `-4K4l6vauiU` | Accidente de Pepsi (Billie Jean) | 2025-11-05 | 87 s | `billie-jean` | no |
 | `RMSiPKUOzMc` | «Annie, are you OK?» | 2025-09-03 | 59 s | `smooth-criminal` | **sí** |
@@ -255,7 +285,9 @@ inventario futuro lo mantenga). Todos del canal inglés
 | `26s6Va_5rqE` | We Are the World | 2026-11-25 | 60 s | `we-are-the-world` | **sí** |
 
 Resultado: **8 canciones con página**. Billie Jean tiene 3 candidatos y Smooth
-Criminal 2; se publica solo el marcado como principal.
+Criminal 2; se publica solo el marcado como principal. El `title` y la
+`description` finales son los curados del plan; esta tabla solo documenta el
+mapeo.
 
 `scripts/seed-shorts.ts`:
 
@@ -273,11 +305,11 @@ Criminal 2; se publica solo el marcado como principal.
 
 - `shortPath(story)` → `/videoclip/{banda}/{canción}/`.
 - `buildShortMetadata(story)`:
-  - `title`: `{Song} by {Band} (Short)`.
-  - `description`: única, con el título del short + contexto del artículo,
-    truncada a 160.
+  - `title`: `shortTitle` (título limpio curado).
+  - `description`: `shortDescription`, truncada a 160.
   - `alternates.canonical`: `shortPath`.
-  - Open Graph `video.other`, `og:video` al embed y `og:image` a la portada.
+  - Open Graph `video.other`, `og:title` y `og:description` con el título y la
+    descripción curados; `og:video` al embed y `og:image` a la portada.
 - `buildShortBreadcrumbJsonLd(story)`: Home › Banda › Canción (Short), con la
   última miga apuntando a `/videoclip/...`.
 - `buildShortVideoObjectJsonLd(story)`:
@@ -286,31 +318,33 @@ Criminal 2; se publica solo el marcado como principal.
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "Título del short",
-  "description": "Descripción única",
+  "name": "Título limpio curado",
+  "description": "Descripción curada de 1–2 frases",
   "thumbnailUrl": "https://i.ytimg.com/vi/{shortId}/hqdefault.jpg",
-  "uploadDate": "2024-03-23T00:25:57.000Z",
-  "duration": "PT49S",
+  "uploadDate": "2025-09-05T01:06:23.000Z",
+  "duration": "PT59S",
   "embedUrl": "https://www.youtube.com/embed/{shortId}"
 }
 ```
 
-`duration` se genera con una función pura `isoDuration(seconds)` (`PT49S`,
-`PT1M5S`). Sin `contentUrl`, sin `publication_date`, sin `family_friendly` ni
-`live`.
+`name` sale de `shortTitle` y `description` de `shortDescription`. `duration` se
+genera con una función pura `isoDuration(seconds)` (`PT49S`, `PT1M5S`). Sin
+`contentUrl`, sin `publication_date`, sin `family_friendly` ni `live`.
 
 ### Página
 
 `src/app/videoclip/[band]/[song]/page.tsx`:
 
 - `generateStaticParams` con una consulta nueva `getAllShortSlugs()` que filtra
-  los cuatro campos completos.
+  los cinco campos completos.
 - `generateMetadata` con `buildShortMetadata`.
 - Si la historia no existe: `notFound()`.
 - Si existe pero no es elegible: `permanentRedirect(videoPath(story))` (308).
-- Orden: fachada vertical → breadcrumb → `h1` canción → `h2` banda → título del
-  short y fecha → botones **Read the full story** (`/read/...`) y **Watch the
-  full video** (`/videos/...`).
+- Orden: fachada vertical → breadcrumb → `h1` canción → `h2` banda → título y
+  descripción curados del short, fecha → botones **Read the full story**
+  (`/read/...`) y **Watch the full video** (`/videos/...`).
+- **Read the full story** emite `short_to_story` con
+  `{ youtube_id, band, song, location: "short_page" }` antes de navegar.
 - Sin `views` del artículo (no son las del short) y sin anuncios.
 
 `VideoFacade` añade `orientation?: "landscape" | "portrait"` (por defecto
@@ -338,47 +372,54 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 
 ### Medición
 
-- GA4: `video_play` con `location: "short_page"`; actualizar la taxonomía.
+- GA4: `video_play` con `location: "short_page"` y `short_to_story` al pulsar
+  **Read the full story**; actualizar la taxonomía.
 - GSC: impresiones y clics de Vídeo por página, filtro `page contains
   /videoclip/`, a 28 días del despliegue.
+- Éxito: ≥1 impresión de Vídeo en `/videoclip/` y ≥1 `short_to_story` en GA4.
 - Rich Results Test manual en una URL de short y en una redirección.
+- Nota: cambiar We Are the World del vídeo largo al short puede resetear la
+  asociación de las 7 impresiones actuales; se compara con la línea base y se
+  anota aunque baje.
 
 ## Plan de implementación
 
-1. **Playlist e inventario:** crear la playlist **no listada** de Michael
-   Jackson, guardar su ID en `content/shorts/source.json`, ejecutar
-   `shorts:inventory` (o exportar a mano), mapear las 8 canciones con el
-   usuario y congelar `content/shorts/en.json`. Anotar qué canciones no tienen
-   short.
-2. **Esquema:** añadir las tres columnas, generar y aplicar la migración;
+1. **Playlist e inventario manual:** revisar la playlist **no listada** de
+   Michael Jackson, mapear las 8 canciones con el usuario y congelar
+   `content/shorts/en.json` con título y descripción curados. No se ejecuta
+   ningún script de inventario en esta entrega.
+2. **Esquema:** añadir las cuatro columnas, generar y aplicar la migración;
    ampliar `StoryDetail`, `getStoryBySlugs`, `getAllStoriesForSitemap` y
    `getAllShortSlugs`; ajustar `scripts/seed.ts` para no sobrescribir
    `short_id` en update.
 3. **Datos:** implementar `scripts/seed-shorts.ts` con validación, `--dry-run`,
    `--apply`, backup y manifiesto; ejecutarlo en local y revisar el reporte.
-4. **SEO:** `src/lib/short-seo.ts` + pruebas de `isoDuration` y del JSON-LD.
+4. **SEO:** `src/lib/short-seo.ts` + pruebas de `isoDuration`, título,
+   descripción y JSON-LD.
 5. **Ruta:** retirar el redirect legacy, crear
    `src/app/videoclip/[band]/[song]/page.tsx` y el estado 404/308.
 6. **UI:** `orientation` en `VideoFacade`, `short_page` en `VideoLocation`,
-   botones en `/videos/...` y `StoryHero`.
+   botones en `/videos/...` y `StoryHero`, y evento `short_to_story`.
 7. **Sitemap y enlaces:** añadir las URLs y comprobar que no se duplican.
 8. **Pruebas y build:** `npm test`, `npx tsc --noEmit`, `npm run lint` y
    `npm run build`; actualizar la lista de tests.
-9. **Documentación:** runbook de shorts, estrategia SEO, README, CLAUDE,
-   `.env.example` (`YOUTUBE_API_KEY`) y credenciales de medición.
+9. **Documentación:** runbook de shorts, estrategia SEO, README, CLAUDE y
+   taxonomía de eventos. Sin `YOUTUBE_API_KEY`.
 10. **Despliegue y medición:** aplicar la migración y el seed en producción,
-    inspeccionar dos URLs, pedir indexación y leer GSC el día 28.
+    inspeccionar dos URLs, pedir indexación y leer GSC/GA4 el día 28.
 
 ## Criterios de aceptación
 
 - [ ] `content/shorts/en.json` valida: una fila por canción de Michael
       Jackson, IDs de 11 caracteres, fechas ISO y duración 1–180 s.
+- [ ] Cada fila lleva `title` curado (≤100) y `description` curada (40–300),
+      únicos; `youtubeTitle` conserva el original.
 - [ ] `content/shorts/source.json` apunta a una playlist no listada y ninguna
       fila proviene de otro artista ni de otro canal.
 - [ ] Las 8 canciones de Michael Jackson se revisaron con el usuario: las que
       tienen short se publican y las que no siguen con 308 a `/videos/...`.
-- [ ] Cada fila de `en.json` tiene `durationSeconds` verificado (script de
-      inventario o YouTube Studio) y una fecha ISO con zona.
+- [ ] Cada fila de `en.json` tiene `durationSeconds` verificado a mano y una
+      fecha ISO con zona.
 - [ ] Re-ejecutar `scripts/seed.ts` no borra `short_id` ni deja inactivos los
       shorts curados.
 - [ ] `/videoclip/{banda}/{canción}/` responde 200 para una canción con short,
@@ -386,19 +427,21 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 - [ ] No hay bucles. Con barra, una canción con short responde 200 y una sin
       short un solo 308 a `/videos/...`. Sin barra, se admite el 308 de
       normalización de `trailingSlash` antes del salto final.
-- [ ] La página declara canónica propia, título y descripción únicos, y
-      `VideoObject` con `name`, `thumbnailUrl` (`hqdefault`), `uploadDate`,
-      `duration` y `embedUrl`; sin `contentUrl`.
+- [ ] La página muestra el título y la descripción curados, declara canónica
+      propia, y `VideoObject` lleva `name`, `description`, `thumbnailUrl`
+      (`hqdefault`), `uploadDate`, `duration` y `embedUrl`; sin `contentUrl`.
 - [ ] `BreadcrumbList` apunta a `/videoclip/...` en la última miga.
 - [ ] `/sitemap.xml` incluye una URL por short y no incluye canciones sin short.
 - [ ] `/videos/...` y `/read/...` enlazan al short solo cuando existe.
-- [ ] `video_play` llega a GA4 con `location: "short_page"`.
+- [ ] `video_play` llega a GA4 con `location: "short_page"` y `short_to_story`
+      se emite al pulsar **Read the full story**.
 - [ ] `npm test`, `npx tsc --noEmit`, `npm run lint` y `npm run build` pasan.
 - [ ] Rich Results Test valida `VideoObject` sin errores críticos en al menos
       una URL.
-- [ ] A 28 días: al menos 1 impresión de Vídeo en una URL `/videoclip/` y sin
-      caída de las impresiones totales de Vídeo frente a la línea base de la
-      SPEC 23 (7 en 28 días). El resultado se anota aunque no se cumpla.
+- [ ] A 28 días: al menos 1 impresión de Vídeo en una URL `/videoclip/`, al
+      menos 1 `short_to_story` en GA4 y sin caída de las impresiones totales de
+      Vídeo frente a la línea base de la SPEC 23 (7 en 28 días). El resultado se
+      anota aunque no se cumpla, incluido el posible reset de We Are the World.
 - [ ] No se cambia el `VideoObject` de `/videos/...` ni el contenido de
       `/read/...` (solo se añaden enlaces y el botón del short), no se publican
       shorts de otras bandas, no se crean sitemaps de medios y no se toca el
@@ -410,15 +453,15 @@ elegible, con `lastModified` = fecha del short, `changeFrequency: "monthly"` y
 | --- | --- |
 | Google muestra el short de YouTube y no nuestra página | La página sigue siendo una *watch page* válida; el éxito se mide en indexación e impresiones, no en una garantía de carrusel. |
 | La página compite con `/videos/...` por la misma consulta | Intención distinta (short vs vídeo completo), títulos y descripciones únicos, canónica propia y enlaces cruzados. |
-| Páginas finas o percibidas como duplicadas | Solo se publica una por canción con short real; contenido mínimo con el short como pieza principal y CTAs al artículo. |
+| Páginas finas o percibidas como duplicadas | Una por canción, título y descripción curados, `VideoObject` propio y CTAs al artículo; el short es la pieza principal. |
 | `maxresdefault` devuelve 404 | `hqdefault.jpg` siempre, como fija la SPEC 23. |
 | El short vertical se recorta mal en 16:9 | Contenedor 9:16 y `object-cover`; no se reutiliza el marco horizontal. |
 | Un short mal mapeado a la canción | JSON curado, validación de slugs, revisión manual de una muestra y manifiesto del seed. |
 | El retiro del 301 pierde señal legacy | Solo se retira para canciones con short; el resto conserva 308 a `/videos/...`. |
 | Un re-seed base borra `short_id` | `scripts/seed.ts` deja de escribir `short_id` en update; el short pasa a ser propiedad de `seed-shorts`. |
-| La API key del inventario no está disponible | Se transcribe a mano desde YouTube Studio; el script es una ayuda one-off, no un requisito de runtime. |
-| La playlist se crea privada y la API key no la lee | Debe ser **no listada** (o pública), no privada; se comprueba con una llamada de prueba. |
-| La playlist mezcla otros artistas o vídeos largos | El script marca `SKIP` por canal/duración y la revisión manual no congela esas filas. |
+| El cambio de We Are the World resetea la señal del vídeo largo | Se acepta el coste de unificar las 8 páginas; se anota la fecha y se compara con las 7 impresiones de la línea base. |
+| La playlist se crea privada y no se puede revisar | Debe ser **no listada** (o pública), no privada; se comprueba abriendo el enlace. |
+| La playlist mezcla otros artistas o vídeos largos | La revisión manual los descarta antes de congelar `en.json`. |
 | Dos shorts de la misma canción en la playlist | Se elige uno como principal con el usuario; el otro queda fuera de esta entrega (A = una página por canción). |
 | GSC mantiene asociado el vídeo largo a la URL legacy | El `VideoObject` nuevo es explícito y la canónica es propia; se reinspecciona al re-rastrear y se anota si el cambio tarda. |
 | GSC tarda en indexar o en asociar el vídeo | Sitemap, enlaces internos, inspección y lectura a 28 días; no se promete resultado inmediato. |
@@ -430,6 +473,8 @@ Si los datos del piloto de Michael Jackson justifican ampliar, se abre otra
 spec para:
 
 - Replicar esta entrega en las otras siete bandas (67 canciones).
+- Script de inventario con YouTube Data API (`YOUTUBE_API_KEY`) para automatizar
+  la lectura de la playlist y el mapeo.
 - `story_shorts` con `is_primary` y una página por short en
   `/videoclip/{banda}/{canción}/{videoId}/`.
 - Sync automática con YouTube o admin de shorts.
@@ -451,9 +496,9 @@ SEO:
   /sitemap.xml: una URL /videoclip/... por short
 
 Datos:
-  npm run shorts:inventory       # one-off; requiere YOUTUBE_API_KEY
   npm run shorts:seed            # dry-run
   npm run shorts:seed -- --apply
+  GA4: short_to_story y video_play con location=short_page
 
 Calidad:
   npm test && npx tsc --noEmit && npm run lint && npm run build
