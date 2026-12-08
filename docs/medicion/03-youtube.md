@@ -125,8 +125,17 @@ Estado al 2026-12-07:
 - El `pageReferrer` es `https://www.youtube.com/`, sin ID de video: el
   navegador recorta el referrer y Google no lo repone.
 - Se revisaron 12 videos entre los dos canales (los más vistos de la ventana).
-  Casi todos incluyen `storiesbehindsongs.com` en la descripción, pero **ninguno
-  usa UTM**. Tres de los revisados ni siquiera incluyen el dominio.
+  En esa muestra, casi todos incluyen `storiesbehindsongs.com` en la
+  descripción, pero **ninguno usa UTM**. Tres de los revisados ni siquiera
+  incluyen el dominio.
+- **Revisión de los 30 seleccionados (2026-12-08).** La muestra de 12 no
+  representa al formato largo: los más vistos de la ventana son en su mayoría
+  Shorts. Sobre la lista de 30 videos largos con artículo único
+  ([`../operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md)):
+  **28/30 sin el dominio** en la descripción, 1 con el dominio como texto sin
+  URL, 1 con URL sin UTM y **0/30 con UTM**. La tarea 0.5 no es corregir tres
+  videos: es añadir el enlace etiquetado a 30 descripciones. Los enlaces están
+  generados en la lista.
 - YouTube Analytics **no reporta clics salientes**, así que no se puede obtener
   esta cifra desde la API de YouTube.
 
@@ -145,8 +154,8 @@ https://storiesbehindsongs.com/read/{banda}/{cancion}/?utm_source=youtube&utm_me
   `sessionManualAdContent`.
 
 Cambiar las descripciones es manual o por lote en YouTube Studio; el MCP tiene
-solo lectura y no puede editarlas. Se recomienda empezar por los 10 videos con
-más vistas de cada canal.
+solo lectura y no puede editarlas. Se empieza por el piloto de 5 (3 EN, 2 ES) y
+después por los 25 restantes de la lista de 30.
 
 ## Operación
 
@@ -183,7 +192,9 @@ a `what-a-show`.
 
 ## Siguientes pasos
 
-1. Etiquetar con UTM los enlaces de los 10 videos más vistos de cada canal.
+1. Etiquetar el piloto de 5 videos (3 EN, 2 ES) de la lista de 30 y leerlo a 14
+   días; después, los 25 restantes. La lista y los 30 enlaces con UTM están en
+   [`../operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md).
 2. Añadir a GA4 una vista de adquisición por `sessionCampaignName`.
 3. Comparar cada semana vistas por canal contra sesiones del sitio; la métrica
    puente es **sesiones por 1.000 vistas**.

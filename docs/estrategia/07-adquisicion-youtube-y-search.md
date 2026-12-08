@@ -105,16 +105,36 @@ largas.
 
 **La cobertura manda sobre el total.** Los 15 videos más vistos de cada canal
 suman el **41 % de las vistas del canal EN** (55.394 de 133.986) y el **38 % del
-ES** (41.537 de 108.294). Etiquetar 30 videos no toca «todo YouTube»: toca
-alrededor de un 40 % de las vistas, y las metas de sesiones se calculan sobre esa
-cobertura, no sobre las 242.280.
+ES** (41.537 de 108.294). Pero esa cifra es del **top 15 de todos los formatos**,
+no de la lista que se va a etiquetar. La lista real de 30 —formato largo con
+artículo único— cubre **26,4 %**: **37,9 % del EN** (50.817 vistas) y **12,1 %
+del ES** (13.082). La diferencia no es un error de la lista: es que el canal ES
+concentra sus vistas en Shorts y en videos «TOP N», que no tienen un artículo
+único.
 
-El contenido ya mapea: *Don't Stop Me Now*, *Bohemian Rhapsody*, *Smooth
-Criminal*, *Welcome to the Jungle*, *We Will Rock You* y *We Are the World*
-tienen artículo equivalente. Según
-[`medicion/03-youtube.md`](../medicion/03-youtube.md), casi todos los videos
-revisados ya incluyen el dominio en la descripción, **ninguno usa UTM** y tres
-ni siquiera incluyen el dominio.
+Dos consecuencias:
+
+- En el EN, el formato largo es el canal: los 15 seleccionados rinden casi lo
+  mismo que el top 15 de todos los formatos (37,9 % vs 41,3 %).
+- En el ES, los 15 videos de una sola canción cubren poco y dos de ellos (We Are
+  The World y November Rain) son el 74 % de esa cobertura. Los «TOP N» sin
+  artículo único suman unas 16.400 vistas en 90 días y quedan como excepción a
+  decidir; si se enlazan a la página de banda, la cobertura ES subiría a ~27 %,
+  no al 38 %.
+
+El contenido ya mapea: *Somebody to Love*, *Don't Stop Me Now*, *Bohemian
+Rhapsody*, *Smooth Criminal*, *Welcome to the Jungle*, *We Will Rock You*,
+*November Rain*, *We Are the World* y *Patience* tienen artículo equivalente. La
+lista completa, el mapeo y los enlaces UTM están en
+[`operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md).
+
+**La descripción no estaba resuelta.** La revisión del 2026-12-08 sobre los 30
+seleccionados —con la metadata pública de cada video— da **28 de 30 sin el
+dominio** en la descripción, 1 con el dominio como texto sin URL, 1 con URL sin
+UTM y **0 con UTM**. La revisión manual del 2026-12-07 contó «tres sin dominio»
+sobre los 12 videos más vistos de la ventana, que en su mayoría son Shorts; no se
+contradice, midió otra muestra. La tarea 0.5 y la 1.3 son la misma edición en 30
+descripciones, no en tres.
 
 ### Otros canales
 
@@ -179,9 +199,12 @@ Objetivo: que la audiencia existente llegue al artículo.
 - Medición semanal: sesiones por `utm_campaign` y `utm_content`, y la métrica
   puente **sesiones por 1.000 vistas largas**.
 
-Meta al día 60: ≥50 sesiones/mes desde YouTube (hoy, ~4/mes; 0,33 % sobre las
-~15.000 vistas largas mensuales de los 30 videos etiquetados). La meta se mide
-contra la cobertura anotada, no contra las 242.280 vistas del trimestre.
+Meta al día 60: ≥50 sesiones/mes desde YouTube. La base medida de los 30
+seleccionados es **12.287 vistas en 28 días** (2026-11-10 → 12-07), así que la
+meta exige un **0,41 %** de sesiones por vista; la del día 30 (≥25) exige 0,20 %
+y la del día 90 (≥80), 0,65 %. La meta se mide contra la cobertura anotada, no
+contra las 242.280 vistas del trimestre. La línea base y la cuenta están en
+[`medicion/05-linea-base-adquisicion.md`](../medicion/05-linea-base-adquisicion.md).
 
 ### Fase 2 — Subir las dos fichas que ya tienen demanda (30–90 días)
 
@@ -199,6 +222,12 @@ Objetivo: convertir impresiones en clics sin reiniciar la medición editorial.
   de 408) son consultas de letra, donde Genius y AZLyrics no se ganan. La
   intención ganable es significado, autoría e historia; se documenta y se deja
   de perseguir la otra.
+- **Intención ganable (tarea 2.6).** La lectura del 2026-12-08 confirma 98
+  consultas y 408 impresiones para `patience`: 44 consultas y 171 impresiones
+  (41,9 %) contienen «lyrics»/«letra». El `subtitle` y el primer párrafo que se
+  escriban en 2.1 responden a **quién la escribió, cuándo y por qué**, no a la
+  letra. La letra se queda en la página por lectura; no se persigue su ranking
+  ni se reescribe para competir con Genius o AZLyrics.
 - Cola larga: las fichas con posición ≤15 y cero o un clic. Hoy son **nueve**:
   `killer-queen`, `crazy-little-thing-called-love`, `somebody-to-love`,
   `polly`, `breed`, `drain-you`, `dont-cry`, `i-just-cant-stop-loving-you` y
@@ -272,9 +301,12 @@ para que cuadren.
 
 ## Siguientes pasos
 
-1. Ejecutar la Fase 0 y archivar la captura de GSC con el sitemap único.
-2. Fijar la línea base el mismo día del etiquetado (sesiones desde YouTube de los
-   28 días previos y cobertura de vistas de los videos elegidos).
+1. Crear las dos comparaciones en GA4 y retirar los cuatro sitemaps legacy en
+   Search Console. La lógica de las comparaciones está verificada y documentada.
+2. Revisar con el lead la lista de 30
+   ([`operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md)) y
+   etiquetar el piloto de 5. La línea base ya está congelada el 2026-12-08 en
+   [`medicion/05-linea-base-adquisicion.md`](../medicion/05-linea-base-adquisicion.md).
 3. Leer el piloto de 5 videos a 14 días y decidir antes de editar los 25
    restantes.
 4. Revisar semanalmente `utm_campaign` en GA4 y la posición de `patience` y

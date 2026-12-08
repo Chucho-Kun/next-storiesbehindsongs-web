@@ -1,8 +1,10 @@
 # SPEC 25 — Adquisición: YouTube, búsqueda y medición
 
-> **Estado:** Borrador revisado tras grilling (2026-12-08). Sin cambios de
-> código: la Fase 0 y la Fase 1 son operación y consola. La Fase 2 es contenido
-> editorial y **no** modifica plantilla.
+> **Estado:** Aprobado revisado tras grilling y verificado con datos (2026-12-08).
+> Sin cambios de código: la Fase 0 y la Fase 1 son operación y consola. La Fase 2
+> es contenido editorial y **no** modifica plantilla.
+> **Ejecución:** la Fase 0.3 y la 0.6 tienen artefactos de datos el 2026-12-08.
+> Las tareas 0.1, 0.2, 0.4 y 0.5 siguen siendo manuales (GA4 y YouTube Studio).
 > **Depende de:** SPEC 09 (medición), SPEC 17 (plataforma SEO), SPEC 18
 > (contenido editorial), SPEC 22 (medición por proyecto), SPEC 23 (sitemaps)
 > **Fecha:** 2026-12-08
@@ -20,7 +22,8 @@ indexadas y la sesión orgánica media dura 3–4 minutos. Se explica por tres
 fugas:
 
 1. Los enlaces de YouTube no llevan UTM (cero campañas en GA4 en 90 días), así
-   que no se puede atribuir. Tres videos ni siquiera incluyen el dominio.
+   que no se puede atribuir. Tres videos ni siquiera incluyen el dominio
+   (heredado de la revisión manual del 2026-12-07).
 2. Las fichas reciben impresiones pero no clics: en las últimas dos semanas,
    `patience` hizo 261 impresiones con 1 clic en posición 11,9, y
    `we-are-the-world` 200 impresiones con 0 clics en posición 13,2.
@@ -53,6 +56,41 @@ haber 1–1,5 %.
 
 El detalle y las fases completas están en
 [`docs/estrategia/07-adquisicion-youtube-y-search.md`](../docs/estrategia/07-adquisicion-youtube-y-search.md).
+
+## Observaciones confirmadas el 2026-12-08
+
+Las cifras de GSC, GA4 y YouTube Analytics que sostienen el alcance se volvieron
+a medir con los MCP del proyecto el 2026-12-08. Quedan como heredadas, y así se
+marcan, dos cosas que no se pueden comprobar por API: el recuento de videos sin
+dominio en la descripción y el reparto Shorts/formato largo, ambos de la
+revisión manual del 2026-12-07 en `docs/medicion/03-youtube.md`.
+
+El 2026-12-08 se auditó además la descripción de **los 30 seleccionados** con la
+metadata pública de cada video: **28 de 30 no incluyen el dominio**, 1 lo tiene
+como texto sin URL, 1 con URL sin UTM y **0 con UTM**. No contradice el «tres»
+heredado: aquel recuento miró los 12 videos más vistos de la ventana, en su
+mayoría Shorts. El recuento del canal completo sigue siendo manual.
+
+| Observación | Dato confirmado | Cómo se comprobó |
+| --- | --- | --- |
+| El bot aterriza en fichas, no en la home | `billie-jean` 35 sesiones, `man-in-the-mirror` 34, `beat-it` 31, `hey-jude` 26, `dont-cry` 25; 3,25 % de interacción y 0,6 s | GA4, `country` = Singapore × `landingPage`, 90 días |
+| El tráfico de desarrollo es identificable | `hostName`: `localhost` **27**, `www.storiesbehindsongs.com` 7, `127.0.0.1` **4** | GA4, dimensión `hostName`, 90 días |
+| Cero campañas etiquetadas | `sessionCampaignName` solo devuelve `(direct)`, `(organic)`, `(referral)`, `(not set)` y dos `company_profile` | GA4, `sessionCampaignName` × `sessionMedium`, 90 días |
+| YouTube ya cuenta como «Organic Video» | Las 11 sesiones desde `youtube.com / referral` caen en ese grupo de canal | GA4, grupo de canal por defecto, 90 días |
+| Las URLs legacy `/bandas/` siguen vivas en el índice | `/bandas/michael-jackson/` responde **301** a `/bands/michael-jackson/`, pero Google la tiene como **canónica de sí misma**, último rastreo 2026-11-11; aporta 46 impresiones a posición 7,1 con 0 clics; las cuatro `/bandas/` suman 88 impresiones y 1 clic | `curl -I` + `inspect_url` + GSC por `page` |
+| Los sitemaps legacy siguen asociados | `inspect_url` sobre `patience` lista `sitemapImg.xml`, `sitemapNews.xml`, `sitemapVideo.xml` y `sitemaps/stories.xml` | `inspect_url`, 2026-12-08 |
+| La intención de `patience` está partida | 98 consultas, 408 impresiones; **44 consultas y 171 impresiones (42 %) son de «lyrics»** | GSC, `query` filtrado por página, 2026-11-10 → 12-07 |
+| La cobertura de los 15 top es ~40 % | EN 55.394 de 133.986 (**41 %**); ES 41.537 de 108.294 (**38 %**) | YouTube Analytics, `video` ordenado por vistas, 90 días |
+| Había dos metas de 90 días en conflicto | `00-objetivos-y-kpis.md` decía «+25 % clics» (31) y esta spec pedía 120 | Lectura cruzada; resuelto en la meta de 55 |
+
+Dos consecuencias operativas que salen de esto:
+
+- **El bot no se arregla excluyendo la home.** Cualquier lectura de fichas
+  necesita la comparación «sin centro de datos»; «tráfico válido» solo quita el
+  desarrollo.
+- **`/bandas/` no es una oportunidad.** Son 88 impresiones y 1 clic que Google
+  aún atribuye a URLs que ya redirigen. No se trabajan: desaparecen al rastrear.
+  Si siguen apareciendo a los 60 días, se abren como incidencia de indexación.
 
 ## Lo que el grilling corrigió de la primera redacción
 
@@ -117,6 +155,15 @@ El detalle y las fases completas están en
     las impresiones frente a un umbral del 10 %.
 11. **La Fase 3 no entra en esta spec.** Listas «TOP N», más shorts y decisión
     de idioma se abren en su propia spec.
+12. **No se compite por consultas de «lyrics».** El 42 % de las impresiones de
+    `patience` son de letra y ahí no se gana contra Genius o AZLyrics. La
+    intención que se trabaja es significado, autoría e historia; la letra se
+    conserva en la página por lectura, no por ranking.
+13. **Las URLs legacy `/bandas/` no se trabajan.** Redirigen bien; sus 88
+    impresiones son un artefacto de indexación en retirada. Se vuelven a mirar a
+    los 60 días y solo entonces se tratan como incidencia.
+14. **La meta de 90 días vive en un solo sitio.** `00-objetivos-y-kpis.md` y esta
+    spec dicen lo mismo (55 clics/mes); si cambia, se cambia en los dos.
 
 ## Alcance
 
@@ -140,7 +187,7 @@ El detalle y las fases completas están en
 | 1.3 | UTM y comentario fijado en los 25 videos restantes | 30/30 |
 | 1.4 | CTA hablado en el outro (al inicio en el canal EN, 37 s de media) | Revisión de 5 piezas |
 | 1.5 | Pantalla final o tarjeta hacia el artículo cuando la pieza lo permita | Revisión de 5 piezas |
-| 1.6 | Reporte semanal por `utm_campaign` y `utm_content` | Serie de 6 semanas |
+| 1.6 | Reporte semanal por `utm_campaign` y `utm_content`, con el recuento de impresiones de `/bandas/` | Serie de 6 semanas |
 
 ### Fase 2 — CTR de las fichas con demanda (días 30–90)
 
@@ -161,17 +208,50 @@ spec de plantilla, no aquí.
 ## Plan de implementación
 
 - [ ] **Fase 0.1** Comparaciones «tráfico válido» y «sin centro de datos».
-- [ ] **Fase 0.2** Sitemap único (hereda el pendiente de SPEC 23).
+      Documentadas y verificadas con consultas el 2026-12-08; la creación en la
+      interfaz de GA4 sigue pendiente.
+- [ ] **Fase 0.2** Sitemap único (hereda el pendiente de SPEC 23). `inspect_url`
+      del 2026-12-08 sigue listando `sitemapVideo.xml`; retirada manual pendiente.
 - [ ] **Fase 0.3** Lista de 30 videos con artículo, revisada con el lead.
+      Borrador de 15 EN + 15 ES entregado; falta la revisión del lead.
 - [ ] **Fase 0.4** Piloto: 5 videos etiquetados.
-- [ ] **Fase 0.5** Descripciones sin dominio corregidas.
-- [ ] **Fase 0.6** Línea base y cobertura anotadas.
+- [ ] **Fase 0.5** Descripciones sin dominio corregidas. Auditoría: 28/30 sin
+      dominio, 1 con texto y 1 con URL; 0/30 con UTM.
+- [x] **Fase 0.6** Línea base y cobertura anotadas.
 - [ ] **Fase 1.1** Lectura del piloto a 14 días y decisión.
 - [ ] **Fase 1.2–1.5** Plantilla, 25 videos restantes, outro y pantalla final.
 - [ ] **Fase 1.6** Seis reportes semanales.
 - [ ] **Fase 2.1–2.4** Dos fichas prioritarias y 9 de cola larga.
 - [ ] **Fase 2.5** Lotes 2–4 tras el 2026-12-31.
 - [ ] **Fase 2.6** Nota de intención ganable.
+
+## Ejecución 2026-12-08
+
+Artefactos de datos de la Fase 0, sin cambios en `src/`:
+
+- **[`docs/operacion/10-lista-30-videos.md`](../docs/operacion/10-lista-30-videos.md)**
+  — 15 videos EN + 15 ES con `video_id`, banda, canción, artículo, vistas de 90
+  días, duración, piloto, estado de la descripción y los 30 enlaces UTM listos
+  para pegar. Los 26 artículos únicos responden 200.
+- **[`docs/medicion/05-linea-base-adquisicion.md`](../docs/medicion/05-linea-base-adquisicion.md)**
+  — línea base del 2026-12-08: 2 sesiones desde YouTube en 28 días, 0 con
+  `utm_source=youtube`, 470 sesiones «tráfico válido» y 255 «sin centro de
+  datos», 31 clics y 2.034 impresiones en GSC, 63.899 vistas de los 30
+  seleccionados y cobertura del 26,4 %.
+- La lista cubre **37,9 % del EN** y **12,1 % del ES**, no el ~40 % heredado.
+  La cifra del 38 % del ES era del top 15 de todos los formatos; el canal ES
+  concentra sus vistas en Shorts y «TOP N» sin artículo único. La lista propone
+  al lead la excepción de los «TOP N» (≈16.400 vistas) y el cambio del puesto 15
+  de EN por `patience`.
+- La auditoría de descripciones corrige el alcance de 0.5: **28/30 sin dominio**,
+  no tres. La tarea 0.5 y la 1.3 son la misma edición por video.
+- `inspect_url` de `patience` sigue con `sitemapVideo.xml` asociado: la tarea
+  0.2 no se puede cerrar desde el MCP.
+
+Pendiente manual antes de la primera lectura del piloto: crear las dos
+comparaciones en GA4, retirar los cuatro sitemaps legacy, aprobar la lista con el
+lead y etiquetar los 5 videos del piloto (3 EN, 2 ES) con enlace y comentario
+fijado. La fecha de inicio del piloto es la del etiquetado, no la de esta spec.
 
 ## Criterios de aceptación
 

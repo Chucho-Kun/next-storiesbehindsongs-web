@@ -52,6 +52,14 @@ canal.
 **Orden de trabajo:** 5 videos piloto (3 EN, 2 ES) → lectura a 14 días → si
 alcanzan 0,1 % de sesiones por vista, los 25 restantes en lotes de 5.
 
+**Resultado (2026-12-08).** La lista está en
+[`10-lista-30-videos.md`](10-lista-30-videos.md): 15 EN + 15 ES, con artículo,
+vistas de 90 días, duración, enlaces UTM y estado de la descripción. Cubre
+**26,4 %** de las vistas de los dos canales: **37,9 % del EN** y **12,1 % del
+ES**. La asimetría es real: el canal ES concentra sus vistas en Shorts y en
+«TOP N» sin artículo único. La lista es un borrador para la revisión del lead
+(tarea 0.3), no se edita nada hasta que la apruebe.
+
 Verificación del mapeo con el MCP (solo lectura):
 
 ```text
@@ -97,6 +105,16 @@ Base verificada el 2026-12-08 (90 días): `hostName` devuelve `localhost` 27,
 `127.0.0.1` 4 y `www.` 7; Singapur suma 707 sesiones con **3,25 % de interacción
 y 0,6 s de duración media**, y China 82 con 26,8 %.
 
+La misma lógica, medida en los 28 días de la línea base (2026-11-10 → 12-07):
+crudo 503 sesiones y 23,7 % de interacción; **«tráfico válido» 470 y 22,1 %**;
+**«sin centro de datos» 255 y 42,4 %**. Quitar los centros de datos casi duplica
+la tasa de interacción; quitar el desarrollo no quita el bot. El detalle está en
+[`../medicion/05-linea-base-adquisicion.md`](../medicion/05-linea-base-adquisicion.md).
+
+La API de GA4 **no crea comparaciones guardadas**; se crean en la interfaz. Hasta
+entonces, se replican con los filtros de las consultas de la línea base y se
+anota el filtro usado.
+
 Reglas de lectura:
 
 - Toda lectura de decisión indica qué comparación usó y desde qué fecha.
@@ -120,6 +138,12 @@ Pendiente manual de la SPEC 23. En Search Console:
 
 Verificación: `inspect_url` sobre `patience` deja de listar los legacy. Puede
 tardar días porque es caché de GSC; no es un fallo del sitio.
+
+**Estado 2026-12-08:** la inspección de `patience` sigue devolviendo
+`referring_urls` con `sitemaps/sitemapVideo.xml` (y `feed/rss.xml`). El envío de
+`/sitemap.xml` y la retirada de los cuatro legacy siguen pendientes en la
+interfaz de Search Console. La verificación posterior es la misma inspección:
+solo `/sitemap.xml` asociado.
 
 ## 6. Reporte semanal
 
@@ -154,7 +178,13 @@ se leen en YouTube Studio.
 - [ ] Ningún video de la lista apunta a la home ni a un artículo inexistente.
 - [ ] Las comparaciones «tráfico válido» y «sin centro de datos» existen y están
       documentadas, con la fecha de la primera lectura válida.
-- [ ] La cobertura de vistas etiquetadas está anotada junto a las sesiones.
+- [x] La cobertura de vistas etiquetadas está anotada junto a las sesiones.
 - [ ] El piloto de 5 videos se leyó a 14 días y hay decisión escrita.
 - [ ] `/sitemap.xml` es el único sitemap en GSC.
-- [ ] La línea base de sesiones desde YouTube está anotada con fecha.
+- [x] La línea base de sesiones desde YouTube está anotada con fecha.
+
+**Estado 2026-12-08.** La lista de 30 y la línea base están hechas; la cobertura
+(26,4 %) y las sesiones desde YouTube (2 en 28 días) están anotadas con fecha.
+Las comparaciones están documentadas y verificadas con consultas, pero **no
+creadas** en la interfaz; el sitemap único y el etiquetado del piloto siguen
+pendientes. La lista espera la revisión del lead antes de editar descripciones.

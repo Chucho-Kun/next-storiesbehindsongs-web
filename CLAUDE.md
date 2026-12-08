@@ -746,8 +746,9 @@ Pendiente:
 
 ### SPEC 25 — Adquisición: YouTube, búsqueda y medición
 
-**Estado: Borrador revisado tras grilling (2026-12-08). Sin cambios de código:
-la Fase 0 y la Fase 1 son operación y consola.**
+**Estado: Aprobado; Fase 0.3 y 0.6 ejecutadas en datos (2026-12-08). Sin cambios
+de código: la Fase 0 y la Fase 1 son operación y consola. La Fase 2 es contenido
+editorial.**
 
 - Diagnóstico medido el 2026-12-08: 31 clics y 2.034 impresiones en GSC
   (2026-11-10 → 12-07). La home aporta 24 clics y 305 impresiones; el resto,
@@ -763,7 +764,15 @@ la Fase 0 y la Fase 1 son operación y consola.**
   no ranking. **No se toca plantilla ni títulos.**
 - Los 15 videos top por canal cubren solo el 41 % (EN) y el 38 % (ES) de las
   vistas, así que las metas se calculan sobre la cobertura etiquetada, no sobre
-  las 242.280.
+  las 242.280. La lista real de 30 (formato largo con artículo único) cubre
+  **26,4 %**: **37,9 % del EN** y **12,1 % del ES**. La cifra del 38 % del ES
+  era del top 15 de todos los formatos; el canal ES concentra sus vistas en
+  Shorts y «TOP N» sin artículo único.
+- **Ejecución 2026-12-08:** lista de 30 con enlaces UTM y auditoría de
+  descripciones en `docs/operacion/10-lista-30-videos.md`; línea base en
+  `docs/medicion/05-linea-base-adquisicion.md`. 28/30 videos no incluyen el
+  dominio (no tres) y 0/30 usan UTM. La línea base da 2 sesiones desde YouTube
+  en 28 días, 470 «tráfico válido» y 255 «sin centro de datos».
 - Fases: 0 instrumentación (comparaciones de GA4, sitemap único, piloto de 5
   videos), 1 funnel YouTube → sitio con puerta de piloto a 14 días, 2 CTR de las
   dos fichas y cola larga. La decisión de idioma (2027-03-07), las listas «TOP N»
@@ -785,7 +794,10 @@ la Fase 0 y la Fase 1 son operación y consola.**
 
 Pendiente:
 
-- Ejecutar la Fase 0 (comparaciones, sitemap, lista de 30 y piloto de 5) y
-  congelar la línea base con la cobertura de vistas.
-- Lectura del piloto a 14 días y, si pasa, etiquetar los 25 restantes.
+- Crear las dos comparaciones en la interfaz de GA4 (documentadas y verificadas)
+  y retirar los cuatro sitemaps legacy en Search Console.
+- Revisar la lista de 30 con el lead y decidir la excepción de los «TOP N» del
+  canal ES y el cambio del puesto 15 de EN por `patience`.
+- Etiquetar el piloto de 5 (3 EN, 2 ES) con enlace y comentario fijado; lectura
+  a 14 días y, si pasa, los 25 restantes.
 - Leer a 28 días en 2027-01-07 contra las metas revisadas.
