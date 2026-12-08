@@ -1,7 +1,7 @@
 # Taxonomía de eventos
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-03
+> **Última actualización:** 2026-12-08
 > **Responsable:** analítica / desarrollo
 
 ## Convenciones
@@ -65,11 +65,30 @@
   | Parámetro | Tipo | Descripción |
   | --- | --- | --- |
   | `youtube_id` | string | ID de 11 caracteres del video. |
-  | `location` | string | `story_video` (ficha), `album_video` (álbum) o `video_page` (`/videos/`). |
+  | `location` | string | `story_video` (ficha), `album_video` (álbum), `video_page` (`/videos/`) o `short_page` (`/videoclip/`). |
 
 - **Uso:** mide cuánta gente reproduce desde la fachada. Sin JavaScript el clic
   abre YouTube y el evento no se emite; esa diferencia es esperada, no una
   pérdida de datos que se pueda corregir en el cliente.
+
+### `short_to_story`
+
+- **Origen:** `src/shared/ui/TrackedLinkButton.tsx` (página del short de la
+  SPEC 24).
+- **Cuándo:** el usuario pulsa **Read the full story** en
+  `/videoclip/{banda}/{canción}/` y navega a `/read/{banda}/{canción}/`.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `youtube_id` | string | ID de 11 caracteres del short. |
+  | `band` | string | Slug de la banda. |
+  | `song` | string | Slug de la canción. |
+  | `location` | string | Siempre `short_page`. |
+
+- **Uso:** es el criterio de éxito de la SPEC 24: mide si la página del short
+  lleva al artículo. Se emite antes de navegar; los clics con modificador
+  también cuentan.
 
 ### `add_to_favorites`
 

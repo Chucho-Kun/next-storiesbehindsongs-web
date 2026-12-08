@@ -86,6 +86,13 @@ explícita. Nunca se resuelve en silencio dentro del código.
 - **Índices y enlazado:** `/bands/` y `/videos/` con `CollectionPage` +
   `ItemList`, enlaces desde footer y «Bands More Popular», migas en bandas, tags
   principales por banda y bloque **More stories from {band}** en cada ficha.
+- **Shorts por canción (2026-12-08):** `/videoclip/{banda}/{canción}/` abre una
+  *watch page* con `VideoObject` propio para las **8 canciones de Michael
+  Jackson** que tienen short curado del canal inglés. Las canciones sin short
+  siguen con `308` a `/videos/...`; las URLs de short entran en `/sitemap.xml`
+  y se enlazan desde el vídeo largo y la ficha. Inventario manual en
+  `content/shorts/en.json` y seed con `npm run shorts:seed`. Procedimiento en
+  [operacion/08-shorts-por-cancion.md](operacion/08-shorts-por-cancion.md).
 - **Agentes de IA:** `/llms.txt` (8 bandas, 32 álbumes, 75 historias),
   `/feed.xml` (30 historias, solo extracto), `robots.txt` con recuperación
   permitida y entrenamiento bloqueado, y evento `ai_referral` sin cookies.
@@ -223,3 +230,4 @@ Lo inmediato, en orden:
 - [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md)
 - [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md)
 - [operacion/07-pwa.md](operacion/07-pwa.md)
+- [operacion/08-shorts-por-cancion.md](operacion/08-shorts-por-cancion.md)

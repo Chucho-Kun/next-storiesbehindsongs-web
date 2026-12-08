@@ -626,7 +626,57 @@ Implementado:
   `we-are-the-world` 314 / 17,8, `estranged` 101 / 35,3, `better-man` 78 / 20,5
   y `smooth-criminal` 68 / 26,1.
 
-### Medición de YouTube (2026-12-07)
+### SPEC 24 — Short por canción para la señal de vídeo
+
+**Estado: Implementado en código (2026-12-08, rama `spec-24-shorts-por-cancion`); pendientes migración/seed en producción y medición a 28 días**
+
+- `stories` añade `short_title`, `short_description`, `short_published_at` y
+  `short_duration_seconds` (migración `drizzle/0005_overrated_starbolt.sql`);
+  `short_id` se reutiliza y `short_range` no se usa. Una historia es elegible
+  solo si los cinco campos están completos.
+- `scripts/seed.ts` ya no escribe `short_id` en las actualizaciones: un re-seed
+  base no borra los shorts curados. El short pasa a ser propiedad de
+  `scripts/seed-shorts.ts` (`npm run shorts:seed`), con validación completa,
+  dry-run por defecto, `--apply`, backup en `scripts/.backups/shorts-{timestamp}/`
+  y manifiesto. No borra filas ausentes del JSON.
+- Inventario manual en `content/shorts/en.json`: 8 canciones de Michael Jackson
+  con short principal del canal inglés. `content/shorts/source.json` guarda la
+  playlist no listada como procedencia. Sin `YOUTUBE_API_KEY` ni script de
+  inventario: la playlist se revisa a mano y no se consulta YouTube en build ni
+  en runtime.
+- `/videoclip/[band]/[song]/` (ISR 60 s) muestra la fachada vertical, migas,
+  `h1` canción, `h2` banda, título/descripción curados, fecha y los botones
+  **Read the full story** y **Watch the full video**. `generateStaticParams`
+  usa `getAllShortSlugs`; una canción sin short responde `308` a `/videos/` y
+  una inexistente `404`.
+- `src/lib/short-seo.ts`: `shortPath`, metadatos, `BreadcrumbList` y
+  `VideoObject` (`hqdefault` siempre, `duration` ISO 8601, sin `contentUrl`).
+  Open Graph `video.other` con `og:video` al embed.
+- **VideoFacade** acepta `orientation="portrait"` (`aspect-[9/16]`, máx. 420 px,
+  centrado) y `VideoLocation` añade `short_page`. El botón **Read the full
+  story** usa `TrackedLinkButton` y emite `short_to_story`
+  (`{ youtube_id, band, song, location: "short_page" }`).
+- Se retira la regla legacy `/videoclip/:band/:song/` de
+  `src/lib/legacy-redirects.ts` y su aserción; si siguiera en `next.config.ts`
+  taparía la ruta nueva. `/videos/...` y `StoryHero` enlazan al short solo
+  cuando existe. `/sitemap.xml` añade una URL `/videoclip/...` por short
+  elegible (prioridad 0.6, `lastModified` del short).
+- Pruebas nuevas: `src/lib/shorts.test.ts` (validación del JSON y del
+  inventario real) y `src/lib/short-seo.test.ts` (`isoDuration`, metadatos,
+  JSON-LD). Ambas en `npm test`. Runbook en
+  `docs/operacion/08-shorts-por-cancion.md`.
+
+Pendiente:
+
+- Ejecutar `npx drizzle-kit migrate` y `npm run shorts:seed -- --apply` en la
+  base de producción antes de desplegar.
+- Verificar las respuestas `200`/`308`/`404`, el sitemap y el Rich Results Test
+  sobre la URL desplegada; pedir indexación de una muestra.
+- Medir a 28 días: impresiones de Vídeo con `page contains /videoclip/`, al
+  menos un `short_to_story` en GA4 y comparación con la línea base de 7
+  impresiones (incluido el posible reset de *We Are the World*).
+
+
 
 **Estado: Implementado (canales conectados y MCP operativo)**
 

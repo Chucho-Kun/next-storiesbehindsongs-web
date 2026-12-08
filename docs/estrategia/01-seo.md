@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-07
+> **Última actualización:** 2026-12-08
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -56,6 +56,10 @@ Ya implementado y verificado:
   fallback a la banda en *The Spaghetti Incident* y *Off The Wall*.
 - `BlogPosting.dateModified` usa `content_updated_at` cuando existe.
 - Imágenes locales en `.webp` con `next/image`.
+- **Shorts por canción (SPEC 24):** `/videoclip/{banda}/{canción}/` abre una
+  *watch page* con `VideoObject` propio para las 8 canciones de Michael Jackson
+  que tienen short curado. Las canciones sin short conservan `308` a
+  `/videos/...`; las URLs de short entran al sitemap.
 
 La verificación operativa de índices, `llms.txt`, feed, robots y `ai_referral`
 está en
@@ -208,6 +212,45 @@ Huecos conocidos:
 - 23 fichas conservan un `<iframe>` de YouTube dentro de `body_html`; el cuerpo
   no se reescribe en esta spec, así que la fachada solo cubre el video del
   hero.
+
+### Shorts por canción (SPEC 24)
+
+Google no tiene markup específico para la sección **Videos cortos**: la palanca
+que controlamos es una *watch page* dedicada por vídeo, indexada, con título y
+descripción únicos, miniatura estable y `VideoObject`. La primera entrega crea
+una página por canción (no por short) en `/videoclip/{banda}/{canción}/` para
+las **8 canciones de Michael Jackson** con short curado del canal inglés. El
+resto de bandas queda para una fase posterior con la misma arquitectura.
+
+Decisiones que condicionan el SEO:
+
+- **Una página por canción, short principal curado.** Los demás shorts de esa
+  canción no tienen página. No hay admin ni sync con YouTube: el inventario vive
+  en `content/shorts/en.json` y se actualiza a mano.
+- **Reaprovechar la URL legacy.** `/videoclip/...` tenía en Google 7 impresiones
+  de Vídeo en 28 días y hoy era un `301` a `/videos/`. Se retira ese redirect
+  para las canciones con short; las que no lo tienen siguen con `308`. *We Are
+  the World* pasa del vídeo largo al short y se acepta el posible reset de sus
+  7 impresiones; se compara con la línea base y se anota aunque baje.
+- **Dos vídeos, dos canonicals.** `/videos/...` conserva la suya y su
+  `VideoObject`; la página del short declara canónica propia. No compiten por la
+  misma intención: vídeo completo frente a pieza corta, con enlaces cruzados.
+- **Markup completo o nada.** La página solo se publica si hay `short_id`,
+  `short_title`, `short_description`, `short_published_at` y
+  `short_duration_seconds`. `VideoObject` lleva `name`, `description`,
+  `thumbnailUrl` (`hqdefault`), `uploadDate`, `duration` y `embedUrl`; **sin
+  `contentUrl`** porque el archivo solo vive en YouTube.
+- **Contenido propio.** El título y la descripción son curados y únicos; no se
+  reutiliza el título de YouTube ni el subtítulo del artículo.
+- **Descubrimiento.** Sitemap (`lastModified` del short, prioridad 0.6), enlace
+  **Watch the short** desde `/videos/...` y **View Short** desde la ficha. No se
+  añade badge al índice `/videos/` ni un sitemap de vídeo.
+
+Éxito a 28 días: ≥1 impresión de Vídeo en `/videoclip/`, ≥1 evento
+`short_to_story` en GA4 y sin caída de las impresiones totales de Vídeo frente a
+la línea base (7 en 28 días). Se mide con GSC (`page contains /videoclip/`) y el
+Rich Results Test. Procedimiento en
+[../operacion/08-shorts-por-cancion.md](../operacion/08-shorts-por-cancion.md).
 
 
 ## Prioridades
