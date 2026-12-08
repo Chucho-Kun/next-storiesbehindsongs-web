@@ -159,6 +159,12 @@ explícita. Nunca se resuelve en silencio dentro del código.
   llega sin ID de video y los enlaces de las descripciones no tienen UTM. El
   detalle y la propuesta están en
   [medicion/03-youtube.md](medicion/03-youtube.md).
+- **Podcast de audio (2026-12-08):** el feed RSS por banda
+  (`/feed/{banda}.xml`) que alimentaba el podcast en Spotify/Amazon/YouTube se
+  retiró junto con su integración. Nunca formó parte del código de Next.js y no
+  se restaura; el historial, la evidencia y las condiciones para reabrirlo están
+  en [estrategia/06-podcast-rss-retirado.md](estrategia/06-podcast-rss-retirado.md).
+  `/feed.xml` sigue siendo el feed de artículos (SPEC 17), no el de podcast.
 - **Dominio y rendimiento (2026-12-07):** `storiesbehindsongs.com` ya sirve el
   sitio Next y las URLs principales están indexadas con canónica propia. La
   ficha `patience` medía Performance 26 y LCP 14,2 s en móvil antes de la
@@ -217,6 +223,7 @@ Lo inmediato, en orden:
 - [estrategia/03-idioma-espanol.md](estrategia/03-idioma-espanol.md)
 - [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md)
 - [estrategia/05-linea-base-urls-clasicas.md](estrategia/05-linea-base-urls-clasicas.md)
+- [estrategia/06-podcast-rss-retirado.md](estrategia/06-podcast-rss-retirado.md)
 - [medicion/00-inventario-de-datos.md](medicion/00-inventario-de-datos.md)
 - [medicion/01-taxonomia-eventos.md](medicion/01-taxonomia-eventos.md)
 - [medicion/02-mcp-y-credenciales.md](medicion/02-mcp-y-credenciales.md)

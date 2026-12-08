@@ -1,6 +1,6 @@
 # SPEC 23 — Retiro de los sitemaps legacy y limpieza de la señal SEO
 
-> **Estado:** Aprobada en el grilling del 2026-12-07; ejecución manual pendiente
+> **Estado:** Implementado en el grilling del 2026-12-07;
 > **Depende de:** SPEC 09 (medición), SPEC 17 (plataforma SEO), SPEC 22
 > (orden de sitemaps)
 > **Fecha:** 2026-12-07
