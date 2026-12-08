@@ -9,8 +9,8 @@ export async function PopularTags() {
     <section className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10">
       <h2 className="mb-4 text-2xl font-bold text-neutral-900">Popular Tags</h2>
       <ul className="flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <li key={tag.slug}>
+        {tags.map((tag, index) => (
+          <li key={tag.slug} className={index >= 6 ? "hidden sm:block" : undefined}>
             <TagPill tag={tag} variant="light" />
           </li>
         ))}

@@ -210,6 +210,10 @@ Lo inmediato, en orden:
 6. **Etiquetar con UTM los enlaces de los 10 videos más vistos de cada canal**
    (`utm_campaign=stories-en|what-a-show-es`). Sin eso no se puede atribuir una
    visita al canal. Detalle en [medicion/03-youtube.md](medicion/03-youtube.md).
+   La SPEC 25 sube el alcance a **15 videos largos por canal**, añade comentario
+   fijado y CTA en el outro: ver
+   [`specs/25-adquisicion-youtube-y-search.md`](../specs/25-adquisicion-youtube-y-search.md)
+   y el runbook [operacion/09-adquisicion-utm.md](operacion/09-adquisicion-utm.md).
 7. **SPEC 22 implementada en código (2026-12-07):** fachada de YouTube,
    `push` de AdSense por viewport, portada optimizada y `npm run perf:audit`.
    Quedan manuales: verificar la propagación de Auto Ads ya desactivados y
@@ -217,6 +221,12 @@ Lo inmediato, en orden:
    tráfico interno y medir la mediana de 3 después del despliegue.
 8. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
    Fight Mode para los crawlers de recuperación y probar con user-agent real.
+9. **Adquisición (2026-12-08):** la estrategia de YouTube + búsqueda y sus
+   fases están en
+   [estrategia/07-adquisicion-youtube-y-search.md](estrategia/07-adquisicion-youtube-y-search.md)
+   y en [`specs/25-adquisicion-youtube-y-search.md`](../specs/25-adquisicion-youtube-y-search.md),
+   revisada tras grilling. La Fase 0 (comparaciones de GA4, sitemap único, lista
+   de 30 videos y piloto de 5 con UTM) es lo inmediato y no toca código.
 
 ## Documentos
 
@@ -227,6 +237,7 @@ Lo inmediato, en orden:
 - [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md)
 - [estrategia/05-linea-base-urls-clasicas.md](estrategia/05-linea-base-urls-clasicas.md)
 - [estrategia/06-podcast-rss-retirado.md](estrategia/06-podcast-rss-retirado.md)
+- [estrategia/07-adquisicion-youtube-y-search.md](estrategia/07-adquisicion-youtube-y-search.md)
 - [medicion/00-inventario-de-datos.md](medicion/00-inventario-de-datos.md)
 - [medicion/01-taxonomia-eventos.md](medicion/01-taxonomia-eventos.md)
 - [medicion/02-mcp-y-credenciales.md](medicion/02-mcp-y-credenciales.md)
@@ -241,3 +252,4 @@ Lo inmediato, en orden:
 - [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md)
 - [operacion/07-pwa.md](operacion/07-pwa.md)
 - [operacion/08-shorts-por-cancion.md](operacion/08-shorts-por-cancion.md)
+- [operacion/09-adquisicion-utm.md](operacion/09-adquisicion-utm.md)

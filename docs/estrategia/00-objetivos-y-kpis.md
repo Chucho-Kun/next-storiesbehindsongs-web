@@ -1,7 +1,7 @@
 # Objetivos y KPIs
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-07
+> **Última actualización:** 2026-12-08
 > **Responsable:** producto / SEO
 
 ## Contexto
@@ -70,9 +70,12 @@ que publicar una nueva sin demanda.
 | Sesiones por 1.000 vistas | sesiones atribuidas / vistas × 1.000 | GA4 + YouTube | Mensual |
 
 Línea base 2026-11-09 → 2026-12-06: `stories` 29.917 vistas / 11.247 minutos /
-40 s; `what-a-show` 33.952 vistas / 53.250 minutos / 187 s. El sitio registró
-solo **2 sesiones** desde YouTube: sin UTM no hay atribución por canal. Los dos
-últimos KPI quedan en “pendiente de UTM”.
+40 s; `what-a-show` 33.952 vistas / 53.250 minutos / 187 s. Ampliada el
+2026-12-08 con la ventana de 90 días (2026-09-08 → 12-07): 133.986 y 108.294
+vistas, y **11 sesiones** desde `youtube.com/referral` en 90 días (0,01 % de las
+vistas de formato largo). Sigue sin atribución por canal porque no hay UTM en
+las descripciones; la etiqueta llega con la SPEC 25. Los dos últimos KPI quedan
+en “pendiente de UTM”.
 
 ### Monetización (AdSense)
 
@@ -109,10 +112,15 @@ que exista, las metas son provisionales y se marcan como hipótesis.
 | Horizonte | Meta | Estado |
 | --- | --- | --- |
 | 28 días | Línea base documentada de GSC, GA4 y AdSense | Parcial: primera lectura registrada; faltan 28 días del sitio nuevo |
-| 90 días | +25 % clics orgánicos vs. línea base | Hipótesis |
+| 90 días | ≥55 clics orgánicos/mes (línea base 31) y CTR ≥1,5 % en páginas distintas de la home | Vigente desde 2026-12-08 |
 | 90 días | RPM de página ≥ línea base (sin caída) | Hipótesis |
 | 180 días | 150 historias publicadas o actualizadas | Hipótesis |
 | 180 días | Top 10 en ≥ 30 consultas objetivo | Hipótesis |
+
+El objetivo anterior de «+25 % clics a 90 días» se sustituye: se fijó antes de
+tener línea base y con 25 clics de referencia, así que un +25 % habría sido 31
+clics, indistinguible del ruido. El cálculo y la escalera completa están en
+[`07-adquisicion-youtube-y-search.md`](07-adquisicion-youtube-y-search.md).
 
 **Regla de decisión:** ningún cambio de monetización se evalúa solo por ingreso.
 Si sube el RPM pero cae la tasa de interacción o empeora CLS/LCP, se revierte.

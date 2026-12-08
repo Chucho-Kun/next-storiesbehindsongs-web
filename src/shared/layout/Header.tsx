@@ -4,17 +4,13 @@ import Link from "next/link";
 export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-black text-white">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-6 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-10">
-        <Link
-          href="/"
-          className="shrink-0 self-start sm:self-auto"
-          aria-label="Stories Behind Songs — home"
-        >
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-10">
+        <Link href="/" className="shrink-0" aria-label="Stories Behind Songs — home">
           <Image src="/brand/logo.svg" alt="Stories Behind Songs" width={48} height={48} priority />
         </Link>
 
-        <form action="/search" method="GET" role="search" className="w-full sm:max-w-[500px]">
-          <div className="flex h-11 w-full items-center gap-2 rounded-[10px] bg-white pl-4 pr-2">
+        <form action="/search" method="GET" role="search" className="min-w-0 flex-1 sm:max-w-[500px]">
+          <div className="flex h-11 w-full items-center gap-1.5 rounded-[10px] bg-white pl-3 pr-1.5 sm:gap-2 sm:pl-4 sm:pr-2">
             <input
               type="search"
               name="q"

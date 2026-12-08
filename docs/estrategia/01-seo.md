@@ -319,6 +319,12 @@ supera, se abre una spec aparte con traducción completa y canónicas recíproca
   Revisión semanal; las consultas con impresiones y CTR bajo son la cola de
   trabajo editorial.
 - **GA4:** sesiones orgánicas, tasa de interacción y profundidad de lectura.
+  Mientras el tráfico de centro de datos no esté excluido, los reportes de
+  decisión usan **sesiones con interacción**, no sesiones totales.
+- **Adquisición:** la conversión YouTube → sitio, la secuencia de fases y la
+  revisión de idioma están en
+  [07-adquisicion-youtube-y-search.md](07-adquisicion-youtube-y-search.md) y en
+  [`specs/25-adquisicion-youtube-y-search.md`](../../specs/25-adquisicion-youtube-y-search.md).
 - **Lighthouse / CrUX:** LCP, CLS e INP en móvil. Un anuncio nuevo no puede
   empeorar CLS por encima de 0,1.
 

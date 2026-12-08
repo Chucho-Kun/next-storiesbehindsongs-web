@@ -587,9 +587,12 @@ Pendiente:
   mínima y Google ya detecta imágenes y videos por el HTML y `VideoObject`
   (SPEC 23, archivada en
   `specs/implementados/23-retiro-sitemaps-legacy.md`).
-- Activar el filtro de tráfico interno en GA4 (`localhost`/`127.0.0.1`) y
-  documentarlo; el vínculo AdSense–GA4 y las métricas están en
-  `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
+- Documentar las **comparaciones** de GA4 («tráfico válido» y «sin centro de
+  datos») y anotar en cada lectura cuál se usó; el vínculo AdSense–GA4 y las
+  métricas están en `docs/medicion/04-adsense-ga4-y-trafico-interno.md`. El
+  grilling del 2026-12-08 descartó el filtro por IP: no excluye `localhost`
+  porque Google ve la IP pública, y no existe filtro de datos por país. Lo
+  ejecuta la SPEC 25.
 - Medir la mediana de 3 en producción con `npm run perf:audit` después del
   despliegue y anotar el resultado; la decisión a 28 días de las 5 fichas es el
   2027-01-04.
@@ -740,3 +743,49 @@ Pendiente:
 
 - Etiquetar con UTM los 10 videos más vistos de cada canal.
 - Separar Shorts de long-form en los reportes de retención.
+
+### SPEC 25 — Adquisición: YouTube, búsqueda y medición
+
+**Estado: Borrador revisado tras grilling (2026-12-08). Sin cambios de código:
+la Fase 0 y la Fase 1 son operación y consola.**
+
+- Diagnóstico medido el 2026-12-08: 31 clics y 2.034 impresiones en GSC
+  (2026-11-10 → 12-07). La home aporta 24 clics y 305 impresiones; el resto,
+  **7 clics con 1.729 impresiones (0,40 %)**. 108 sesiones orgánicas en 90 días
+  (83 aterrizan en la home, 77 %) y 1.091 directas; 789 sesiones (64 %) llegan
+  de Singapur/China, con 3,25 % de interacción y 0,6 s: bot que aterriza en
+  fichas, no en la home. YouTube: 133.986 vistas (EN) + 108.294 (ES) en 90 días
+  y solo **11 sesiones** desde `youtube.com/referral` (**0,01 %** de las vistas
+  largas).
+- El cuello de botella ya no es la posición: en las últimas dos semanas
+  `patience` está en 11,9 (261 impresiones, 1 clic) y `we-are-the-world` en 13,2
+  (200 impresiones, 0 clics). Es **CTR**. Fase 2 trabaja `subtitle` y metadatos,
+  no ranking. **No se toca plantilla ni títulos.**
+- Los 15 videos top por canal cubren solo el 41 % (EN) y el 38 % (ES) de las
+  vistas, así que las metas se calculan sobre la cobertura etiquetada, no sobre
+  las 242.280.
+- Fases: 0 instrumentación (comparaciones de GA4, sitemap único, piloto de 5
+  videos), 1 funnel YouTube → sitio con puerta de piloto a 14 días, 2 CTR de las
+  dos fichas y cola larga. La decisión de idioma (2027-03-07), las listas «TOP N»
+  y más shorts quedan **fuera** y abren spec propia.
+- Correcciones del grilling que cambiaron la spec: el 95 % de sesiones en la
+  home era 77 %; «CTR sin marca» es en realidad «páginas distintas de la home»;
+  la posición 15–18 era la media de 28 días, no la actual; los 15 videos top no
+  cubren el 85 % de las vistas sino ~40 %; GA4 no admite filtro de datos por país
+  y el de IP no excluye `localhost`, así que se usan comparaciones guardadas; el
+  objetivo de 120 clics/mes no salía de ningún cálculo (queda en 55 a 90 días y
+  100 a 180); y la spec no era cerrable porque incluía una decisión del día 180.
+- Documentos: `docs/estrategia/07-adquisicion-youtube-y-search.md`,
+  `docs/operacion/09-adquisicion-utm.md` y
+  `specs/25-adquisicion-youtube-y-search.md`. Añadida la línea en `specs/TODO.md`
+  y alineada la meta de 90 días en `docs/estrategia/00-objetivos-y-kpis.md`.
+- El umbral de idioma no se mueve: las consultas en español son ~0,9 % de las
+  impresiones y el umbral es 10 %. El canal ES es alcance, no demanda de
+  búsqueda.
+
+Pendiente:
+
+- Ejecutar la Fase 0 (comparaciones, sitemap, lista de 30 y piloto de 5) y
+  congelar la línea base con la cobertura de vistas.
+- Lectura del piloto a 14 días y, si pasa, etiquetar los 25 restantes.
+- Leer a 28 días en 2027-01-07 contra las metas revisadas.

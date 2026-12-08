@@ -1,7 +1,7 @@
 # Idioma: español
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-04
+> **Última actualización:** 2026-12-08
 > **Responsable:** SEO / producto
 
 ## Contexto
@@ -67,17 +67,34 @@ sin atribución.
 Se revisa con datos, no por intuición. Reabrir cuando se cumplan las tres:
 
 1. **Ventana post-DNS de ≥ 90 días**, para no comparar tráfico legacy con el
-   sitio nuevo.
+   sitio nuevo. El DNS cambió el 2026-12-07, así que la primera lectura válida
+   es el **2027-03-07**.
 2. **Demanda sostenida en español:** consultas con términos en español ≥ 10 %
    de las impresiones del sitio durante dos ventanas consecutivas de 28 días, o
    una consulta en español con posición ≤ 20 e impresiones suficientes para
-   justificar una página propia.
+   justificar una página propia. Lectura del 2026-12-08: **0,9 %**, muy por
+   debajo del umbral.
 3. **SPEC 18 cerrada**, para no mezclar la medición editorial con un cambio de
    arquitectura de idioma.
 
 El umbral es operativo y revisable por el lead. Si se cumple, se abre una spec
 de internacionalización con alcance de traducción completa; no se improvisa una
 versión parcial.
+
+### El canal de YouTube no cambia el criterio
+
+El canal español (`what-a-show`) tiene 15.600 suscriptores, 108.294 vistas y
+170 s de retención media por vista, frente a 37 s del canal inglés. Es un dato
+de **alcance**, no de demanda de búsqueda: mide una audiencia que ya existe en
+YouTube, no personas que buscan en Google. No sustituye a ninguno de los tres
+criterios.
+
+Se incorpora como **evidencia complementaria** en la revisión del 2027-03-07: si
+el funnel de
+[`07-adquisicion-youtube-y-search.md`](07-adquisicion-youtube-y-search.md)
+demuestra que el canal ES puede enviar tráfico medible al sitio, ese dato se
+suma a la decisión junto con los otros dos criterios. Si no lo demuestra, la
+traducción sigue sin justificación.
 
 ## Siguientes pasos
 
