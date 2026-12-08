@@ -1,7 +1,7 @@
 # Índices públicos y capa para agentes de IA
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-07
+> **Última actualización:** 2026-12-08
 > **Responsable:** Desarrollo web / SEO
 
 ## Contexto
@@ -16,7 +16,7 @@ consultas existentes y `robots.txt`.
 | --- | --- | --- |
 | `/bands/` | `src/app/bands/page.tsx` + `src/lib/index-seo.ts` | 200; 8 bandas con logo, país, género, fundación y conteo. `CollectionPage` + `ItemList`. |
 | `/videos/` | `src/app/videos/page.tsx` + `src/lib/index-seo.ts` | 200; 75 videos agrupados por banda. `CollectionPage` + `ItemList`. |
-| `/llms.txt` | `src/app/llms.txt/route.ts` | 200 `text/plain; charset=utf-8`; resumen, política editorial, 8 bandas, 32 álbumes y 75 historias. |
+| `/llms.txt` | `src/app/llms.txt/route.ts` + `src/lib/llms.ts` | 200 `text/plain; charset=utf-8`; resumen, política editorial, **línea de alcance**, **última actualización**, 8 bandas, 32 álbumes y 75 historias. |
 | `/feed.xml` | `src/app/feed.xml/route.ts` | 200 `application/rss+xml; charset=utf-8`; 30 historias, solo extracto. |
 | `/robots.txt` | `src/app/robots.ts` | Grupos de recuperación, entrenamiento y `*`. |
 | `/feed/rss.xml` | `src/lib/legacy-redirects.ts` | 301 a `/feed.xml`. |
@@ -106,6 +106,22 @@ Criterio de lectura el **2027-01-04** (28 días):
   nuevas, la siguiente palanca es contenido y enlazado interno de `/videos/`,
   no reabrir el sitemap de medios.
 
+## `llms.txt`
+
+Además del resumen y los listados, el archivo declara dos cosas desde la
+SPEC 27:
+
+- **Scope:** qué cubre el archivo (historias, bandas y álbumes en inglés, solo
+  páginas HTML canónicas) y que es un índice para agentes, no un sitemap.
+- **Last updated:** fecha en UTC calculada con
+  `greatest(max(content_updated_at), max(published_at))` de `stories`
+  (`getLlmsLastUpdated`). No hay fecha escrita a mano: cambia cuando se edita o
+  publica una ficha. Si la tabla estuviera vacía, cae a la fecha actual.
+
+El texto se construye en `src/lib/llms.ts` (función pura) y se prueba en
+`src/lib/llms.test.ts`. Google ignora `llms.txt`; se mantiene por los demás
+agentes y no se presenta como palanca.
+
 ## Verificación rápida
 
 ```bash
@@ -114,6 +130,8 @@ for p in /bands/ /videos/ /llms.txt /feed.xml /robots.txt; do
 done
 
 echo "llms links: $(curl -s http://localhost:3000/llms.txt | grep -c '^- \[')"   # 115
+curl -s http://localhost:3000/llms.txt | grep -m1 'Last updated:'                # fecha UTC
+curl -s http://localhost:3000/llms.txt | grep -m1 '^- Scope:'                   # alcance
 echo "feed items: $(curl -s http://localhost:3000/feed.xml | grep -c '<item>')"  # 30
 curl -sI http://localhost:3000/feed/rss.xml | grep -i '^location'                # /feed.xml
 ```
@@ -124,16 +142,40 @@ caracteres como máximo.
 
 ## `robots.txt`
 
-Grupos actuales:
+Grupos actuales (`src/lib/robots.ts`, probado en `src/lib/robots.test.ts`):
 
 - **Recuperación (permitidos):** `OAI-SearchBot`, `ChatGPT-User`,
-  `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Bingbot`,
-  `DuckDuckBot`.
+  `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`,
+  `Bingbot`, `DuckDuckBot`, `DuckAssistBot`, `meta-webindexer`,
+  `meta-externalfetcher`.
 - **Entrenamiento (bloqueados):** `GPTBot`, `ClaudeBot`, `Google-Extended`,
   `Applebot-Extended`, `CCBot`.
-- **`*`:** `Allow: /` con `Disallow: /api/`, `/search/` y `/admin/`.
+- **`*`:** `Allow: /` con `Disallow: /api/`, `/search/`, `/admin/`, `/offline/`
+  y `/serwist/`.
 
-Los grupos de recuperación también llevan los tres `Disallow` privados para no
+**Fetchers añadidos el 2026-12-08 (SPEC 27):**
+
+| Bot | Para qué sirve | Documentación |
+| --- | --- | --- |
+| `Perplexity-User` | Peticiones iniciadas por un usuario de Perplexity. Suele ignorar `robots.txt`, pero se declara para WAF y auditoría. | [docs.perplexity.ai/guides/bots](https://docs.perplexity.ai/guides/bots) |
+| `DuckAssistBot` | Respuestas asistidas de DuckDuckGo, que citan la fuente. | [duckduckgo.com/duckduckgo-help-pages/results/duckassistbot](https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot/) |
+| `meta-webindexer` | Índice de búsqueda de IA de Meta; permite citar y enlazar. | [developers.facebook.com/docs/sharing/webmasters/web-crawlers](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers) |
+| `meta-externalfetcher` | Enlaces pedidos por un usuario de Meta; puede saltarse `robots.txt`. | misma página de Meta |
+
+`OAI-AdsBot` (OpenAI) no se añade: solo visita páginas enviadas como anuncio.
+`meta-externalagent` (entrenamiento de Meta) no se bloquea en esta spec; abrir
+esa decisión exige probar antes con `User-Agent` real.
+
+**Matiz sobre `Google-Extended` (2026-12-08):** según la
+[documentación de controles de Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls),
+ese token limita el entrenamiento **y el *grounding* en productos de IA que no
+son Search** (por ejemplo, la app Gemini). Bloquearlo **no** afecta a AI
+Overviews ni a AI Mode, que dependen del ajuste «IA generativa» de Search
+Console. El coste de mantenerlo bloqueado es no ser citado en la app Gemini; la
+decisión y su fecha de revisión están en
+[`specs/27-seo-agentes-ia.md`](../../specs/27-seo-agentes-ia.md) (decisión 5).
+
+Los grupos de recuperación también llevan los cinco `Disallow` privados para no
 invitar a crawlers de IA a rutas de administración o búsqueda.
 
 **Cloudflare:** si el DNS final sigue en Cloudflare, su configuración manda

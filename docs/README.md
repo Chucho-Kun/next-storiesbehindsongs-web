@@ -93,9 +93,14 @@ explícita. Nunca se resuelve en silencio dentro del código.
   y se enlazan desde el vídeo largo y la ficha. Inventario manual en
   `content/shorts/en.json` y seed con `npm run shorts:seed`. Procedimiento en
   [operacion/08-shorts-por-cancion.md](operacion/08-shorts-por-cancion.md).
-- **Agentes de IA:** `/llms.txt` (8 bandas, 32 álbumes, 75 historias),
+- **Agentes de IA:** `/llms.txt` (8 bandas, 32 álbumes, 75 historias; con
+  alcance y última actualización calculada de la base desde la SPEC 27),
   `/feed.xml` (30 historias, solo extracto), `robots.txt` con recuperación
-  permitida y entrenamiento bloqueado, y evento `ai_referral` sin cookies.
+  permitida (`Perplexity-User`, `DuckAssistBot`, `meta-webindexer` y
+  `meta-externalfetcher` desde el 2026-12-08) y entrenamiento bloqueado, y
+  evento `ai_referral` sin cookies. Los pasos de consola (control de IA de GSC,
+  informe de IA, dimensiones de GA4, Bing y auditoría de 20 prompts) están en
+  [operacion/11-visibilidad-asistentes-ia.md](operacion/11-visibilidad-asistentes-ia.md).
 - **Contenido editorial:** pipeline `content/seo/` con backup, hash y `--apply`.
   El lote 1 de la SPEC 18 está aplicado en 5 fichas (Patience, Estranged,
   Don't Cry, We Are the World y Better Man) con `fact_sheet`, Quick facts y
@@ -223,7 +228,7 @@ Lo inmediato, en orden:
    el detalle de los canales, en
    [medicion/03-youtube.md](medicion/03-youtube.md). La SPEC 25 añade comentario
    fijado y CTA en el outro: ver
-   [`specs/25-adquisicion-youtube-y-search.md`](../specs/25-adquisicion-youtube-y-search.md)
+   [`specs/25-adquisicion-youtube-y-search.md`](../specs/implementados/25-adquisicion-youtube-y-search.md)
    y el runbook [operacion/09-adquisicion-utm.md](operacion/09-adquisicion-utm.md).
 7. **SPEC 22 implementada en código (2026-12-07):** fachada de YouTube,
    `push` de AdSense por viewport, portada optimizada y `npm run perf:audit`.
@@ -235,7 +240,7 @@ Lo inmediato, en orden:
 9. **Adquisición (2026-12-08):** la estrategia de YouTube + búsqueda y sus
    fases están en
    [estrategia/07-adquisicion-youtube-y-search.md](estrategia/07-adquisicion-youtube-y-search.md)
-   y en [`specs/25-adquisicion-youtube-y-search.md`](../specs/25-adquisicion-youtube-y-search.md).
+   y en [`specs/25-adquisicion-youtube-y-search.md`](../specs/implementados/25-adquisicion-youtube-y-search.md).
    La Fase 0 ya tiene sus artefactos de datos: **lista de 30 videos** con
    artículo, vistas, duración y enlaces UTM
    ([operacion/10-lista-30-videos.md](operacion/10-lista-30-videos.md)) y

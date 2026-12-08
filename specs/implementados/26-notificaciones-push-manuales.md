@@ -1,6 +1,6 @@
 # SPEC 26 — Notificaciones push manuales para la PWA
 
-> **Estado:** Aprobado (grilling 2026-12-08). Listo para implementar; queda
+> **Estado:** Impementado (grilling 2026-12-08). Listo para implementar; queda
 > pendiente la verificación funcional en iPhone/iPad.
 > **Depende de:** SPEC 21 (PWA instalable), SPEC 09 (medición), SPEC 22
 > (medición por proyecto), SPEC 24 (shorts)

@@ -786,7 +786,7 @@ editorial.**
   100 a 180); y la spec no era cerrable porque incluía una decisión del día 180.
 - Documentos: `docs/estrategia/07-adquisicion-youtube-y-search.md`,
   `docs/operacion/09-adquisicion-utm.md` y
-  `specs/25-adquisicion-youtube-y-search.md`. Añadida la línea en `specs/TODO.md`
+  `specs/implementados/25-adquisicion-youtube-y-search.md`. Añadida la línea en `specs/TODO.md`
   y alineada la meta de 90 días en `docs/estrategia/00-objetivos-y-kpis.md`.
 - El umbral de idioma no se mueve: las consultas en español son ~0,9 % de las
   impresiones y el umbral es 10 %. El canal ES es alcance, no demanda de
@@ -857,3 +857,49 @@ Pendiente:
   la función; si falla, se corrige en spec propia.
 - Revisar a 28 días: menos de 3 suscripciones activas o ningún `push_open` en
   destinos del sitio mantiene la capacidad como está, sin panel ni cron.
+
+### SPEC 27 — Visibilidad en asistentes de IA (ChatGPT, Perplexity, Gemini, AI Overviews)
+
+**Estado: Código implementado (2026-12-08, rama `spec-27-seo-agentes-ia`);
+Fase 0 en consola y contenido citable pendientes**
+
+- `/llms.txt` se construye en `src/lib/llms.ts` (función pura) y declara dos
+  líneas nuevas: **Scope** (historias, bandas y álbumes en inglés, solo HTML
+  canónico, índice para agentes y no sitemap) y **Last updated**. La fecha sale
+  de `getLlmsLastUpdated()`: `greatest(max(content_updated_at),
+  max(published_at))` de `stories`, en UTC; sin fecha escrita a mano.
+  Google ignora `llms.txt`; se mantiene por los demás agentes.
+- `robots.txt` pasa a `src/lib/robots.ts` (`buildRobots`, exposición de
+  `RETRIEVAL_BOTS` y `TRAINING_BOTS`). Añade a recuperación
+  `Perplexity-User`, `DuckAssistBot`, `meta-webindexer` y
+  `meta-externalfetcher`, verificados en la documentación vigente el
+  2026-12-08. `OAI-AdsBot` se descarta (solo anuncios) y
+  `meta-externalagent` (entrenamiento) no se toca sin probar con UA real.
+- Pruebas nuevas: `src/lib/llms.test.ts` y `src/lib/robots.test.ts` en
+  `npm test` (143/143). `tsc`, `lint` y `build` sin errores.
+- Verificación en producción (2026-12-08): `OAI-SearchBot`, `PerplexityBot`,
+  `Claude-SearchBot` y `Bingbot` responden 200 con contenido en
+  `/read/guns-n-roses/patience/`; el HTML con UA de bot y de navegador es
+  idéntico (`5419d146…`), sin cloaking.
+- Runbook con la verificación, los pasos de consola y la plantilla de la
+  auditoría de prompts: `docs/operacion/11-visibilidad-asistentes-ia.md`.
+  `docs/operacion/05-indices-y-capa-ia.md`, `docs/estrategia/01-seo.md` y
+  `docs/README.md` actualizados.
+- Ya estaban implementados de antes: bloque **Sources** en `StoryFacts` (2.2),
+  el envoltorio `<article>` pendiente de la ventana del lote 1 (1.6) y la
+  etiqueta **Updated** (2.3), que se hará junto con el `<article>` después del
+  2026-12-31.
+
+Pendiente:
+
+- Consola (Fase 0): confirmar el control de IA generativa de Search Console,
+  exportar el CSV del informe de IA, registrar `source` y `landing_path` en
+  GA4, guardar la exploración «IA», verificar Bing/Copilot y correr los 20
+  prompts con la plantilla del runbook.
+- Fase 2: primer párrafo respondón y fuentes visibles en las fichas con
+  `fact_sheet` (hoy 5), autor con credenciales y grupo de propiedades
+  sitio + YouTube en GSC.
+- Fase 3: lecturas mensuales del CSV, de los prompts y de `ai_referral`;
+  decidir `Google-Extended` cuando exista `__usage_ai-training`.
+- Commit de esta rama y verificación de `/llms.txt` y `/robots.txt` en el
+  dominio tras el despliegue.

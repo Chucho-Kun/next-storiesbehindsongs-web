@@ -38,13 +38,18 @@ Ya implementado y verificado:
 - Índices `/bands/` y `/videos/`: `CollectionPage` + `ItemList`, migas visibles,
   enlaces desde el footer y desde «Bands More Popular». Cada banda muestra sus
   3–5 tags principales y la ficha añade el bloque **More stories from {band}**.
-- `robots.txt` con `Disallow: /api/`, `/search/` y `/admin/`; permite los
-  crawlers de recuperación (OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
-  Claude-User, PerplexityBot, Bingbot, DuckDuckBot) y bloquea los de
-  entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot).
-- `/llms.txt` con resumen, política editorial, 8 bandas, 32 álbumes y 75
-  historias con URL absoluta; `/feed.xml` con las 30 historias más recientes y
-  solo extracto. `/feed/rss.xml` redirige 301 a `/feed.xml`.
+- `robots.txt` con `Disallow: /api/`, `/search/`, `/admin/`, `/offline/` y
+  `/serwist/`; permite los crawlers de recuperación (OAI-SearchBot,
+  ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User,
+  Bingbot, DuckDuckBot, DuckAssistBot, meta-webindexer, meta-externalfetcher) y
+  bloquea los de entrenamiento (GPTBot, ClaudeBot, Google-Extended,
+  Applebot-Extended, CCBot).
+- `/llms.txt` con resumen, política editorial, **línea de alcance**, **fecha de
+  actualización calculada de la base** (`greatest` de `content_updated_at` y
+  `published_at`), 8 bandas, 32 álbumes y 75 historias con URL absoluta;
+  `/feed.xml` con las 30 historias más recientes y solo extracto.
+  `/feed/rss.xml` redirige 301 a `/feed.xml`. Google ignora `llms.txt`: se
+  mantiene por los demás agentes, no como palanca.
 - `ai_referral` en GA4 para visitas desde asistentes de IA, sin cookies nuevas.
 - Pipeline editorial `content/seo/stories/{banda}/{cancion}.json` con backup,
   hash por ficha, dry-run, `--apply` y manifiesto.
@@ -64,6 +69,9 @@ Ya implementado y verificado:
 La verificación operativa de índices, `llms.txt`, feed, robots y `ai_referral`
 está en
 [../operacion/05-indices-y-capa-ia.md](../operacion/05-indices-y-capa-ia.md).
+La visibilidad en asistentes de IA (informe de GSC, auditoría de prompts,
+Bing/Copilot y límites de atribución) está en
+[../operacion/11-visibilidad-asistentes-ia.md](../operacion/11-visibilidad-asistentes-ia.md).
 
 Las 32 páginas de álbum se indexan y entran al sitemap desde el primer deploy
 aunque su `context` esté vacío: tienen portada, año, banda y video, que ya
@@ -324,7 +332,7 @@ supera, se abre una spec aparte con traducción completa y canónicas recíproca
 - **Adquisición:** la conversión YouTube → sitio, la secuencia de fases y la
   revisión de idioma están en
   [07-adquisicion-youtube-y-search.md](07-adquisicion-youtube-y-search.md) y en
-  [`specs/25-adquisicion-youtube-y-search.md`](../../specs/25-adquisicion-youtube-y-search.md).
+  [`specs/25-adquisicion-youtube-y-search.md`](../../specs/implementados/25-adquisicion-youtube-y-search.md).
 - **Lighthouse / CrUX:** LCP, CLS e INP en móvil. Un anuncio nuevo no puede
   empeorar CLS por encima de 0,1.
 

@@ -19,7 +19,7 @@ cuesta editar descripciones y ordenar la medición.
 
 Este documento fija el diagnóstico, las fases y las metas. La implementación
 paso a paso vive en
-[`specs/25-adquisicion-youtube-y-search.md`](../../specs/25-adquisicion-youtube-y-search.md)
+[`specs/25-adquisicion-youtube-y-search.md`](../../specs/implementados/25-adquisicion-youtube-y-search.md)
 y el procedimiento manual en
 [`docs/operacion/09-adquisicion-utm.md`](../operacion/09-adquisicion-utm.md).
 

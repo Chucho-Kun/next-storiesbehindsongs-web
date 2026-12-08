@@ -651,6 +651,24 @@ export async function getRecentStoriesForFeed(limit: number): Promise<FeedStory[
   return rows;
 }
 
+/**
+ * Fecha de la última edición editorial de cualquier ficha (contenido o
+ * publicación). Alimenta la línea «Last updated» de `/llms.txt` sin fechas
+ * escritas a mano. `greatest` de Postgres ignora los NULL.
+ */
+export async function getLlmsLastUpdated(): Promise<Date> {
+  const [row] = await db
+    .select({
+      lastUpdated: sql<
+        Date | null
+      >`greatest(max(${stories.contentUpdatedAt}), max(${stories.publishedAt}))`,
+    })
+    .from(stories);
+
+  const value = row?.lastUpdated;
+  return value ? new Date(value) : new Date();
+}
+
 export async function getStoriesForLlms(): Promise<LlmsStory[]> {
   return db
     .select({

@@ -1,6 +1,6 @@
 # SPEC 25 — Adquisición: YouTube, búsqueda y medición
 
-> **Estado:** Aprobado revisado tras grilling y verificado con datos (2026-12-08).
+> **Estado:** Implementado revisado tras grilling y verificado con datos (2026-12-08).
 > Sin cambios de código: la Fase 0 y la Fase 1 son operación y consola. La Fase 2
 > es contenido editorial y **no** modifica plantilla.
 > **Ejecución:** la Fase 0.3 y la 0.6 tienen artefactos de datos el 2026-12-08.

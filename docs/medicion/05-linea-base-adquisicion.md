@@ -5,7 +5,7 @@
 > **Responsable:** analítica / producto
 
 Foto de partida de la Fase 0.6 de la
-[SPEC 25](../../specs/25-adquisicion-youtube-y-search.md). Todas las lecturas
+[SPEC 25](../../specs/implementados/25-adquisicion-youtube-y-search.md). Todas las lecturas
 posteriores se comparan contra esta tabla y **anotan qué comparación de GA4
 usaron** («tráfico válido» o «sin centro de datos»).
 
