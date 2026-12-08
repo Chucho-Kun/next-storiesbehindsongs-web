@@ -8,6 +8,7 @@ import {
   getBands,
   getPopularStories,
   getRecentStories,
+  getShortsByBand,
   getTopTagsByBand,
 } from "@/db/queries";
 import {
@@ -19,6 +20,7 @@ import { jsonLdString } from "@/lib/story-seo";
 import { AlbumShelf } from "@/shared/sections/AlbumShelf";
 import { BandInfo } from "@/shared/sections/BandInfo";
 import { BandsCarousel } from "@/shared/sections/BandsCarousel";
+import { ShortsGrid } from "@/shared/sections/ShortsGrid";
 import { StoryGrid } from "@/shared/sections/StoryGrid";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { TagPill } from "@/shared/ui/TagPill";
@@ -50,12 +52,14 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
   const band = await loadBand(bandSlug);
   if (!band) notFound();
 
-  const [albums, recentStories, popularStories, bands, topTags] = await Promise.all([
+  const [albums, recentStories, popularStories, bands, topTags, shorts] = await Promise.all([
     getAlbumsByBand(band.id),
     getRecentStories(PAGE_SIZE, 0, band.slug),
-    getPopularStories(PAGE_SIZE, 0, undefined, band.slug),
+    // Solo el top 5: sin «View More» en la sección de populares.
+    getPopularStories(5, 0, undefined, band.slug),
     getBands(8, 0),
     getTopTagsByBand(band.id, 5),
+    getShortsByBand(band.slug),
   ]);
 
   const jsonLd = [buildBandBreadcrumbJsonLd(band), buildMusicGroupJsonLd(band)];
@@ -103,6 +107,7 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
         initialStories={recentStories}
       />
       <BandsCarousel bands={bands} />
+      <ShortsGrid band={band} shorts={shorts} />
       <StoryGrid
         title={`Most Popular Songs of ${band.name}`}
         baseUrl={`/api/stories/?section=popular&band=${band.slug}`}

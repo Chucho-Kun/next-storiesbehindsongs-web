@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, ilike, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { AlbumSource } from "@/lib/album-sources";
+import { hasCompleteShort } from "@/lib/shorts";
 import type { StoryFactSheet } from "@/lib/story-facts";
 import { db } from "./index";
 import { albums, bands, stories, storyTags, tags } from "./schema";
@@ -127,6 +128,17 @@ export type VideoIndexItem = {
   slug: string;
   title: string;
   album: string;
+  band: { slug: string; name: string; logoPath: string };
+};
+
+export type ShortCard = {
+  id: number;
+  slug: string;
+  title: string;
+  shortId: string;
+  shortTitle: string;
+  shortDescription: string;
+  shortDurationSeconds: number;
   band: { slug: string; name: string; logoPath: string };
 };
 
@@ -516,6 +528,45 @@ export async function getAllStorySlugs(): Promise<{ band: string; song: string }
     .select({ band: bands.slug, song: stories.slug })
     .from(stories)
     .innerJoin(bands, eq(stories.bandId, bands.id));
+}
+
+/** Shorts curados de una banda, para la sección de su página. */
+export async function getShortsByBand(bandSlug: string): Promise<ShortCard[]> {
+  const rows = await db
+    .select({
+      id: stories.id,
+      slug: stories.slug,
+      title: stories.title,
+      shortId: stories.shortId,
+      shortTitle: stories.shortTitle,
+      shortDescription: stories.shortDescription,
+      shortPublishedAt: stories.shortPublishedAt,
+      shortDurationSeconds: stories.shortDurationSeconds,
+      bandSlug: bands.slug,
+      bandName: bands.name,
+      bandLogoPath: bands.logoPath,
+    })
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .where(and(eq(bands.slug, bandSlug), isNotNull(stories.shortId)))
+    .orderBy(desc(stories.shortPublishedAt), desc(stories.id));
+
+  const shorts: ShortCard[] = [];
+  for (const row of rows) {
+    if (!hasCompleteShort(row)) continue;
+    shorts.push({
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      shortId: row.shortId,
+      shortTitle: row.shortTitle,
+      shortDescription: row.shortDescription,
+      shortDurationSeconds: row.shortDurationSeconds,
+      band: { slug: row.bandSlug, name: row.bandName, logoPath: row.bandLogoPath },
+    });
+  }
+
+  return shorts;
 }
 
 /** Slugs de las historias que abren página propia de short (SPEC 24). */
