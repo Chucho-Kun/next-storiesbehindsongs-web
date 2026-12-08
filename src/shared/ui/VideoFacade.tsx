@@ -5,10 +5,18 @@ import { trackEvent } from "@/lib/analytics";
 import {
   videoPlayParams,
   youtubeEmbedUrl,
+  youtubeShortThumbnail,
   youtubeThumbnails,
   youtubeWatchUrl,
   type VideoLocation,
 } from "@/lib/video-facade";
+
+export type VideoOrientation = "landscape" | "portrait";
+
+const FRAME_CLASSES: Record<VideoOrientation, string> = {
+  landscape: "relative aspect-video w-full bg-black",
+  portrait: "relative mx-auto aspect-[9/16] w-full max-w-[420px] bg-black",
+};
 
 /**
  * Fachada de YouTube: el HTML inicial solo lleva la miniatura y un enlace real
@@ -19,17 +27,23 @@ export function VideoFacade({
   youtubeId,
   title,
   location,
+  orientation = "landscape",
 }: {
   youtubeId: string;
   title: string;
   location: VideoLocation;
+  orientation?: VideoOrientation;
 }) {
   const [playing, setPlaying] = useState(false);
   const [thumbnailIndex, setThumbnailIndex] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  const thumbnails = youtubeThumbnails(youtubeId);
+  const thumbnails =
+    orientation === "portrait"
+      ? [youtubeShortThumbnail(youtubeId)]
+      : youtubeThumbnails(youtubeId);
   const thumbnail = thumbnails[thumbnailIndex];
+  const frameClass = FRAME_CLASSES[orientation];
 
   function startPlayback() {
     trackEvent("video_play", videoPlayParams(youtubeId, location));
@@ -38,7 +52,7 @@ export function VideoFacade({
 
   if (playing) {
     return (
-      <div className="relative aspect-video w-full bg-black">
+      <div className={frameClass}>
         <iframe
           ref={iframeRef}
           src={youtubeEmbedUrl(youtubeId)}
@@ -53,7 +67,7 @@ export function VideoFacade({
   }
 
   return (
-    <div className="relative aspect-video w-full bg-black">
+    <div className={frameClass}>
       <a
         href={youtubeWatchUrl(youtubeId)}
         aria-label={`Play video: ${title}`}

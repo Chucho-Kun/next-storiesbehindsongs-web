@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { AUTHOR_PATH } from "@/lib/author";
 import { SITE_URL } from "@/lib/analytics";
+import { hasCompleteShort } from "@/lib/shorts";
 import {
   getAllAlbumsForSitemap,
   getAllBandSlugs,
@@ -48,20 +49,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  const storyPages: MetadataRoute.Sitemap = stories.flatMap((story) => [
-    {
-      url: `${base}/read/${story.band}/${story.song}/`,
-      lastModified: story.publishedAt,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${base}/videos/${story.band}/${story.song}/`,
-      lastModified: story.publishedAt,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    },
-  ]);
+  const storyPages: MetadataRoute.Sitemap = stories.flatMap((story) => {
+    const pages: MetadataRoute.Sitemap = [
+      {
+        url: `${base}/read/${story.band}/${story.song}/`,
+        lastModified: story.publishedAt,
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+      },
+      {
+        url: `${base}/videos/${story.band}/${story.song}/`,
+        lastModified: story.publishedAt,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      },
+    ];
+
+    // Solo las historias con short curado completo abren página propia (SPEC 24).
+    if (hasCompleteShort(story)) {
+      pages.push({
+        url: `${base}/videoclip/${story.band}/${story.song}/`,
+        lastModified: story.shortPublishedAt,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      });
+    }
+
+    return pages;
+  });
 
   const albumPages: MetadataRoute.Sitemap = albums.map((album) => ({
     url: `${base}/albums/${album.band}/${album.album}/`,

@@ -9,6 +9,7 @@ import {
   type Favorite,
 } from "@/lib/favorites";
 import { videoPath } from "@/lib/video-seo";
+import { shortPath, isShortEligible } from "@/lib/short-seo";
 import { FavoriteButton } from "@/shared/favorites/FavoriteButton";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { LinkButton } from "@/shared/ui/LinkButton";
@@ -189,6 +190,7 @@ export function StoryHero({
 
       <div className="flex flex-wrap items-center gap-3">
         <LinkButton href={videoPath(story)}>View Only Video</LinkButton>
+        {isShortEligible(story) && <LinkButton href={shortPath(story)}>View Short</LinkButton>}
         <FavoriteButton favorite={favorite} />
       </div>
 

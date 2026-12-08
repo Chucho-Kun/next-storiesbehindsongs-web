@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   videoPlayParams,
   youtubeEmbedUrl,
+  youtubeShortThumbnail,
   youtubeThumbnails,
   youtubeWatchUrl,
 } from "./video-facade";
@@ -14,6 +15,13 @@ test("uses maxres first and hq as the fallback thumbnail", () => {
     `https://i.ytimg.com/vi/${ID}/maxresdefault.jpg`,
     `https://i.ytimg.com/vi/${ID}/hqdefault.jpg`,
   ]);
+});
+
+test("shorts always use hqdefault as the only thumbnail", () => {
+  assert.equal(
+    youtubeShortThumbnail(ID),
+    `https://i.ytimg.com/vi/${ID}/hqdefault.jpg`,
+  );
 });
 
 test("builds the watch link used when JavaScript is unavailable", () => {
@@ -31,5 +39,9 @@ test("video_play carries the youtube id and the placement", () => {
   assert.deepEqual(videoPlayParams(ID, "story_video"), {
     youtube_id: ID,
     location: "story_video",
+  });
+  assert.deepEqual(videoPlayParams(ID, "short_page"), {
+    youtube_id: ID,
+    location: "short_page",
   });
 });

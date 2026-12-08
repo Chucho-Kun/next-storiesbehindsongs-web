@@ -36,7 +36,6 @@ test("maps the main legacy trees by pattern", () => {
   assert.equal(map.get("/bandas/:band/"), "/bands/:band/");
   assert.equal(map.get("/banda/:band.php"), "/bands/:band/");
   assert.equal(map.get("/leer/:band/:song/"), "/read/:band/:song/");
-  assert.equal(map.get("/videoclip/:band/:song/"), "/videos/:band/:song/");
   assert.equal(map.get("/quienes-somos/"), "/about/");
   assert.equal(map.get("/aviso-privacidad/"), "/notice-of-privacy/");
   assert.equal(map.get("/contacto/"), "/contact/");
@@ -49,6 +48,7 @@ test("does not redirect the routes that already exist", () => {
   const sources = LEGACY_REDIRECTS.map((rule) => rule.source);
   assert.equal(sources.includes("/read/:band/:song/"), false);
   assert.equal(sources.includes("/videos/:band/:song/"), false);
+  assert.equal(sources.includes("/videoclip/:band/:song/"), false);
 });
 
 test("returns Next redirects with statusCode 301", () => {

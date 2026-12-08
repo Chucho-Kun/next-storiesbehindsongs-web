@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getAllStorySlugs, getStoryBySlugs } from "@/db/queries";
+import { shortPath, isShortEligible } from "@/lib/short-seo";
 import { jsonLdString, storyPath } from "@/lib/story-seo";
 import {
   buildVideoBreadcrumbJsonLd,
@@ -62,8 +64,16 @@ export default async function VideoPage({ params }: { params: Promise<Params> })
           ]}
         />
         <VideoHero story={story} />
-        <div className="flex justify-center pb-4">
+        <div className="flex flex-col items-center gap-3 pb-4">
           <LinkButton href={storyPath(story)}>Read Full Article</LinkButton>
+          {isShortEligible(story) && (
+            <Link
+              href={shortPath(story)}
+              className="text-sm font-semibold text-neutral-700 underline hover:text-neutral-900"
+            >
+              Watch the short
+            </Link>
+          )}
         </div>
       </div>
     </div>

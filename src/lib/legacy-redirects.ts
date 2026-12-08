@@ -19,7 +19,6 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   { source: "/bandas/:band/", destination: "/bands/:band/", statusCode: 301 },
   { source: "/banda/:band.php", destination: "/bands/:band/", statusCode: 301 },
   { source: "/leer/:band/:song/", destination: "/read/:band/:song/", statusCode: 301 },
-  { source: "/videoclip/:band/:song/", destination: "/videos/:band/:song/", statusCode: 301 },
   { source: "/quienes-somos/", destination: "/about/", statusCode: 301 },
   { source: "/aviso-privacidad/", destination: "/notice-of-privacy/", statusCode: 301 },
   { source: "/contacto/", destination: "/contact/", statusCode: 301 },
