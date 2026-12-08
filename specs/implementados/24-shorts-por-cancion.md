@@ -1,7 +1,8 @@
 # SPEC 24 — Página de short por canción para la señal de vídeo
 
-> **Estado:** Aprobada para implementación (2026-12-07); playlist y mapeo de las
-> 8 canciones de Michael Jackson confirmados.
+> **Estado:** Implementado (2026-12-08); playlist y mapeo de las
+> 8 canciones de Michael Jackson confirmados. Quedan migración y seed en
+> producción y la medición a 28 días.
 > **Depende de:** SPEC 05 (página de video), SPEC 17 (plataforma SEO), SPEC 22
 > (fachada de YouTube), SPEC 23 (sitemaps)
 > **Fecha:** 2026-12-07

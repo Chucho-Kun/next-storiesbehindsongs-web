@@ -172,7 +172,8 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `AdSlot` con `push` por viewport y la portada de álbum por `next/image`; el
   presupuesto se comprueba con `npm run perf:audit` (mediana de 3, móvil
   simulado). Quedan pendientes de consola la propagación de Auto Ads (ya
-  desactivados el 2026-12-07) y el envío de sitemaps.
+  desactivados el 2026-12-07) y la retirada de los sitemaps legacy, documentada
+  en la SPEC 23.
 
 ## Continuar aquí (handoff 2026-12-07)
 
@@ -196,12 +197,15 @@ Lo inmediato, en orden:
    [operacion/06-fuentes-albumes.md](operacion/06-fuentes-albumes.md) queda como
    mejora.
 5. **Dominio verificado (2026-12-07):** `robots.txt`, los 301 legacy y las
-   canónicas responden bien; las tres URLs inspeccionadas están indexadas. Los
-   cuatro sitemaps legacy ya están muertos o redirigidos (tres 404 y uno 301) y
-   no sostienen exposición medible; se retiran ahora como limpieza y se deja
-   `/sitemap.xml` como único sitemap. No se construye sitemap de medios (SPEC 23,
-   [`specs/pendientes/23-retiro-sitemaps-legacy.md`](../specs/pendientes/23-retiro-sitemaps-legacy.md)).
-   Guía:
+   canónicas responden bien; las tres URLs inspeccionadas están indexadas.
+   **Sitemaps legacy (SPEC 23, documentada):** los cuatro antiguos ya están
+   muertos o redirigidos (tres 404 y uno 301) y no sostienen exposición medible;
+   se retiran como limpieza y se deja `/sitemap.xml` como único sitemap. No se
+   construye sitemap de medios. La decisión, la línea base (Imagen 84 / Vídeo 7
+   impresiones en 2026-11-09 → 2026-12-06), el criterio a 28 días (2027-01-04)
+   y las condiciones de reapertura están en
+   [`specs/implementados/23-retiro-sitemaps-legacy.md`](../specs/implementados/23-retiro-sitemaps-legacy.md);
+   queda ejecutar el envío y la retirada en la interfaz de GSC. Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
 6. **Etiquetar con UTM los enlaces de los 10 videos más vistos de cada canal**
    (`utm_campaign=stories-en|what-a-show-es`). Sin eso no se puede atribuir una
@@ -209,9 +213,8 @@ Lo inmediato, en orden:
 7. **SPEC 22 implementada en código (2026-12-07):** fachada de YouTube,
    `push` de AdSense por viewport, portada optimizada y `npm run perf:audit`.
    Quedan manuales: verificar la propagación de Auto Ads ya desactivados y
-   `/about/`, enviar
-   `/sitemap.xml`, aplicar el filtro de tráfico interno y medir la mediana de 3
-   después del despliegue.
+   `/about/`, ejecutar el retiro de sitemaps de la SPEC 23, aplicar el filtro de
+   tráfico interno y medir la mediana de 3 después del despliegue.
 8. **Cloudflare:** si el DNS final sigue allí, desactivar «Block AI bots» y Bot
    Fight Mode para los crawlers de recuperación y probar con user-agent real.
 

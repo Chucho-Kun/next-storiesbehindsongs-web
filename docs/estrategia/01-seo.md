@@ -77,16 +77,17 @@ inspeccionadas (home, `patience`, `we-are-the-world`) devuelven
 `Submitted and indexed`, canónica de Google igual a la del usuario y
 `robots.txt` permitido. Los 301 legacy responden en un solo salto.
 
-Queda pendiente que Search Console sustituya los sitemaps legacy
-(`/sitemaps/stories.xml`, `sitemapImg.xml`, `sitemapNews.xml`,
-`sitemapVideo.xml`) por el `/sitemap.xml` de 249 URLs. Estado verificado el
-2026-12-07: `stories.xml` redirige 301 al nuevo y los otros tres responden 404.
-La decisión del grilling es retirarlos ahora como limpieza, sin construir un
-sitemap de medios: Google ya detecta imágenes y videos por el HTML y
-`VideoObject`, y la exposición medida es mínima (83 impresiones de Imagen y 7 de
-Vídeo en 28 días). La línea base y el criterio a 28 días están en la SPEC 23
-([`specs/pendientes/23-retiro-sitemaps-legacy.md`](../../specs/pendientes/23-retiro-sitemaps-legacy.md)).
-El procedimiento manual está en
+La retirada de los sitemaps legacy queda documentada y lista para ejecutar
+(SPEC 23, archivada en
+[`specs/implementados/23-retiro-sitemaps-legacy.md`](../../specs/implementados/23-retiro-sitemaps-legacy.md)).
+A 2026-12-07 `/sitemap.xml` responde 200 y los legacy están muertos (tres 404 y
+uno 301), así que el paso pendiente es de consola: enviar `/sitemap.xml` y
+retirar los cuatro antiguos. No se construye un sitemap de medios: Google ya
+detecta imágenes y videos por el HTML y `VideoObject`. Línea base de exposición
+(GSC, ventana 2026-11-09 → 2026-12-06, lectura 2026-12-07): Imagen 84
+impresiones y 0 clics; Vídeo 7 impresiones y 0 clics, solo desde la URL legacy
+`/videoclip/michael-jackson/we-are-the-world/`. El criterio a 28 días
+(2027-01-04) y las condiciones de reapertura están en
 [../operacion/05-indices-y-capa-ia.md](../operacion/05-indices-y-capa-ia.md).
 
 Caché del router: medido con el header `x-nextjs-stale-time` en la ficha con

@@ -16,7 +16,7 @@ YouTube es la fuente editorial, no una dependencia de runtime.
 test runner, TypeScript. La YouTube Data API se difiere a la fase 2; esta
 entrega no usa credenciales de YouTube.
 
-**Spec:** `specs/pendientes/24-shorts-por-cancion.md`
+**Spec:** `specs/implementados/24-shorts-por-cancion.md`
 
 ## Global Constraints
 
