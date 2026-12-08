@@ -130,3 +130,43 @@ export const storyTags = pgTable(
   },
   (table) => [primaryKey({ columns: [table.storyId, table.tagId] })],
 );
+
+export const pushSubscriptions = pgTable(
+  "push_subscriptions",
+  {
+    id: serial("id").primaryKey(),
+    endpoint: text("endpoint").notNull(),
+    p256dh: varchar("p256dh", { length: 128 }).notNull(),
+    auth: varchar("auth", { length: 32 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSuccessAt: timestamp("last_success_at", { withTimezone: true }),
+    failureCount: integer("failure_count").notNull().default(0),
+    disabledAt: timestamp("disabled_at", { withTimezone: true }),
+  },
+  (table) => [
+    unique("push_subscriptions_endpoint_unique").on(table.endpoint),
+    index("push_subscriptions_active_idx").on(table.disabledAt, table.id),
+  ],
+);
+
+export const pushNotifications = pgTable(
+  "push_notifications",
+  {
+    id: serial("id").primaryKey(),
+    title: varchar("title", { length: 80 }).notNull(),
+    body: varchar("body", { length: 200 }).notNull(),
+    url: text("url").notNull(),
+    imageUrl: text("image_url"),
+    tag: varchar("tag", { length: 32 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    totalCount: integer("total_count").notNull().default(0),
+    sentCount: integer("sent_count").notNull().default(0),
+    failedCount: integer("failed_count").notNull().default(0),
+    removedCount: integer("removed_count").notNull().default(0),
+  },
+  (table) => [
+    unique("push_notifications_tag_unique").on(table.tag),
+    index("push_notifications_created_at_idx").on(table.createdAt),
+  ],
+);

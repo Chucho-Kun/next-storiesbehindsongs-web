@@ -14,6 +14,7 @@ import { Header } from "@/shared/layout/Header";
 import { OfflineBanner } from "@/shared/pwa/OfflineBanner";
 import { PwaLaunchTracker } from "@/shared/pwa/PwaLaunchTracker";
 import { PwaUpdatePrompt } from "@/shared/pwa/PwaUpdatePrompt";
+import { PushOpenTracker } from "@/shared/pwa/PushOpenTracker";
 import { LanguageSwitcher } from "@/shared/ui/LanguageSwitcher";
 import { ScrollToTopButton } from "@/shared/ui/ScrollToTopButton";
 import "./globals.css";
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <PwaUpdatePrompt />
           <PwaLaunchTracker />
+          <PushOpenTracker />
           <LanguageSwitcher />
           <ScrollToTopButton />
           <FavoritesFab />

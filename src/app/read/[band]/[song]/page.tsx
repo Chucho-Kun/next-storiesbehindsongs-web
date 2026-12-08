@@ -12,6 +12,7 @@ import {
 } from "@/lib/story-seo";
 import { AdSlot } from "@/shared/analytics/AdSlot";
 import { PopularStoriesSidebar } from "@/shared/sections/PopularStoriesSidebar";
+import { PushAlertsCard } from "@/shared/pwa/PushAlertsCard";
 import { RelatedSongs } from "@/shared/sections/RelatedSongs";
 import { StoryBody } from "@/shared/sections/StoryBody";
 import { StoryContextLinks } from "@/shared/sections/StoryContextLinks";
@@ -76,6 +77,7 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             />
             <YoutubeChannelPromo />
             <StoryBody html={story.bodyHtml} />
+            <PushAlertsCard />
             <StoryContextLinks story={story} />
             <StoryFacts factSheet={story.factSheet} />
             <AdSlot

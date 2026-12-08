@@ -30,3 +30,18 @@ export function isIos(): boolean {
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
   );
 }
+
+/**
+ * Safari de escritorio fuera del modo app. Web Push de macOS exige Add to
+ * Dock; la SPEC 26 no construye esa guía y oculta el botón.
+ */
+export function isMacSafariOutsideApp(): boolean {
+  if (typeof navigator === "undefined" || isStandalone()) return false;
+
+  const ua = navigator.userAgent;
+  const isSafari =
+    /Safari\//.test(ua) &&
+    !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(ua);
+
+  return isSafari && /Macintosh/.test(ua);
+}

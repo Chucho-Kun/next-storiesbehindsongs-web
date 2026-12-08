@@ -184,6 +184,77 @@
 
 - **Uso:** mide adopción real. Detecta `display-mode: standalone` o `navigator.standalone` en iOS. Un lanzamiento completamente offline no se cuenta porque GA4 no carga.
 
+### `push_alerts_available`
+
+- **Origen:** `src/shared/pwa/PushAlerts.tsx` y `src/shared/pwa/PushAlertsCard.tsx`.
+- **Cuándo:** el botón del footer o la tarjeta de la ficha queda visible por primera vez en la sesión para ese `placement`.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `platform` | string | `ios` u `other`. |
+  | `placement` | string | `footer` o `article`. |
+
+- **Uso:** es el denominador de la adopción de push. Un `placement: article` sin `push_subscribed` indica que la tarjeta no convence; un `footer` alto con pocas altas indica que la vía permanente no se ve.
+
+### `push_permission_result`
+
+- **Origen:** `src/shared/pwa/usePushAlerts.ts`.
+- **Cuándo:** el navegador devuelve la respuesta al permiso de notificaciones.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `result` | string | `granted`, `denied` o `default`. |
+  | `platform` | string | `ios` u `other`. |
+  | `placement` | string | `footer` o `article`. |
+
+- **Uso:** separa el rechazo explícito (`denied`) del cierre del diálogo sin decidir (`default`). El permiso solo se pide tras un clic.
+
+### `push_subscribed`
+
+- **Origen:** `src/shared/pwa/usePushAlerts.ts`.
+- **Cuándo:** el `POST /api/push/subscribe` termina bien y la suscripción queda guardada.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `platform` | string | `ios` u `other`. |
+  | `placement` | string | `footer` o `article`. |
+
+- **Uso:** es la conversión real del alta. Si el `POST` falla, no se emite; la suscripción local se conserva para reintentar.
+
+### `push_unsubscribed`
+
+- **Origen:** `src/shared/pwa/usePushAlerts.ts`.
+- **Cuándo:** el usuario pulsa **Turn off** y el `DELETE` responde bien.
+- **Parámetros:** ninguno.
+- **Uso:** mide la baja voluntaria. No distingue si el usuario vuelve a activarla más tarde.
+
+### `push_alert_dismissed`
+
+- **Origen:** `src/shared/pwa/PushAlertsCard.tsx`.
+- **Cuándo:** el usuario pulsa **Not now** en la tarjeta de la ficha.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `placement` | string | Siempre `article`. |
+
+- **Uso:** mide el rechazo a la tarjeta, no a las notificaciones. La tarjeta no vuelve a aparecer si `localStorage` conserva la decisión.
+
+### `push_open`
+
+- **Origen:** `src/shared/pwa/PushOpenTracker.tsx`.
+- **Cuándo:** una página del sitio se abre con `utm_source=push`, una vez por etiqueta y sesión.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `notification_id` | string | `utm_content` saneado (`sbs-xxxxxxxx`); `push` si falta o no es válido. |
+
+- **Uso:** atribuye la apertura al envío concreto. Un destino de YouTube no genera este evento porque el navegador sale del sitio; ese límite es deliberado y está documentado en la SPEC 26.
+
 ## Eventos automáticos a activar en GA4
 
 Se activan en **Administrador > Flujos de datos > Medición mejorada**, sin

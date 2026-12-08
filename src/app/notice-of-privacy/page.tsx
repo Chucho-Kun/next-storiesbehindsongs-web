@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { ConsentSettingsButton } from "@/shared/ui/ConsentSettingsButton";
 
 const EFFECTIVE_DATE = "December 2, 2026";
-const LAST_UPDATED = "December 3, 2026";
+const LAST_UPDATED = "December 8, 2026";
 const CONTACT_EMAIL = "gameroapp@gmail.com";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Stories Behind Songs collects, uses, and protects information, including cookies, Google Analytics, Google AdSense, embedded videos, and translation.",
+    "How Stories Behind Songs collects, uses, and protects information, including cookies, Google Analytics, Google AdSense, push notifications, embedded videos, and translation.",
   alternates: { canonical: "/notice-of-privacy/" },
   robots: { index: true, follow: true },
 };
@@ -63,6 +63,9 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <a className="underline" href="#analytics">Analytics</a>
+          </li>
+          <li>
+            <a className="underline" href="#notifications">Notifications</a>
           </li>
           <li>
             <a className="underline" href="#consent">Consent and privacy settings</a>
@@ -174,6 +177,10 @@ export default function PrivacyPolicyPage() {
             performance.
           </li>
           <li>To respond to your emails and requests.</li>
+          <li>
+            To send the occasional push alert you asked for when you turn on
+            alerts.
+          </li>
           <li>
             To detect abuse, fraud, or technical problems, and to comply with
             legal obligations.
@@ -410,13 +417,40 @@ export default function PrivacyPolicyPage() {
             Google Analytics opt-out browser add-on
           </a>
           , by blocking cookies in your browser, or by contacting us as
-          described in Section 13.
+          described in Section 14.
+        </p>
+      </section>
+
+      <section id="notifications" className="mt-10">
+        <h2 className="text-xl font-bold text-title">8. Notifications</h2>
+        <p className="mt-3 leading-relaxed text-black">
+          If you turn on alerts with <strong>Get alerts</strong> in the footer
+          or with the card shown after a story, your browser creates a Web Push
+          subscription. We store only the push endpoint and the two encryption
+          keys needed to deliver a notification. We do not store your name,
+          email address, IP address, or a Google Analytics identifier, and we do
+          not create an account for you.
+        </p>
+        <p className="mt-3 leading-relaxed text-black">
+          We use this information only to send occasional manual alerts about
+          new stories or sections. Delivery is handled by your browser&apos;s
+          push service (for example Google, Mozilla, Microsoft, or Apple), which
+          necessarily receives the notification and may process your IP address
+          under its own privacy policy. We do not sell or share the subscription
+          with anyone else.
+        </p>
+        <p className="mt-3 leading-relaxed text-black">
+          You can turn alerts off at any time with <strong>Turn off</strong>{" "}
+          next to <strong>Alerts on</strong> in the footer. That cancels the
+          browser subscription and deletes our record. You can also block
+          notifications in your browser settings; if you do, we cannot notify
+          you again unless you re-enable alerts.
         </p>
       </section>
 
       <section id="consent" className="mt-10">
         <h2 className="text-xl font-bold text-title">
-          8. Consent and privacy settings
+          9. Consent and privacy settings
         </h2>
         <p className="mt-3 leading-relaxed text-black">
           For visitors in the EEA, the UK, and Switzerland, we use Google&apos;s
@@ -439,7 +473,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section id="third-parties" className="mt-10">
-        <h2 className="text-xl font-bold text-title">9. Third-party services</h2>
+        <h2 className="text-xl font-bold text-title">10. Third-party services</h2>
         <p className="mt-3 leading-relaxed text-black">
           We use service providers that process information on our behalf or as
           independent controllers. The main ones are:
@@ -491,7 +525,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section id="transfers" className="mt-10">
-        <h2 className="text-xl font-bold text-title">10. International transfers</h2>
+        <h2 className="text-xl font-bold text-title">11. International transfers</h2>
         <p className="mt-3 leading-relaxed text-black">
           Our providers may process information in the United States and other
           countries. Where information from the EEA, the UK, or Switzerland is
@@ -503,7 +537,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section id="retention" className="mt-10">
-        <h2 className="text-xl font-bold text-title">11. Retention</h2>
+        <h2 className="text-xl font-bold text-title">12. Retention</h2>
         <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-black">
           <li>
             <strong>Server logs:</strong> up to 30 days, unless needed to
@@ -529,11 +563,15 @@ export default function PrivacyPolicyPage() {
             <strong>Translation preference:</strong> stored in your browser until
             you clear it.
           </li>
+          <li>
+            <strong>Push subscriptions:</strong> active while alerts are on;
+            disabled subscriptions are deleted after 90 days.
+          </li>
         </ul>
       </section>
 
       <section id="security" className="mt-10">
-        <h2 className="text-xl font-bold text-title">12. Security</h2>
+        <h2 className="text-xl font-bold text-title">13. Security</h2>
         <p className="mt-3 leading-relaxed text-black">
           We use HTTPS, access controls, and reputable service providers to
           protect information. No method of transmission or storage is
@@ -547,7 +585,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section id="rights" className="mt-10">
-        <h2 className="text-xl font-bold text-title">13. Your rights</h2>
+        <h2 className="text-xl font-bold text-title">14. Your rights</h2>
         <p className="mt-3 leading-relaxed text-black">
           Depending on where you live, you may have some or all of the following
           rights:
@@ -601,7 +639,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section id="children" className="mt-10">
-        <h2 className="text-xl font-bold text-title">14. Children</h2>
+        <h2 className="text-xl font-bold text-title">15. Children</h2>
         <p className="mt-3 leading-relaxed text-black">
           The Site is not directed to children under 16, and we do not knowingly
           collect personal information from them. If you believe a child has
@@ -610,7 +648,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section id="changes" className="mt-10">
-        <h2 className="text-xl font-bold text-title">15. Changes to this policy</h2>
+        <h2 className="text-xl font-bold text-title">16. Changes to this policy</h2>
         <p className="mt-3 leading-relaxed text-black">
           We may update this policy to reflect changes in the Site, our
           providers, or the law. When we do, we will change the effective date at
@@ -620,7 +658,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section id="contact" className="mt-10">
-        <h2 className="text-xl font-bold text-title">16. Contact</h2>
+        <h2 className="text-xl font-bold text-title">17. Contact</h2>
         <p className="mt-3 leading-relaxed text-black">
           For privacy questions, requests, or complaints, contact:
         </p>

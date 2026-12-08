@@ -135,6 +135,15 @@ explícita. Nunca se resuelve en silencio dentro del código.
   páginas visitadas y RSC; nunca AdSense, GA4, GTM, CMP, Translate, YouTube,
   `/api/`, `/admin/` ni `/search/`. Procedimiento en
   [operacion/07-pwa.md](operacion/07-pwa.md).
+- **Notificaciones push (2026-12-08, SPEC 26):** Web Push estándar con VAPID y
+  `web-push@4.0.0`. Alta en el footer (**Get alerts**) y en una tarjeta
+  descartable después de cada historia; el permiso solo se pide tras un clic.
+  El envío es **manual** desde `npm run push:send`: dry-run por defecto,
+  previsualización, confirmación humana y `--send` con `PUSH_SEND_ENABLED=true`.
+  Destinos limitados al sitio y YouTube, UTM automático, historial en
+  `push_notifications` y limpieza de endpoints muertos (`404`/`410`). iOS queda
+  implementado pero **sin verificar** por falta de dispositivo. Procedimiento en
+  [operacion/10-notificaciones-push.md](operacion/10-notificaciones-push.md).
 - **Monetización:** cuatro bloques manuales activos (display, in-article,
   in-feed y multiplex) con `push` diferido por `IntersectionObserver` y altura
   reservada; el cargador y el CMP no cambian. Auto Ads y anclas se
@@ -264,3 +273,4 @@ Lo inmediato, en orden:
 - [operacion/08-shorts-por-cancion.md](operacion/08-shorts-por-cancion.md)
 - [operacion/09-adquisicion-utm.md](operacion/09-adquisicion-utm.md)
 - [operacion/10-lista-30-videos.md](operacion/10-lista-30-videos.md)
+- [operacion/10-notificaciones-push.md](operacion/10-notificaciones-push.md)

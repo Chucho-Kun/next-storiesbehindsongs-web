@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test src/lib/album-slug.test.ts src/lib/youtube.test.ts src/lib/db-errors.test.ts src/lib/favorites.test.ts src/lib/author.test.ts src/lib/album-match.test.ts src/lib/legacy-redirects.test.ts src/lib/story-facts.test.ts src/lib/album-sources.test.ts src/lib/content-sync.test.ts src/lib/ai-referrals.test.ts src/lib/pwa.test.ts src/lib/video-facade.test.ts src/lib/story-seo.test.ts src/lib/shorts.test.ts src/lib/short-seo.test.ts src/lib/story-seed.test.ts scripts/perf-audit.test.mjs",
+    "test": "node --import tsx --test src/lib/album-slug.test.ts src/lib/youtube.test.ts src/lib/db-errors.test.ts src/lib/favorites.test.ts src/lib/author.test.ts src/lib/album-match.test.ts src/lib/legacy-redirects.test.ts src/lib/story-facts.test.ts src/lib/album-sources.test.ts src/lib/content-sync.test.ts src/lib/ai-referrals.test.ts src/lib/pwa.test.ts src/lib/video-facade.test.ts src/lib/story-seo.test.ts src/lib/shorts.test.ts src/lib/short-seo.test.ts src/lib/story-seed.test.ts src/lib/push.test.ts scripts/perf-audit.test.mjs",
+    "push:send": "tsx scripts/send-push.ts",
     "perf:audit": "node scripts/perf-audit.mjs",
     "icons:pwa": "tsx scripts/generate-pwa-icons.ts",
     "covers:fetch": "tsx scripts/fetch-album-covers.ts",
@@ -26,7 +27,8 @@
     "react-dom": "19.2.8",
     "react-icons": "^5.7.0",
     "sanitize-html": "^2.17.7",
-    "sharp": "^0.35.4"
+    "sharp": "^0.35.4",
+    "web-push": "4.0.0"
   },
   "devDependencies": {
     "@serwist/turbopack": "^9.6.0",
@@ -36,6 +38,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/sanitize-html": "^2.16.1",
+    "@types/web-push": "3.6.4",
     "drizzle-kit": "^0.31.10",
     "esbuild": "^0.28.2",
     "eslint": "^9",

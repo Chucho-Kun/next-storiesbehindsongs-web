@@ -135,6 +135,9 @@ export function PwaInstall() {
           <li>Choose Add to Home Screen.</li>
           <li>Tap Add.</li>
         </ol>
+        <p className="mt-4 text-sm leading-relaxed">
+          After installing, turn on alerts from the footer.
+        </p>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}

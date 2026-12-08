@@ -801,3 +801,59 @@ Pendiente:
 - Etiquetar el piloto de 5 (3 EN, 2 ES) con enlace y comentario fijado; lectura
   a 14 días y, si pasa, los 25 restantes.
 - Leer a 28 días en 2027-01-07 contra las metas revisadas.
+
+### SPEC 26 — Notificaciones push manuales para la PWA
+
+**Estado: Implementado en código (2026-12-08, rama
+`spec-26-notificaciones-push-manuales`); pendientes migración en producción,
+claves VAPID y verificación en Chrome Android/escritorio e iOS**
+
+- Web Push estándar con VAPID y `web-push@4.0.0` (+ `@types/web-push@3.6.4`).
+  Migración `drizzle/0006_push_notifications.sql` crea `push_subscriptions`
+  (único en `endpoint`, índice activo) y `push_notifications` (único en `tag`).
+- `src/lib/push.ts` concentra las reglas puras: destino same-origin o YouTube
+  (`m.`, `music.`, `youtu.be`), imagen `https:` o ruta del sitio, UTM que
+  conserva query/hash, payload con icono absoluto, validación del endpoint
+  contra la lista de servicios push (sufijo con límite de punto), claves de 65
+  y 16 bytes, etiqueta `sbs-<8 hex>` y clasificación `success` / `remove` /
+  `retry` / `fatal`. Pruebas en `src/lib/push.test.ts` dentro de `npm test`.
+- `POST/DELETE /api/push/subscribe` (`runtime = "nodejs"`, `no-store`): cuerpo
+  JSON de 4 KB, cabecera `x-push-request: 1`, `Origin` permitido cuando llega,
+  upsert por endpoint, `204` idempotente y tope de 5.000 activas (`503`). No
+  hay rate limit por IP; se documenta como decisión.
+- `src/sw.ts` añade los listeners `push`, `notificationclick` y
+  `pushsubscriptionchange` después de `serwist.addEventListeners()`, sin tocar
+  cachés ni estrategias. `showNotification` va en `try/catch`; un destino
+  externo siempre abre pestaña nueva y uno del sitio enfoca o abre la URL.
+- Alta en dos sitios: `PushAlerts` junto a `Install app` en el footer y
+  `PushAlertsCard` entre `StoryBody` y `StoryContextLinks`. Comparten
+  `usePushAlerts` (permiso solo tras clic, diálogo nativo, re-sync una vez por
+  sesión, `Turn off`). La tarjeta se muestra una vez por sesión y **Not now** la
+  oculta para siempre en `localStorage`. iOS sin instalar y Safari macOS fuera de
+  modo app no renderizan el alta; el diálogo de `PwaInstall` menciona los avisos.
+- `scripts/send-push.ts` (`npm run push:send`) es el único punto de envío:
+  dry-run por defecto con base y número de suscriptores, `--send` condicionado a
+  `PUSH_SEND_ENABLED=true`, `--list`, `--history`, `--disable <id>` y
+  `--only <ids>`. Concurrencia 10, `TTL` 24 h, `timeout` 10 s; `404/410`
+  desactiva, `429/5xx` cuenta fallo y desactiva a los 5, `400/401/403` aborta
+  sin tocar `failure_count` y sale con código 1. `--image` es obligatorio salvo
+  `--no-image`.
+- Medición: `push_alerts_available`, `push_permission_result`,
+  `push_subscribed`, `push_unsubscribed`, `push_alert_dismissed` y `push_open`
+  (una vez por etiqueta y sesión con `utm_content` saneado). Un destino de
+  YouTube no genera `push_open`; es un límite documentado.
+- Documentación: runbook `docs/operacion/10-notificaciones-push.md`, taxonomía
+  actualizada, `/notice-of-privacy/` con sección **Notifications** y
+  `.env.example` con las cinco variables.
+
+Pendiente:
+
+- Generar el par VAPID, guardar la privada solo en `.env` y la pública en
+  Railway; poner `NEXT_PUBLIC_PUSH_ENABLED=true`.
+- Aplicar la migración en producción y verificar el alta, el envío y el clic en
+  Chrome Android y escritorio (DevTools > Application > Service Workers >
+  **Push**).
+- Probar en iPhone/iPad real (iOS 16.4+ con la PWA instalada) antes de anunciar
+  la función; si falla, se corrige en spec propia.
+- Revisar a 28 días: menos de 3 suscripciones activas o ningún `push_open` en
+  destinos del sitio mantiene la capacidad como está, sin panel ni cron.

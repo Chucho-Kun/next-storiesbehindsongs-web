@@ -195,6 +195,164 @@ const serwist = new Serwist({
 
 serwist.addEventListeners();
 
+// ── Push API (SPEC 26) ───────────────────────────────────────────────────────
+// Serwist no gestiona `push`, así que estos listeners conviven con las
+// estrategias de caché. No hacen `fetch` de la imagen ni analítica.
+
+type PushPayloadMessage = {
+  title?: unknown;
+  body?: unknown;
+  url?: unknown;
+  image?: unknown;
+  icon?: unknown;
+  tag?: unknown;
+};
+
+type PushSubscriptionChangeEvent = ExtendableEvent & {
+  newSubscription?: PushSubscription | null;
+};
+
+const GENERIC_TITLE = "Stories Behind Songs";
+const GENERIC_BODY = "New content is available.";
+
+function absoluteHttpsUrl(value: string, fallback: string): string {
+  try {
+    const url = new URL(value, self.location.origin);
+    return url.protocol === "https:" ? url.href : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+self.addEventListener("push", (event) => {
+  const eventData = (event as PushEvent).data;
+  let payload: PushPayloadMessage = {};
+
+  try {
+    if (eventData) {
+      const parsed: unknown = eventData.json();
+      if (typeof parsed === "object" && parsed !== null) {
+        payload = parsed as PushPayloadMessage;
+      }
+    }
+  } catch {
+    payload = {};
+  }
+
+  const title =
+    typeof payload.title === "string" && payload.title.trim()
+      ? payload.title
+      : GENERIC_TITLE;
+  const body =
+    typeof payload.body === "string" && payload.body.trim()
+      ? payload.body
+      : GENERIC_BODY;
+  const target = absoluteHttpsUrl(
+    typeof payload.url === "string" ? payload.url : "/",
+    new URL("/", self.location.origin).href,
+  );
+  const icon = absoluteHttpsUrl(
+    typeof payload.icon === "string" ? payload.icon : "",
+    new URL("/icons/icon-192.png", self.location.origin).href,
+  );
+  const image =
+    typeof payload.image === "string"
+      ? absoluteHttpsUrl(payload.image, "")
+      : "";
+  const tag =
+    typeof payload.tag === "string" && payload.tag.trim() ? payload.tag : undefined;
+
+  event.waitUntil(
+    (async () => {
+      try {
+        const notificationOptions = {
+          body,
+          icon,
+          ...(image ? { image } : {}),
+          ...(tag ? { tag, renotify: true } : {}),
+          data: { url: target },
+          timestamp: Date.now(),
+        } as NotificationOptions & { timestamp: number };
+
+        await self.registration.showNotification(title, notificationOptions);
+      } catch (error) {
+        // El permiso pudo revocarse o el navegador rechazó la notificación.
+        console.warn("Push notification could not be shown", error);
+      }
+    })(),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+
+  const rawUrl = (event.notification.data as { url?: unknown } | undefined)?.url;
+  let target: URL;
+  try {
+    target = new URL(typeof rawUrl === "string" ? rawUrl : "/", self.location.origin);
+  } catch {
+    target = new URL("/", self.location.origin);
+  }
+  if (target.protocol !== "https:") {
+    target = new URL("/", self.location.origin);
+  }
+
+  const sameOrigin = target.origin === self.location.origin;
+  const href = target.href;
+
+  event.waitUntil(
+    (async () => {
+      if (sameOrigin) {
+        const windows = await self.clients.matchAll({
+          type: "window",
+          includeUncontrolled: true,
+        });
+        const existing = windows.find(
+          (client): client is WindowClient => client.type === "window",
+        );
+
+        if (existing) {
+          await existing.focus();
+          try {
+            await existing.navigate(href);
+          } catch {
+            await self.clients.openWindow(href);
+          }
+          return;
+        }
+      }
+
+      // Un destino externo (YouTube) siempre abre una pestaña nueva: nunca
+      // navega una pestaña del sitio hacia otro dominio.
+      await self.clients.openWindow(href);
+    })(),
+  );
+});
+
+self.addEventListener("pushsubscriptionchange", (event) => {
+  const { newSubscription } = event as PushSubscriptionChangeEvent;
+  if (!newSubscription) return;
+
+  event.waitUntil(
+    (async () => {
+      try {
+        const json = newSubscription.toJSON();
+        await fetch(new URL("/api/push/subscribe/", self.location.origin), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-push-request": "1",
+          },
+          body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys }),
+        });
+      } catch {
+        // Sin nueva suscripción no se reintenta solo; el usuario puede
+        // reactivar los avisos desde el footer.
+      }
+    })(),
+  );
+});
+
 // Warm the home page in the runtime cache. It is intentionally not part of
 // the Serwist precache: the precache route would serve it cache-first and the
 // home would stay frozen until the next deploy.
