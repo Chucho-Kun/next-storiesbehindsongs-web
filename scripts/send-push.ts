@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
-import webpush, { WebPushError } from "web-push";
+import * as webpush from "web-push";
+import { WebPushError } from "web-push";
 import { db } from "../src/db";
 import { pushNotifications, pushSubscriptions } from "../src/db/schema";
 import {
