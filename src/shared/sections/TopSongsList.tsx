@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { TopSong, TopSongs } from "@/lib/top-songs";
 import { AdSlot } from "@/shared/analytics/AdSlot";
+import { AlbumCover } from "@/shared/ui/AlbumCover";
 
 /** "Nevermind (1991)" → "Nevermind": el año no forma parte del nombre del álbum. */
 function albumName(album: string): string {
@@ -12,25 +13,42 @@ type TopSongsListProps = {
   bandName: string;
   /** Nombre del álbum (sin año) → slug de `/albums/<band>/<slug>/`. */
   albumSlugs: Record<string, string>;
+  /** Nombre del álbum (sin año) → URL de portada. */
+  albumCovers: Record<string, string | null>;
   adSlot?: string;
 };
 
-export function TopSongsList({ data, bandName, albumSlugs, adSlot }: TopSongsListProps) {
+export function TopSongsList({
+  data,
+  bandName,
+  albumSlugs,
+  albumCovers,
+  adSlot,
+}: TopSongsListProps) {
   const bandHref = `/bands/${data.band}/`;
 
   const renderSong = (song: TopSong) => {
     const album = albumName(song.album);
     const albumSlug = albumSlugs[album];
+    const albumCover = albumCovers[album] ?? null;
 
     return (
       <li key={song.rank} className="rounded-lg bg-white p-4 sm:p-6">
-        <div className="flex items-start gap-4">
+        <div className="flex items-stretch gap-3 sm:gap-4">
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-article-accent text-lg font-bold text-white"
+            className="flex h-10 w-10 shrink-0 self-start items-center justify-center rounded-full bg-article-accent text-lg font-bold text-white"
           >
             {song.rank}
           </span>
+          <div className="relative w-20 shrink-0 self-stretch overflow-hidden rounded-sm bg-neutral-100 sm:w-24">
+            <AlbumCover
+              src={albumCover}
+              name={album}
+              sizes="(min-width: 640px) 96px, 80px"
+              fit="cover"
+            />
+          </div>
           <div className="min-w-0">
             <h2 translate="no" className="notranslate text-xl font-bold text-title">
               {song.song}

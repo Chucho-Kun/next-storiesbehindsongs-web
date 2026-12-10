@@ -10,10 +10,13 @@ export function AlbumCover({
   src,
   name,
   sizes = "224px",
+  fit = "contain",
 }: {
   src: string | null;
   name: string;
   sizes?: string;
+  /** `cover` llena el hueco recortando; `contain` conserva la portada entera. */
+  fit?: "contain" | "cover";
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -36,7 +39,7 @@ export function AlbumCover({
       sizes={sizes}
       onError={() => setFailed(true)}
       translate="no"
-      className="notranslate object-contain"
+      className={`notranslate ${fit === "cover" ? "object-cover" : "object-contain"}`}
     />
   );
 }

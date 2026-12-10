@@ -78,6 +78,7 @@ export default async function TopSongsPage({ params }: { params: Promise<Params>
 
   const albums = await getAlbumsByBand(band.id);
   const albumSlugs = Object.fromEntries(albums.map((album) => [album.name, album.slug]));
+  const albumCovers = Object.fromEntries(albums.map((album) => [album.name, album.coverUrl]));
   const jsonLd = buildTopSongsJsonLd(data, bandName);
 
   return (
@@ -103,6 +104,7 @@ export default async function TopSongsPage({ params }: { params: Promise<Params>
         data={data}
         bandName={bandName}
         albumSlugs={albumSlugs}
+        albumCovers={albumCovers}
         adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
       />
     </main>
