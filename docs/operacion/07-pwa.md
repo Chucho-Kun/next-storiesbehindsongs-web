@@ -91,6 +91,10 @@ La campana (`NotificationBell`) cambia de acción según el estado:
    **Get alerts**.
 4. Sin instalación ni alertas disponibles: no se renderiza.
 
+El icono refleja el estado: campana normal cuando las alertas están activas o
+mientras la acción es instalar, y campana tachada cuando están apagadas
+(disponible sin suscribir, recién desactivadas o bloqueadas).
+
 La instalación se considera hecha cuando el sitio corre en modo standalone, el
 navegador dispara `appinstalled` o existe la marca local. En iOS Safari no hay
 señal tras instalar: la guía sigue apareciendo hasta que la app instalada se

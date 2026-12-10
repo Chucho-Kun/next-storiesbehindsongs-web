@@ -1,7 +1,7 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-07
+> **Última actualización:** 2026-12-09
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
@@ -36,18 +36,24 @@ sbs-google-analytics.run_report
   métricas: publisherAdImpressions, publisherAdClicks, totalAdRevenue
 ```
 
-Verificación del 2026-12-07:
+Verificación del 2026-12-09 (ventana 2026-12-02 → 2026-12-08, la única con
+datos de AdSense):
 
 | Dato | Valor |
 | --- | --- |
-| Impresiones AdSense | 23 |
+| Páginas vistas (misma ventana) | 485 |
+| Impresiones AdSense | 39 |
 | Clics AdSense | 0 |
-| Ingreso | MXN 0,410949 |
+| Ingreso | MXN 0,701284 |
+| Impresiones por página vista | 0,080 |
+| eCPM implícito | MXN 17,98 |
 | Primer día con datos | 2026-12-02 |
 
-Las 23 impresiones coinciden con el evento `ad_impression` de GA4. El volumen
-es mínimo: **el RPM no es un umbral estable** con menos de 1.000
-impresiones/mes. Se reporta, no se usa para decidir.
+Las 39 impresiones coinciden con el evento `ad_impression` de GA4. La ventana es
+**semanal** a propósito: cruzar 7 días de ingreso con 28 días de tráfico fue el
+error de la lectura anterior (39/813 = 0,05). Con la misma semana, la razón es
+0,080. El volumen es mínimo: **el RPM no es un umbral estable** con menos de
+1.000 impresiones/mes. Se reporta, no se usa para decidir.
 
 ## Filtro de tráfico interno (paso manual)
 
@@ -74,6 +80,22 @@ No se borra historial ni se cambia de propiedad. En GA4:
 El filtro no se aplica al historial. Para el periodo anterior se documenta el
 sesgo en lugar de corregirlo: 26 sesiones de `localhost` y el tráfico de
 Singapur/China siguen dentro de las cifras viejas.
+
+### Tráfico no humano identificado (2026-12-09)
+
+Al leer la semana 2026-12-02 → 2026-12-08 por país y dispositivo, dos bolsas
+explican la mayor parte de las vistas:
+
+| Origen | Sesiones | Páginas vistas | Engagement | Impresiones |
+| --- | --- | --- | --- | --- |
+| Singapur / desktop | 207 | 206 | 1,9 % | 0 |
+| China / desktop | 35 | 34 | 16 % | 0 |
+| México / desktop | 54 | 290 | 57,8 % en sesiones de 10 min | 1 |
+
+El patrón de Singapur y China es de crawler (una vista por sesión, engagement
+casi nulo). México desktop es navegación interna o de desarrollo. **Al leer
+sesiones o engagement, excluir Singapur y China**; el tráfico humano de la
+semana ronda las 100–150 páginas vistas, no 485.
 
 ## Cómo se lee
 

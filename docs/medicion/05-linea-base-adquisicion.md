@@ -159,10 +159,10 @@ cifras de los 30 seleccionados sí son completas: todos entran en ese top 200.
 La lista, el mapeo y la cobertura por video están en
 [`../operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md).
 
-- **0 de los 30 videos usa UTM.**
-- **28 de los 30 no incluyen el dominio** en la descripción; 1 lo tiene como
-  texto sin URL y 1 con URL sin UTM. La tarea 0.5 es más grande que los «tres
-  videos» heredados del 2026-12-07, que midieron otra muestra.
+- **0 de los 30 videos usa UTM.** El 2026-12-09, **29/30 tienen un enlace a la
+  home** (`https://storiesbehindsongs.com`) sin UTM y 1 no tiene dominio; **0/30
+  tienen el enlace al artículo con UTM**. La tarea 0.5 es más grande que los
+  «tres videos» heredados del 2026-12-07, que midieron otra muestra.
 - Los 30 videos suman **12.287 vistas en los 28 días previos**.
 - El piloto de 5 suma **7.531 vistas en 28 días**.
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { BsBellFill, BsBellSlashFill } from "react-icons/bs";
 import { trackEvent } from "@/lib/analytics";
 import { resolveBellAction } from "@/lib/pwa";
 import { IosInstallDialog } from "@/shared/pwa/IosInstallDialog";
@@ -55,6 +56,12 @@ export function NotificationBell() {
         ? "blocked"
         : "confirm";
 
+  // Campana tachada cuando las alertas están apagadas (nunca activadas,
+  // recién desactivadas o bloqueadas). En modo instalación se mantiene la
+  // campana normal: el estado de las notificaciones todavía no aplica.
+  const alertsOff = action === "alerts" && push.status !== "subscribed";
+  const BellIcon = alertsOff ? BsBellSlashFill : BsBellFill;
+
   function handleClick() {
     if (action === "install-prompt") {
       trackEvent("notification_bell_click", { action: "install" });
@@ -94,14 +101,7 @@ export function NotificationBell() {
         onClick={handleClick}
         className={buttonClass}
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          className="h-6 w-6"
-          fill="currentColor"
-        >
-          <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zm.995-14.901a1 1 0 1 0-1.99 0A5.002 5.002 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901z" />
-        </svg>
+        <BellIcon aria-hidden="true" className="h-6 w-6" />
       </button>
 
       {action === "install-guide" ? (

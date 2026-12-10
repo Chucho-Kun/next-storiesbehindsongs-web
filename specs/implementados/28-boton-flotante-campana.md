@@ -82,6 +82,10 @@ Decisiones:
 
 ### Estados y diálogos
 
+- **Icono:** campana normal (`BsBellFill`) cuando las alertas están activas o
+  cuando la acción es instalar. Campana tachada (`BsBellSlashFill`) cuando las
+  alertas están apagadas: disponible sin suscribir, recién desactivada o
+  bloqueada. El `aria-label` sigue nombrando la acción y el estado.
 - **Disponible:** `PushAlertsDialog` variante `confirm`; al confirmar se pide permiso y se suscribe.
 - **Suscrito:** variante `on`, con **Turn off alerts** y **Close**. No se desuscribe con un solo toque para evitar bajas accidentales.
 - **Bloqueado:** variante `blocked`, solo informativa.
@@ -120,8 +124,8 @@ Decisiones:
 4. En Chromium sin la PWA instalada, la campana abre el prompt de instalación y emite `notification_bell_click` con `action: "install"`.
 5. En iOS Safari sin instalar, la campana abre la guía **Install Stories** y emite `action: "install_guide"`.
 6. Con la PWA instalada, la campana no ofrece instalar: abre **Get alerts**.
-7. Con la PWA instalada y push disponible, confirmar el diálogo suscribe y la campana pasa a **Alerts on**; **Turn off alerts** desuscribe.
-8. Con permiso bloqueado, la campana abre el aviso de bloqueo y no vuelve a pedir permiso.
+7. Con la PWA instalada y push disponible, confirmar el diálogo suscribe y la campana pasa a **Alerts on** con el icono normal; **Turn off alerts** desuscribe y el icono pasa a la campana tachada.
+8. Con permiso bloqueado, la campana muestra el icono tachado, abre el aviso de bloqueo y no vuelve a pedir permiso.
 9. Sin instalación ni push disponibles, la campana no existe en el DOM.
 10. El footer conserva **Install app** y **Get alerts** con su comportamiento actual.
 11. `resolveBellAction` cubre todas las combinaciones de la tabla y `npm test` pasa.

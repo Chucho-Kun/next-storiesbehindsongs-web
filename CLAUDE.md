@@ -919,7 +919,9 @@ navegadores pendiente**
   instalada abre el prompt de Chromium o la guía de iOS; con la PWA instalada
   abre **Get alerts**; suscrito ofrece **Turn off alerts**; bloqueado muestra el
   aviso. Sin instalación posible pero con push, cae a **Get alerts**; sin
-  ninguna de las dos acciones no se renderiza.
+  ninguna de las dos acciones no se renderiza. El icono es campana normal con
+  las alertas activas o en modo instalación, y campana tachada
+  (`BsBellSlashFill`) cuando están apagadas o bloqueadas.
 - `src/lib/pwa.ts` añade la función pura `resolveBellAction`, la marca
   `localStorage["sbs_pwa_installed"]` y sus helpers. La instalación se detecta
   por `display-mode: standalone`, `navigator.standalone`, `appinstalled` y la

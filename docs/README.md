@@ -160,10 +160,16 @@ explícita. Nunca se resuelve en silencio dentro del código.
   reservada; el cargador y el CMP no cambian. Auto Ads y anclas se
   desactivaron el 2026-12-07; queda esperar la propagación y verificar que
   `/about/` deja de pedir anuncio. El vínculo
-  AdSense–GA4 está activo desde el 2026-12-02: 23 impresiones, 0 clics y MXN
-  0,41 al 2026-12-06. El volumen es mínimo; la prioridad sigue siendo tráfico y
-  *fill*, no el RPM. Detalle en
-  [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md).
+  AdSense–GA4 está activo desde el 2026-12-02: la semana 2026-12-02 →
+  2026-12-08 suma 39 impresiones, 0 clics y MXN 0,70, con **0,08 impresiones
+  por página vista** (39 sobre 485 vistas de esa misma semana). El cuello de
+  botella es la ubicación —solo el 12 % de las vistas de artículo alcanza el
+  90 % del scroll y el sidebar no está montado— además del tráfico: las 813
+  vistas de 28 días incluyen crawlers de Singapur y China. La SPEC 29, aprobada
+  en el grilling del 2026-12-09, corrige la colocación y la medición.
+  Detalle en
+  [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
+  y [`specs/29-ingresos-adsense.md`](../specs/29-ingresos-adsense.md).
   La política de privacidad está en `/notice-of-privacy/` y los videos usan
   `youtube-nocookie.com`.
 - **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;

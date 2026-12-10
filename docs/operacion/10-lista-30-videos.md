@@ -126,21 +126,29 @@ sesiones por vista sobre esta base; la del día 30 (≥25), un **0,20 %**.
 
 ## Estado de la descripción (tarea 0.5)
 
-Auditoría de los 30 seleccionados con la metadata pública de cada video el
-2026-12-08:
+Auditoría con la metadata pública de cada video:
 
-| Estado | Videos |
-| --- | ---: |
-| Sin `storiesbehindsongs.com` en la descripción | **28** |
-| Dominio como texto, sin URL clicable | 1 (`JsJE82fTK3E`) |
-| URL al sitio, sin UTM | 1 (`3SIH-U1IVII`) |
-| Con UTM | **0** |
+| Fecha | Estado | Videos |
+| --- | --- | ---: |
+| 2026-12-08 | Sin `storiesbehindsongs.com` | 28 |
+| 2026-12-08 | Dominio como texto / URL sin UTM | 1 / 1 |
+| 2026-12-09 | Enlace a la **home** `https://storiesbehindsongs.com`, sin UTM | **29** |
+| 2026-12-09 | Sin dominio | 1 (`vF9LbtE8ASw`, *Bohemian Rhapsody*) |
+| 2026-12-09 | Enlace al **artículo** con UTM | **0** |
+
+La actualización del 2026-12-09 añadió el dominio, pero a la **home** y sin UTM.
+Eso no atribuye la visita a un video, no cumple la decisión 7 («ninguno a la
+home») y no sustituye al enlace del artículo. De los 29, solo 8 tienen el enlace
+en las dos primeras líneas; 13 en la 3, 7 en la 4 y 1 en la 13.
+
+**Corrección pendiente:** reemplazar `https://storiesbehindsongs.com` por el
+enlace del artículo de esta lista, en la segunda línea, y fijar el mismo enlace
+como comentario. No se añade un segundo enlace. La tarea 0.5 y la 1.3 siguen
+siendo la misma edición en 30 descripciones.
 
 La revisión manual del 2026-12-07 contó «tres videos sin dominio» sobre los 12
-videos más vistos de la ventana, que en su mayoría son Shorts. No se
-contradice: mide otra muestra. Para los 30 de esta lista, la tarea 0.5 y la 1.3
-son **la misma edición**: añadir el enlace con UTM y el comentario fijado en 30
-descripciones, no en tres.
+videos más vistos de la ventana, que en su mayoría son Shorts; no se contradice,
+midió otra muestra.
 
 ## Ajustes propuestos al lead
 

@@ -120,6 +120,8 @@ no se considera evaluado.
 | 2 | El sidebar monetiza sin competir con el contenido | Montar `SLOT_SIDEBAR` en `/read/` | RPM, profundidad | Pendiente de IDs |
 | 3 | Apagar Auto Ads no reduce impresiones y mejora LCP | Auto Ads off + bloques manuales lazy (SPEC 22) | Impresiones, RPM, LCP | Aprobado en la SPEC 22 (2026-12-07) |
 | 4 | Un ancla inferior agrega ingreso sin dañar UX | Activar anchor ad | RPM, rebote | Pendiente de línea base |
+| 5 | Un bloque dentro del cuerpo multiplica las impresiones sin bajar lectura | In-article tras el 2.º párrafo (y tras el 6.º con ≥ 9 párrafos) más multiplex entre las cuadrículas de home (SPEC 29) | Impresiones/pv, engagement, CLS | Aprobado en el grilling del 2026-12-09 |
+| 6 | Desktop está submonetizado | Sidebar después de la 2.ª tarjeta en `md+` y display en bandas y álbumes (SPEC 29) | Impresiones/pv desktop | Aprobado en el grilling del 2026-12-09 |
 
 **Regla:** un experimento dura mínimo 14 días o 10.000 impresiones, lo que
 llegue primero. Se compara contra el periodo anterior completo, no contra un día.
