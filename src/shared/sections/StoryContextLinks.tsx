@@ -1,13 +1,18 @@
+import Link from "next/link";
 import type { StoryDetail } from "@/db/queries";
 import { getOtherStoriesByBand } from "@/db/queries";
+import { loadTopSongs } from "@/lib/top-songs";
 import { StoryCard } from "@/shared/ui/StoryCard";
 
 const CONTEXT_LIMIT = 3;
 
 /** Enlaces contextuales después del cuerpo; no sustituye a Related Songs. */
 export async function StoryContextLinks({ story }: { story: StoryDetail }) {
-  const stories = await getOtherStoriesByBand(story.band.slug, story.id, CONTEXT_LIMIT);
-  if (stories.length === 0) return null;
+  const [stories, topSongs] = await Promise.all([
+    getOtherStoriesByBand(story.band.slug, story.id, CONTEXT_LIMIT),
+    loadTopSongs(story.band.slug),
+  ]);
+  if (stories.length === 0 && !topSongs) return null;
 
   return (
     <section aria-labelledby="more-from-band">
@@ -16,11 +21,23 @@ export async function StoryContextLinks({ story }: { story: StoryDetail }) {
           More stories from {story.band.name}
         </h2>
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3">
-        {stories.map((related) => (
-          <StoryCard key={related.id} story={related} />
-        ))}
-      </div>
+      {topSongs && (
+        <p className="mt-3">
+          <Link
+            href={`/bands/${story.band.slug}/top-20/`}
+            className="font-semibold text-title hover:underline"
+          >
+            {topSongs.title} →
+          </Link>
+        </p>
+      )}
+      {stories.length > 0 && (
+        <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3">
+          {stories.map((related) => (
+            <StoryCard key={related.id} story={related} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

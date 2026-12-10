@@ -993,3 +993,54 @@ Pendiente:
   `ad_impression` ÷ `scroll` ≥ 1,1, engagement ≥ 20,78 % y páginas/sesión
   ≥ 1,27).
 - Commit de la rama y merge a `main` (pendiente de autorización explícita).
+
+### SPEC 30 — CTR de búsqueda y TOP 20 de Nirvana
+
+**Estado: Implementado en código (2026-12-10, rama
+`feat/spec-30-ctr-top-20-nirvana`); metadata pendiente de `--apply` y lectura a
+14/28 días pendiente**
+
+- Línea base congelada (GSC 7–9 dic): 3.776 impresiones, 15 clics, CTR 0,40 %
+  y posición media 8,6. La ventana anterior (30 nov–6 dic) fue 729 impresiones,
+  12 clics y 1,65 %. El crecimiento es de visibilidad, no de clics; el *zero
+  click*/AI Overviews queda como hipótesis.
+- Sprint de 5 fichas: `smooth-criminal`, `polly`, `we-are-the-world`,
+  `patience` y `killer-queen`. `content/seo/meta/<banda>/<canción>.json` +
+  `scripts/apply-story-meta.ts` (`npm run meta:apply`): dry-run por defecto,
+  `--apply`, backup en `content/seo/meta/backup/<timestamp>/meta.json`,
+  manifiesto e idempotencia. Solo escribe `seo_title`, `seo_description` y
+  `content_updated_at`; nunca `body_html`, `faqs`, `fact_sheet`, `short_*` ni
+  `views`. Parser puro y pruebas en `src/lib/story-meta.ts` y
+  `src/lib/story-meta.test.ts`.
+- `StoryQuickAnswer` (`src/shared/sections/StoryQuickAnswer.tsx`) se monta entre
+  `StoryHero` y `YoutubeChannelPromo` solo en los 5 slugs del sprint; usa
+  `subtitle` + primeras 3 frases de `faqs.meaning`. La lógica pura vive en
+  `src/lib/story-quick-answer.ts` (probada). Las 7 fichas de control no
+  muestran el bloque.
+- Overrides de metadata solo para `/bands/nirvana/`
+  (`Nirvana Songs, Stories & Genre`, prefijo «Grunge.») y
+  `/albums/led-zeppelin/physical-graffiti/`; las plantillas globales y las otras
+  38 páginas no cambian. `src/lib/seo-overrides.ts` con pruebas de longitudes,
+  claves y aplicación en `band-seo`/`album-seo`.
+- TOP 20: `content/top-songs/nirvana.json` (20 entradas, 17 con ficha y 3 sin
+  historia), validación pura en `src/lib/top-songs.ts`, ruta
+  `/bands/nirvana/top-20/` con `generateStaticParams` solo para bandas con
+  archivo (el resto 404), `TopSongsList`, `ItemList` + `BreadcrumbList`,
+  canonical propio y entrada en el sitemap (prioridad 0,7). Un `AdSlot`
+  (`SLOT_HOME`, 250 px) después de la 10.ª entrada; ningún bloque antes de la
+  primera y sin multiplex.
+- Enlaces internos: banda → TOP 20 (tarjeta tras `BandInfo`), TOP 20 → banda y
+  fichas, y `StoryContextLinks` añade el enlace al TOP 20 en las fichas de
+  Nirvana. Sin playlists nuevas ni cambios en `/videoclip/`.
+- Medición: 14 días para CTR/CLS y 28 días para clics. Umbral del TOP 20: ≥ 25
+  clics continúa, ≥ 100 expande a Queen, MJ y GNR. Si el sprint no supera 0,8 %
+  de CTR a 14 días, se activa la fase 1b (respuestas directas y FAQ).
+
+Pendiente:
+
+- Repetir el SERP exacto de EE. UU. (10 consultas) cuando haya navegador;
+  documentado como limitación en la spec.
+- Ejecutar `npm run meta:apply -- --apply` y comprobar los 5 `noop` en una
+  segunda pasada (requiere autorización porque escribe en la base de producción).
+- Lectura a 14 días (CTR de las 5 fichas, CLS, control intacto) y a 28 días
+  (clics del TOP 20, páginas/sesión, `ad_impression` ÷ `scroll`).

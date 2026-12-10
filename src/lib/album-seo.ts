@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { AlbumDetail } from "@/db/queries";
+import { albumSeoOverride } from "@/lib/seo-overrides";
 import { SITE_URL, truncate } from "@/lib/story-seo";
 
 export function albumPath(album: Pick<AlbumDetail, "slug" | "band">): string {
@@ -17,7 +18,9 @@ export function albumDescription(album: AlbumDetail): string {
 }
 
 export function buildAlbumMetadata(album: AlbumDetail): Metadata {
-  const title = `${album.name} by ${album.band.name} (${albumYear(album)}) — Full Album`;
+  const override = albumSeoOverride(album.band.slug, album.slug);
+  const title =
+    override?.title ?? `${album.name} by ${album.band.name} (${albumYear(album)}) — Full Album`;
   const description = albumDescription(album);
   const path = albumPath(album);
 

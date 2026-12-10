@@ -46,6 +46,7 @@ next-env.d.ts
 
 # backups locales del pipeline de contenido
 content/seo/backup/
+content/seo/meta/backup/
 
 # credenciales OAuth de Google (nunca se commitean)
 *.apps.googleusercontent.com.json

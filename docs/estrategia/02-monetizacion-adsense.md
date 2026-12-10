@@ -26,6 +26,7 @@ que produce las impresiones.
 | Sidebar | Ficha, columna de «Most Popular Stories», tras la 2.ª tarjeta y solo en `md+` | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
 | Multiplex | Home, entre «Recent Articles» y «Most Popular Songs»; y cierre de la ficha después del FAQ | `NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX` |
 | Display de bandas y álbumes | Cierre de `/bands/[band]/` y `/albums/[band]/[album]/` | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
+| TOP 20 de Nirvana (SPEC 30) | `/bands/nirvana/top-20/`, un solo bloque después de la 10.ª entrada | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
 | `ads.txt` | `public/ads.txt` | valor fijo `pub-1429265610923949` |
 
 Los bloques no se renderizan si falta su variable. Al 2026-12-10 los cinco IDs
@@ -172,6 +173,20 @@ Guardarraíles: CLS ≤ 0,05 y LCP ≤ 2,5 s en la ficha (mediana de 3 con
 debajo de la línea base de 28 días). 14 días para comprobar mecanismo; 28 días
 para cobertura y engagement. Antes de leer, activar el filtro de tráfico interno
 y excluir Singapur y China al mirar sesiones.
+
+## TOP 20 de Nirvana (SPEC 30)
+
+`/bands/nirvana/top-20/` lleva **un solo** bloque display (`SLOT_HOME`,
+`minHeight="250px"`) después de la 10.ª entrada. No hay bloque antes de la
+primera entrada ni multiplex en esta entrega; el multiplex se evalúa a 28 días y
+solo si hay tráfico y *fill*. La página no monetiza el listado con anuncios
+intercalados: la prioridad es la lectura y el clic hacia las 17 fichas.
+
+Lectura: 14 días para CLS y cobertura; 28 días para clics del TOP 20 (**≥ 25
+continúa, ≥ 100 expande** a Queen, MJ y GNR con Top 10/15). El ingreso se reporta
+como observación, sin umbral estable con < 1.000 impresiones/mes. Las playlists
+de shorts y `/videoclip/` quedan fuera: no llevan anuncios y no son palanca de
+AdSense.
 
 ## Riesgos
 

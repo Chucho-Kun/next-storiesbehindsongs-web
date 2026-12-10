@@ -80,3 +80,22 @@ npm run content:audit -- --strict
 
 `--strict` falla si un álbum no tiene 150 palabras, portada o fuentes, o si una
 ficha con `seoTitle` no tiene descripción, `factSheet` o al menos 400 palabras.
+
+## Metadatos aislados (SPEC 30)
+
+`content/seo/meta/{banda}/{cancion}.json` cambia **solo** título y descripción
+SEO, sin tocar `bodyHtml`, `faqs`, `factSheet`, `short_*` ni `views`:
+
+```bash
+npm run meta:apply            # dry-run
+npm run meta:apply -- --apply # escribe y respalda
+```
+
+- Formato: `{ band, song, seoTitle, seoDescription }`; título ≤ 60 y
+  descripción ≤ 160 caracteres.
+- Respaldo en `content/seo/meta/backup/{timestamp}/meta.json` y manifiesto en
+  `content/seo/meta/manifest.json`.
+- Idempotente: una segunda pasada sin cambios reporta `noop`. Si la base cambió
+  desde el último apply, el archivo entra en `conflict` y exige `--force`.
+- No sustituye a `content:apply`: ese pipeline es para fichas completas.
+

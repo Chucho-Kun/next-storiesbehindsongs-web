@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { AUTHOR_PATH } from "@/lib/author";
 import { SITE_URL } from "@/lib/analytics";
 import { hasCompleteShort } from "@/lib/shorts";
+import { listTopSongs } from "@/lib/top-songs";
 import {
   getAllAlbumsForSitemap,
   getAllBandSlugs,
@@ -15,11 +16,12 @@ const base = SITE_URL.replace(/\/$/, "");
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [stories, bandSlugs, tagSlugs, albums] = await Promise.all([
+  const [stories, bandSlugs, tagSlugs, albums, topSongLists] = await Promise.all([
     getAllStoriesForSitemap(),
     getAllBandSlugs(),
     getAllTagSlugs(),
     getAllAlbumsForSitemap(),
+    listTopSongs(),
   ]);
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -85,5 +87,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...bandPages, ...tagPages, ...storyPages, ...albumPages];
+  const topSongPages: MetadataRoute.Sitemap = topSongLists.map((list) => ({
+    url: `${base}/bands/${list.band}/top-20/`,
+    lastModified: new Date(`${list.updatedAt}T00:00:00.000Z`),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [
+    ...staticPages,
+    ...bandPages,
+    ...tagPages,
+    ...storyPages,
+    ...albumPages,
+    ...topSongPages,
+  ];
 }

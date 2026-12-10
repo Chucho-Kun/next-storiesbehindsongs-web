@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "band": "nirvana",
+  "title": "The 20 Best Nirvana Songs, Ranked",
+  "intro": "Twenty songs that best represent Nirvana: the singles, the deep cuts and the covers that still define their sound. The order is editorial, not a streaming chart, and every entry notes the album and the year.",
+  "updatedAt": "2026-12-10",
+  "songs": [
+    {
+      "rank": 1,
+      "song": "Smells Like Teen Spirit",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "smells-like-teen-spirit",
+      "note": "Its title came from a teenage deodorant line, and the lyric deliberately refuses a single meaning. The riff made Nirvana the face of a movement they never asked to lead."
+    },
+    {
+      "rank": 2,
+      "song": "Come as You Are",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "come-as-you-are",
+      "note": "One of the band's few optimistic songs: an invitation to self-acceptance wrapped in a soft, hypnotic riff."
+    },
+    {
+      "rank": 3,
+      "song": "Lithium",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "lithium",
+      "note": "Cobain described it as the story of a man who turns to religion after his girlfriend's death. The quiet-loud dynamic sells both the relief and the lie."
+    },
+    {
+      "rank": 4,
+      "song": "In Bloom",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "in-bloom",
+      "note": "A parody of new fans who missed the point of the band, delivered as a pop song with a video that mocked the audience singing along."
+    },
+    {
+      "rank": 5,
+      "song": "Heart-Shaped Box",
+      "album": "In Utero (1993)",
+      "year": 1993,
+      "story": "heart-shaped-box",
+      "note": "Its imagery came partly from a television documentary about children with cancer, filtered through Cobain's taste for hospital surrealism."
+    },
+    {
+      "rank": 6,
+      "song": "All Apologies",
+      "album": "In Utero (1993)",
+      "year": 1993,
+      "note": "The closing hymn of In Utero: a public apology to family and fans that still sounds like a private confession."
+    },
+    {
+      "rank": 7,
+      "song": "About a Girl",
+      "album": "Bleach (1989)",
+      "year": 1989,
+      "story": "about-a-girl",
+      "note": "The girl in the song is Tracy Marander, Cobain's girlfriend at the time. The melody proves Bleach had pop hooks under the sludge."
+    },
+    {
+      "rank": 8,
+      "song": "Polly",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "polly",
+      "note": "Cobain wrote it after a newspaper report about a kidnapping and torture. Singing from the attacker's point of view makes the acoustic arrangement even more unsettling."
+    },
+    {
+      "rank": 9,
+      "song": "Something in the Way",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "something-in-the-way",
+      "note": "Cobain said the song came from a period when he was sleeping rough, though he later admitted part of it was imagined. It is the quietest moment on Nevermind."
+    },
+    {
+      "rank": 10,
+      "song": "Breed",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "breed",
+      "note": "Originally titled \"Imodium\" after a friend's medication, it turns teenage apathy into one of the fastest rushes on Nevermind."
+    },
+    {
+      "rank": 11,
+      "song": "Pennyroyal Tea",
+      "album": "In Utero (1993)",
+      "year": 1993,
+      "note": "A sparse, queasy song about illness and self-medication, with Cobain's voice cracking exactly where the lyric does."
+    },
+    {
+      "rank": 12,
+      "song": "Drain You",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "drain-you",
+      "note": "Cobain called it one of his favorite songs and never tired of playing it. The lyric turns a love story into a biology lesson."
+    },
+    {
+      "rank": 13,
+      "song": "On a Plain",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "on-a-plain",
+      "note": "Cobain wrote it as a patchwork of lines, and the NME heard a metaphysical vision of the band at work."
+    },
+    {
+      "rank": 14,
+      "song": "Sliver",
+      "album": "Incesticide (1992)",
+      "year": 1992,
+      "story": "sliver",
+      "note": "A short, first-person story about a boy left at his grandparents' house. It is the sweetest melody in the band's catalog."
+    },
+    {
+      "rank": 15,
+      "song": "Serve the Servants",
+      "album": "In Utero (1993)",
+      "year": 1993,
+      "story": "serve-the-servants",
+      "note": "Cobain opens In Utero by mocking his own public image and the media's portrait of his marriage."
+    },
+    {
+      "rank": 16,
+      "song": "Territorial Pissings",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "territorial-pissings",
+      "note": "Cobain mocks sexism and masculine stereotypes, opening with a rewritten 'Get Together' quote and ending in a scream."
+    },
+    {
+      "rank": 17,
+      "song": "The Man Who Sold the World",
+      "album": "MTV Unplugged in New York (1994)",
+      "year": 1994,
+      "story": "the-man-who-sold-the-world",
+      "note": "A David Bowie cover from MTV Unplugged that became one of Nirvana's most streamed recordings. Cobain's delivery turns the sci-fi lyric into a conversation with himself."
+    },
+    {
+      "rank": 18,
+      "song": "Aneurysm",
+      "album": "Incesticide (1992)",
+      "year": 1992,
+      "story": "aneurysm",
+      "note": "A B-side that became a live staple, its title and imagery mix love, drugs and a parody of the era's pop phrases."
+    },
+    {
+      "rank": 19,
+      "song": "You Know You're Right",
+      "album": "Nirvana (2002)",
+      "year": 2002,
+      "note": "The last studio recording by the band, released eight years after Cobain's death. Its raw mix makes the title feel like a verdict."
+    },
+    {
+      "rank": 20,
+      "song": "Rape Me",
+      "album": "Nevermind (1991)",
+      "year": 1991,
+      "story": "rape-me",
+      "note": "Written from the victim's point of view, it challenges the attacker and refuses to soften its title. The band often played it live as a statement."
+    }
+  ]
+}

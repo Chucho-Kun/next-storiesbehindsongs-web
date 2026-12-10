@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-08
+> **Última actualización:** 2026-12-10
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -262,7 +262,42 @@ Rich Results Test. Procedimiento en
 [../operacion/08-shorts-por-cancion.md](../operacion/08-shorts-por-cancion.md).
 
 
-## Prioridades
+### Sprint de CTR y TOP 20 de Nirvana (SPEC 30, 2026-12-10)
+
+El pico de impresiones no trajo clics: entre el 7 y el 9 de diciembre GSC sumó
+**3.776 impresiones y 15 clics** (CTR 0,40 %, posición media 8,6), frente a 729
+impresiones y 12 clics (1,65 %) en los tres días anteriores. La posición mejoró
+casi seis puestos, pero las impresiones crecieron 5,2× y el CTR cayó 76 %. La
+lectura es de visibilidad, no de adquisición; una parte puede ser *zero-click* o
+AI Overviews y queda como hipótesis, no como hecho.
+
+Se congelan dos experimentos con la misma ventana de 14/28 días:
+
+- **Sprint de 5 fichas:** `smooth-criminal`, `polly`, `we-are-the-world`,
+  `patience` y `killer-queen`. Reciben metadatos con ángulo propio y un bloque
+  **Quick answer** (subtítulo + primeras frases de `faqs.meaning`) antes del
+  primer párrafo. No se reescribe `bodyHtml` ni se añaden campos.
+- **Grupo de control de 7 fichas:** `another-one-bites-the-dust`, `better-man`,
+  `dont-cry`, `breed`, `crazy-little-thing-called-love`, `drain-you` y
+  `somebody-to-love`. No se tocan; separan el efecto del sprint del ruido de la
+  ventana. `another-one-bites-the-dust` queda fuera porque su consulta dominante
+  es el modismo, no la canción.
+
+El experimento principal es un único **TOP 20 de Nirvana** en
+`/bands/nirvana/top-20/`: 20 entradas editoriales, 17 con enlace a su ficha y 3
+sin historia (*All Apologies*, *Pennyroyal Tea*, *You Know You're Right*) con
+nota propia. Lleva `ItemList` + `BreadcrumbList`, canonical propio, enlace
+bidireccional con `/bands/nirvana/` y entrada en el sitemap. No se replica en
+otras bandas hasta la lectura de 28 días. También se añaden dos overrides de
+metadata —solo `/bands/nirvana/` y
+`/albums/led-zeppelin/physical-graffiti/`—; las plantillas globales y las otras
+38 páginas no cambian.
+
+Umbrales: a 14 días se lee mecanismo (CTR ≥ 1,2 % en las 5 fichas y CLS ≤ 0,05);
+a 28 días, clics del TOP 20 (**≥ 25 continúa, ≥ 100 expande**). Si el CTR del
+sprint no supera 0,8 % a 14 días, se activa la fase 1b (respuestas directas y
+FAQ) y no se añaden más páginas. **Playlists de shorts fuera:** no se curan
+playlists nuevas ni se amplían páginas `/videoclip/`; YouTube se mide en YouTube.
 
 ### P0 — Fundamentos que ya no se tocan
 

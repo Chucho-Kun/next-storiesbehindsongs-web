@@ -20,6 +20,7 @@ import { StoryFacts } from "@/shared/sections/StoryFacts";
 import { StoryFaq } from "@/shared/sections/StoryFaq";
 import { StoryHero, albumTitle } from "@/shared/sections/StoryHero";
 import { StoryLyrics } from "@/shared/sections/StoryLyrics";
+import { StoryQuickAnswer } from "@/shared/sections/StoryQuickAnswer";
 import { YoutubeChannelPromo } from "@/shared/sections/YoutubeChannelPromo";
 
 type Params = { band: string; song: string };
@@ -75,6 +76,7 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
               albumCoverUrl={album?.coverUrl ?? null}
               albumSlug={album?.slug ?? null}
             />
+            <StoryQuickAnswer story={story} />
             <YoutubeChannelPromo />
             <StoryBody
               html={story.bodyHtml}

@@ -171,6 +171,17 @@ explícita. Nunca se resuelve en silencio dentro del código.
   y [`specs/29-ingresos-adsense.md`](../specs/29-ingresos-adsense.md).
   La política de privacidad está en `/notice-of-privacy/` y los videos usan
   `youtube-nocookie.com`.
+- **CTR y TOP 20 (SPEC 30):** la ventana 7–9 de diciembre sumó 3.776
+  impresiones y 15 clics (CTR 0,40 %) en GSC; el problema es el clic, no la
+  visibilidad. Se congelan un sprint de 5 fichas con metadatos + **Quick
+  answer** (`smooth-criminal`, `polly`, `we-are-the-world`, `patience`,
+  `killer-queen`), un control de 7 fichas y un único **TOP 20 de Nirvana** en
+  `/bands/nirvana/top-20/` (20 entradas, 17 con ficha, `ItemList` +
+  `BreadcrumbList`, un display tras la 10.ª). Dos overrides de metadata
+  (`/bands/nirvana/` y Physical Graffiti) y ninguna playlist nueva. Umbral a 28
+  días: ≥ 25 clics continúa, ≥ 100 expande. Detalle en
+  [estrategia/01-seo.md](estrategia/01-seo.md) y
+  [`specs/30-ctr-y-top-20-nirvana.md`](../specs/30-ctr-y-top-20-nirvana.md).
 - **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;
   Google Ads pausado. Se cargan **solo en este proyecto** desde
   `opencode.jsonc` (`sbs-google-analytics`, `sbs-search-console`,

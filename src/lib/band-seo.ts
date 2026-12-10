@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { BandDetail } from "@/db/queries";
+import { bandSeoOverride } from "@/lib/seo-overrides";
 import { SITE_URL, truncate } from "@/lib/story-seo";
 
 export function bandPath(band: Pick<BandDetail, "slug">): string {
@@ -15,8 +16,12 @@ function bandDescription(band: BandDetail): string {
 }
 
 export function buildBandMetadata(band: BandDetail): Metadata {
-  const title = `${band.name} Song Stories`;
-  const description = bandDescription(band);
+  const override = bandSeoOverride(band.slug);
+  const title = override?.title ?? `${band.name} Song Stories`;
+  const baseDescription = bandDescription(band);
+  const description = override?.descriptionPrefix
+    ? truncate(`${override.descriptionPrefix} ${baseDescription}`, 160)
+    : baseDescription;
   const path = bandPath(band);
 
   return {

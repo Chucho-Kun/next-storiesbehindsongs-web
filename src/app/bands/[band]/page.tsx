@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import {
@@ -17,6 +18,7 @@ import {
   buildMusicGroupJsonLd,
 } from "@/lib/band-seo";
 import { jsonLdString } from "@/lib/story-seo";
+import { loadTopSongs } from "@/lib/top-songs";
 import { AdSlot } from "@/shared/analytics/AdSlot";
 import { AlbumShelf } from "@/shared/sections/AlbumShelf";
 import { BandInfo } from "@/shared/sections/BandInfo";
@@ -53,15 +55,17 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
   const band = await loadBand(bandSlug);
   if (!band) notFound();
 
-  const [albums, recentStories, popularStories, bands, topTags, shorts] = await Promise.all([
-    getAlbumsByBand(band.id),
-    getRecentStories(PAGE_SIZE, 0, band.slug),
-    // Solo el top 5: sin «View More» en la sección de populares.
-    getPopularStories(5, 0, undefined, band.slug),
-    getBands(8, 0),
-    getTopTagsByBand(band.id, 5),
-    getShortsByBand(band.slug),
-  ]);
+  const [albums, recentStories, popularStories, bands, topTags, shorts, topSongs] =
+    await Promise.all([
+      getAlbumsByBand(band.id),
+      getRecentStories(PAGE_SIZE, 0, band.slug),
+      // Solo el top 5: sin «View More» en la sección de populares.
+      getPopularStories(5, 0, undefined, band.slug),
+      getBands(8, 0),
+      getTopTagsByBand(band.id, 5),
+      getShortsByBand(band.slug),
+      loadTopSongs(band.slug),
+    ]);
 
   const jsonLd = [buildBandBreadcrumbJsonLd(band), buildMusicGroupJsonLd(band)];
 
@@ -84,6 +88,26 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
         />
       </div>
       <BandInfo band={band} />
+      {topSongs && (
+        <section className="mx-auto max-w-[1440px] px-6 pb-2 sm:px-10">
+          <Link
+            href={`/bands/${band.slug}/top-20/`}
+            className="group flex items-center justify-between gap-4 rounded-lg bg-white px-5 py-4"
+          >
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                Ranked list
+              </span>
+              <span className="block text-lg font-bold text-title group-hover:underline">
+                {topSongs.title}
+              </span>
+            </span>
+            <span aria-hidden="true" className="text-2xl text-title">
+              →
+            </span>
+          </Link>
+        </section>
+      )}
       {topTags.length > 0 && (
         <section
           aria-labelledby="band-tags"
