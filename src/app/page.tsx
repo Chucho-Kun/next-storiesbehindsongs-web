@@ -78,6 +78,12 @@ export default async function Home() {
         inFeedSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED}
         inFeedLayoutKey={process.env.NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY}
       />
+      <AdSlot
+        slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX}
+        format="autorelaxed"
+        minHeight="360px"
+        className="mx-auto max-w-6xl px-4 py-8 sm:px-8"
+      />
       <StoryGrid
         title="Most Popular Songs"
         subtitle="Most visited song stories"

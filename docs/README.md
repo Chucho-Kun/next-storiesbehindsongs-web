@@ -155,19 +155,18 @@ explícita. Nunca se resuelve en silencio dentro del código.
   arriba. La campana instala la PWA mientras no esté instalada y, cuando ya lo
   está, abre **Get alerts** o **Alerts on · Turn off**. Ver
   [operacion/07-pwa.md](operacion/07-pwa.md).
-- **Monetización:** cuatro bloques manuales activos (display, in-article,
-  in-feed y multiplex) con `push` diferido por `IntersectionObserver` y altura
-  reservada; el cargador y el CMP no cambian. Auto Ads y anclas se
-  desactivaron el 2026-12-07; queda esperar la propagación y verificar que
-  `/about/` deja de pedir anuncio. El vínculo
-  AdSense–GA4 está activo desde el 2026-12-02: la semana 2026-12-02 →
-  2026-12-08 suma 39 impresiones, 0 clics y MXN 0,70, con **0,08 impresiones
-  por página vista** (39 sobre 485 vistas de esa misma semana). El cuello de
-  botella es la ubicación —solo el 12 % de las vistas de artículo alcanza el
-  90 % del scroll y el sidebar no está montado— además del tráfico: las 813
-  vistas de 28 días incluyen crawlers de Singapur y China. La SPEC 29, aprobada
-  en el grilling del 2026-12-09, corrige la colocación y la medición.
-  Detalle en
+- **Monetización:** cinco bloques manuales montados (display e in-feed/multiplex
+  en home, in-article y sidebar en ficha, display en bandas y álbumes) con
+  `push` diferido por `IntersectionObserver` y altura reservada; el cargador y
+  el CMP no cambian. El in-article vive dentro del cuerpo (tras el 2.º párrafo
+  y, con ≥ 9 párrafos, tras el 6.º) y el sidebar va tras la 2.ª tarjeta de
+  «Most Popular Stories» solo en `md+`. Auto Ads y anclas se desactivaron el
+  2026-12-07; queda esperar la propagación y verificar que `/about/` deja de
+  pedir anuncio. El vínculo AdSense–GA4 está activo desde el 2026-12-02: la
+  semana 2026-12-02 → 2026-12-08 suma 39 impresiones, 0 clics y MXN 0,70, con
+  **0,08 impresiones por página vista** (39 sobre 485 vistas de esa misma
+  semana). El KPI de la SPEC 29 es cobertura por ficha, no ingreso; la lectura
+  a 14 y 28 días queda pendiente. Detalle en
   [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
   y [`specs/29-ingresos-adsense.md`](../specs/29-ingresos-adsense.md).
   La política de privacidad está en `/notice-of-privacy/` y los videos usan

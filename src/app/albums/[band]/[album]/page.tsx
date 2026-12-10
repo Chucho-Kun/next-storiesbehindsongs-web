@@ -64,7 +64,12 @@ export default async function AlbumPage({ params }: { params: Promise<Params> })
           dangerouslySetInnerHTML={{ __html: jsonLdString(entry) }}
         />
       ))}
-      <AlbumDetail album={data} relatedStories={relatedStories} relatedTitle={relatedTitle} />
+      <AlbumDetail
+        album={data}
+        relatedStories={relatedStories}
+        relatedTitle={relatedTitle}
+        adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+      />
     </>
   );
 }

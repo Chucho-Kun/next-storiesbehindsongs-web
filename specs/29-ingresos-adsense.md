@@ -1,6 +1,7 @@
 # SPEC 29 — Ingresos de AdSense: bloques donde se lee y medición honesta
 
-> **Estado:** Aprobado (grilling 2026-12-09). Listo para implementar.
+> **Estado:** Implementado en código (2026-12-10, rama `spec-29-ingresos-adsense`).
+> Pendiente: Fase 0 manual, despliegue único y lectura a 14/28 días.
 > **Depende de:** SPEC 22 (`AdSlot`, carga diferida, Auto Ads apagado), SPEC 09 y 22 (medición), SPEC 18 y 25 (tráfico).
 > **Fecha:** 2026-12-09
 > **Objetivo:** Poner el bloque in-article dentro del cuerpo, montar el sidebar y cerrar los huecos de home, bandas y álbumes, para que cada lector real genere al menos una impresión. El ingreso se reporta, no se promete: con ~107 páginas vistas semanales de artículo el techo lo define el tráfico de las SPEC 18 y 25.

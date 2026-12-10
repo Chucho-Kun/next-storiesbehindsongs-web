@@ -1,7 +1,7 @@
 # Monetización con AdSense
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-07
+> **Última actualización:** 2026-12-10
 > **Responsable:** producto / monetización
 
 ## Contexto
@@ -21,15 +21,18 @@ que produce las impresiones.
 | --- | --- | --- |
 | Script de AdSense | `src/shared/analytics/AdSenseScript.tsx` en el layout | `NEXT_PUBLIC_ADSENSE_CLIENT` |
 | Display en home | Entre «Bands More Popular» y «Recent Articles» | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
-| In-article | Después de «Quick facts», antes de la letra | `NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE` |
+| In-article | Dentro del cuerpo: tras el 2.º párrafo y, con ≥ 9 párrafos, tras el 6.º | `NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE` |
 | In-feed | Dentro de «Recent Articles», después de la tarjeta 10 | `NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED` + `NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY` |
-| Multiplex | Cierre de la ficha, después del FAQ | `NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX` |
-| Sidebar | Reservado, aún sin montar | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
+| Sidebar | Ficha, columna de «Most Popular Stories», tras la 2.ª tarjeta y solo en `md+` | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
+| Multiplex | Home, entre «Recent Articles» y «Most Popular Songs»; y cierre de la ficha después del FAQ | `NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX` |
+| Display de bandas y álbumes | Cierre de `/bands/[band]/` y `/albums/[band]/[album]/` | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
 | `ads.txt` | `public/ads.txt` | valor fijo `pub-1429265610923949` |
 
-Los bloques no se renderizan si falta su variable. Al 2026-12-07 los cuatro IDs
-están definidos en `.env` y en Railway, y home y ficha renderizan sus `<ins>`
-(`/about/` no). El bloque Sidebar sigue reservado y sin montar.
+Los bloques no se renderizan si falta su variable. Al 2026-12-10 los cinco IDs
+están definidos en `.env` y en Railway, y home, ficha, bandas y álbumes
+renderizan sus `<ins>` (`/about/` no). El bloque in-article ya no va después de
+«Quick facts»: se inserta dentro del cuerpo con `splitBodyForAds`
+(`src/lib/story-body-ads.ts`), y el sidebar dejó de estar reservado.
 
 **Hallazgo del 2026-12-07:** el tag pide un anuncio aunque la página no tenga
 bloques. `/about/` no incluye ningún `<ins class="adsbygoogle">`, pero descarga
@@ -43,7 +46,14 @@ revierte el `push` diferido.
 
 - Nunca en `/search/`, páginas legales, 404 ni páginas sin contenido editorial.
 - Nunca dos bloques consecutivos sin contenido entre ellos.
-- El bloque de artículo va después de al menos dos párrafos de cuerpo.
+- El bloque de artículo va después de al menos dos párrafos de cuerpo. Con ≥ 9
+  párrafos se admite un segundo bloque tras el 6.º, con `minGap = 4`; con 3–8,
+  solo uno. Nunca se monta un bloque antes del primer párrafo ni después del
+  último.
+- Máximo un bloque por cada ~300 palabras visibles. En la ficha conviven como
+  mucho dos in-article y el multiplex del cierre.
+- El sidebar solo se monta en `md+`, tras la 2.ª tarjeta de «Most Popular
+  Stories», sin `sticky`.
 - El bloque no debe ser el primer elemento visible en móvil (empuja el LCP).
 - Reservar altura mínima para evitar CLS; si el bloque es `auto`, usar un
   contenedor con `min-height` estable. El `AdSlot` reserva 280 px (320–360 px
@@ -78,7 +88,7 @@ revierte el `push` diferido.
 | `ads.txt` | ✅ 200 con `pub-1429265610923949`. |
 | Política de privacidad | ✅ `/notice-of-privacy/` con contenido real. |
 | CMP europea | ❓ Por confirmar: no se ha validado con una sesión europea que el mensaje esté publicado. |
-| Bloques manuales | ✅ Cuatro unidades activas: display (home), in-article y multiplex (ficha) e in-feed (home). Renderizan con `AdSlot` y carga diferida. |
+| Bloques manuales | ✅ Cinco unidades montadas: display e in-feed/multiplex (home), in-article y sidebar (ficha) y display (bandas y álbumes). Renderizan con `AdSlot` y carga diferida. |
 | Auto Ads / anclas | 🕒 Desactivados el 2026-12-07; pendiente de propagación. Verificar que `/about/` ya no inyecta `ins.adsbygoogle-noablate` ni pide anuncio. |
 | Dominio apuntando al sitio nuevo | ✅ `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. |
 
@@ -116,8 +126,8 @@ no se considera evaluado.
 
 | # | Hipótesis | Cambio | Métrica | Estado |
 | --- | --- | --- | --- | --- |
-| 1 | Un bloque in-article aumenta RPM sin bajar lectura | Activar `SLOT_IN_ARTICLE` | RPM, engagement rate | Pendiente de IDs |
-| 2 | El sidebar monetiza sin competir con el contenido | Montar `SLOT_SIDEBAR` en `/read/` | RPM, profundidad | Pendiente de IDs |
+| 1 | Un bloque in-article aumenta RPM sin bajar lectura | In-article dentro del cuerpo, tras el 2.º párrafo (SPEC 22/29) | RPM, engagement rate | Montado; lectura a 14 y 28 días. |
+| 2 | El sidebar monetiza sin competir con el contenido | Montar `SLOT_SIDEBAR` en `/read/` tras la 2.ª tarjeta (SPEC 29) | RPM, profundidad | Montado; lectura a 14 y 28 días. |
 | 3 | Apagar Auto Ads no reduce impresiones y mejora LCP | Auto Ads off + bloques manuales lazy (SPEC 22) | Impresiones, RPM, LCP | Aprobado en la SPEC 22 (2026-12-07) |
 | 4 | Un ancla inferior agrega ingreso sin dañar UX | Activar anchor ad | RPM, rebote | Pendiente de línea base |
 | 5 | Un bloque dentro del cuerpo multiplica las impresiones sin bajar lectura | In-article tras el 2.º párrafo (y tras el 6.º con ≥ 9 párrafos) más multiplex entre las cuadrículas de home (SPEC 29) | Impresiones/pv, engagement, CLS | Aprobado en el grilling del 2026-12-09 |
@@ -135,6 +145,33 @@ como observación, no como experimento con significancia.
 - **Visibilidad:** una impresión no visible no vale lo mismo; vigilar el % de
   impresiones visibles.
 - **CLS/LCP:** si un bloque empeora Core Web Vitals, se retira aunque suba RPM.
+
+## Línea base y lectura de la SPEC 29 (2026-12-10)
+
+La única semana con datos de AdSense es **2026-12-02 → 2026-12-08**, y es la
+ventana de comparación. No se cruza con las cifras de 28 días.
+
+| Dato | Valor |
+| --- | --- |
+| Páginas vistas | 485 |
+| Impresiones | 39 |
+| Impresiones por página vista | **0,080** |
+| Impresiones en `/read/` | 10 (13 eventos `scroll` al 90 %) |
+| Ingreso | MXN 0,701284 |
+| eCPM implícito | MXN 17,98 |
+| Fichas con ≥ 5 vistas y ≥ 1 impresión | 3 de 5 |
+
+**KPI principal:** cobertura por ficha. Toda ficha con ≥ 5 páginas vistas en la
+ventana tiene ≥ 1 impresión. **Secundarios:** impresiones por lector profundo en
+`/read/` (`ad_impression` ÷ `scroll`, hoy 0,77, objetivo ≥ 1,1) e impresiones
+semanales en `/read/` de 10 a ≥ 30. El ingreso, el RPM y el eCPM se reportan,
+no son umbral estable con < 1.000 impresiones/mes.
+
+Guardarraíles: CLS ≤ 0,05 y LCP ≤ 2,5 s en la ficha (mediana de 3 con
+`npm run perf:audit`); engagement ≥ 20,78 % y páginas/sesión ≥ 1,27 (20 % por
+debajo de la línea base de 28 días). 14 días para comprobar mecanismo; 28 días
+para cobertura y engagement. Antes de leer, activar el filtro de tráfico interno
+y excluir Singapur y China al mirar sesiones.
 
 ## Riesgos
 

@@ -76,16 +76,13 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
               albumSlug={album?.slug ?? null}
             />
             <YoutubeChannelPromo />
-            <StoryBody html={story.bodyHtml} />
+            <StoryBody
+              html={story.bodyHtml}
+              adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE}
+            />
             <PushAlertsCard />
             <StoryContextLinks story={story} />
             <StoryFacts factSheet={story.factSheet} />
-            <AdSlot
-              slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE}
-              format="fluid"
-              layout="in-article"
-              className="my-2"
-            />
             <StoryLyrics lyrics={story.lyrics} />
             <RelatedSongs story={story} />
             <StoryFaq story={story} />
@@ -97,7 +94,10 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             />
           </div>
           <div>
-            <PopularStoriesSidebar excludeId={story.id} />
+            <PopularStoriesSidebar
+              excludeId={story.id}
+              adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR}
+            />
           </div>
         </div>
       </div>

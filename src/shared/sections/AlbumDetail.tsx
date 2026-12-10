@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { AlbumDetail as AlbumDetailData, StoryCard as StoryCardData } from "@/db/queries";
 import { parseYouTubeId } from "@/lib/youtube";
+import { AdSlot } from "@/shared/analytics/AdSlot";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { StoryCard } from "@/shared/ui/StoryCard";
@@ -11,10 +12,12 @@ export function AlbumDetail({
   album,
   relatedStories = [],
   relatedTitle,
+  adSlot,
 }: {
   album: AlbumDetailData;
   relatedStories?: StoryCardData[];
   relatedTitle?: string;
+  adSlot?: string;
 }) {
   const year = album.releaseDate.slice(0, 4);
   const youtubeId = parseYouTubeId(album.url);
@@ -135,6 +138,8 @@ export function AlbumDetail({
             </ul>
           </section>
         )}
+
+        {adSlot ? <AdSlot slot={adSlot} minHeight="250px" className="my-8" /> : null}
       </div>
     </main>
   );

@@ -1,7 +1,7 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-09
+> **Última actualización:** 2026-12-10
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
@@ -54,6 +54,26 @@ Las 39 impresiones coinciden con el evento `ad_impression` de GA4. La ventana es
 error de la lectura anterior (39/813 = 0,05). Con la misma semana, la razón es
 0,080. El volumen es mínimo: **el RPM no es un umbral estable** con menos de
 1.000 impresiones/mes. Se reporta, no se usa para decidir.
+
+## Cobertura por ficha (SPEC 29)
+
+La colocación cambió el 2026-12-10 (in-article dentro del cuerpo, sidebar,
+multiplex en home y display en bandas/álbumes). La lectura no es de ingreso,
+sino de **mecanismo**:
+
+1. **Cobertura:** toda ficha con ≥ 5 páginas vistas en la ventana tiene ≥ 1
+   impresión. Se lee con la consulta de `pagePath` + `eventName` y se compara
+   contra la semana 2026-12-02 → 2026-12-08 (3 de 5 fichas).
+2. **Lector profundo:** `ad_impression` ÷ `scroll` en `/read/`. Línea base 0,77
+   (10 impresiones / 13 lectores al 90 %); objetivo ≥ 1,1.
+3. **Volumen:** impresiones semanales en `/read/` de 10 a ≥ 30.
+4. **Guardarraíles:** CLS ≤ 0,05 y LCP ≤ 2,5 s en la ficha; engagement ≥ 20,78 %
+   y páginas/sesión ≥ 1,27.
+
+Ventanas: 14 días para mecanismo (impresiones y CLS), 28 días para cobertura,
+engagement y páginas/sesión. Antes de leer, activar el filtro de tráfico interno
+y excluir Singapur y China al mirar sesiones. No se cruzan 7 días de ingreso con
+28 días de tráfico.
 
 ## Filtro de tráfico interno (paso manual)
 

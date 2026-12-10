@@ -1,7 +1,14 @@
 import { getPopularStories } from "@/db/queries";
+import { AdSlot } from "@/shared/analytics/AdSlot";
 import { SidebarStoryCard } from "@/shared/ui/SidebarStoryCard";
 
-export async function PopularStoriesSidebar({ excludeId }: { excludeId: number }) {
+export async function PopularStoriesSidebar({
+  excludeId,
+  adSlot,
+}: {
+  excludeId: number;
+  adSlot?: string;
+}) {
   const stories = await getPopularStories(8, 0, excludeId);
   if (stories.length === 0) return null;
 
@@ -12,8 +19,18 @@ export async function PopularStoriesSidebar({ excludeId }: { excludeId: number }
         Most Popular Stories
       </h2>
       <div className="divide-y divide-neutral-200 border-t border-neutral-200">
-        {stories.map((story) => (
-          <SidebarStoryCard key={story.id} story={story} />
+        {stories.map((story, index) => (
+          <div key={story.id}>
+            <SidebarStoryCard story={story} />
+            {index === 1 && adSlot ? (
+              <AdSlot
+                slot={adSlot}
+                minHeight="250px"
+                label="Sidebar advertisement"
+                className="hidden border-t border-neutral-200 p-3 md:block"
+              />
+            ) : null}
+          </div>
         ))}
       </div>
     </aside>

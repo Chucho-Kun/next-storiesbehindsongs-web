@@ -949,3 +949,47 @@ Pendiente:
   una vez, Safari deja de ofrecer la guía y muestra **Get alerts**.
 - Revisar a 28 días `notification_bell_click` frente al footer: si la campana
   no se usa y el footer sigue concentrando las altas, se mantiene sin cambios.
+
+### SPEC 29 — Ingresos de AdSense: bloques donde se lee y medición honesta
+
+**Estado: Implementado en código (2026-12-10, rama
+`spec-29-ingresos-adsense`); Fase 0 y lectura a 14/28 días pendientes**
+
+- `src/lib/story-body-ads.ts`: `splitBodyForAds` pura. Parte solo por `</p>` de
+  nivel superior (verifica el balance y no parte dentro de `<a>`, `<img>` ni
+  `<iframe>`) y reensambla los tramos originales sin reescribir el HTML.
+  Defaults: `afterShort = 2`, `afterLong = 6`, `longThreshold = 9`,
+  `minGap = 4`; con < 3 párrafos no hay bloques y nunca se inserta uno tras el
+  último. Pruebas en `src/lib/story-body-ads.test.ts`, añadidas a `npm test`.
+- `StoryBody` recibe `adSlot` y monta uno o dos `AdSlot` in-article entre los
+  tramos (250 px reservados, `my-4`). Sin `adSlot` conserva el HTML completo en
+  un solo bloque, como antes. La ficha ya no monta el in-article después de
+  «Quick facts».
+- `PopularStoriesSidebar` recibe `adSlot` e inserta el bloque tras la 2.ª
+  tarjeta, `hidden md:block`, sin `sticky`.
+- Home monta `SLOT_MULTIPLEX` (`autorelaxed`, 360 px) entre «Recent Articles» y
+  «Most Popular Songs»; bandas y álbumes montan `SLOT_HOME` (250 px) al cierre,
+  en el contenedor de la página. `/about/` sigue sin bloques.
+- Verificación local: thriller (≥ 9 párrafos) renderiza dos in-article, el
+  sidebar y el multiplex; rearviewmirror (6) y kashmir (8) uno, sidebar y
+  multiplex; el cuerpo con ≥ 9 párrafos inserta el segundo bloque tras el 6.º.
+  Home renderiza display → in-feed → multiplex sin repetir `data-ad-slot`;
+  bandas y álbumes uno cada uno; `/about/` cero. `npm run lint` (0 errores,
+  4 warnings preexistentes), `npx tsc --noEmit`, `npm test` (159/159) y
+  `npm run build` en verde.
+- Línea base congelada: semana 2026-12-02 → 2026-12-08, 485 páginas vistas,
+  39 impresiones, **0,080 impresiones/pv**, MXN 0,701284 y 3 de 5 fichas con
+  impresión. El KPI es cobertura por ficha; el ingreso se reporta.
+- `docs/estrategia/02-monetizacion-adsense.md`,
+  `docs/medicion/04-adsense-ga4-y-trafico-interno.md` y `docs/README.md`
+  actualizados con la ubicación, la ventana semanal y los guardarraíles.
+
+Pendiente:
+
+- Fase 0 manual: estado del sitio en AdSense, CMP publicada, impresiones por
+  unidad y filtro de tráfico interno en GA4.
+- Despliegue único y lectura a 14 días (impresiones en `/read/` ≥ 20 y
+  CLS ≤ 0,05) y a 28 días (cobertura de todas las fichas con ≥ 5 vistas,
+  `ad_impression` ÷ `scroll` ≥ 1,1, engagement ≥ 20,78 % y páginas/sesión
+  ≥ 1,27).
+- Commit de la rama y merge a `main` (pendiente de autorización explícita).

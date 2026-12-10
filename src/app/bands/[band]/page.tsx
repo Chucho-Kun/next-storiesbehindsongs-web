@@ -17,6 +17,7 @@ import {
   buildMusicGroupJsonLd,
 } from "@/lib/band-seo";
 import { jsonLdString } from "@/lib/story-seo";
+import { AdSlot } from "@/shared/analytics/AdSlot";
 import { AlbumShelf } from "@/shared/sections/AlbumShelf";
 import { BandInfo } from "@/shared/sections/BandInfo";
 import { BandsCarousel } from "@/shared/sections/BandsCarousel";
@@ -112,6 +113,11 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
         title={`Most Popular Songs of ${band.name}`}
         baseUrl={`/api/stories/?section=popular&band=${band.slug}`}
         initialStories={popularStories}
+      />
+      <AdSlot
+        slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+        minHeight="250px"
+        className="mx-auto max-w-6xl px-4 py-8 sm:px-8"
       />
     </div>
   );
