@@ -3,6 +3,7 @@ import path from "node:path";
 import { test } from "node:test";
 import sharp from "sharp";
 import manifest from "../app/manifest";
+import { resolveBellAction } from "./pwa";
 
 test("manifest has the required installability fields", () => {
   const data = manifest();
@@ -65,4 +66,72 @@ test("generated icon files have the declared dimensions and purpose", async () =
       assert.equal(metadata.hasAlpha, true, `${src} any icon keeps alpha`);
     }
   }
+});
+
+test("bell installs before alerting while the PWA is not installed", () => {
+  assert.equal(
+    resolveBellAction({
+      installed: false,
+      installMode: "prompt",
+      pushStatus: "available",
+    }),
+    "install-prompt",
+  );
+  assert.equal(
+    resolveBellAction({
+      installed: false,
+      installMode: "ios",
+      pushStatus: "hidden",
+    }),
+    "install-guide",
+  );
+});
+
+test("bell falls back to alerts when installation is not available", () => {
+  for (const pushStatus of ["available", "subscribed", "blocked"] as const) {
+    assert.equal(
+      resolveBellAction({
+        installed: false,
+        installMode: "none",
+        pushStatus,
+      }),
+      "alerts",
+      `not installed, ${pushStatus}`,
+    );
+  }
+});
+
+test("bell does not render without install or alert actions", () => {
+  for (const pushStatus of ["checking", "hidden"] as const) {
+    assert.equal(
+      resolveBellAction({
+        installed: false,
+        installMode: "none",
+        pushStatus,
+      }),
+      "hidden",
+      `not installed, ${pushStatus}`,
+    );
+  }
+});
+
+test("bell always alerts once the PWA is installed", () => {
+  for (const pushStatus of ["available", "subscribed", "blocked"] as const) {
+    for (const installMode of ["prompt", "ios", "none"] as const) {
+      assert.equal(
+        resolveBellAction({ installed: true, installMode, pushStatus }),
+        "alerts",
+        `installed, ${installMode}, ${pushStatus}`,
+      );
+    }
+  }
+
+  assert.equal(
+    resolveBellAction({
+      installed: true,
+      installMode: "none",
+      pushStatus: "hidden",
+    }),
+    "hidden",
+  );
 });

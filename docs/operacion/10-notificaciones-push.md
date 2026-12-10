@@ -1,7 +1,7 @@
 # Runbook: notificaciones push manuales
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-08
+> **Última actualización:** 2026-12-09
 > **Responsable:** operación / desarrollo
 
 ## Qué hace
@@ -20,6 +20,7 @@ Archivos principales:
   `pushsubscriptionchange`.
 - `src/shared/pwa/usePushAlerts.ts`: permiso, suscripción, re-sync y eventos.
 - `src/shared/pwa/PushAlerts.tsx`: botón del footer.
+- `src/shared/pwa/NotificationBell.tsx`: campana flotante (SPEC 28).
 - `src/shared/pwa/PushAlertsCard.tsx`: tarjeta descartable tras `StoryBody`.
 - `src/shared/pwa/PushOpenTracker.tsx`: `push_open` por UTM.
 - `scripts/send-push.ts`: único punto de envío.
@@ -33,7 +34,7 @@ Archivos principales:
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Build de producción y `.env` local | Clave pública para el navegador y el script. |
 | `VAPID_PRIVATE_KEY` | Solo `.env` local | Firma de los envíos. Nunca se expone al cliente. |
 | `VAPID_SUBJECT` | `.env` local | URI de contacto (`mailto:` o `https:`). Apple rechaza `localhost` con `403 BadJwtToken`. |
-| `NEXT_PUBLIC_PUSH_ENABLED` | Build de producción | `"true"` muestra **Get alerts**. Cualquier otro valor lo oculta. |
+| `NEXT_PUBLIC_PUSH_ENABLED` | Build de producción | `"true"` muestra **Get alerts** en el footer y la campana. Cualquier otro valor los oculta. |
 | `PUSH_SEND_ENABLED` | Solo `.env` local | `"true"` permite `--send`. Cualquier otro valor bloquea el envío. |
 
 ### Generar claves (una sola vez)
@@ -130,7 +131,8 @@ npm run push:send -- --title "..." --body "..." --url "/..." --image "/..." \
 ### Chrome Android y escritorio
 
 1. Abrir el preview HTTPS con DevTools.
-2. Footer > **Get alerts** o tarjeta tras una historia > **Turn on alerts**.
+2. Campana flotante > **Get alerts**, footer > **Get alerts** o tarjeta tras
+   una historia > **Turn on alerts**.
 3. Conceder el permiso; el estado pasa a **Alerts on · Turn off**.
 4. DevTools > Application > Service Workers > **Push** muestra la notificación
    con título, cuerpo e imagen.
@@ -148,11 +150,11 @@ entrega** por falta de dispositivo. Antes de anunciar la función a usuarios de
 iPhone/iPad hay que probar en un dispositivo real:
 
 1. Instalar la PWA en la pantalla de inicio (iOS 16.4+).
-2. Abrir desde el icono, footer > **Get alerts**, conceder permiso.
+2. Abrir desde el icono, campana > **Get alerts** (o footer), conceder permiso.
 3. Enviar con `--only <id>` y comprobar la recepción y el clic.
 
 Sin instalar, la única promesa es la guía **Add to Home Screen** de
-`PwaInstall`.
+`PwaInstall`; la campana flotante también la abre.
 
 ## Limpieza y retención
 

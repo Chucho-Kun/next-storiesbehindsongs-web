@@ -74,14 +74,14 @@ export function LanguageSwitcher() {
     <div
       ref={rootRef}
       translate="no"
-      className="notranslate fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2"
+      className="notranslate relative flex flex-col items-end gap-2"
     >
       {open && (
         <div
           id={panelId}
           role="dialog"
           aria-label="Choose a language"
-          className="w-48 rounded-lg border border-neutral-700 bg-neutral-900 p-1 shadow-xl"
+          className="absolute bottom-full right-0 z-10 mb-2 max-h-[calc(100vh-13rem)] w-48 overflow-y-auto rounded-lg border border-neutral-700 bg-neutral-900 p-1 shadow-xl"
         >
           <ul>
             {OPTIONS.map((option) => (

@@ -9,7 +9,7 @@ const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const SERVICE_WORKER_TIMEOUT_MS = 3_000;
 const RESYNC_KEY = "sbs_push_resynced";
 
-export type PushPlacement = "footer" | "article";
+export type PushPlacement = "footer" | "article" | "fab";
 export type PushAlertsStatus =
   | "checking"
   | "hidden"

@@ -1,7 +1,7 @@
 # Taxonomía de eventos
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-08
+> **Última actualización:** 2026-12-09
 > **Responsable:** analítica / desarrollo
 
 ## Convenciones
@@ -143,8 +143,8 @@
 
 ### `pwa_install_available`
 
-- **Origen:** `src/shared/pwa/PwaInstall.tsx`.
-- **Cuándo:** la UI de instalación queda disponible: `beforeinstallprompt` en Chromium o la guía **Add to Home Screen** en iOS. Se emite una vez por montaje.
+- **Origen:** `src/shared/pwa/usePwaInstall.ts` (footer y campana).
+- **Cuándo:** la UI de instalación queda disponible: `beforeinstallprompt` en Chromium o la guía **Add to Home Screen** en iOS. Se emite una vez por carga aunque footer y campana monten el hook.
 - **Parámetros:**
 
   | Parámetro | Tipo | Descripción |
@@ -155,7 +155,7 @@
 
 ### `pwa_install_prompt`
 
-- **Origen:** `src/shared/pwa/PwaInstall.tsx`.
+- **Origen:** `src/shared/pwa/usePwaInstall.ts` (footer y campana).
 - **Cuándo:** el usuario acepta o descarta el prompt de Chromium, o abre la guía de iOS.
 - **Parámetros:**
 
@@ -167,8 +167,8 @@
 
 ### `pwa_installed`
 
-- **Origen:** `src/shared/pwa/PwaInstall.tsx`.
-- **Cuándo:** el navegador dispara `appinstalled`.
+- **Origen:** `src/shared/pwa/usePwaInstall.ts` (footer y campana).
+- **Cuándo:** el navegador dispara `appinstalled`. Se emite una vez por carga.
 - **Parámetros:** ninguno.
 - **Uso:** confirma la instalación en Chromium. Safari iOS no dispara este evento; allí la instalación se infiere de `pwa_launch`.
 
@@ -184,18 +184,30 @@
 
 - **Uso:** mide adopción real. Detecta `display-mode: standalone` o `navigator.standalone` en iOS. Un lanzamiento completamente offline no se cuenta porque GA4 no carga.
 
+### `notification_bell_click`
+
+- **Origen:** `src/shared/pwa/NotificationBell.tsx`.
+- **Cuándo:** el usuario pulsa la campana flotante.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `action` | string | `install`, `install_guide`, `alerts` o `alerts_on`. |
+
+- **Uso:** mide el uso real de la campana, separado de los enlaces del footer. `install` y `install_guide` son intentos de instalar; `alerts` abre el alta y `alerts_on` abre el estado de suscripción para darse de baja.
+
 ### `push_alerts_available`
 
-- **Origen:** `src/shared/pwa/PushAlerts.tsx` y `src/shared/pwa/PushAlertsCard.tsx`.
-- **Cuándo:** el botón del footer o la tarjeta de la ficha queda visible por primera vez en la sesión para ese `placement`.
+- **Origen:** `src/shared/pwa/PushAlerts.tsx`, `src/shared/pwa/PushAlertsCard.tsx` y `src/shared/pwa/NotificationBell.tsx`.
+- **Cuándo:** el botón del footer, la tarjeta de la ficha o la campana queda visible por primera vez en la sesión para ese `placement`.
 - **Parámetros:**
 
   | Parámetro | Tipo | Descripción |
   | --- | --- | --- |
   | `platform` | string | `ios` u `other`. |
-  | `placement` | string | `footer` o `article`. |
+  | `placement` | string | `footer`, `article` o `fab`. |
 
-- **Uso:** es el denominador de la adopción de push. Un `placement: article` sin `push_subscribed` indica que la tarjeta no convence; un `footer` alto con pocas altas indica que la vía permanente no se ve.
+- **Uso:** es el denominador de la adopción de push. Un `placement: article` sin `push_subscribed` indica que la tarjeta no convence; un `footer` alto con pocas altas indica que la vía permanente no se ve; `fab` separa la campana flotante.
 
 ### `push_permission_result`
 
@@ -207,7 +219,7 @@
   | --- | --- | --- |
   | `result` | string | `granted`, `denied` o `default`. |
   | `platform` | string | `ios` u `other`. |
-  | `placement` | string | `footer` o `article`. |
+  | `placement` | string | `footer`, `article` o `fab`. |
 
 - **Uso:** separa el rechazo explícito (`denied`) del cierre del diálogo sin decidir (`default`). El permiso solo se pide tras un clic.
 
@@ -220,7 +232,7 @@
   | Parámetro | Tipo | Descripción |
   | --- | --- | --- |
   | `platform` | string | `ios` u `other`. |
-  | `placement` | string | `footer` o `article`. |
+  | `placement` | string | `footer`, `article` o `fab`. |
 
 - **Uso:** es la conversión real del alta. Si el `POST` falla, no se emite; la suscripción local se conserva para reintentar.
 

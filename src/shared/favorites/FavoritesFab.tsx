@@ -24,7 +24,7 @@ export function FavoritesFab() {
       onClick={() =>
         trackEvent("open_favorites", { total: favorites.length })
       }
-      className="fixed bottom-[128px] right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#C23434] text-white shadow-lg hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C23434] text-white shadow-lg hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <StarIcon className="h-6 w-6" />
     </Link>

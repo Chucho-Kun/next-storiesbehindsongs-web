@@ -8,15 +8,13 @@ import { AdSenseScript } from "@/shared/analytics/AdSenseScript";
 import { AiReferralTracker } from "@/shared/analytics/AiReferralTracker";
 import { GoogleAnalytics } from "@/shared/analytics/GoogleAnalytics";
 import { GoogleTagManager } from "@/shared/analytics/GoogleTagManager";
-import { FavoritesFab } from "@/shared/favorites/FavoritesFab";
 import { Footer } from "@/shared/layout/Footer";
 import { Header } from "@/shared/layout/Header";
 import { OfflineBanner } from "@/shared/pwa/OfflineBanner";
 import { PwaLaunchTracker } from "@/shared/pwa/PwaLaunchTracker";
 import { PwaUpdatePrompt } from "@/shared/pwa/PwaUpdatePrompt";
 import { PushOpenTracker } from "@/shared/pwa/PushOpenTracker";
-import { LanguageSwitcher } from "@/shared/ui/LanguageSwitcher";
-import { ScrollToTopButton } from "@/shared/ui/ScrollToTopButton";
+import { FloatingActions } from "@/shared/ui/FloatingActions";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -112,9 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PwaUpdatePrompt />
           <PwaLaunchTracker />
           <PushOpenTracker />
-          <LanguageSwitcher />
-          <ScrollToTopButton />
-          <FavoritesFab />
+          <FloatingActions />
           <GoogleAnalytics />
           <AiReferralTracker />
           <GoogleTagManager />

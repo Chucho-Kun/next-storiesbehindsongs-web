@@ -253,10 +253,10 @@ Completado:
 
 - `src/lib/favorites.ts`: tipo `Favorite`, helpers puros (`songNameFromTitle`, `albumName`, `albumYear`, `favoriteKey`), validación de slugs/`youtubeId`/`coverPath`, encode/decode versionado y límite doble de 20 favoritos o 3 800 bytes codificados.
 - `src/lib/favorites-cookie.ts`: lectura/escritura de `sbs_favorites` con caché por valor, `Path=/`, `Max-Age=31536000`, `SameSite=Lax` y `Secure` en HTTPS. Borra la cookie al quedar vacía, verifica la escritura y emite `sbs:favorites-changed` para sincronizar los componentes del layout.
-- `src/shared/favorites/`: `FavoriteButton` (Add/Remove con `aria-pressed`), `FavoritesFab` (48×48 px, `bottom-[128px] right-4`, oculto en `/favorites/` y `/admin/`), `FavoriteCard`, `FavoritePlayer` (iframe único con `?autoplay=1` solo tras pulsar la portada), `FavoritesView`, `StarIcon` y el hook `useFavorites` con `useSyncExternalStore`.
+- `src/shared/favorites/`: `FavoriteButton` (Add/Remove con `aria-pressed`), `FavoritesFab` (48×48 px, primer botón de `FloatingActions` desde la SPEC 28, oculto en `/favorites/` y `/admin/`), `FavoriteCard`, `FavoritePlayer` (iframe único con `?autoplay=1` solo tras pulsar la portada), `FavoritesView`, `StarIcon` y el hook `useFavorites` con `useSyncExternalStore`.
 - `src/app/favorites/page.tsx`: página estática `noindex, nofollow, noarchive`, fuera del sitemap y de `robots.txt` (rastreable para que el `noindex` se aplique); lista, reproductor, Remove por tarjeta, Clear all con confirmación y gestión de foco.
 - `StoryHero` recibe `albumSlug`, construye el favorito y coloca el botón junto a **View Only Video**; `src/app/read/[band]/[song]/page.tsx` pasa `albumSlug` desde la resolución de álbum de la SPEC 14.
-- `src/app/layout.tsx` monta `FavoritesFab` después de `ScrollToTopButton`.
+- `src/app/layout.tsx` monta `FloatingActions` (SPEC 28), que agrupa favoritos, idioma, campana y volver arriba.
 - `src/app/notice-of-privacy/page.tsx`: fila y párrafo para `sbs_favorites`, con `LAST_UPDATED` separado de `EFFECTIVE_DATE`.
 - `docs/medicion/01-taxonomia-eventos.md`: eventos `add_to_favorites`, `remove_from_favorites` y `open_favorites` con `source` y `total`.
 - `package.json` incluye `src/lib/favorites.test.ts` en `npm test`.
@@ -825,8 +825,9 @@ claves VAPID y verificación en Chrome Android/escritorio e iOS**
   `pushsubscriptionchange` después de `serwist.addEventListeners()`, sin tocar
   cachés ni estrategias. `showNotification` va en `try/catch`; un destino
   externo siempre abre pestaña nueva y uno del sitio enfoca o abre la URL.
-- Alta en dos sitios: `PushAlerts` junto a `Install app` en el footer y
-  `PushAlertsCard` entre `StoryBody` y `StoryContextLinks`. Comparten
+- Alta en tres sitios: `PushAlerts` junto a `Install app` en el footer,
+  `NotificationBell` (campana flotante, SPEC 28) y `PushAlertsCard` entre
+  `StoryBody` y `StoryContextLinks`. Comparten
   `usePushAlerts` (permiso solo tras clic, diálogo nativo, re-sync una vez por
   sesión, `Turn off`). La tarjeta se muestra una vez por sesión y **Not now** la
   oculta para siempre en `localStorage`. iOS sin instalar y Safari macOS fuera de
@@ -903,3 +904,46 @@ Pendiente:
   decidir `Google-Extended` cuando exista `__usage_ai-training`.
 - Commit de esta rama y verificación de `/llms.txt` y `/robots.txt` en el
   dominio tras el despliegue.
+
+### SPEC 28 — Campana flotante para alertas e instalación
+
+**Estado: Implementado en código (2026-12-09); verificación manual en
+navegadores pendiente**
+
+- `src/shared/ui/FloatingActions.tsx` sustituye los tres montajes sueltos del
+  layout por una sola columna fija `bottom-4 right-4 z-50` con el orden
+  favoritos → idioma → campana → volver arriba. El orden del DOM coincide con
+  el visual y con el del tabulador. `FavoritesFab`, `LanguageSwitcher` y
+  `ScrollToTopButton` pierden su `fixed` y conservan tamaño, color y acción.
+- `src/shared/pwa/NotificationBell.tsx` (48×48 px, `#C23434`): sin PWA
+  instalada abre el prompt de Chromium o la guía de iOS; con la PWA instalada
+  abre **Get alerts**; suscrito ofrece **Turn off alerts**; bloqueado muestra el
+  aviso. Sin instalación posible pero con push, cae a **Get alerts**; sin
+  ninguna de las dos acciones no se renderiza.
+- `src/lib/pwa.ts` añade la función pura `resolveBellAction`, la marca
+  `localStorage["sbs_pwa_installed"]` y sus helpers. La instalación se detecta
+  por `display-mode: standalone`, `navigator.standalone`, `appinstalled` y la
+  marca persistida. Pruebas en `src/lib/pwa.test.ts` (`npm test` 147/147).
+- `src/shared/pwa/usePwaInstall.ts` extrae la lógica que vivía en `PwaInstall`
+  (evento capturado en el layout, iOS, `appinstalled`, eventos) y la comparten
+  footer y campana, con deduplicación de `pwa_install_available` y
+  `pwa_installed` una vez por carga. `PwaInstall` queda como vista del hook.
+- `IosInstallDialog.tsx` se comparte y `PushAlertsDialog` admite las variantes
+  `confirm`, `on` y `blocked`; ambos usan `useId` porque footer y campana
+  pueden coexistir en el DOM.
+- Medición: `notification_bell_click` con `action` (`install`, `install_guide`,
+  `alerts`, `alerts_on`) y `placement: "fab"` en los eventos de push.
+- Documentación: `specs/implementados/28-boton-flotante-campana.md`,
+  `docs/operacion/07-pwa.md`, `docs/operacion/10-notificaciones-push.md`,
+  `docs/medicion/01-taxonomia-eventos.md` y `docs/README.md`.
+
+Pendiente:
+
+- Verificar con `npm run build && npm start` en Chrome/Edge sin instalar (campana
+  → **Install app**), tras instalar (campana → **Get alerts**), Firefox de
+  escritorio (campana → **Get alerts**), iOS 16.4+ y Safari de macOS (sin
+  campana). Comprobar 390, 768, 1024 y 1440 px.
+- Probar en iPhone/iPad real que, tras instalar y abrir en standalone al menos
+  una vez, Safari deja de ofrecer la guía y muestra **Get alerts**.
+- Revisar a 28 días `notification_bell_click` frente al footer: si la campana
+  no se usa y el footer sigue concentrando las altas, se mantiene sin cambios.

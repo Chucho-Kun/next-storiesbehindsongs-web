@@ -13,6 +13,56 @@ declare global {
 
 export const PWA_INSTALL_READY_EVENT = "pwa-install-prompt-ready";
 
+/** Marca local para no volver a ofrecer la instalación a quien ya la hizo. */
+export const PWA_INSTALLED_STORAGE_KEY = "sbs_pwa_installed";
+
+export type BellAction = "install-prompt" | "install-guide" | "alerts" | "hidden";
+
+export type BellActionInputs = {
+  installed: boolean;
+  installMode: "prompt" | "ios" | "none";
+  pushStatus: "checking" | "hidden" | "available" | "subscribed" | "blocked";
+};
+
+/**
+ * La instalación manda cuando es posible; si no lo es, la campana cae a las
+ * alertas para no quedar muerta. Sin ninguna de las dos acciones, se oculta.
+ */
+export function resolveBellAction({
+  installed,
+  installMode,
+  pushStatus,
+}: BellActionInputs): BellAction {
+  const pushReady =
+    pushStatus === "available" ||
+    pushStatus === "subscribed" ||
+    pushStatus === "blocked";
+
+  if (installed) return pushReady ? "alerts" : "hidden";
+  if (installMode === "prompt") return "install-prompt";
+  if (installMode === "ios") return "install-guide";
+  return pushReady ? "alerts" : "hidden";
+}
+
+export function readPwaInstalled(): boolean {
+  if (typeof window === "undefined") return false;
+  if (isStandalone()) return true;
+
+  try {
+    return window.localStorage.getItem(PWA_INSTALLED_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markPwaInstalled(): void {
+  try {
+    window.localStorage.setItem(PWA_INSTALLED_STORAGE_KEY, "1");
+  } catch {
+    // El almacenamiento puede estar bloqueado; la detección por standalone sigue.
+  }
+}
+
 export function isStandalone(): boolean {
   if (typeof window === "undefined") return false;
 

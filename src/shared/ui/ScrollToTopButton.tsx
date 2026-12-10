@@ -20,7 +20,7 @@ export function ScrollToTopButton() {
       type="button"
       aria-label="Back to top"
       onClick={scrollToTop}
-      className="fixed bottom-[72px] right-4 z-40 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[#C23434] text-white shadow-lg hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[#C23434] text-white shadow-lg hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <svg
         aria-hidden="true"

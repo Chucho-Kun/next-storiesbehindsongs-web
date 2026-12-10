@@ -1,7 +1,7 @@
 # Runbook: PWA instalable y lectura offline
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-04
+> **Última actualización:** 2026-12-09
 > **Responsable:** desarrollo / medición
 
 ## Qué hace la PWA
@@ -18,6 +18,8 @@ Archivos principales:
 - `src/sw-kill.ts`: service worker de emergencia.
 - `src/app/offline/page.tsx`: fallback de navegación.
 - `src/shared/pwa/`: componentes de instalación, actualización, banner y métricas.
+  `usePwaInstall` concentra la detección y la comparten el footer y la campana
+  flotante.
 - `public/icons/` y `public/apple-touch-icon.png`: iconos generados con
   `npm run icons:pwa` desde `public/brand/logoSBS.png`. Los `any` conservan
   transparencia; los maskable y el apple touch usan fondo blanco para que el
@@ -52,15 +54,16 @@ Al activarse una revisión nueva se borran solo `sbs-pages-*`, `sbs-rsc-*` y
 2. DevTools > **Application > Manifest**: sin errores, 192/512 y maskable.
 3. Recargar una vez. Chrome puede no disparar `beforeinstallprompt` en la
    primera visita.
-4. Debe aparecer **Install app** en el footer, o la opción de instalación en el
-   menú del navegador.
+4. La campana flotante debe ofrecer **Install app** (y el footer mantiene su
+   enlace), o estar disponible la opción de instalación en el menú del
+   navegador.
 5. Instalar y comprobar que abre en ventana standalone en `/`.
 
 ### iOS / iPadOS
 
 1. Abrir en Safari.
-2. Footer > **Add to Home Screen** debe mostrar la guía Share → Add to Home
-   Screen → Add.
+2. Campana flotante (o footer > **Add to Home Screen**) debe mostrar la guía
+   Share → Add to Home Screen → Add.
 3. Instalar y comprobar que abre standalone con el icono correcto.
 4. `appinstalled` no existe en iOS; la instalación se confirma con `pwa_launch`.
 
@@ -70,6 +73,28 @@ Al activarse una revisión nueva se borran solo `sbs-pages-*`, `sbs-rsc-*` y
   offline es best-effort.
 - Los navegadores in-app (Instagram, TikTok, Facebook) no permiten instalar.
 - No hay prompt automático; solo la guía manual.
+
+## Acciones flotantes
+
+La esquina inferior derecha es una sola columna, de arriba hacia abajo:
+**favoritos → idioma → campana → volver arriba** (`FloatingActions`). Los cuatro
+botones miden 48×48 px y el orden del DOM coincide con el visual y con el del
+tabulador.
+
+La campana (`NotificationBell`) cambia de acción según el estado:
+
+1. Sin PWA instalada y con instalación disponible: abre el prompt de Chromium o
+   la guía de iOS.
+2. Con la PWA instalada (o con la marca `localStorage["sbs_pwa_installed"]`):
+   abre **Get alerts** o el estado **Alerts on · Turn off**.
+3. Si no se puede instalar pero sí alertar (Firefox de escritorio): cae a
+   **Get alerts**.
+4. Sin instalación ni alertas disponibles: no se renderiza.
+
+La instalación se considera hecha cuando el sitio corre en modo standalone, el
+navegador dispara `appinstalled` o existe la marca local. En iOS Safari no hay
+señal tras instalar: la guía sigue apareciendo hasta que la app instalada se
+abra al menos una vez.
 
 ## Verificación offline
 

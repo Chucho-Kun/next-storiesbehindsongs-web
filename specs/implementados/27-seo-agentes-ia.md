@@ -1,6 +1,6 @@
 # SPEC 27 — Visibilidad en asistentes de IA (ChatGPT, Perplexity, Gemini, AI Overviews)
 
-> **Estado:** Aprobado revisado tras grilling (2026-12-08). Contrastado con la
+> **Estado:** Implementado revisado tras grilling (2026-12-08). Contrastado con la
 > guía oficial de Google y con la ayuda del informe de IA generativa.
 > **Depende de:** SPEC 17 (plataforma SEO y capa de IA), SPEC 18 (contenido
 > editorial), SPEC 22 (medición), SPEC 25 (adquisición y tráfico válido)
