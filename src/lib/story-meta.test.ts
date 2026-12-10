@@ -52,6 +52,17 @@ test("reports every changed field and is a noop when nothing changed", () => {
   assert.deepEqual(planStoryMetaUpdate(valid, valid), { action: "noop", diff: [] });
 });
 
+test("rejects a non-object or an incomplete file", () => {
+  const notObject = parseStoryMeta([]);
+  assert.equal(notObject.ok, false);
+
+  const incomplete = { ...valid, seoDescription: undefined };
+  const missing = parseStoryMeta(incomplete);
+  assert.equal(missing.ok, false);
+  if (missing.ok) return;
+  assert.match(missing.errors.join(" "), /seoDescription/);
+});
+
 test("keys a story by band and song", () => {
   assert.equal(storyMetaKey(valid), "michael-jackson/smooth-criminal");
 });

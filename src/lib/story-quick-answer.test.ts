@@ -22,6 +22,10 @@ test("normalizes whitespace and returns an empty string for empty input", () => 
   assert.equal(firstSentences("   "), "");
 });
 
+test("drops HTML tags before splitting sentences", () => {
+  assert.equal(firstSentences("<p>One.</p><p>Two.</p>", 2), "One. Two.");
+});
+
 test("quick answer targets only the five sprint stories", () => {
   assert.equal(isQuickAnswerStory("michael-jackson", "smooth-criminal"), true);
   assert.equal(isQuickAnswerStory("nirvana", "polly"), true);

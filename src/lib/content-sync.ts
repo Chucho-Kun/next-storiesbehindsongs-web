@@ -48,13 +48,18 @@ export type StoryUpdatePlan = {
 
 type ParseResult<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FIELDS = ["seoTitle", "seoDescription", "bodyHtml", "faqs", "factSheet"] as const;
 
-function text(value: unknown, max: number): string | null {
+export function text(value: unknown, max: number): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed.length > 0 && trimmed.length <= max ? trimmed : null;
+}
+
+/** Slug kebab-case válido o `null`; compartido por los pipelines de contenido. */
+export function kebabSlug(value: unknown): string | null {
+  return typeof value === "string" && SLUG.test(value) ? value : null;
 }
 
 function parseFaqs(value: unknown): StoryContentFaqs | null {
@@ -78,10 +83,10 @@ export function parseStoryContent(value: unknown): ParseResult<StoryContent> {
   const record = value as Record<string, unknown>;
   const errors: string[] = [];
 
-  const band = typeof record.band === "string" && SLUG.test(record.band) ? record.band : null;
+  const band = kebabSlug(record.band);
   if (!band) errors.push("band must be a kebab-case slug");
 
-  const song = typeof record.song === "string" && SLUG.test(record.song) ? record.song : null;
+  const song = kebabSlug(record.song);
   if (!song) errors.push("song must be a kebab-case slug");
 
   const seoTitle = text(record.seoTitle, 255);
@@ -156,8 +161,8 @@ export function parseStoryBackup(value: unknown): ParseResult<{ stories: StoryBa
     }
 
     const entry = item as Record<string, unknown>;
-    const band = typeof entry.band === "string" && SLUG.test(entry.band) ? entry.band : null;
-    const song = typeof entry.song === "string" && SLUG.test(entry.song) ? entry.song : null;
+    const band = kebabSlug(entry.band);
+    const song = kebabSlug(entry.song);
     if (!band) errors.push(`${prefix}.band must be a kebab-case slug`);
     if (!song) errors.push(`${prefix}.song must be a kebab-case slug`);
 

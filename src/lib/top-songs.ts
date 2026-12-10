@@ -162,6 +162,16 @@ export function parseTopSongs(
   };
 }
 
+/** Enlaces `story` que no existen en el catálogo de la banda. */
+export function unknownStoryLinks(
+  data: TopSongs,
+  knownStories: ReadonlySet<string>,
+): string[] {
+  return data.songs
+    .filter((song) => song.story && !knownStories.has(song.story))
+    .map((song) => `${song.song} → ${song.story}`);
+}
+
 /** `null` si la banda no tiene archivo; lanza si el archivo existe y es inválido. */
 export async function loadTopSongs(band: string): Promise<TopSongs | null> {
   if (!SLUG.test(band)) return null;

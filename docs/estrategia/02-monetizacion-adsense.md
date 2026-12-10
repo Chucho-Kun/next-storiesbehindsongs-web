@@ -176,6 +176,10 @@ y excluir Singapur y China al mirar sesiones.
 
 ## TOP 20 de Nirvana (SPEC 30)
 
+Línea base de búsqueda (GSC 7–9 dic): 3.776 impresiones, 15 clics y CTR 0,40 %
+en las páginas del sprint y su grupo de control. El objetivo es convertir esa
+visibilidad en clics; el ingreso se reporta como observación.
+
 `/bands/nirvana/top-20/` lleva **un solo** bloque display (`SLOT_HOME`,
 `minHeight="250px"`) después de la 10.ª entrada. No hay bloque antes de la
 primera entrada ni multiplex en esta entrega; el multiplex se evalúa a 28 días y

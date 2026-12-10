@@ -28,6 +28,7 @@ function data(): TopSongs {
 test("top songs metadata keeps a self-referencing canonical", () => {
   const metadata = buildTopSongsMetadata(data(), "Nirvana");
 
+  assert.deepEqual(metadata.title, { absolute: "The 20 Best Nirvana Songs, Ranked" });
   assert.deepEqual(metadata.alternates, { canonical: "/bands/nirvana/top-20/" });
   assert.equal(metadata.openGraph?.url, "/bands/nirvana/top-20/");
   assert.match(String(metadata.description), /stories behind/);

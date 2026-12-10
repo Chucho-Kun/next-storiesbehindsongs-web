@@ -299,6 +299,8 @@ sprint no supera 0,8 % a 14 días, se activa la fase 1b (respuestas directas y
 FAQ) y no se añaden más páginas. **Playlists de shorts fuera:** no se curan
 playlists nuevas ni se amplían páginas `/videoclip/`; YouTube se mide en YouTube.
 
+## Prioridades
+
 ### P0 — Fundamentos que ya no se tocan
 
 Sitemap, robots, canonicals, schema y SSG con ISR de 60 s se consideran

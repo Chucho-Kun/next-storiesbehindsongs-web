@@ -11,7 +11,7 @@ export function buildTopSongsMetadata(data: TopSongs, bandName: string): Metadat
   const description = `The 20 best ${bandName} songs, ranked, with the stories behind each one. Albums, years and the history of every track.`;
 
   return {
-    title: data.title,
+    title: { absolute: data.title },
     description,
     alternates: { canonical: path },
     openGraph: {

@@ -30,7 +30,10 @@ export function isQuickAnswerStory(band: string, song: string): boolean {
 /** Primeras `max` frases, sin HTML ni espacios de más. */
 export function firstSentences(text: string | null | undefined, max = 3): string {
   if (!text) return "";
-  const normalized = text.replace(/\s+/g, " ").trim();
+  const normalized = text
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   if (!normalized) return "";
 
   const sentences = normalized.match(/[^.!?]+[.!?]+/g) ?? [normalized];

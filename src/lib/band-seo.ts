@@ -25,7 +25,7 @@ export function buildBandMetadata(band: BandDetail): Metadata {
   const path = bandPath(band);
 
   return {
-    title,
+    title: override ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

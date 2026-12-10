@@ -1,3 +1,5 @@
+import { kebabSlug, text } from "./content-sync";
+
 export type StoryMeta = {
   band: string;
   song: string;
@@ -17,15 +19,8 @@ export type StoryMetaPlan = {
 
 type ParseResult<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;
-
-function text(value: unknown, max: number): string | null {
-  if (typeof value !== "string") return null;
-  const trimmed = value.trim();
-  return trimmed.length > 0 && trimmed.length <= max ? trimmed : null;
-}
 
 /** Parser puro de `content/seo/meta/<band>/<song>.json`; no toca la base. */
 export function parseStoryMeta(value: unknown): ParseResult<StoryMeta> {
@@ -36,10 +31,10 @@ export function parseStoryMeta(value: unknown): ParseResult<StoryMeta> {
   const record = value as Record<string, unknown>;
   const errors: string[] = [];
 
-  const band = typeof record.band === "string" && SLUG.test(record.band) ? record.band : null;
+  const band = kebabSlug(record.band);
   if (!band) errors.push("band must be a kebab-case slug");
 
-  const song = typeof record.song === "string" && SLUG.test(record.song) ? record.song : null;
+  const song = kebabSlug(record.song);
   if (!song) errors.push("song must be a kebab-case slug");
 
   const seoTitle = text(record.seoTitle, TITLE_MAX);

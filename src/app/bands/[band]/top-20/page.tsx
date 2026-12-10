@@ -1,26 +1,57 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { getAlbumsByBand, getBandBySlug } from "@/db/queries";
+import { getAlbumsByBand, getAllStorySlugs, getBandBySlug } from "@/db/queries";
 import { jsonLdString } from "@/lib/story-seo";
-import { listTopSongs, loadTopSongs, type TopSongs } from "@/lib/top-songs";
+import {
+  listTopSongs,
+  loadTopSongs,
+  unknownStoryLinks,
+  type TopSongs,
+} from "@/lib/top-songs";
 import { buildTopSongsJsonLd, buildTopSongsMetadata } from "@/lib/top-songs-seo";
 import { TopSongsList } from "@/shared/sections/TopSongsList";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 
 type Params = { band: string };
+type StorySlug = { band: string; song: string };
 
 const loadBand = cache(getBandBySlug);
+const loadAllStorySlugs = cache(getAllStorySlugs);
+const loadStoryList = cache(loadTopSongs);
+
+function knownStories(all: StorySlug[], band: string): Set<string> {
+  return new Set(
+    all.filter((story) => story.band === band).map((story) => story.song),
+  );
+}
+
+/** Falla el build si el JSON apunta a una ficha que ya no existe. */
+function assertStoriesExist(list: TopSongs, all: StorySlug[]) {
+  const missing = unknownStoryLinks(list, knownStories(all, list.band));
+  if (missing.length > 0) {
+    throw new Error(
+      `content/top-songs/${list.band}.json: unknown stories: ${missing.join(", ")}`,
+    );
+  }
+}
 
 /** Solo las bandas con archivo en `content/top-songs/` generan la ruta. */
 export async function generateStaticParams(): Promise<Params[]> {
-  const lists = await listTopSongs();
+  const [lists, allSlugs] = await Promise.all([listTopSongs(), loadAllStorySlugs()]);
+  for (const list of lists) assertStoriesExist(list, allSlugs);
   return lists.map((list) => ({ band: list.band }));
 }
 
 async function loadList(bandSlug: string): Promise<{ bandName: string; data: TopSongs } | null> {
-  const [band, data] = await Promise.all([loadBand(bandSlug), loadTopSongs(bandSlug)]);
+  const [band, data, allSlugs] = await Promise.all([
+    loadBand(bandSlug),
+    loadStoryList(bandSlug),
+    loadAllStorySlugs(),
+  ]);
   if (!band || !data || data.band !== band.slug) return null;
+
+  assertStoriesExist(data, allSlugs);
   return { bandName: band.name, data };
 }
 

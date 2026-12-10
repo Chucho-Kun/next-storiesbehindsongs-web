@@ -40,7 +40,7 @@ test("Nirvana alone receives the band SEO override", () => {
   );
   const queen = buildBandMetadata(band());
 
-  assert.equal(nirvana.title, "Nirvana Songs, Stories & Genre");
+  assert.deepEqual(nirvana.title, { absolute: "Nirvana Songs, Stories & Genre" });
   assert.match(String(nirvana.description), /^Grunge\. /);
   assert.equal(queen.title, "Queen Song Stories");
 });
@@ -61,9 +61,8 @@ test("Physical Graffiti alone receives the album SEO override", () => {
   );
   const nevermind = buildAlbumMetadata(album());
 
-  assert.equal(
-    graffiti.title,
-    "Physical Graffiti (1975): Songs, Story & Full Album",
-  );
+  assert.deepEqual(graffiti.title, {
+    absolute: "Physical Graffiti (1975): Songs, Story & Full Album",
+  });
   assert.equal(nevermind.title, "Nevermind by Nirvana (1991) — Full Album");
 });

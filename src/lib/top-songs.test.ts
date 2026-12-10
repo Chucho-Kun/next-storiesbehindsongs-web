@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { listTopSongs, loadTopSongs, parseTopSongs, type TopSong } from "./top-songs";
+import { listTopSongs, loadTopSongs, parseTopSongs, unknownStoryLinks, type TopSong } from "./top-songs";
 
 const NIRVANA_STORY_SLUGS = new Set([
   "about-a-girl",
@@ -66,6 +66,11 @@ test("rejects a list without exactly 20 songs", () => {
   assert.match(parsed.errors.join(" "), /20/);
 });
 
+test("rejects a non-object list", () => {
+  assert.equal(parseTopSongs(null).ok, false);
+  assert.equal(parseTopSongs([]).ok, false);
+});
+
 test("rejects duplicate ranks and missing ranks", () => {
   const duplicate = validList();
   (duplicate.songs as TopSong[])[19] = song(19);
@@ -126,4 +131,19 @@ test("a band without a file has no list", async () => {
   assert.equal(await loadTopSongs("queen"), null);
   const lists = await listTopSongs();
   assert.deepEqual(lists.map((list) => list.band), ["nirvana"]);
+});
+
+test("reports story links that are missing from the catalog", () => {
+  const value = validList();
+  (value.songs as TopSong[])[0] = song(1, { story: "story-1" });
+  (value.songs as TopSong[])[1] = song(2, { story: "story-2" });
+
+  const parsed = parseTopSongs(value);
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+
+  assert.deepEqual(unknownStoryLinks(parsed.value, new Set(["story-1"])), [
+    "Song 2 → story-2",
+  ]);
+  assert.deepEqual(unknownStoryLinks(parsed.value, new Set(["story-1", "story-2"])), []);
 });

@@ -25,7 +25,7 @@ export function buildAlbumMetadata(album: AlbumDetail): Metadata {
   const path = albumPath(album);
 
   return {
-    title,
+    title: override ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
