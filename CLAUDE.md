@@ -997,7 +997,7 @@ Pendiente:
 ### SPEC 30 — CTR de búsqueda y TOP 20 de Nirvana
 
 **Estado: Implementado en código (2026-12-10, rama
-`feat/spec-30-ctr-top-20-nirvana`); metadata pendiente de `--apply` y lectura a
+`feat/spec-30-ctr-top-20-nirvana`); metadata aplicada en producción y lectura a
 14/28 días pendiente**
 
 - Línea base congelada (GSC 7–9 dic): 3.776 impresiones, 15 clics, CTR 0,40 %
@@ -1011,7 +1011,8 @@ Pendiente:
   manifiesto e idempotencia. Solo escribe `seo_title`, `seo_description` y
   `content_updated_at`; nunca `body_html`, `faqs`, `fact_sheet`, `short_*` ni
   `views`. Parser puro y pruebas en `src/lib/story-meta.ts` y
-  `src/lib/story-meta.test.ts`.
+  `src/lib/story-meta.test.ts`. Aplicado el 2026-12-10: 5 `update`, segunda
+  pasada 5 `noop`, backup y manifiesto en `content/seo/meta/`.
 - `StoryQuickAnswer` (`src/shared/sections/StoryQuickAnswer.tsx`) se monta entre
   `StoryHero` y `YoutubeChannelPromo` solo en los 5 slugs del sprint; usa
   `subtitle` + primeras 3 frases de `faqs.meaning`. La lógica pura vive en
@@ -1040,7 +1041,5 @@ Pendiente:
 
 - Repetir el SERP exacto de EE. UU. (10 consultas) cuando haya navegador;
   documentado como limitación en la spec.
-- Ejecutar `npm run meta:apply -- --apply` y comprobar los 5 `noop` en una
-  segunda pasada (requiere autorización porque escribe en la base de producción).
 - Lectura a 14 días (CTR de las 5 fichas, CLS, control intacto) y a 28 días
   (clics del TOP 20, páginas/sesión, `ad_impression` ÷ `scroll`).

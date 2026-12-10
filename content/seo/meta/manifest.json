@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "applied": {
+    "guns-n-roses/patience": {
+      "hash": "e1c82e99374bf61760e097fa83d3f1728d0670fa4882f687f2278612880f6e12",
+      "appliedAt": "2026-12-10T19:01:46.181Z"
+    },
+    "michael-jackson/smooth-criminal": {
+      "hash": "257df6f09cfc72373353dd7ecd765bff764688144761ca1743382aa850f99841",
+      "appliedAt": "2026-12-10T19:01:46.181Z"
+    },
+    "michael-jackson/we-are-the-world": {
+      "hash": "3590015fa468eb58be2cd0004ecf33ea8c43d3da1d65d6d25a9593f74863976a",
+      "appliedAt": "2026-12-10T19:01:46.181Z"
+    },
+    "nirvana/polly": {
+      "hash": "026c95a138d32d339e70184f3d416e2de1431ad1cf213263b94a90135a0a4889",
+      "appliedAt": "2026-12-10T19:01:46.181Z"
+    },
+    "queen/killer-queen": {
+      "hash": "1f2844c21eaca7a17a33c5feac93ebb517dc6476d84c32cff8e309aea190b92d",
+      "appliedAt": "2026-12-10T19:01:46.181Z"
+    }
+  }
+}
