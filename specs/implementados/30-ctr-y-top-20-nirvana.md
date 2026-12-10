@@ -1,6 +1,6 @@
 # SPEC 30 — CTR de búsqueda y piloto TOP 20 de Nirvana
 
-> **Estado:** Grilling cerrado (2026-12-10). Aprobado para implementar; la comprobación exacta del SERP de EE. UU. queda documentada como pendiente.
+> **Estado:** Implementado. Grilling cerrado (2026-12-10). la comprobación exacta del SERP de EE. UU. queda documentada como pendiente.
 > **Depende de:** SPEC 29 (ya publicada), SPEC 18 (contenido editorial), SPEC 27 (visibilidad en IA).
 > **Fecha:** 2026-12-10
 > **Objetivo:** Convertir el pico de impresiones de Search Console (3.776 en 7–9 dic) en clics y sesiones, y validar con **un solo** piloto si una página TOP 20 por banda aporta tráfico SEO. **No se amplían playlists de shorts en esta entrega.**
