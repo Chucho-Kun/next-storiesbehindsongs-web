@@ -11,6 +11,7 @@ import {
   buildVideoObjectJsonLd,
 } from "@/lib/video-seo";
 import { VideoHero } from "@/shared/sections/VideoHero";
+import { AdSlot } from "@/shared/analytics/AdSlot";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { LinkButton } from "@/shared/ui/LinkButton";
 import { VideoFacade } from "@/shared/ui/VideoFacade";
@@ -75,6 +76,11 @@ export default async function VideoPage({ params }: { params: Promise<Params> })
             </Link>
           )}
         </div>
+        <AdSlot
+          slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+          minHeight="250px"
+          className="my-4"
+        />
       </div>
     </div>
   );

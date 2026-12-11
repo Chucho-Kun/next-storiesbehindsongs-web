@@ -1,6 +1,6 @@
 import { SerwistProvider } from "@serwist/turbopack/react";
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/analytics";
 import { jsonLdString } from "@/lib/json-ld";
 import { buildOrganizationJsonLd } from "@/lib/organization";
@@ -17,18 +17,23 @@ import { PushOpenTracker } from "@/shared/pwa/PushOpenTracker";
 import { FloatingActions } from "@/shared/ui/FloatingActions";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  weight: "700",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+// Las fuentes se sirven desde el repo (SIL OFL 1.1, subset latin). Así el build
+// no descarga de Google Fonts: `next/font/google` fallaba de forma aleatoria en
+// CI cuando Google devolvía URLs sin extensión (/l/font?kit=...), un bug de
+// Turbopack (vercel/next.js#99114). Ver src/app/fonts/README.md.
+const montserrat = localFont({
+  src: [
+    { path: "./fonts/montserrat-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/montserrat-700-italic.woff2", weight: "700", style: "italic" },
+  ],
   variable: "--font-montserrat",
+  display: "swap",
 });
 
-const openSans = Open_Sans({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
+const openSans = localFont({
+  src: [{ path: "./fonts/open-sans-variable.woff2", weight: "300 800", style: "normal" }],
   variable: "--font-open-sans",
+  display: "swap",
 });
 
 const googleSiteVerification =
