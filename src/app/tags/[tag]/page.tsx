@@ -8,6 +8,7 @@ import {
   buildTagCollectionJsonLd,
   buildTagMetadata,
 } from "@/lib/tag-seo";
+import { AdSlot } from "@/shared/analytics/AdSlot";
 import { RelatedTags } from "@/shared/sections/RelatedTags";
 import { StoryGrid } from "@/shared/sections/StoryGrid";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
@@ -76,6 +77,13 @@ export default async function TagPage({ params }: { params: Promise<Params> }) {
           baseUrl={`/api/stories/?section=popular&tag=${tag.slug}`}
           initialStories={popularStories}
         />
+        <div className="px-6 sm:px-10">
+          <AdSlot
+            slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+            minHeight="250px"
+            className="my-8"
+          />
+        </div>
       </div>
     </div>
   );
