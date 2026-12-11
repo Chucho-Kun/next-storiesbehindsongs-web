@@ -579,6 +579,32 @@ En producción también aparece un quinto `<ins class="adsbygoogle">` **sin
 `data-ad-slot`**, con iframe 0 × 0 y estado `unfilled`: el formato automático
 residual sigue vivo y hay que apagarlo antes de añadir el bloque de `/tags/*`.
 
+**Censo de colocación (2026-12-11).** Las 75 fichas del sitemap se revisaron en
+producción: **75/75 sirven al menos un bloque in-article**; 60 sirven dos y 15
+sirven uno (cuerpos más cortos). Ninguna ficha carece de bloque dentro del
+cuerpo, y todas usan los mismos tres slots (`9211855669` in-article,
+`7533649128` multiplex, `1528336569` sidebar).
+
+La diferencia visible entre fichas es **fill, no marcado**. En 28 días, de las
+22 fichas con ≥5 páginas vistas, solo 6 recibieron alguna impresión:
+
+| Ficha | pv | Impresiones | imp/pv |
+| --- | ---: | ---: | ---: |
+| patience | 16 | 7 | 0,44 |
+| killer-queen | 6 | 2 | 0,33 |
+| another-one-bites-the-dust | 10 | 2 | 0,20 |
+| polly | 29 | 4 | 0,14 |
+| dont-stop-me-now | 8 | 1 | 0,13 |
+| smooth-criminal | 17 | 1 | 0,06 |
+
+Las otras 16 fichas con tráfico (incluidas `we-are-the-world`, `beat-it` y
+`billie-jean`) no recibieron ninguna impresión con el mismo marcado que Polly.
+Con 5–18 páginas vistas al mes, cero impresiones es el resultado esperado si el
+fill ronda el 10–15 %. Decisión del 2026-12-11: **no se toca la colocación**. Las
+15 fichas con un solo bloque suman 34 páginas vistas en 28 días; añadirles un
+segundo bloque no crea demanda y aportaría ≈ MXN 0,02/mes. La palanca es tráfico
+(SPEC 18, 25 y 30) y fill, no densidad.
+
 **No desplegar hasta cerrar la fase 0.** Si el gate cierra la spec, los commits 2
 y 3 se revierten y solo queda `ad_slot_view`.
 
