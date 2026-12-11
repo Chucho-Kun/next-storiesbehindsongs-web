@@ -1,6 +1,10 @@
 # SPEC 31 — Ingresos de AdSense: fill medible, CMP y huecos de inventario
 
+<<<<<<< HEAD
 > **Estado:** Grillada (2026-12-11). Pendiente de la fase 0 manual.
+=======
+> **Estado:** Implementada en la rama `spec-31-fill-medible` (2026-12-11). Pendiente de la fase 0 manual y del despliegue.
+>>>>>>> spec-31-fill-medible
 > **Depende de:** SPEC 29 (colocación y línea base semanal), SPEC 30 (CTR de búsqueda), SPEC 22 (`AdSlot`, carga diferida, Auto Ads apagado), SPEC 09 y 22 (medición), SPEC 25 (tráfico).
 > **Fecha:** 2026-12-11
 > **Objetivo:** Demostrar con datos si AdSense está llenando el inventario que ya existe y cuánto ingreso se pierde por fill, por CMP y por páginas sin bloque. **No se promete ingreso:** con el tráfico actual esta spec mueve el resultado de ~4 a ~7–15 MXN/mes. Se compra certeza para no invertir en densidad sobre un inventario que no se vende.
@@ -504,6 +508,113 @@ Si el fill manual de la fase 0 es 0/20 **y** la UI muestra peticiones sin llenar
 6. **Gate.** Aplicar la tabla de dos ramas y escribir la conclusión con fecha.
 7. **Cierre.** Actualizar documentos, archivar la spec en `specs/implementados/`, registrar el estado en `CLAUDE.md` y en `specs/TODO.md`.
 
+<<<<<<< HEAD
+=======
+### Estado de la implementación (2026-12-11)
+
+Fases 1, 1b y 1c implementadas en la rama `spec-31-fill-medible`, en tres commits
+que se pueden revertir por separado:
+
+| Commit | Contenido |
+| --- | --- |
+| `feat(ads): emitir ad_slot_view por visibilidad real` | Dos observadores en `AdSlot`, lógica pura y pruebas en `src/lib/ad-slot.ts`, taxonomía actualizada. |
+| `feat(ads): cargar AdSense con tag plano, sin next/script` | `AdSenseScript` sin `data-nscript`; NPA conserva el cargador por efecto. |
+| `feat(ads): display de cierre en /tags y /videos` | Un `AdSlot` por página; docs de medición y estrategia actualizados. |
+
+Verificado en local con `next build` + `next start`: `/` 3 bloques,
+`/read/nirvana/polly/` 4, `/tags/based-on-real-events/` 1,
+`/videos/pearl-jam/yellow-ledbetter/` 1, `/about/`, `/search/` y `/favorites/` 0;
+`data-nscript` ausente y `adsbygoogle.js` servido desde el `<head>`.
+`npx tsc --noEmit`, `npm run lint`, `npm test` y `npm run build` en verde.
+
+Verificación con Playwright (2026-12-11), build de producción en local:
+
+| Ruta | Bloques | `ad_slot_view` | Antes de hacer scroll |
+| --- | ---: | ---: | ---: |
+| `/read/nirvana/polly/` | 4 | 4 | 0 |
+| `/` | 3 | 3 | 0 |
+| `/tags/based-on-real-events/` | 1 | 1 | 0 |
+| `/videos/pearl-jam/yellow-ledbetter/` | 1 | 1 | 0 |
+| `/about/` | 0 | 0 | 0 |
+
+- Cada bloque emite una sola vez: al volver arriba y bajar de nuevo el contador
+  no sube.
+- Red: `adsbygoogle.js` 200, `show_ads_impl.js` 200 y
+  `googleads.g.doubleclick.net/pagead/ads` 200 (nivel de página y bloque
+  in-article). El colector de GA4 recibe `en=ad_slot_view` con
+  `ep.ad_slot`, `ep.ad_format` y `ep.ad_layout`, y el path como `dp`.
+- Consola: 0 warnings y 0 errores; el warning de `data-nscript` no aparece y el
+  tag de AdSense no lleva ese atributo.
+
+Dos límites medidos:
+
+1. **`page_path` no es un parámetro de evento en GA4.** Es un nombre reservado
+   que se resuelve como campo de página (`dp`). La atribución por página
+   funciona con la dimensión estándar **Ruta de la página**; no se registra como
+   dimensión personalizada.
+2. **Un salto brusco puede saltarse un bloque.** Con `threshold: 0.5`, un salto
+   de 2.500 a 5.800 px en un solo frame no cruza el umbral y el bloque no emite;
+   con scroll continuo sí. El sesgo es conservador al revés (puede inflar el
+   fill en saltos por ancla), no un fallo del evento.
+
+La verificación en GA4 Realtime queda para producción: el tráfico de
+`localhost` no aparece en esta propiedad, probablemente por la regla
+`internal_dev` o por la exclusión de host local. Los eventos salen del navegador
+y el colector los acepta (204), pero el Tiempo real se confirma en el dominio
+real.
+
+**Comprobación cruzada de colocación (2026-12-11).** La misma ficha,
+`/read/nirvana/territorial-pissings/`, revisada en local (rama) y en producción
+(`main`), con un Chromium sin cookies ni consentimiento:
+
+| Entorno | Bloques in-article | `data-ad-status` | iframe |
+| --- | ---: | --- | --- |
+| Local, rama `spec-31-fill-medible` | 2 (tras párrafos 2 y 6) | `unfilled` | 669 × 0 |
+| Producción, `main` | 2 (mismas posiciones) | `unfill-optimized` | ninguno |
+
+Los bloques existen, se empujan al entrar en viewport y piden anuncio
+(`googleads.g.doubleclick.net/pagead/ads?slotname=9211855669`, 669 × 280, 200);
+AdSense responde sin creatividad en ambos entornos. **No es una regresión de la
+rama:** `git diff main` no toca `StoryBody`, `/read` ni `story-body-ads`. El
+`unfilled` depende del perfil del navegador (automatizado, sin historial ni
+consentimiento) y por eso el local no sirve para validar que se vea un anuncio.
+La prueba válida es la de la fase 0: teléfono real, datos móviles, ventana
+privada y el dominio real.
+
+En producción también aparece un quinto `<ins class="adsbygoogle">` **sin
+`data-ad-slot`**, con iframe 0 × 0 y estado `unfilled`: el formato automático
+residual sigue vivo y hay que apagarlo antes de añadir el bloque de `/tags/*`.
+
+**Censo de colocación (2026-12-11).** Las 75 fichas del sitemap se revisaron en
+producción: **75/75 sirven al menos un bloque in-article**; 60 sirven dos y 15
+sirven uno (cuerpos más cortos). Ninguna ficha carece de bloque dentro del
+cuerpo, y todas usan los mismos tres slots (`9211855669` in-article,
+`7533649128` multiplex, `1528336569` sidebar).
+
+La diferencia visible entre fichas es **fill, no marcado**. En 28 días, de las
+22 fichas con ≥5 páginas vistas, solo 6 recibieron alguna impresión:
+
+| Ficha | pv | Impresiones | imp/pv |
+| --- | ---: | ---: | ---: |
+| patience | 16 | 7 | 0,44 |
+| killer-queen | 6 | 2 | 0,33 |
+| another-one-bites-the-dust | 10 | 2 | 0,20 |
+| polly | 29 | 4 | 0,14 |
+| dont-stop-me-now | 8 | 1 | 0,13 |
+| smooth-criminal | 17 | 1 | 0,06 |
+
+Las otras 16 fichas con tráfico (incluidas `we-are-the-world`, `beat-it` y
+`billie-jean`) no recibieron ninguna impresión con el mismo marcado que Polly.
+Con 5–18 páginas vistas al mes, cero impresiones es el resultado esperado si el
+fill ronda el 10–15 %. Decisión del 2026-12-11: **no se toca la colocación**. Las
+15 fichas con un solo bloque suman 34 páginas vistas en 28 días; añadirles un
+segundo bloque no crea demanda y aportaría ≈ MXN 0,02/mes. La palanca es tráfico
+(SPEC 18, 25 y 30) y fill, no densidad.
+
+**No desplegar hasta cerrar la fase 0.** Si el gate cierra la spec, los commits 2
+y 3 se revierten y solo queda `ad_slot_view`.
+
+>>>>>>> spec-31-fill-medible
 ## Lo que **no** entra en esta spec
 
 - Auto Ads, anclas, viñetas o sticky móvil (fase 2, y solo con la rama C del gate).

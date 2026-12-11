@@ -1,7 +1,7 @@
 # Monetización con AdSense
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-10
+> **Última actualización:** 2026-12-11
 > **Responsable:** producto / monetización
 
 ## Contexto
@@ -173,6 +173,45 @@ Guardarraíles: CLS ≤ 0,05 y LCP ≤ 2,5 s en la ficha (mediana de 3 con
 debajo de la línea base de 28 días). 14 días para comprobar mecanismo; 28 días
 para cobertura y engagement. Antes de leer, activar el filtro de tráfico interno
 y excluir Singapur y China al mirar sesiones.
+
+## Fill y visibilidad (SPEC 31)
+
+La SPEC 29 puso los bloques; la SPEC 31 comprueba si se venden. El KPI pasa de
+cobertura a **fill por bloque visible**:
+
+```text
+fill = ad_impression ÷ ad_slot_view
+```
+
+`ad_slot_view` se emite cuando el bloque está al menos al 50 % en pantalla
+(`threshold: 0.5`, sin `rootMargin`), no cuando se monta. Así el denominador no
+cuenta huecos que nadie vio. El fill de peticiones (`requests` / `matched` /
+`impressions`) se lee en la interfaz de AdSense y es el que distingue causa.
+
+Línea base (2026-12-04 → 2026-12-10): 364 páginas vistas, 51 impresiones,
+**0,140 imp/pv**, MXN 0,959328 y eCPM 18,81. Es la mejor semana de la historia
+de la propiedad: el 6 y el 10 de diciembre concentran el 60 % del ingreso y el
+total de 90 días es MXN 0,9864. El ingreso se reporta, no se usa como umbral.
+
+Decisiones de esta entrega:
+
+- **Un display de cierre** en `/tags/*` y `/videos/*` con `SLOT_HOME` y 250 px.
+  Nada de bloques nuevos en fichas ni en la home, que ya tiene los suyos (y es
+  el 43 % del ingreso).
+- **Loader sin `next/script`**, para quitar el warning de `data-nscript` y dejar
+  el tag donde AdSense lo espera. No se promete que suba el fill.
+- **CMP:** se verifica y se publica la de AdSense; no se construye una. Reino
+  Unido ya recibió 9 impresiones en 29 días, así que lo esperable es encontrarla
+  publicada o con NPA.
+- **Auto Ads, anclas y sticky siguen fuera.**
+- **Gate por causa:** si hay `ad_slot_view` y cero impresiones tres días
+  seguidos (o `matched` bajo en la UI), se escala la cuenta y no se toca
+  densidad. Si hay peticiones cubiertas y el bloque no se ve, se corrige la
+  colocación. El umbral numérico se congela con el primer valor medido.
+
+La meta de cobertura 0,35 de la SPEC 29 se retira: exigía multiplicar por 2,5–5
+las impresiones y el alcance de la SPEC 31 no lo produce. Se reporta la serie y
+se compara contra 0,140 sin umbral.
 
 ## TOP 20 de Nirvana (SPEC 30)
 

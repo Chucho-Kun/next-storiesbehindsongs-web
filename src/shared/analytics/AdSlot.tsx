@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ADSENSE_CLIENT } from "@/lib/analytics";
+import { adSlotViewParams, isSlotVisible, SLOT_VIEW_THRESHOLD } from "@/lib/ad-slot";
+import { ADSENSE_CLIENT, trackEvent } from "@/lib/analytics";
 
 declare global {
   interface Window {
@@ -31,6 +32,11 @@ type AdSlotProps = {
  * entra en el viewport (200 px de margen). Así AdSense no descarga ni ejecuta
  * el anuncio hasta que hace falta. La altura se reserva siempre: si AdSense no
  * llena, el hueco se conserva para no provocar CLS (SPEC 22).
+ *
+ * SPEC 31: además del `push`, un segundo observador emite `ad_slot_view`
+ * cuando el bloque está realmente visible. El denominador del fill son bloques
+ * que una persona vio, no bloques montados; por eso el evento no depende de que
+ * el `push` haya funcionado.
  */
 export function AdSlot({
   slot,
@@ -43,11 +49,13 @@ export function AdSlot({
 }: AdSlotProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pushedRef = useRef(false);
+  const viewedRef = useRef(false);
 
   useEffect(() => {
     if (!ADSENSE_CLIENT || !slot) return;
     const node = containerRef.current;
     if (!node) return;
+    const slotId: string = slot;
 
     function pushOnce() {
       if (pushedRef.current) return;
@@ -60,24 +68,54 @@ export function AdSlot({
       }
     }
 
+    function viewOnce() {
+      if (viewedRef.current) return;
+      viewedRef.current = true;
+
+      trackEvent(
+        "ad_slot_view",
+        adSlotViewParams({
+          slot: slotId,
+          format,
+          layout,
+          pathname: window.location.pathname,
+        }),
+      );
+    }
+
     if (typeof IntersectionObserver === "undefined") {
       pushOnce();
+      viewOnce();
       return;
     }
 
-    const observer = new IntersectionObserver(
+    const pushObserver = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
+          pushObserver.disconnect();
           pushOnce();
         }
       },
       { rootMargin: "200px 0px" },
     );
-    observer.observe(node);
 
-    return () => observer.disconnect();
-  }, [slot]);
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        if (!isSlotVisible(entries)) return;
+        viewObserver.disconnect();
+        viewOnce();
+      },
+      { threshold: SLOT_VIEW_THRESHOLD },
+    );
+
+    pushObserver.observe(node);
+    viewObserver.observe(node);
+
+    return () => {
+      pushObserver.disconnect();
+      viewObserver.disconnect();
+    };
+  }, [slot, format, layout]);
 
   if (!ADSENSE_CLIENT || !slot) return null;
 

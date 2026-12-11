@@ -1,7 +1,7 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-10
+> **Última actualización:** 2026-12-11
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
@@ -75,6 +75,58 @@ engagement y páginas/sesión. Antes de leer, activar el filtro de tráfico inte
 y excluir Singapur y China al mirar sesiones. No se cruzan 7 días de ingreso con
 28 días de tráfico.
 
+## Fill medible (SPEC 31)
+
+`publisherAdImpressions` dice cuántos anuncios se mostraron, no cuántos bloques
+se pidieron. Hasta la SPEC 31 el denominador era desconocido: la ratio
+impresiones/página vista mezclaba demanda, visibilidad y montaje. El evento
+`ad_slot_view` (visibilidad real, ver
+[01-taxonomia-eventos.md](01-taxonomia-eventos.md)) cierra esa brecha:
+
+```text
+fill (impresiones por bloque visible) = ad_impression ÷ ad_slot_view
+```
+
+`ad_impression` lo inyecta el vínculo AdSense–GA4 y solo existe cuando hay
+anuncio servido. `ad_slot_view` cuenta bloques que una persona tuvo al menos al
+50 % en pantalla, aunque el script esté bloqueado. La diferencia es el hueco.
+
+| Dato | Valor (7 días, 2026-12-04 → 2026-12-10) |
+| --- | ---: |
+| Páginas vistas | 364 |
+| Impresiones AdSense | 51 |
+| `ad_impression` | 51 |
+| Impresiones por página vista | **0,140** |
+| Ingreso | MXN 0,959328 |
+| eCPM implícito | MXN 18,81 |
+| `ad_slot_view` | desde el despliegue de la SPEC 31 |
+
+El fill **no se juzga solo con esta ratio**. En la interfaz de AdSense se leen
+`requests`, `matched` e `impressions`: eso separa «no se pide» (cuenta,
+política, CMP, IVT) de «se pide y no se ve» (colocación, altura reservada).
+Las dos causas llevan a acciones opuestas y el gate de la SPEC 31 se parte en
+dos ramas por eso.
+
+### Correcciones del grilling (2026-12-11)
+
+- **La ventana de «28 días» era de 29** (2026-11-12 → 2026-12-10): 562 sesiones
+  y 891 páginas vistas. En 28 días (13 nov → 10 dic) son 541 y 870.
+- **Las ~2.700 impresiones diarias de búsqueda son un pico, no una media.** GSC
+  pasó de 9–95 impresiones diarias (posición ~19, CTR 2,03 %) a 272 / 1.376 /
+  2.360 / 2.740 del 6 al 9 de diciembre (posición ~8,6, CTR 0,50 %). Media real:
+  290/día en 30 días y 110/día en 90. GSC publica con ~2 días de rezago.
+- **AdSense sí sirve en sesiones reales.** Del 3 al 10 de diciembre hubo 51
+  impresiones en 7 días, con 0,50 imp/pv el día 6. El `unfilled` de la prueba
+  automatizada describe el perfil del Chromium, no al usuario.
+- **Reino Unido ya monetiza:** 17 sesiones, 22 páginas vistas, 9 impresiones y
+  MXN 0,0765 en 29 días. La hipótesis de trabajo es que la CMP está publicada o
+  que el tráfico recibe NPA.
+- **`adUnitExposure` no sirve como apoyo:** devuelve 0 ms en toda la ventana
+  con 51 impresiones. No se usa.
+- **La home concentra el ingreso:** 297 páginas vistas (34 %), 32 impresiones
+  (58 %) y MXN 0,4219 (43 %) en 28 días. `/read/*` suma 336 páginas vistas y 21
+  impresiones. La densidad de la home queda fuera de la SPEC 31.
+
 ## Filtro de tráfico interno (paso manual)
 
 No se borra historial ni se cambia de propiedad. En GA4:
@@ -123,7 +175,8 @@ semana ronda las 100–150 páginas vistas, no 485.
 | --- | --- | --- |
 | ¿Llega gente desde Google? | GSC | Clics, impresiones, CTR y posición por página y consulta. |
 | ¿Qué hacen en el sitio? | GA4 | Eventos (`page_view`, `scroll`, `view_more`, `video_play`, `youtube_banner_click`), no sesiones. |
-| ¿AdSense sigue sirviendo? | GA4 + AdSense | `publisherAdImpressions` > 0. |
+| ¿AdSense sigue sirviendo? | GA4 + AdSense | `publisherAdImpressions` > 0 y `requests`/`matched` en la UI. |
+| ¿Se vende el inventario? | GA4 | `ad_impression ÷ ad_slot_view` (fill por bloque visible). |
 | ¿Cuánto ingresa? | GA4 + AdSense | `totalAdRevenue`; el RPM se reporta sin umbral. |
 | ¿La velocidad mejora? | Lighthouse + CrUX | `npm run perf:audit` y campo si CrUX tiene datos. |
 

@@ -1,7 +1,7 @@
 # Taxonomía de eventos
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-09
+> **Última actualización:** 2026-12-11
 > **Responsable:** analítica / desarrollo
 
 ## Convenciones
@@ -267,6 +267,51 @@
 
 - **Uso:** atribuye la apertura al envío concreto. Un destino de YouTube no genera este evento porque el navegador sale del sitio; ese límite es deliberado y está documentado en la SPEC 26.
 
+### `ad_slot_view`
+
+- **Origen:** `src/shared/analytics/AdSlot.tsx` (SPEC 31). Lógica pura en
+  `src/lib/ad-slot.ts`.
+- **Cuándo:** el bloque de AdSense está **realmente visible**: al menos el 50 %
+  de su caja en pantalla (`threshold: 0.5`, sin `rootMargin`). Se emite una sola
+  vez por bloque y por página, aunque el bloque salga y vuelva a entrar.
+- **No depende del `push`:** si el script de AdSense está bloqueado, el bloque
+  sigue siendo visible y cuenta en el denominador. Ese es justamente el hueco
+  que se quiere medir.
+- **Parámetros:**
+
+  | Parámetro | Tipo | Descripción |
+  | --- | --- | --- |
+  | `ad_slot` | string | ID numérico del bloque (`data-ad-slot`). |
+  | `ad_format` | string | `auto`, `fluid` o `autorelaxed`. |
+  | `ad_layout` | string | `in-article` cuando aplica; `none` en el resto. |
+  | `page_path` | string | Pathname sin query (`/read/nirvana/polly/`). |
+
+  `page_path` viaja como **campo de página** de GA4 (`dp`), no como
+  `ep.page_path`: es un nombre que GA4 reserva y consume para atribuir el
+  evento. En informes se lee con la dimensión estándar **Ruta de la página**,
+  que es la que ya se usa en el resto del proyecto; no hace falta registrarla
+  como dimensión personalizada. En la petición de red se ve así:
+
+  ```text
+  en=ad_slot_view&dp=%2Fread%2Fnirvana%2Fpolly%2F
+    &ep.ad_slot=9211855669&ep.ad_format=fluid&ep.ad_layout=in-article
+  ```
+
+  (Verificado con Playwright y el colector de GA4 el 2026-12-11.)
+
+- **Uso:** es el denominador del fill. `ad_impression` lo inyecta el vínculo
+  AdSense–GA4 y solo existe cuando hay anuncio servido; `ad_slot_view` cuenta
+  bloques que una persona tuvo en pantalla.
+
+  ```text
+  fill (impresiones por bloque visible) = ad_impression ÷ ad_slot_view
+  ```
+
+  Puede superar 1 cuando un bloque devuelve varios anuncios (multiplex,
+  in-feed): al leerlo se acota a 1 y se anota el caso. El fill de peticiones
+  (`requests` / `matched` / `impressions`) se lee en la interfaz de AdSense y es
+  el que separa «no se pide» de «se pide y no se ve».
+
 ## Eventos automáticos a activar en GA4
 
 Se activan en **Administrador > Flujos de datos > Medición mejorada**, sin
@@ -285,7 +330,6 @@ código:
 
 | Evento | Cuándo | Para qué | Prioridad |
 | --- | --- | --- | --- |
-| `ad_slot_view` | Un bloque de AdSense entra al viewport | Correlacionar posición con RPM | Media |
 | `story_read_75` | 75 % de scroll en `/read/` | Medir lectura sin depender de `scroll` global | Media |
 | `tag_click` | Clic en una pill de tag | Descubrir qué tags generan navegación | Baja |
 | `band_click` | Clic en el logo/nombre de una banda | Medir el valor del enlazado a bandas | Baja |
