@@ -1,10 +1,6 @@
 # SPEC 31 — Ingresos de AdSense: fill medible, CMP y huecos de inventario
 
-<<<<<<< HEAD
-> **Estado:** Grillada (2026-12-11). Pendiente de la fase 0 manual.
-=======
 > **Estado:** Implementada en la rama `spec-31-fill-medible` (2026-12-11). Pendiente de la fase 0 manual y del despliegue.
->>>>>>> spec-31-fill-medible
 > **Depende de:** SPEC 29 (colocación y línea base semanal), SPEC 30 (CTR de búsqueda), SPEC 22 (`AdSlot`, carga diferida, Auto Ads apagado), SPEC 09 y 22 (medición), SPEC 25 (tráfico).
 > **Fecha:** 2026-12-11
 > **Objetivo:** Demostrar con datos si AdSense está llenando el inventario que ya existe y cuánto ingreso se pierde por fill, por CMP y por páginas sin bloque. **No se promete ingreso:** con el tráfico actual esta spec mueve el resultado de ~4 a ~7–15 MXN/mes. Se compra certeza para no invertir en densidad sobre un inventario que no se vende.
