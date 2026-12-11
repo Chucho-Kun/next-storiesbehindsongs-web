@@ -521,6 +521,42 @@ Verificado en local con `next build` + `next start`: `/` 3 bloques,
 `data-nscript` ausente y `adsbygoogle.js` servido desde el `<head>`.
 `npx tsc --noEmit`, `npm run lint`, `npm test` y `npm run build` en verde.
 
+Verificación con Playwright (2026-12-11), build de producción en local:
+
+| Ruta | Bloques | `ad_slot_view` | Antes de hacer scroll |
+| --- | ---: | ---: | ---: |
+| `/read/nirvana/polly/` | 4 | 4 | 0 |
+| `/` | 3 | 3 | 0 |
+| `/tags/based-on-real-events/` | 1 | 1 | 0 |
+| `/videos/pearl-jam/yellow-ledbetter/` | 1 | 1 | 0 |
+| `/about/` | 0 | 0 | 0 |
+
+- Cada bloque emite una sola vez: al volver arriba y bajar de nuevo el contador
+  no sube.
+- Red: `adsbygoogle.js` 200, `show_ads_impl.js` 200 y
+  `googleads.g.doubleclick.net/pagead/ads` 200 (nivel de página y bloque
+  in-article). El colector de GA4 recibe `en=ad_slot_view` con
+  `ep.ad_slot`, `ep.ad_format` y `ep.ad_layout`, y el path como `dp`.
+- Consola: 0 warnings y 0 errores; el warning de `data-nscript` no aparece y el
+  tag de AdSense no lleva ese atributo.
+
+Dos límites medidos:
+
+1. **`page_path` no es un parámetro de evento en GA4.** Es un nombre reservado
+   que se resuelve como campo de página (`dp`). La atribución por página
+   funciona con la dimensión estándar **Ruta de la página**; no se registra como
+   dimensión personalizada.
+2. **Un salto brusco puede saltarse un bloque.** Con `threshold: 0.5`, un salto
+   de 2.500 a 5.800 px en un solo frame no cruza el umbral y el bloque no emite;
+   con scroll continuo sí. El sesgo es conservador al revés (puede inflar el
+   fill en saltos por ancla), no un fallo del evento.
+
+La verificación en GA4 Realtime queda para producción: el tráfico de
+`localhost` no aparece en esta propiedad, probablemente por la regla
+`internal_dev` o por la exclusión de host local. Los eventos salen del navegador
+y el colector los acepta (204), pero el Tiempo real se confirma en el dominio
+real.
+
 **No desplegar hasta cerrar la fase 0.** Si el gate cierra la spec, los commits 2
 y 3 se revierten y solo queda `ad_slot_view`.
 
