@@ -1,6 +1,6 @@
 # SPEC 31 — Ingresos de AdSense: fill medible, CMP y huecos de inventario
 
-> **Estado:** Grillada (2026-12-11). Pendiente de la fase 0 manual.
+> **Estado:** Implementada en la rama `spec-31-fill-medible` (2026-12-11). Pendiente de la fase 0 manual y del despliegue.
 > **Depende de:** SPEC 29 (colocación y línea base semanal), SPEC 30 (CTR de búsqueda), SPEC 22 (`AdSlot`, carga diferida, Auto Ads apagado), SPEC 09 y 22 (medición), SPEC 25 (tráfico).
 > **Fecha:** 2026-12-11
 > **Objetivo:** Demostrar con datos si AdSense está llenando el inventario que ya existe y cuánto ingreso se pierde por fill, por CMP y por páginas sin bloque. **No se promete ingreso:** con el tráfico actual esta spec mueve el resultado de ~4 a ~7–15 MXN/mes. Se compra certeza para no invertir en densidad sobre un inventario que no se vende.
@@ -503,6 +503,26 @@ Si el fill manual de la fase 0 es 0/20 **y** la UI muestra peticiones sin llenar
 5. **Despliegue único y lectura (7, 14 y 28 días).** Impresiones por bloque visible, fill de peticiones, cobertura, ingreso, CLS y engagement.
 6. **Gate.** Aplicar la tabla de dos ramas y escribir la conclusión con fecha.
 7. **Cierre.** Actualizar documentos, archivar la spec en `specs/implementados/`, registrar el estado en `CLAUDE.md` y en `specs/TODO.md`.
+
+### Estado de la implementación (2026-12-11)
+
+Fases 1, 1b y 1c implementadas en la rama `spec-31-fill-medible`, en tres commits
+que se pueden revertir por separado:
+
+| Commit | Contenido |
+| --- | --- |
+| `feat(ads): emitir ad_slot_view por visibilidad real` | Dos observadores en `AdSlot`, lógica pura y pruebas en `src/lib/ad-slot.ts`, taxonomía actualizada. |
+| `feat(ads): cargar AdSense con tag plano, sin next/script` | `AdSenseScript` sin `data-nscript`; NPA conserva el cargador por efecto. |
+| `feat(ads): display de cierre en /tags y /videos` | Un `AdSlot` por página; docs de medición y estrategia actualizados. |
+
+Verificado en local con `next build` + `next start`: `/` 3 bloques,
+`/read/nirvana/polly/` 4, `/tags/based-on-real-events/` 1,
+`/videos/pearl-jam/yellow-ledbetter/` 1, `/about/`, `/search/` y `/favorites/` 0;
+`data-nscript` ausente y `adsbygoogle.js` servido desde el `<head>`.
+`npx tsc --noEmit`, `npm run lint`, `npm test` y `npm run build` en verde.
+
+**No desplegar hasta cerrar la fase 0.** Si el gate cierra la spec, los commits 2
+y 3 se revierten y solo queda `ad_slot_view`.
 
 ## Lo que **no** entra en esta spec
 
