@@ -54,3 +54,6 @@ screenshots/JSON/
 
 # capturas temporales de consola
 screenshots/Google Cloud/
+
+# artefactos de Playwright MCP (snapshots y logs de verificación)
+.playwright-mcp/
