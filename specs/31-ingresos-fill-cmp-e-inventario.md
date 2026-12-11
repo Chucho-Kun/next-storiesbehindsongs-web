@@ -557,6 +557,28 @@ La verificación en GA4 Realtime queda para producción: el tráfico de
 y el colector los acepta (204), pero el Tiempo real se confirma en el dominio
 real.
 
+**Comprobación cruzada de colocación (2026-12-11).** La misma ficha,
+`/read/nirvana/territorial-pissings/`, revisada en local (rama) y en producción
+(`main`), con un Chromium sin cookies ni consentimiento:
+
+| Entorno | Bloques in-article | `data-ad-status` | iframe |
+| --- | ---: | --- | --- |
+| Local, rama `spec-31-fill-medible` | 2 (tras párrafos 2 y 6) | `unfilled` | 669 × 0 |
+| Producción, `main` | 2 (mismas posiciones) | `unfill-optimized` | ninguno |
+
+Los bloques existen, se empujan al entrar en viewport y piden anuncio
+(`googleads.g.doubleclick.net/pagead/ads?slotname=9211855669`, 669 × 280, 200);
+AdSense responde sin creatividad en ambos entornos. **No es una regresión de la
+rama:** `git diff main` no toca `StoryBody`, `/read` ni `story-body-ads`. El
+`unfilled` depende del perfil del navegador (automatizado, sin historial ni
+consentimiento) y por eso el local no sirve para validar que se vea un anuncio.
+La prueba válida es la de la fase 0: teléfono real, datos móviles, ventana
+privada y el dominio real.
+
+En producción también aparece un quinto `<ins class="adsbygoogle">` **sin
+`data-ad-slot`**, con iframe 0 × 0 y estado `unfilled`: el formato automático
+residual sigue vivo y hay que apagarlo antes de añadir el bloque de `/tags/*`.
+
 **No desplegar hasta cerrar la fase 0.** Si el gate cierra la spec, los commits 2
 y 3 se revierten y solo queda `ad_slot_view`.
 
