@@ -504,8 +504,6 @@ Si el fill manual de la fase 0 es 0/20 **y** la UI muestra peticiones sin llenar
 6. **Gate.** Aplicar la tabla de dos ramas y escribir la conclusión con fecha.
 7. **Cierre.** Actualizar documentos, archivar la spec en `specs/implementados/`, registrar el estado en `CLAUDE.md` y en `specs/TODO.md`.
 
-<<<<<<< HEAD
-=======
 ### Estado de la implementación (2026-12-11)
 
 Fases 1, 1b y 1c implementadas en la rama `spec-31-fill-medible`, en tres commits
@@ -610,7 +608,6 @@ segundo bloque no crea demanda y aportaría ≈ MXN 0,02/mes. La palanca es trá
 **No desplegar hasta cerrar la fase 0.** Si el gate cierra la spec, los commits 2
 y 3 se revierten y solo queda `ad_slot_view`.
 
->>>>>>> spec-31-fill-medible
 ## Lo que **no** entra en esta spec
 
 - Auto Ads, anclas, viñetas o sticky móvil (fase 2, y solo con la rama C del gate).
