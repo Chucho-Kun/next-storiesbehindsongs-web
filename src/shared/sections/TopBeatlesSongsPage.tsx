@@ -3,6 +3,7 @@ import Link from "next/link";
 import { beatlesVideoAnchor } from "@/lib/top-beatles-seo";
 import type { BeatlesVideoWithStory } from "@/lib/top-beatles-songs";
 import { AdSlot } from "@/shared/analytics/AdSlot";
+import { LinkButton } from "@/shared/ui/LinkButton";
 import { TrackedLinkButton } from "@/shared/ui/TrackedLinkButton";
 import { VideoFacade } from "@/shared/ui/VideoFacade";
 
@@ -55,7 +56,7 @@ export function TopBeatlesSongsPage({
                 {video.song}
               </h2>
               {video.story && (
-                <div className="mt-3">
+                <div className="mt-3 flex flex-col items-start gap-2">
                   <TrackedLinkButton
                     href={`/read/the-beatles/${video.story}/`}
                     event="short_to_story"
@@ -66,8 +67,11 @@ export function TopBeatlesSongsPage({
                       location: "top_beatles_songs",
                     }}
                   >
-                    Read the story →
+                    Read the story
                   </TrackedLinkButton>
+                  <LinkButton href={`/videos/the-beatles/${video.story}/`}>
+                    Full Song
+                  </LinkButton>
                 </div>
               )}
             </article>

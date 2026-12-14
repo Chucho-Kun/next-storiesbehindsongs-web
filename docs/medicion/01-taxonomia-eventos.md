@@ -74,9 +74,9 @@
 ### `short_to_story`
 
 - **Origen:** `src/shared/ui/TrackedLinkButton.tsx` (página del short de la
-  SPEC 24 y botón `Read the story →` de `/top-the-beatles-songs/` de la SPEC 32).
+  SPEC 24 y botón `Read the story` de `/top-the-beatles-songs/` de la SPEC 32).
 - **Cuándo:** el usuario pulsa **Read the full story** en
-  `/videoclip/{banda}/{canción}/` o **Read the story →** en una tarjeta de
+  `/videoclip/{banda}/{canción}/` o **Read the story** en una tarjeta de
   `/top-the-beatles-songs/` y navega a `/read/{banda}/{canción}/`.
 - **Parámetros:**
 

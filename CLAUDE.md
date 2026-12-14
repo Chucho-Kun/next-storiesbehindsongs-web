@@ -1073,8 +1073,9 @@ Pendiente:
   `/top-the-beatles-songs/#video-<id>` y botón «See all 30 songs →».
 - `/top-the-beatles-songs/` (`revalidate = 60`): página propia con los 30 vídeos
   en orden, `VideoFacade` vertical (`video_play` con
-  `location=top_beatles_songs`), botón `Read the story →` (`short_to_story` con
-  el mismo `location`) en las 9 canciones con ficha, `ItemList` +
+  `location=top_beatles_songs`), botones `Read the story` (`short_to_story` con
+  el mismo `location`) y `Full Song` (`/videos/the-beatles/<slug>/`) en las 9
+  canciones con ficha, `ItemList` +
   `BreadcrumbList`, canonical, Open Graph y entrada en el sitemap.
 - Anuncios manuales solo en la página nueva: `SLOT_HOME` tras el vídeo 6,
   `SLOT_IN_FEED` con `layoutKey` tras el 18 y `SLOT_MULTIPLEX` al cierre;
