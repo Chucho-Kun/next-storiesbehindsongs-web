@@ -2,7 +2,12 @@
  * Datos puros de la fachada de YouTube. El HTML inicial solo lleva la
  * miniatura y un enlace real; el iframe se inserta al hacer clic (SPEC 22).
  */
-export type VideoLocation = "story_video" | "album_video" | "video_page" | "short_page";
+export type VideoLocation =
+  | "story_video"
+  | "album_video"
+  | "video_page"
+  | "short_page"
+  | "top_beatles_songs";
 
 /** `maxresdefault` no existe para todos los videos; `hqdefault` es el respaldo. */
 export function youtubeThumbnails(youtubeId: string): string[] {
@@ -18,6 +23,17 @@ export function youtubeThumbnails(youtubeId: string): string[] {
  */
 export function youtubeShortThumbnail(youtubeId: string): string {
   return `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+}
+
+/**
+ * Miniatura vertical del short (SPEC 32): `oar2` es 720×1280 cuando existe y
+ * `hqdefault` queda como respaldo para no dejar la fachada sin imagen.
+ */
+export function youtubeVerticalThumbnails(youtubeId: string): string[] {
+  return [
+    `https://i.ytimg.com/vi/${youtubeId}/oar2.jpg`,
+    youtubeShortThumbnail(youtubeId),
+  ];
 }
 
 /** Destino del enlace cuando JavaScript no está disponible. */

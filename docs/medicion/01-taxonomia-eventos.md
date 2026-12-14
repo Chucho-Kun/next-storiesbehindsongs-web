@@ -65,7 +65,7 @@
   | Parámetro | Tipo | Descripción |
   | --- | --- | --- |
   | `youtube_id` | string | ID de 11 caracteres del video. |
-  | `location` | string | `story_video` (ficha), `album_video` (álbum), `video_page` (`/videos/`) o `short_page` (`/videoclip/`). |
+  | `location` | string | `story_video` (ficha), `album_video` (álbum), `video_page` (`/videos/`), `short_page` (`/videoclip/`) o `top_beatles_songs` (`/top-the-beatles-songs/`, SPEC 32). |
 
 - **Uso:** mide cuánta gente reproduce desde la fachada. Sin JavaScript el clic
   abre YouTube y el evento no se emite; esa diferencia es esperada, no una
@@ -74,9 +74,10 @@
 ### `short_to_story`
 
 - **Origen:** `src/shared/ui/TrackedLinkButton.tsx` (página del short de la
-  SPEC 24).
+  SPEC 24 y botón `Read the story →` de `/top-the-beatles-songs/` de la SPEC 32).
 - **Cuándo:** el usuario pulsa **Read the full story** en
-  `/videoclip/{banda}/{canción}/` y navega a `/read/{banda}/{canción}/`.
+  `/videoclip/{banda}/{canción}/` o **Read the story →** en una tarjeta de
+  `/top-the-beatles-songs/` y navega a `/read/{banda}/{canción}/`.
 - **Parámetros:**
 
   | Parámetro | Tipo | Descripción |
@@ -84,7 +85,7 @@
   | `youtube_id` | string | ID de 11 caracteres del short. |
   | `band` | string | Slug de la banda. |
   | `song` | string | Slug de la canción. |
-  | `location` | string | Siempre `short_page`. |
+  | `location` | string | `short_page` en `/videoclip/` o `top_beatles_songs` en `/top-the-beatles-songs/` (SPEC 32). |
 
 - **Uso:** es el criterio de éxito de la SPEC 24: mide si la página del short
   lleva al artículo. Se emite antes de navegar; los clics con modificador

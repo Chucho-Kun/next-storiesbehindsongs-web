@@ -5,6 +5,7 @@ import {
   youtubeEmbedUrl,
   youtubeShortThumbnail,
   youtubeThumbnails,
+  youtubeVerticalThumbnails,
   youtubeWatchUrl,
 } from "./video-facade";
 
@@ -22,6 +23,13 @@ test("shorts always use hqdefault as the only thumbnail", () => {
     youtubeShortThumbnail(ID),
     `https://i.ytimg.com/vi/${ID}/hqdefault.jpg`,
   );
+});
+
+test("portrait thumbnails prefer oar2 and fall back to hqdefault", () => {
+  assert.deepEqual(youtubeVerticalThumbnails(ID), [
+    `https://i.ytimg.com/vi/${ID}/oar2.jpg`,
+    `https://i.ytimg.com/vi/${ID}/hqdefault.jpg`,
+  ]);
 });
 
 test("builds the watch link used when JavaScript is unavailable", () => {
@@ -43,5 +51,9 @@ test("video_play carries the youtube id and the placement", () => {
   assert.deepEqual(videoPlayParams(ID, "short_page"), {
     youtube_id: ID,
     location: "short_page",
+  });
+  assert.deepEqual(videoPlayParams(ID, "top_beatles_songs"), {
+    youtube_id: ID,
+    location: "top_beatles_songs",
   });
 });

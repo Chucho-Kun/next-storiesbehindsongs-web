@@ -18,6 +18,7 @@ import {
   buildMusicGroupJsonLd,
 } from "@/lib/band-seo";
 import { jsonLdString } from "@/lib/story-seo";
+import { loadBeatlesPlaylist } from "@/lib/top-beatles-songs";
 import { loadTopSongs } from "@/lib/top-songs";
 import { AdSlot } from "@/shared/analytics/AdSlot";
 import { AlbumShelf } from "@/shared/sections/AlbumShelf";
@@ -25,6 +26,7 @@ import { BandInfo } from "@/shared/sections/BandInfo";
 import { BandsCarousel } from "@/shared/sections/BandsCarousel";
 import { ShortsGrid } from "@/shared/sections/ShortsGrid";
 import { StoryGrid } from "@/shared/sections/StoryGrid";
+import { TopBeatlesSongsTeaser } from "@/shared/sections/TopBeatlesSongsTeaser";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { TagPill } from "@/shared/ui/TagPill";
 
@@ -55,17 +57,26 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
   const band = await loadBand(bandSlug);
   if (!band) notFound();
 
-  const [albums, recentStories, popularStories, bands, topTags, shorts, topSongs] =
-    await Promise.all([
-      getAlbumsByBand(band.id),
-      getRecentStories(PAGE_SIZE, 0, band.slug),
-      // Solo el top 5: sin «View More» en la sección de populares.
-      getPopularStories(5, 0, undefined, band.slug),
-      getBands(8, 0),
-      getTopTagsByBand(band.id, 5),
-      getShortsByBand(band.slug),
-      loadTopSongs(band.slug),
-    ]);
+  const [
+    albums,
+    recentStories,
+    popularStories,
+    bands,
+    topTags,
+    shorts,
+    topSongs,
+    beatlesPlaylist,
+  ] = await Promise.all([
+    getAlbumsByBand(band.id),
+    getRecentStories(PAGE_SIZE, 0, band.slug),
+    // Solo el top 5: sin «View More» en la sección de populares.
+    getPopularStories(5, 0, undefined, band.slug),
+    getBands(8, 0),
+    getTopTagsByBand(band.id, 5),
+    getShortsByBand(band.slug),
+    loadTopSongs(band.slug),
+    band.slug === "the-beatles" ? loadBeatlesPlaylist() : Promise.resolve(null),
+  ]);
 
   const jsonLd = [buildBandBreadcrumbJsonLd(band), buildMusicGroupJsonLd(band)];
 
@@ -125,6 +136,7 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
           </ul>
         </section>
       )}
+      {beatlesPlaylist && <TopBeatlesSongsTeaser videos={beatlesPlaylist.videos} />}
       <AlbumShelf bandSlug={band.slug} albums={albums} />
       <StoryGrid
         title={`Recent Articles About ${band.name}`}

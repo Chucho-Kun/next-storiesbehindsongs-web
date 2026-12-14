@@ -1054,3 +1054,40 @@ Pendiente:
   documentado como limitación en la spec.
 - Lectura a 14 días (CTR de las 5 fichas, CLS, control intacto) y a 28 días
   (clics del TOP 20, páginas/sesión, `ad_impression` ÷ `scroll`).
+
+### SPEC 32 — TOP The Beatles Songs: playlist vertical, página propia y anuncios
+
+**Estado: Implementado en código (2026-12-14, rama
+`spec-32-top-beatles-songs`); lectura a 14/28 días pendiente**
+
+- `content/top-beatles-songs.json`: snapshot de la playlist `PLK3tj8T5ktko`
+  (30 Shorts verticales; 3 erratas corregidas en
+  `content/top-beatles-songs.overrides.json`). Generado con
+  `scripts/sync-beatles-playlist.ts` (`npm run beatles:sync`), OAuth del canal
+  inglés, `--dry-run` por defecto, `--apply` idempotente; la validación pura y
+  el parser viven en `src/lib/top-beatles-songs.ts` y sus pruebas en
+  `src/lib/top-beatles-songs.test.ts`.
+- `/bands/the-beatles/`: `TopBeatlesSongsTeaser` justo encima de `AlbumShelf`
+  («Listen Full Album») con las 5 primeras miniaturas verticales
+  (`oar2.jpg` 720×1280 con fallback `hqdefault.jpg`), enlaces
+  `/top-the-beatles-songs/#video-<id>` y botón «See all 30 songs →».
+- `/top-the-beatles-songs/` (`revalidate = 60`): página propia con los 30 vídeos
+  en orden, `VideoFacade` vertical (`video_play` con
+  `location=top_beatles_songs`), botón `Read the story →` (`short_to_story` con
+  el mismo `location`) en las 9 canciones con ficha, `ItemList` +
+  `BreadcrumbList`, canonical, Open Graph y entrada en el sitemap.
+- Anuncios manuales solo en la página nueva: `SLOT_HOME` tras el vídeo 6,
+  `SLOT_IN_FEED` con `layoutKey` tras el 18 y `SLOT_MULTIPLEX` al cierre;
+  `/bands/the-beatles/` conserva su único bloque.
+- Línea base congelada (2026-11-16 → 2026-12-13): `/bands/the-beatles/` 2 pv /
+  2 sesiones, 0 impresiones AdSense y MXN 0; GSC 17 impresiones, 0 clics,
+  posición 12,4; `/read/the-beatles/*` 16 pv. Umbral realista: mantener con
+  ≥ 1 clic a artículo; expandir solo con ≥ 10 sesiones y ≥ 3 clics a artículos.
+- Docs actualizados: `docs/estrategia/02-monetizacion-adsense.md`,
+  `docs/estrategia/04-experimentos-contenido.md`,
+  `docs/medicion/01-taxonomia-eventos.md` y `specs/TODO.md`.
+
+Pendiente:
+
+- Lectura a 14 días (mecanismo) y 28 días (decisión) y commit/merge de la rama
+  (pendiente de autorización explícita).

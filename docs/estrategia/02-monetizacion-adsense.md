@@ -133,6 +133,7 @@ no se considera evaluado.
 | 4 | Un ancla inferior agrega ingreso sin dañar UX | Activar anchor ad | RPM, rebote | Pendiente de línea base |
 | 5 | Un bloque dentro del cuerpo multiplica las impresiones sin bajar lectura | In-article tras el 2.º párrafo (y tras el 6.º con ≥ 9 párrafos) más multiplex entre las cuadrículas de home (SPEC 29) | Impresiones/pv, engagement, CLS | Aprobado en el grilling del 2026-12-09 |
 | 6 | Desktop está submonetizado | Sidebar después de la 2.ª tarjeta en `md+` y display en bandas y álbumes (SPEC 29) | Impresiones/pv desktop | Aprobado en el grilling del 2026-12-09 |
+| 7 | La playlist vertical de The Beatles lleva tráfico a fichas y monetiza una página propia | Sección TOP The Beatles Songs en `/bands/the-beatles/`, página `/top-the-beatles-songs/` con 30 vídeos y 3 bloques manuales (SPEC 32) | `video_play` y `short_to_story` con `location=top_beatles_songs`, sesiones, `ad_impression` | Montado en código (2026-12-14); lectura a 14/28 días |
 
 **Regla:** un experimento dura mínimo 14 días o 10.000 impresiones, lo que
 llegue primero. Se compara contra el periodo anterior completo, no contra un día.
@@ -230,6 +231,32 @@ continúa, ≥ 100 expande** a Queen, MJ y GNR con Top 10/15). El ingreso se rep
 como observación, sin umbral estable con < 1.000 impresiones/mes. Las playlists
 de shorts y `/videoclip/` quedan fuera: no llevan anuncios y no son palanca de
 AdSense.
+
+## TOP The Beatles Songs (SPEC 32)
+
+Línea base congelada (2026-11-16 → 2026-12-13): `/bands/the-beatles/` tuvo
+2 páginas vistas y 2 sesiones en GA4, 0 impresiones y MXN 0 en AdSense; GSC
+registró 17 impresiones, 0 clics, CTR 0 % y posición 12,4. Las fichas de The
+Beatles sumaron 16 páginas vistas en `/read/the-beatles/*`. La página nueva parte
+de 0.
+
+La página `/top-the-beatles-songs/` lleva **3 bloques manuales** con slots
+existentes y ningún bloque antes del primer vídeo:
+
+- `SLOT_HOME` (display `auto`, 250 px) después del vídeo 6.
+- `SLOT_IN_FEED` (`fluid` con `layoutKey`, 320 px) después del vídeo 18.
+- `SLOT_MULTIPLEX` (`autorelaxed`, 360 px) al cierre.
+
+`/bands/the-beatles/` conserva su único display de cierre; la sección compacta
+de 5 miniaturas no añade anuncios. Se reutilizan `video_play` y
+`short_to_story` con `location=top_beatles_songs`, sin eventos nuevos.
+
+Lectura: 14 días para mecanismo y 28 días para decisión. Con 2 sesiones/28 días
+en la página de banda, la lectura es observacional: mantener si hay ≥ 1 clic a
+artículo y guardarraíles verdes; expandir a otras bandas solo con ≥ 10 sesiones
+en la página y ≥ 3 clics a artículos. Si hay 0 sesiones, la página se mantiene
+como contenido y la siguiente palanca es distribuir el enlace desde YouTube
+(fuera de esta spec). El ingreso se reporta como observación.
 
 ## Riesgos
 

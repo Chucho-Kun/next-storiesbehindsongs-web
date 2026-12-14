@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { AUTHOR_PATH } from "@/lib/author";
 import { SITE_URL } from "@/lib/analytics";
 import { hasCompleteShort } from "@/lib/shorts";
+import { loadBeatlesPlaylist } from "@/lib/top-beatles-songs";
 import { listTopSongs } from "@/lib/top-songs";
 import {
   getAllAlbumsForSitemap,
@@ -16,13 +17,15 @@ const base = SITE_URL.replace(/\/$/, "");
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [stories, bandSlugs, tagSlugs, albums, topSongLists] = await Promise.all([
-    getAllStoriesForSitemap(),
-    getAllBandSlugs(),
-    getAllTagSlugs(),
-    getAllAlbumsForSitemap(),
-    listTopSongs(),
-  ]);
+  const [stories, bandSlugs, tagSlugs, albums, topSongLists, beatlesPlaylist] =
+    await Promise.all([
+      getAllStoriesForSitemap(),
+      getAllBandSlugs(),
+      getAllTagSlugs(),
+      getAllAlbumsForSitemap(),
+      listTopSongs(),
+      loadBeatlesPlaylist(),
+    ]);
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, changeFrequency: "daily", priority: 1 },
@@ -94,6 +97,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const beatlesTopSongsPage: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/top-the-beatles-songs/`,
+      lastModified: new Date(`${beatlesPlaylist.updatedAt}T00:00:00.000Z`),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
   return [
     ...staticPages,
     ...bandPages,
@@ -101,5 +113,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...storyPages,
     ...albumPages,
     ...topSongPages,
+    ...beatlesTopSongsPage,
   ];
 }

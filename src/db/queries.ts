@@ -530,6 +530,18 @@ export async function getAllStorySlugs(): Promise<{ band: string; song: string }
     .innerJoin(bands, eq(stories.bandId, bands.id));
 }
 
+/** Títulos y slugs de las fichas de una banda, para emparejar canciones (SPEC 32). */
+export async function getStoryTitlesByBand(
+  bandSlug: string,
+): Promise<{ slug: string; title: string }[]> {
+  return db
+    .select({ slug: stories.slug, title: stories.title })
+    .from(stories)
+    .innerJoin(bands, eq(stories.bandId, bands.id))
+    .where(eq(bands.slug, bandSlug))
+    .orderBy(asc(stories.title));
+}
+
 /** Shorts curados de una banda, para la sección de su página. */
 export async function getShortsByBand(bandSlug: string): Promise<ShortCard[]> {
   const rows = await db

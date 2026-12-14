@@ -5,8 +5,8 @@ import { trackEvent } from "@/lib/analytics";
 import {
   videoPlayParams,
   youtubeEmbedUrl,
-  youtubeShortThumbnail,
   youtubeThumbnails,
+  youtubeVerticalThumbnails,
   youtubeWatchUrl,
   type VideoLocation,
 } from "@/lib/video-facade";
@@ -40,7 +40,7 @@ export function VideoFacade({
 
   const thumbnails =
     orientation === "portrait"
-      ? [youtubeShortThumbnail(youtubeId)]
+      ? youtubeVerticalThumbnails(youtubeId)
       : youtubeThumbnails(youtubeId);
   const thumbnail = thumbnails[thumbnailIndex];
   const frameClass = FRAME_CLASSES[orientation];
@@ -92,8 +92,8 @@ export function VideoFacade({
           <img
             src={thumbnail}
             alt=""
-            width={1280}
-            height={720}
+            width={orientation === "portrait" ? 720 : 1280}
+            height={orientation === "portrait" ? 1280 : 720}
             loading="lazy"
             decoding="async"
             onError={() =>

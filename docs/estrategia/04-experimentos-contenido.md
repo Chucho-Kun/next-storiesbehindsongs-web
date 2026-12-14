@@ -253,6 +253,30 @@ sin esperar al 24 de diciembre:
   30 (GSC publica con ~2 días de rezago). El bloque no toca las 12 fichas de
   la SPEC 30.
 
+## Experimento SPEC 32 — TOP The Beatles Songs (2026-12-14)
+
+- **Hipótesis:** la playlist vertical de The Beatles en una página propia, con
+  enlaces a las fichas y anuncios manuales, aumenta reproducciones y visitas a
+  `/read/the-beatles/*` desde `/bands/the-beatles/` sin empeorar CWV ni
+  engagement.
+- **Cambio:** sección compacta con 5 miniaturas en `/bands/the-beatles/` (encima
+  de «Listen Full Album»), página `/top-the-beatles-songs/` con los 30 vídeos de
+  la playlist `PLK3tj8T5ktko`, botón al artículo en las 9 canciones con ficha y
+  3 bloques `AdSlot` en la página nueva.
+- **Baseline (2026-11-16 → 2026-12-13):** GA4 `/bands/the-beatles/` 2 páginas
+  vistas / 2 sesiones, 0 impresiones AdSense y MXN 0; GSC 17 impresiones, 0
+  clics, CTR 0 %, posición 12,4; `/read/the-beatles/*` 16 páginas vistas (más 1
+  legacy `/leer/...` y 1 `/bandas/...`). Página nueva: 0.
+- **Medición:** 14 días para mecanismo y 28 días para decisión; `video_play` y
+  `short_to_story` con `location=top_beatles_songs`; `ad_slot_view` /
+  `ad_impression` de la página; guardarraíles CLS ≤ 0,05 y LCP ≤ 2,5 s.
+- **Decisión:** mantener con ≥ 1 clic a artículo y guardarraíles verdes;
+  expandir a otras bandas solo con ≥ 10 sesiones en la página y ≥ 3 clics a
+  artículos. Con 0 sesiones, se mantiene como contenido y se registra la falta
+  de distribución (enlace desde YouTube fuera de alcance).
+- **Estado:** implementado en código (rama `spec-32-top-beatles-songs`);
+  lectura pendiente. Detalle en `specs/32-top-the-beatles-songs.md`.
+
 ## Lotes pendientes
 
 | Lote | Fichas | Álbumes | Estado |
