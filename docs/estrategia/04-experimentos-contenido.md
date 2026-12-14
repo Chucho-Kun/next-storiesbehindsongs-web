@@ -223,6 +223,36 @@ redactadas en borradores o listas para aplicar.
 - Las 64 entradas de fuentes de esta ficha para primaria + secundaria siguen
   sin aplicar; son una mejora opcional.
 
+## Ampliación de CTR fuera de la ventana (2026-12-14)
+
+Fichas fuera del sprint y del grupo de control de la SPEC 30 que se trabajan
+sin esperar al 24 de diciembre:
+
+- `led-zeppelin/black-dog`
+- `nirvana/territorial-pissings`
+- `michael-jackson/thriller`
+- `the-beatles/love-me-do`
+
+- **Cambio aplicado:** `seo_title` y `seo_description` con `npm run meta:apply
+  -- --apply` (backup en
+  `content/seo/meta/backup/2026-12-14T15-44-34-976Z/meta.json`), bloque
+  **Quick answer** con respuesta directa propia y metadatos sincronizados en
+  los borradores de los lotes 3 y 4. No se tocan cuerpo, FAQ ni `fact_sheet`:
+  los lotes editoriales siguen su secuencia.
+- **Baseline GSC (2026-11-15 → 2026-12-12):**
+
+  | URL | Clics | Impresiones | CTR | Posición |
+  | --- | ---: | ---: | ---: | ---: |
+  | `/read/led-zeppelin/black-dog/` | 0 | 337 | 0,00 % | 9,1 |
+  | `/read/nirvana/territorial-pissings/` | 0 | 246 | 0,00 % | 6,0 |
+  | `/read/michael-jackson/thriller/` | 0 | 188 | 0,00 % | 8,4 |
+  | `/read/the-beatles/love-me-do/` | 0 | 139 | 0,00 % | 9,1 |
+  | **Total** | **0** | **910** | **0,00 %** | — |
+
+- **Medición:** ventana de 14 días desde 2026-12-15; lectura el 2026-12-29 o
+  30 (GSC publica con ~2 días de rezago). El bloque no toca las 12 fichas de
+  la SPEC 30.
+
 ## Lotes pendientes
 
 | Lote | Fichas | Álbumes | Estado |

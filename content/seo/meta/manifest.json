@@ -20,6 +20,22 @@
     "queen/killer-queen": {
       "hash": "1f2844c21eaca7a17a33c5feac93ebb517dc6476d84c32cff8e309aea190b92d",
       "appliedAt": "2026-12-10T19:01:46.181Z"
+    },
+    "led-zeppelin/black-dog": {
+      "hash": "84b491b78e5fd7e6d2a8d452287e20a357e74e905d5ba6678ec5a42bd233cb49",
+      "appliedAt": "2026-12-14T15:44:34.981Z"
+    },
+    "michael-jackson/thriller": {
+      "hash": "1567dad874eb774829ba2cd48b7699fbcd15ac586bb2b202cfb81be65e449dde",
+      "appliedAt": "2026-12-14T15:44:34.981Z"
+    },
+    "nirvana/territorial-pissings": {
+      "hash": "4e62b220c9d84148725a06e4257abad8fb15c639366686035f4129a36881299d",
+      "appliedAt": "2026-12-14T15:44:34.981Z"
+    },
+    "the-beatles/love-me-do": {
+      "hash": "3aa656acc96f0c8fd5fc62799d1420580e8f1cf0c743d0aecac92bf82fb5bf2b",
+      "appliedAt": "2026-12-14T15:44:34.981Z"
     }
   }
 }

@@ -9,7 +9,7 @@ import { isQuickAnswerStory, quickAnswerText } from "@/lib/story-quick-answer";
 export function StoryQuickAnswer({ story }: { story: StoryDetail }) {
   if (!isQuickAnswerStory(story.band.slug, story.slug)) return null;
 
-  const { subtitle, answer } = quickAnswerText(story);
+  const { subtitle, answer } = quickAnswerText(story, `${story.band.slug}/${story.slug}`);
   if (!subtitle && !answer) return null;
 
   return (

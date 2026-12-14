@@ -26,12 +26,16 @@ test("drops HTML tags before splitting sentences", () => {
   assert.equal(firstSentences("<p>One.</p><p>Two.</p>", 2), "One. Two.");
 });
 
-test("quick answer targets only the five sprint stories", () => {
+test("quick answer targets the sprint stories and the four phase-one pages", () => {
   assert.equal(isQuickAnswerStory("michael-jackson", "smooth-criminal"), true);
   assert.equal(isQuickAnswerStory("nirvana", "polly"), true);
   assert.equal(isQuickAnswerStory("michael-jackson", "we-are-the-world"), true);
   assert.equal(isQuickAnswerStory("guns-n-roses", "patience"), true);
   assert.equal(isQuickAnswerStory("queen", "killer-queen"), true);
+  assert.equal(isQuickAnswerStory("led-zeppelin", "black-dog"), true);
+  assert.equal(isQuickAnswerStory("nirvana", "territorial-pissings"), true);
+  assert.equal(isQuickAnswerStory("michael-jackson", "thriller"), true);
+  assert.equal(isQuickAnswerStory("the-beatles", "love-me-do"), true);
 
   assert.equal(isQuickAnswerStory("queen", "another-one-bites-the-dust"), false);
   assert.equal(isQuickAnswerStory("nirvana", "breed"), false);
@@ -61,4 +65,14 @@ test("quick answer falls back to the subtitle when there are no FAQs", () => {
     subtitle: "Only the subtitle.",
     answer: null,
   });
+});
+
+test("quick answer uses the override answer when the story has one", () => {
+  const result = quickAnswerText(
+    { subtitle: "A hook.", faqs: null },
+    "led-zeppelin/black-dog",
+  );
+
+  assert.equal(result.subtitle, "A hook.");
+  assert.match(result.answer ?? "", /black Labrador/);
 });

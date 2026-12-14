@@ -1014,10 +1014,21 @@ Pendiente:
   `src/lib/story-meta.test.ts`. Aplicado el 2026-12-10: 5 `update`, segunda
   pasada 5 `noop`, backup y manifiesto en `content/seo/meta/`.
 - `StoryQuickAnswer` (`src/shared/sections/StoryQuickAnswer.tsx`) se monta entre
-  `StoryHero` y `YoutubeChannelPromo` solo en los 5 slugs del sprint; usa
-  `subtitle` + primeras 3 frases de `faqs.meaning`. La lógica pura vive en
-  `src/lib/story-quick-answer.ts` (probada). Las 7 fichas de control no
-  muestran el bloque.
+  `StoryHero` y `YoutubeChannelPromo` en los 5 slugs del sprint y, desde el
+  2026-12-14, en 4 fichas fuera de la ventana experimental
+  (`led-zeppelin/black-dog`, `nirvana/territorial-pissings`,
+  `michael-jackson/thriller`, `the-beatles/love-me-do`) con respuesta directa
+  propia; usa `subtitle` + `QUICK_ANSWER_OVERRIDES` o las primeras 3 frases de
+  `faqs.meaning`. La lógica pura vive en `src/lib/story-quick-answer.ts`
+  (probada). Las 7 fichas de control no muestran el bloque.
+- **Ampliación Prioridad 1 (2026-12-14):** metadatos + Quick answer aplicados a
+  las 4 fichas libres; `meta:apply` escribió 4 `update` (backup en
+  `content/seo/meta/backup/2026-12-14T15-44-34-976Z/meta.json`) y los
+  borradores de los lotes 3/4 quedan sincronizados con esos títulos y
+  descripciones. Baseline GSC 2026-11-15 → 2026-12-12: 910 impresiones, 0 clics
+  (`black-dog` 337/0, `territorial-pissings` 246/0, `thriller` 188/0,
+  `love-me-do` 139/0). Lectura a 14 días: 2026-12-29/30. Detalle en
+  `docs/estrategia/04-experimentos-contenido.md`.
 - Overrides de metadata solo para `/bands/nirvana/`
   (`Nirvana Songs, Stories & Genre`, prefijo «Grunge.») y
   `/albums/led-zeppelin/physical-graffiti/`; las plantillas globales y las otras
