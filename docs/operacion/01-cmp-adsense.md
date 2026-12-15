@@ -1,8 +1,8 @@
 # Runbook: CMP de AdSense para EEE, Reino Unido y Suiza
 
-> **Estado:** Activo en producción (script y política); falta confirmar que el
-> mensaje europeo esté **Publicado** en AdSense
-> **Última actualización:** 2026-12-07
+> **Estado:** Publicado y verificado (2026-12-15): el mensaje europeo está
+> **Publicado** en AdSense desde antes de la migración al sitio actual.
+> **Última actualización:** 2026-12-15
 > **Responsable:** monetización
 
 ## Por qué es obligatorio
@@ -25,11 +25,13 @@ sitio: no requiere código ni un proveedor externo.
 | Política de privacidad real | ✅ Implementada en `/notice-of-privacy/` con datos del responsable, cookies, GA4, AdSense, YouTube, traducción y derechos. Incluye botón «Open privacy settings» para reabrir la CMP. |
 | `Referrer-Policy` que comparta el referer cross-origin | ✅ Añadido en `next.config.ts`: `strict-origin-when-cross-origin`. |
 | Sitio verificado en AdSense | ✅ `storiesbehindsongs.com` |
+| Mensaje europeo publicado | ✅ **Publicado** desde antes de la migración; verificado el 2026-12-15 con sesión del EEE (`cmpId: 300`, aceptar y rechazar). |
 
-**Único punto abierto:** confirmar en AdSense que el mensaje europeo está
-publicado. En la ventana de noviembre–diciembre hay tráfico europeo (Alemania,
-España, Reino Unido, Bulgaria), pero ninguna prueba desde el EEE puede darse por
-hecha sin una sesión real con IP europea.
+**Punto cerrado (2026-12-15):** el mensaje europeo está **Publicado** en
+AdSense desde antes de la migración al sitio actual. La prueba con sesión real
+del EEE confirmó el mensaje, `cmpId: 300` y las opciones aceptar y rechazar; la
+fecha de publicación es anterior a la ventana de fill de la SPEC 31 y no la
+reinicia.
 
 ## Pasos en AdSense
 

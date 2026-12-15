@@ -1,6 +1,6 @@
 # SPEC 31 — Ingresos de AdSense: fill medible, CMP y huecos de inventario
 
-> **Estado:** Implementada en la rama `spec-31-fill-medible` (2026-12-11). Pendiente de la fase 0 manual y del despliegue.
+> **Estado:** Implementada y desplegada en producción (2026-12-11). Fase 0 manual cerrada (2026-12-15). Pendiente: lecturas a 7/14/28 días y aplicación del gate.
 > **Depende de:** SPEC 29 (colocación y línea base semanal), SPEC 30 (CTR de búsqueda), SPEC 22 (`AdSlot`, carga diferida, Auto Ads apagado), SPEC 09 y 22 (medición), SPEC 25 (tráfico).
 > **Fecha:** 2026-12-11
 > **Objetivo:** Demostrar con datos si AdSense está llenando el inventario que ya existe y cuánto ingreso se pierde por fill, por CMP y por páginas sin bloque. **No se promete ingreso:** con el tráfico actual esta spec mueve el resultado de ~4 a ~7–15 MXN/mes. Se compra certeza para no invertir en densidad sobre un inventario que no se vende.
@@ -365,6 +365,21 @@ En la interfaz de AdSense, anotar con fecha:
 
 Las URLs del test: `/`, `/read/nirvana/polly/`, `/read/guns-n-roses/patience/`, `/bands/nirvana/` y `/es/`.
 
+### Fase 0 manual cerrada (2026-12-15)
+
+Cerrada con la cuenta `ca-pub-1429265610923949`:
+
+| Punto | Resultado |
+| --- | --- |
+| Estado del sitio | **Ready** — «Tu sitio web está listo para mostrar anuncios». |
+| Policy center | **Sin problemas.** |
+| CMP | **Publicada**; verificada con sesión del EEE, `cmpId: 300`, aceptar y rechazar probados. Ya estaba publicada desde antes de la migración al sitio actual; su fecha es anterior a la ventana de fill y no la reinicia. |
+| Formatos automáticos | **Auto Ads, ancla y sticky desactivados**; solo hay bloques manuales. Producción verificada: `/` 3 `<ins>`, `/read/nirvana/polly/` 4, `/tags/based-on-real-events/` 1, `/videos/pearl-jam/yellow-ledbetter/` 1, y `/about/`, `/search/` y `/favorites/` 0; todos con `data-ad-slot` y sin `data-nscript`. |
+| Cobertura de peticiones (MCP GA4, vínculo AdSense–GA4) | Ventana cerrada 2026-12-08 → 2026-12-14: 195 sesiones, 347 páginas vistas, 77 impresiones, 0 clics, MXN 0,711599; **0,222 imp/pv** (línea base 2026-12-04 → 10: 0,140). Post-despliegue 2026-12-12 → 15: 77 sesiones, 121 páginas vistas, 42 impresiones, 0 clics, MXN 0,323835; `ad_slot_view` 140, `ad_impression` 42, **fill = 0,30**. `requests`/`matched` no los expone el MCP de GA4; se leen en la UI de AdSense. |
+| `ad_slot_view` en producción | **Verificado:** 140 eventos del 12 al 15 de diciembre (41, 36, 62 y 1 por día) frente a 42 `ad_impression`. Ningún día con `ad_slot_view > 0` y `ad_impression = 0` tres días seguidos. |
+| Fill manual real | 20 cargas (5 URLs × 4) en teléfono real, datos móviles y ventana privada. Cargas con al menos un anuncio visible: `/read/nirvana/polly/` 2; `/read/guns-n-roses/patience/` 3; `/bands/nirvana/` 1; `/es/` redirige a home y muestra 2. Reportadas 8 cargas con anuncio; **`fill_manual = 8/20 = 0,40`**. No se reportó un conteo separado para `/` (es el mismo home); si se contó aparte con 2 cargas, sería 10/20 = 0,50. |
+| Filtro de tráfico interno GA4 | Pendiente de confirmar/aplicar si no se hizo antes; no bloquea la lectura de fill del 12–18 de diciembre. |
+
 ## Medición
 
 ### Línea base congelada (2026-12-11)
@@ -605,8 +620,9 @@ fill ronda el 10–15 %. Decisión del 2026-12-11: **no se toca la colocación**
 segundo bloque no crea demanda y aportaría ≈ MXN 0,02/mes. La palanca es tráfico
 (SPEC 18, 25 y 30) y fill, no densidad.
 
-**No desplegar hasta cerrar la fase 0.** Si el gate cierra la spec, los commits 2
-y 3 se revierten y solo queda `ad_slot_view`.
+**Fase 0 cerrada el 2026-12-15.** El sitio está desplegado; el gate de 7 días se
+lee con la ventana 2026-12-12 → 2026-12-18. Si sale rama A, los commits 2 y 3 se
+revierten y solo queda `ad_slot_view`.
 
 ## Lo que **no** entra en esta spec
 

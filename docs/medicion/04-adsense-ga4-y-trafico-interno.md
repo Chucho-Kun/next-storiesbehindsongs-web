@@ -1,7 +1,7 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-11
+> **Última actualización:** 2026-12-15
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
@@ -126,6 +126,43 @@ dos ramas por eso.
 - **La home concentra el ingreso:** 297 páginas vistas (34 %), 32 impresiones
   (58 %) y MXN 0,4219 (43 %) en 28 días. `/read/*` suma 336 páginas vistas y 21
   impresiones. La densidad de la home queda fuera de la SPEC 31.
+
+## Fase 0 manual cerrada (2026-12-15)
+
+Lectura con el MCP `sbs-google-analytics` (propiedad `443516093`, zona
+`America/Mexico_City`, MXN) y con la verificación manual de la cuenta:
+
+| Dato | Ventana cerrada 2026-12-08 → 14 | Post-despliegue 2026-12-12 → 15 |
+| --- | ---: | ---: |
+| Sesiones | 195 | 77 |
+| Páginas vistas | 347 | 121 |
+| Impresiones AdSense | 77 | 42 |
+| Clics AdSense | 0 | 0 |
+| Ingreso | MXN 0,711599 | MXN 0,323835 |
+| Impresiones/pv | **0,222** | **0,347** |
+| `ad_slot_view` | — | 140 |
+| `ad_impression` | — | 42 |
+| Fill (`ad_impression ÷ ad_slot_view`) | — | **0,30** |
+
+- **Cuenta:** `storiesbehindsongs.com` en **Ready**; Policy center sin
+  problemas; CMP **publicada** desde antes de la migración y verificada con
+  sesión del EEE (`cmpId: 300`, aceptar y rechazar); Auto Ads, ancla y sticky
+  desactivados.
+- **Producción:** `/` 3 `<ins>`, `/read/nirvana/polly/` 4,
+  `/tags/based-on-real-events/` 1, `/videos/pearl-jam/yellow-ledbetter/` 1;
+  `/about/`, `/search/` y `/favorites/` 0; sin `data-nscript` ni `<ins>` sin
+  `data-ad-slot`. `ad_slot_view` ya emite en producción: 140 eventos entre el
+  12 y el 15 de diciembre (41, 36, 62 y 1 por día) frente a 42 `ad_impression`,
+  sin tres días seguidos con `ad_slot_view > 0` y `ad_impression = 0`.
+- **Fill manual:** 20 cargas (5 URLs × 4) en teléfono real, datos móviles y
+  ventana privada: `/read/nirvana/polly/` 2, `/read/guns-n-roses/patience/` 3,
+  `/bands/nirvana/` 1 y `/es/` → home 2 cargas con anuncio. Reportadas 8 cargas
+  con anuncio; `fill_manual = 8/20 = 0,40`. No se reportó conteo separado de
+  `/` (es el mismo home); si se contó aparte con 2 cargas, sería 10/20 = 0,50.
+- **Pendiente:** el MCP de GA4 expone impresiones, clics e ingreso, no
+  `requests`/`matched` de AdSense; esos dos se leen en la UI. El filtro de
+  tráfico interno de GA4 queda pendiente de confirmar/aplicar si no se hizo
+  antes y no bloquea el gate de 7 días (ventana 2026-12-12 → 18).
 
 ## Filtro de tráfico interno (paso manual)
 

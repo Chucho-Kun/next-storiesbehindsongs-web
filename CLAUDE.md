@@ -952,8 +952,8 @@ Pendiente:
 
 ### SPEC 29 — Ingresos de AdSense: bloques donde se lee y medición honesta
 
-**Estado: Implementado en código (2026-12-10, rama
-`spec-29-ingresos-adsense`); Fase 0 y lectura a 14/28 días pendientes**
+**Estado: Implementado y en producción (2026-12-10); Fase 0 de AdSense
+cerrada (2026-12-15); lectura a 14/28 días pendiente**
 
 - `src/lib/story-body-ads.ts`: `splitBodyForAds` pura. Parte solo por `</p>` de
   nivel superior (verifica el balance y no parte dentro de `<a>`, `<img>` ni
@@ -986,13 +986,49 @@ Pendiente:
 
 Pendiente:
 
-- Fase 0 manual: estado del sitio en AdSense, CMP publicada, impresiones por
-  unidad y filtro de tráfico interno en GA4.
-- Despliegue único y lectura a 14 días (impresiones en `/read/` ≥ 20 y
-  CLS ≤ 0,05) y a 28 días (cobertura de todas las fichas con ≥ 5 vistas,
-  `ad_impression` ÷ `scroll` ≥ 1,1, engagement ≥ 20,78 % y páginas/sesión
-  ≥ 1,27).
-- Commit de la rama y merge a `main` (pendiente de autorización explícita).
+- Confirmar/aplicar el filtro de tráfico interno en GA4 si no se hizo antes.
+- Lectura a 14 días (impresiones en `/read/` ≥ 20 y CLS ≤ 0,05) y a 28 días
+  (cobertura de todas las fichas con ≥ 5 vistas, `ad_impression` ÷ `scroll`
+  ≥ 1,1, engagement ≥ 20,78 % y páginas/sesión ≥ 1,27).
+
+### SPEC 31 — Ingresos de AdSense: fill medible, CMP y huecos de inventario
+
+**Estado: Implementada y desplegada en producción (2026-12-11); Fase 0 manual
+cerrada (2026-12-15); lecturas a 7/14/28 días y gate pendientes**
+
+- `ad_slot_view` por visibilidad real (`threshold: 0.5`, sin margen) en
+  `AdSlot`, lógica pura en `src/lib/ad-slot.ts`; el `push({})` sigue diferido
+  a 200 px.
+- Loader de AdSense con `<script async>` plano sin `next/script` (sin
+  `data-nscript`), conservando el flag NPA por efecto.
+- Display de cierre con `SLOT_HOME` en `/tags/[tag]/` y
+  `/videos/[band]/[song]/`.
+- **Fase 0 manual cerrada (2026-12-15):** `storiesbehindsongs.com` en **Ready**,
+  Policy center sin problemas, CMP **publicada** desde antes de la migración y
+  verificada con sesión del EEE (`cmpId: 300`, aceptar y rechazar), Auto Ads/
+  ancla/sticky desactivados y sin `<ins>` sin slot; producción sirve `/` 3,
+  `/read/nirvana/polly/` 4, `/tags/...` 1 y `/videos/...` 1; `/about/`,
+  `/search/` y `/favorites/` 0; sin `data-nscript`.
+- **Lectura MCP de fase 0:** 2026-12-08 → 14: 195 sesiones, 347 pv, 77
+  impresiones, 0 clics, MXN 0,711599 (0,222 imp/pv); 2026-12-12 → 15: 77
+  sesiones, 121 pv, 42 impresiones, 0 clics, MXN 0,323835, `ad_slot_view` 140,
+  `ad_impression` 42, fill **0,30**. `requests`/`matched` se leen en la UI de
+  AdSense; el MCP de GA4 no los expone.
+- **Fill manual:** 20 cargas (5 URLs × 4) en teléfono real, datos móviles y
+  ventana privada: polly 2, patience 3, `/bands/nirvana/` 1, `/es/` → home 2;
+  reportadas 8 con anuncio → `fill_manual = 8/20 = 0,40` (si `/` se contó aparte
+  con 2 cargas, 10/20 = 0,50).
+- Documentación actualizada: `specs/31-ingresos-fill-cmp-e-inventario.md`,
+  `docs/estrategia/02-monetizacion-adsense.md`,
+  `docs/medicion/04-adsense-ga4-y-trafico-interno.md`,
+  `docs/operacion/01-cmp-adsense.md`, `specs/TODO.md`.
+
+Pendiente:
+
+- Gate de 7 días de fill (ventana 2026-12-12 → 18), cobertura a 14 días
+  (2026-12-12 → 25) y decisión a 28 días (2026-12-12 → 2027-01-08).
+- Aplicar la tabla de decisión por ramas A/B/C y actualizar/archivar la spec.
+- Confirmar/aplicar el filtro de tráfico interno de GA4 si no estaba hecho.
 
 ### SPEC 30 — CTR de búsqueda y TOP 20 de Nirvana
 

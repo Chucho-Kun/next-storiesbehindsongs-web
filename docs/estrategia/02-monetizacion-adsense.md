@@ -1,7 +1,7 @@
 # Monetización con AdSense
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-11
+> **Última actualización:** 2026-12-15
 > **Responsable:** producto / monetización
 
 ## Contexto
@@ -43,6 +43,15 @@ causa más probable es **Auto Ads o formatos de ancla activos** en la cuenta. El
 y se verifica que `/about/` deje de pedir anuncio. Si la petición persiste, se
 revierte el `push` diferido.
 
+## Fase 0 manual cerrada (2026-12-15)
+
+- **Cuenta:** sitio `storiesbehindsongs.com` en **Ready** («Tu sitio web está listo para mostrar anuncios»); Policy center **sin problemas**.
+- **CMP:** **Publicada** desde antes de la migración al sitio actual; verificada con sesión del EEE, `cmpId: 300` y las opciones aceptar/rechazar. La fecha de publicación es anterior a la ventana de fill y no la reinicia.
+- **Formatos automáticos:** Auto Ads, ancla y sticky **desactivados**; solo hay bloques manuales. En producción: `/` 3 `<ins>`, `/read/nirvana/polly/` 4, `/tags/based-on-real-events/` 1, `/videos/pearl-jam/yellow-ledbetter/` 1; `/about/`, `/search/` y `/favorites/` 0; sin `data-nscript` ni `<ins>` sin `data-ad-slot`.
+- **Cobertura medida con el MCP de GA4 (vínculo AdSense–GA4):** 2026-12-08 → 14: 195 sesiones, 347 páginas vistas, 77 impresiones, 0 clics, MXN 0,711599 (**0,222 imp/pv** frente a 0,140 de la semana 4–10 dic). Ventana posterior al despliegue 2026-12-12 → 15: 77 sesiones, 121 páginas vistas, 42 impresiones, 0 clics, MXN 0,323835; `ad_slot_view` 140 y `ad_impression` 42 → **fill = 0,30**. `requests` y `matched` se leen en la UI de AdSense; el MCP de GA4 solo expone impresiones, clics e ingreso.
+- **Fill manual real:** 20 cargas (5 URLs × 4) en teléfono real con datos móviles y ventana privada: `/read/nirvana/polly/` 2, `/read/guns-n-roses/patience/` 3, `/bands/nirvana/` 1 y `/es/` → home 2 cargas con anuncio. **`fill_manual = 8/20 = 0,40`** con lo reportado; no se reportó un conteo separado de `/` (mismo home), que si se contó aparte con 2 cargas daría 10/20 = 0,50.
+- **Filtro interno de GA4:** pendiente de confirmar/aplicar si no se hizo antes; no bloquea la lectura de fill del 2026-12-12 → 18.
+
 ## Reglas de ubicación
 
 - Nunca en `/search/`, páginas legales, 404 ni páginas sin contenido editorial.
@@ -71,8 +80,9 @@ revierte el `push` diferido.
   Hasta activarla, el tráfico europeo puede recibir anuncios no personalizados o
   ninguno. El procedimiento exacto está en
   [operacion/01-cmp-adsense.md](../operacion/01-cmp-adsense.md). La política de
-  privacidad y el script ya están en producción; falta confirmar que el mensaje
-  europeo esté publicado y probarlo con una sesión del EEE.
+  privacidad y el script están en producción; el mensaje europeo está
+  **publicado** desde antes de la migración y se verificó el 2026-12-15 con una
+  sesión del EEE (`cmpId: 300`, aceptar y rechazar).
 - **`ads.txt`:** debe servirse en `https://storiesbehindsongs.com/ads.txt` con
   HTTP 200 y sin redirecciones. Hoy es un archivo estático.
 - **Contenido:** el contenido editorial es original y cita fuentes; no se
@@ -88,9 +98,9 @@ revierte el `push` diferido.
 | Código de AdSense en el sitio nuevo | ✅ Activo; impresiones desde el 2026-12-02. |
 | `ads.txt` | ✅ 200 con `pub-1429265610923949`. |
 | Política de privacidad | ✅ `/notice-of-privacy/` con contenido real. |
-| CMP europea | ❓ Por confirmar: no se ha validado con una sesión europea que el mensaje esté publicado. |
+| CMP europea | ✅ Publicada y verificada el 2026-12-15 con sesión del EEE (`cmpId: 300`, aceptar y rechazar); ya estaba publicada antes de la migración. |
 | Bloques manuales | ✅ Cinco unidades montadas: display e in-feed/multiplex (home), in-article y sidebar (ficha) y display (bandas y álbumes). Renderizan con `AdSlot` y carga diferida. |
-| Auto Ads / anclas | 🕒 Desactivados el 2026-12-07; pendiente de propagación. Verificar que `/about/` ya no inyecta `ins.adsbygoogle-noablate` ni pide anuncio. |
+| Auto Ads / anclas | ✅ Desactivados el 2026-12-07 y confirmados el 2026-12-15; sin formatos automáticos ni `<ins>` sin slot; `/about/` sin bloques ni petición. |
 | Dominio apuntando al sitio nuevo | ✅ `storiesbehindsongs.com` sirve el sitio Next desde el 2026-12-07. |
 
 **Conclusión (2026-12-07):** el dominio ya sirve el sitio Next, los cuatro
