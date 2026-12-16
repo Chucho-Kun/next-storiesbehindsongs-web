@@ -237,22 +237,41 @@ en este flujo: `internal_dev_localhost` (host `localhost`) está **Activo** y
 segundo tras 24–36 h y pasarlo a **Activo**; mientras tanto la regla de lectura
 anterior se aplica en cualquier caso.
 
-### Gate de fill de la SPEC 31 (pendiente manual)
+### Gate de fill de la SPEC 31 (lectura 2026-12-16)
 
 La UI de AdSense es la única fuente de `requests`, `matched` e `impressions`
-de los últimos 7 días. La lectura manual debe registrarse aquí con fecha antes
-de decidir la rama del gate (previsto **2026-12-18**):
+de los últimos 7 días. La cuenta agrupa dos sitios; la lectura válida es la
+fila **`storiesbehindsongs.com`** del informe **Sites** (no la fila «Todo» ni
+`viajabus.com.mx` ni `gtm-msr.appspot.com`).
 
-- **Rama A** (cuenta, política, CMP o IVT; «no se pide»): no se toca la
-  colocación de anuncios y se escala a AdSense.
-- **Rama B/C** (se pide y no se llena o el bloque de cierre tiene
-  `ad_slot_view` casi nulo): habilita la reubicación del `AdSlot` en álbumes y
-  bandas (Fase 2 de la SPEC 33).
+| Dato | `storiesbehindsongs.com`, Últimos 7 días (2026-12-16) |
+| --- | ---: |
+| Solicitudes (`requests`) | 417 |
+| Solicitudes de anuncios coincidentes (`matched`) | 98 |
+| Cobertura (`matched ÷ requests`) | 23,50 % |
+| Impresiones | 96 |
+| Clics | 0 |
+| Ingresos estimados | MXN 0,87 |
+| Vistas de página | 154 |
+| RPM de página | MXN 5,66 |
+| RPM de impresiones | MXN 9,09 |
+| Visibles según Active View | 55,43 % |
 
-Al 2026-12-16 la lectura de UI está **pendiente**: la cuenta mezcla dos sitios
-y sus totales no son una lectura por sitio. No se inventan valores de
-`requests`/`matched`; GA4 sí confirma el fill y las impresiones de este sitio
-(ver «Confirmación con GA4»).
+Cruce con GA4 (2026-12-09 → 15): 83 impresiones, 0 clics y MXN 0,836667; la
+diferencia de ventana/atribución de páginas explica la brecha de 83 frente a
+96. La vista de página de AdSense (154) no es la misma métrica que
+`screenPageViews` de GA4.
+
+**Lectura del gate:** hay peticiones (417) y anuncios coincidentes (98) con
+impresiones (96), así que no es «no se pide». La cuenta sigue Ready y Policy
+center sin problemas (verificado el 2026-12-15); CMP publicada. El fill por
+bloque visible es 53/168 = **31,5 %** y el bloque de cierre de álbumes/bandas
+tiene `ad_slot_view` casi nulo: en 2026-12-12 → 15 solo **10 de 168** eventos
+`ad_slot_view` del sitio están en páginas de detalle de álbum o banda
+(`/albums/*` 5, `/bands/*` 5; más 1 en el TOP 20). Rama **B** (se pide, pero
+colocación/visibilidad y fill marginal); no aplica la rama A. Se cumple la
+condición de la Fase 2 de la SPEC 33 para reubicar el único `AdSlot` de
+álbumes y bandas a in-content, pendiente de autorización y despliegue.
 
 ## Filtros de tráfico interno (aplicados el 2026-12-16)
 

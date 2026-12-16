@@ -198,8 +198,11 @@ explícita. Nunca se resuelve en silencio dentro del código.
   impresiones, MXN 1,537951 y fill 31,5 % para el sitio; `requests`/`matched`
   no están en su API y la UI de AdSense mezcla 2 sitios. Filtros GA4 de
   hostname creados el 2026-12-16 (`localhost` en Activo, `127.0.0.1` en
-  Pruebas). Pendientes: validar/activar el segundo, rama del gate y lecturas a
-  14/28 días. Detalle en
+  Pruebas). Gate SPEC 31 leído el 2026-12-16: 417 solicitudes, 98 coincidentes,
+  96 impresiones, 0 clics y MXN 0,87 en `storiesbehindsongs.com`; rama B y
+  condición cumplida para la Fase 2 (`ad_slot_view` del cierre de
+  álbumes/bandas casi nulo: 10/168). Pendientes: autorizar/ejecutar la Fase 2,
+  validar/activar el segundo filtro y lecturas a 14/28 días. Detalle en
   [estrategia/01-seo.md](estrategia/01-seo.md),
   [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
   y [`specs/33-crecimiento-organico-ctr-fill-medicion.md`](../specs/33-crecimiento-organico-ctr-fill-medicion.md).

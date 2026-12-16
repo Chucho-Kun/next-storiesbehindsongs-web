@@ -1,6 +1,6 @@
 # SPEC 33 — Crecimiento orgánico: CTR no-home, inventario en álbumes y bandas, fill y medición limpia
 
-> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); pendientes gate de fill y lecturas 14/28 días (ver «Registro de implementación»)
+> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); gate de fill en rama B (2026-12-16), Fase 2 habilitada y pendiente de autorización; lecturas 14/28 días pendientes (ver «Registro de implementación»)
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 22 (`AdSlot`, rendimiento y CWV), SPEC 25 (adquisición y UTM), SPEC 29 y SPEC 31 (política y fill de AdSense), SPEC 30 (sprint de CTR y TOP 20 de Nirvana), SPEC 32 (TOP The Beatles Songs)
 > **Fecha:** 2026-12-16
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y GSC `https://storiesbehindsongs.com/`, corte operativo 2026-12-15; GSC disponible hasta 2026-12-14 por rezago. YouTube Analytics `stories` y `what-a-show` hasta 2026-12-15 (datos consolidados hasta 2026-12-13); token ES renovado y verificado el 2026-12-16.
@@ -432,9 +432,15 @@ Registrar siempre si la lectura es «sin centro de datos», y excluir `hostName`
   2026-12-16 dos filtros de datos de tipo **Tráfico de nombre de host web**:
   `internal_dev_localhost` (`localhost`) **Activo** y `internal_dev_loopback`
   (`127.0.0.1`) en **Pruebas**, pendiente de validar y activar tras 24–36 h.
-  La lectura de `requests`/`matched`/`impressions` en la UI de AdSense y la
-  rama del gate de la SPEC 31 (**2026-12-18**) quedan pendientes; no se
-  inventan valores.
+  La lectura de AdSense del 2026-12-16 (informe Sites, fila
+  `storiesbehindsongs.com`, últimos 7 días) da **417 solicitudes, 98
+  coincidentes, 23,50 % de cobertura, 96 impresiones, 0 clics y MXN 0,87**
+  (GA4 9–15 dic: 83 impresiones, 0 clics, MXN 0,836667). Con peticiones y
+  anuncios coincidentes, cuenta Ready/policy sin problemas/CMP publicada y
+  fill 31,5 %, el gate queda en **rama B** (no rama A). El bloque de cierre de
+  álbumes/bandas tiene `ad_slot_view` casi nulo: **10 de 168** eventos del
+  12–15 dic en detalle de álbum/banda (5 + 5), más 1 en TOP 20. Se cumple la
+  condición para la Fase 2, pendiente de autorización/despliegue.
 - **Fase 2:** no se movió ningún `AdSlot` porque el gate aún no ha caído; la
   reubicación queda condicionada a rama B/C.
 - **Fase 4:** la renovación de `what-a-show` y el procedimiento de Testing ya
@@ -544,13 +550,13 @@ Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: pendien
    un SERP localizado; si no hay resultado orgánico clicable, documentar y
    reconsiderar el lote en la siguiente iteración. Queda pendiente por decisión
    del usuario del 2026-12-16; no bloqueó esta aplicación.
-2. Leer `requests`, `matched` e `impressions` de 7 días en la UI de AdSense
-   filtrados por `storiesbehindsongs.com` (la cuenta mezcla 2 sitios) y aplicar
-   la rama del gate de la SPEC 31 (2026-12-18); si es rama A, mantener bloqueada
-   la Fase 2 por escrito; si es B/C y el bloque de cierre tiene `ad_slot_view`
-   casi nulo, ejecutar la reubicación y `npm run perf:audit`. Si la UI no
-   permite aislar el sitio, documentar la limitación con la confirmación de GA4
-   (122 impresiones, MXN 1,537951, fill 31,5 %).
+2. Ejecutar la Fase 2 tras la lectura del gate (2026-12-16): rama B, con
+   `requests` 417, `matched` 98, 96 impresiones y `ad_slot_view` casi nulo en
+   el bloque de cierre de álbumes/bandas (10/168). Mover el `AdSlot` a
+   in-content, desplegar y ejecutar `npm run perf:audit` (CLS ≤ 0,05 y LCP
+   ≤ 2,5 s en ficha, álbum y banda); verificar un `<ins>` por página y los
+   eventos `ad_slot_view`/`ad_impression` a 14 días. Pendiente de autorización
+   explícita del usuario para tocar código y desplegar.
 3. Lectura a 14 y 28 días del lote contra el control y decisión escrita
    (ampliar, ajustar, revertir o cerrar); no mezclar con las lecturas de la
    SPEC 30, SPEC 32, lote del 14 dic ni lote 1.

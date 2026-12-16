@@ -1179,8 +1179,14 @@ lecturas a 14/28 días**
   (`localhost`) **Activo** e `internal_dev_loopback` (`127.0.0.1`) en
   **Pruebas**; validar el segundo tras 24–36 h y activarlo. Son filtros de datos
   de tipo **Tráfico de nombre de host web**.
+- Gate SPEC 31 leído el 2026-12-16 (AdSense Sites, fila
+  `storiesbehindsongs.com`, últimos 7 días): 417 solicitudes, 98 coincidentes
+  (23,50 % cobertura), 96 impresiones, 0 clics, MXN 0,87, visibles 55,43 %.
+  GA4 9–15 dic: 83 impresiones, 0 clics, MXN 0,836667, fill 31,5 % (53/168).
+  Rama **B**; el bloque de cierre de álbumes/bandas tiene `ad_slot_view` casi
+  nulo (10 de 168 eventos del 12–15 dic en detalle de álbum/banda). Se cumple
+  la condición de la Fase 2, pendiente de autorización/despliegue.
 - Pendiente: SERP de EE. UU. (10 consultas; limitación documentada), validar y
-  activar `internal_dev_loopback`, lectura de AdSense `requests`/`matched` y
-  rama del gate (la UI mezcla 2 sitios; GA4 confirma impresiones/ingreso/fill),
-  posible Fase 2 con `npm run perf:audit`, y lecturas a 14/28 días con decisión
-  de ampliar/ajustar/revertir.
+  activar `internal_dev_loopback`, ejecutar Fase 2 (mover `AdSlot` in-content
+  en álbumes/bandas) con `npm run perf:audit`, y lecturas a 14/28 días con
+  decisión de ampliar/ajustar/revertir.

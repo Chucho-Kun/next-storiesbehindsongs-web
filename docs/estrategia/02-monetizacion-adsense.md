@@ -279,8 +279,11 @@ China) están en
 No se fija un umbral de fill inventado. GA4 confirma la serie de este sitio
 (2026-12-02 → 15: 122 impresiones, 0 clics y MXN 1,537951; fill 31,5 %), pero
 `requests` y `matched` no están en la Data API y la UI de AdSense mezcla dos
-sitios de la cuenta; la rama del gate de la SPEC 31 (2026-12-18) queda
-pendiente de una lectura filtrada por sitio o de documentar la limitación.
+sitios de la cuenta. La lectura filtrada por sitio del 2026-12-16 (informe
+Sites) da 417 solicitudes, 98 coincidentes, 23,50 % de cobertura, 96
+impresiones, 0 clics y MXN 0,87: gate en **rama B** (se pide, pero fill 31,5 %
+y el bloque de cierre de álbumes/bandas tiene `ad_slot_view` casi nulo,
+10/168). La Fase 2 queda habilitada, pendiente de autorización y despliegue.
 
 - **Sin densidad nueva:** no se añaden bloques en home ni `/read/*`, ni Auto
   Ads, anclas, sticky o CMP propia.
