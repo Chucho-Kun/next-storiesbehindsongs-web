@@ -138,6 +138,11 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
       )}
       {beatlesPlaylist && <TopBeatlesSongsTeaser videos={beatlesPlaylist.videos} />}
       <AlbumShelf bandSlug={band.slug} albums={albums} />
+      <AdSlot
+        slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+        minHeight="250px"
+        className="mx-auto max-w-6xl px-4 py-8 sm:px-8"
+      />
       <StoryGrid
         title={`Recent Articles About ${band.name}`}
         baseUrl={`/api/stories/?section=recent&band=${band.slug}`}
@@ -149,11 +154,6 @@ export default async function BandPage({ params }: { params: Promise<Params> }) 
         title={`Most Popular Songs of ${band.name}`}
         baseUrl={`/api/stories/?section=popular&band=${band.slug}`}
         initialStories={popularStories}
-      />
-      <AdSlot
-        slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
-        minHeight="250px"
-        className="mx-auto max-w-6xl px-4 py-8 sm:px-8"
       />
     </div>
   );

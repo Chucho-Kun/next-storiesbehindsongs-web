@@ -106,6 +106,8 @@ export function AlbumDetail({
           </section>
         )}
 
+        {adSlot ? <AdSlot slot={adSlot} minHeight="250px" className="my-8" /> : null}
+
         {relatedStories.length > 0 && (
           <section className="mt-6 rounded-lg bg-white p-4 sm:p-6">
             <h2 className="text-xl font-bold text-neutral-900">
@@ -138,8 +140,6 @@ export function AlbumDetail({
             </ul>
           </section>
         )}
-
-        {adSlot ? <AdSlot slot={adSlot} minHeight="250px" className="my-8" /> : null}
       </div>
     </main>
   );
