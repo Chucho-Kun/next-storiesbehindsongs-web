@@ -201,8 +201,11 @@ explícita. Nunca se resuelve en silencio dentro del código.
   Pruebas). Gate SPEC 31 leído el 2026-12-16: 417 solicitudes, 98 coincidentes,
   96 impresiones, 0 clics y MXN 0,87 en `storiesbehindsongs.com`; rama B y
   condición cumplida para la Fase 2 (`ad_slot_view` del cierre de
-  álbumes/bandas casi nulo: 10/168). Pendientes: autorizar/ejecutar la Fase 2,
-  validar/activar el segundo filtro y lecturas a 14/28 días. Detalle en
+  álbumes/bandas casi nulo: 10/168). Fase 2 desplegada el 2026-12-16 (commit
+  `7007983`): `AdSlot` in-content en álbumes/bandas, 1 `<ins>` por página;
+  CLS 0,003 pero LCP local > 2,5 s también en la ficha no tocada (re-medir
+  CrUX/otra red). Pendientes: validar/activar el segundo filtro, decisión de
+  LCP y lecturas a 14/28 días. Detalle en
   [estrategia/01-seo.md](estrategia/01-seo.md),
   [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
   y [`specs/33-crecimiento-organico-ctr-fill-medicion.md`](../specs/33-crecimiento-organico-ctr-fill-medicion.md).

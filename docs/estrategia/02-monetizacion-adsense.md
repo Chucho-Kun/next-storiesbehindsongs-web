@@ -25,7 +25,7 @@ que produce las impresiones.
 | In-feed | Dentro de «Recent Articles», después de la tarjeta 10 | `NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED` + `NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY` |
 | Sidebar | Ficha, columna de «Most Popular Stories», tras la 2.ª tarjeta y solo en `md+` | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
 | Multiplex | Home, entre «Recent Articles» y «Most Popular Songs»; y cierre de la ficha después del FAQ | `NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX` |
-| Display de bandas y álbumes | Cierre de `/bands/[band]/` y `/albums/[band]/[album]/` | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
+| Display de bandas y álbumes | In-content (SPEC 33 Fase 2): tras `AlbumShelf` en `/bands/[band]/` y tras «About the album» en `/albums/[band]/[album]/` | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
 | TOP 20 de Nirvana (SPEC 30) | `/bands/nirvana/top-20/`, un solo bloque después de la 10.ª entrada | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
 | `ads.txt` | `public/ads.txt` | valor fijo `pub-1429265610923949` |
 
@@ -287,11 +287,25 @@ y el bloque de cierre de álbumes/bandas tiene `ad_slot_view` casi nulo,
 
 - **Sin densidad nueva:** no se añaden bloques en home ni `/read/*`, ni Auto
   Ads, anclas, sticky o CMP propia.
-- **Fase 2 condicionada:** mover el único `AdSlot` de cierre de álbumes y
-  bandas a una posición in-content (después de «About the album» / de los temas
-  principales y `AlbumShelf`) solo se ejecuta si el gate cae en rama B/C; en
-  rama A no se toca la colocación y se escala a AdSense. Al 2026-12-16 el gate
-  sigue pendiente, así que la colocación actual no cambió.
+- **Fase 2 ejecutada (2026-12-16):** el gate del 2026-12-16 (Sites,
+  `storiesbehindsongs.com`: 417 solicitudes, 98 coincidentes, 96 impresiones,
+  0 clics, MXN 0,87; fill GA4 31,5 %) cae en **rama B**, con `ad_slot_view`
+  casi nulo en el bloque de cierre de álbumes/bandas (10 de 168 eventos del
+  12–15 dic). Se movió el único `AdSlot` a in-content —después de `AlbumShelf`
+  en bandas y de «About the album» en álbumes—, mismo slot `SLOT_HOME`,
+  `minHeight="250px"`, carga diferida y un bloque por página; desplegado en
+  `main` (commit `7007983`). Verificado en producción: 1 `<ins>` en cada
+  álbum/banda, 0 en `/about/` y `/search/`, sin cambios en home (3) ni ficha
+  (4). Mecanismo a 14 días: `ad_slot_view`, `publisherAdImpressions`, CLS, LCP
+  y engagement.
+- **Medición de rendimiento (2026-12-16):** CLS 0,003 en el álbum y la banda
+  (pasa ≤ 0,05). LCP medido con Lighthouse móvil simulado supera 2,5 s en el
+  álbum (mediana 5.376 ms con 2 corridas válidas; una falló por error de
+  Chrome) y en la banda (mediana 2.531 ms), y la ruta `/read/.../patience/`
+  —no tocada por la Fase 2— también falla (LCP 5.806 ms, CLS 0,095); el fallo
+  de LCP/CLS es del sitio/entorno de medición y no se atribuye a la
+  reubicación, pero el guardarraíl LCP ≤ 2,5 s no queda en verde. Re-medir con
+  CrUX/otra red y decidir si se mantiene o revierte.
 - **Ingreso como observación:** el run-rate es ~MXN 3,3–3,6/mes; la palanca es
   el CTR no-home (SPEC 33), no exprimir el layout.
 

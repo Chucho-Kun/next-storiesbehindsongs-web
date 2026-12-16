@@ -1186,7 +1186,16 @@ lecturas a 14/28 días**
   Rama **B**; el bloque de cierre de álbumes/bandas tiene `ad_slot_view` casi
   nulo (10 de 168 eventos del 12–15 dic en detalle de álbum/banda). Se cumple
   la condición de la Fase 2, pendiente de autorización/despliegue.
+- **Fase 2 desplegada (2026-12-16, commit `7007983`, rama
+  `spec-33-fase2-reubicacion-adslot`):** `AdSlot` único movido tras
+  `AlbumShelf` en `/bands/[band]/` y tras «About the album» en
+  `AlbumDetail.tsx`; `SLOT_HOME`, `minHeight="250px"`, carga diferida y un
+  bloque por página. Producción verifica 1 `<ins>` en álbum/banda, 0 en
+  `/about/` y `/search/`, home 3 y ficha 4 sin cambios. Perf local: CLS 0,003
+  en álbum/banda; LCP móvil simulado sigue > 2,5 s (álbum 5.376 ms, banda
+  2.531 ms) y la ficha no tocada también falla (5.806 ms, CLS 0,095), así que
+  el guardarraíl LCP no queda en verde: re-medir con CrUX/otra red y decidir.
 - Pendiente: SERP de EE. UU. (10 consultas; limitación documentada), validar y
-  activar `internal_dev_loopback`, ejecutar Fase 2 (mover `AdSlot` in-content
-  en álbumes/bandas) con `npm run perf:audit`, y lecturas a 14/28 días con
-  decisión de ampliar/ajustar/revertir.
+  activar `internal_dev_loopback`, re-medir LCP/CrUX de la Fase 2 y decidir
+  mantener/revertir, y lecturas a 14/28 días con decisión de
+  ampliar/ajustar/revertir.

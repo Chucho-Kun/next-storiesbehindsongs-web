@@ -1,6 +1,6 @@
 # SPEC 33 — Crecimiento orgánico: CTR no-home, inventario en álbumes y bandas, fill y medición limpia
 
-> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); gate de fill en rama B (2026-12-16), Fase 2 habilitada y pendiente de autorización; lecturas 14/28 días pendientes (ver «Registro de implementación»)
+> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); gate de fill en rama B (2026-12-16), Fase 2 desplegada el 2026-12-16; lecturas 14/28 días y re-medición de LCP pendientes (ver «Registro de implementación»)
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 22 (`AdSlot`, rendimiento y CWV), SPEC 25 (adquisición y UTM), SPEC 29 y SPEC 31 (política y fill de AdSense), SPEC 30 (sprint de CTR y TOP 20 de Nirvana), SPEC 32 (TOP The Beatles Songs)
 > **Fecha:** 2026-12-16
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y GSC `https://storiesbehindsongs.com/`, corte operativo 2026-12-15; GSC disponible hasta 2026-12-14 por rezago. YouTube Analytics `stories` y `what-a-show` hasta 2026-12-15 (datos consolidados hasta 2026-12-13); token ES renovado y verificado el 2026-12-16.
@@ -441,8 +441,24 @@ Registrar siempre si la lectura es «sin centro de datos», y excluir `hostName`
   álbumes/bandas tiene `ad_slot_view` casi nulo: **10 de 168** eventos del
   12–15 dic en detalle de álbum/banda (5 + 5), más 1 en TOP 20. Se cumple la
   condición para la Fase 2, pendiente de autorización/despliegue.
-- **Fase 2:** no se movió ningún `AdSlot` porque el gate aún no ha caído; la
-  reubicación queda condicionada a rama B/C.
+- **Fase 2 ejecutada (2026-12-16):** rama
+  `spec-33-fase2-reubicacion-adslot`, commit `7007983`, merge a `main` y
+  Railway deployment `SUCCESS` a las `2026-12-16T19:38:32Z`. Se movió el único
+  `AdSlot` de cierre de `src/app/bands/[band]/page.tsx` (ahora tras `AlbumShelf`,
+  antes de `Recent Articles`) y de `src/shared/sections/AlbumDetail.tsx` (ahora
+  tras «About the album», antes de `Stories from this album`/`Sources`).
+  `SLOT_HOME`, `minHeight="250px"`, `IntersectionObserver` y un bloque por
+  página se mantienen. Verificación en producción: álbum y banda con 1 `<ins>`
+  y 1 `data-ad-slot`; `/about/` y `/search/` con 0; `/` con 3 y ficha con 4
+  sin cambios. `lint`, `tsc`, `test` (225/225) y `build` en verde.
+- **Perf audit (2026-12-16):** CLS 0,003 en álbum y banda (≤ 0,05, pasa). LCP
+  móvil simulado: álbum mediana 5.376 ms (2 corridas válidas; una falló por
+  error de protocolo de Chrome), banda mediana 2.531 ms; ambos superan 2,5 s.
+  La ficha `/read/guns-n-roses/patience/` no tocada por la Fase 2 también falla
+  con `npm run perf:audit` (LCP 5.806 ms, CLS 0,095, Performance 44), y el
+  comando agotó timeout en la home. El fallo de LCP/CLS es del sitio/entorno y
+  no se atribuye a la reubicación, pero el guardarraíl LCP ≤ 2,5 s **no queda
+  en verde**; queda re-medir con CrUX/otra red y decidir mantener o revertir.
 - **Fase 4:** la renovación de `what-a-show` y el procedimiento de Testing ya
   están registrados en `docs/medicion/03-youtube.md` (última renovación
   verificada 2026-12-16 15:24 UTC); el etiquetado UTM sigue en la SPEC 25.
@@ -550,13 +566,12 @@ Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: pendien
    un SERP localizado; si no hay resultado orgánico clicable, documentar y
    reconsiderar el lote en la siguiente iteración. Queda pendiente por decisión
    del usuario del 2026-12-16; no bloqueó esta aplicación.
-2. Ejecutar la Fase 2 tras la lectura del gate (2026-12-16): rama B, con
-   `requests` 417, `matched` 98, 96 impresiones y `ad_slot_view` casi nulo en
-   el bloque de cierre de álbumes/bandas (10/168). Mover el `AdSlot` a
-   in-content, desplegar y ejecutar `npm run perf:audit` (CLS ≤ 0,05 y LCP
-   ≤ 2,5 s en ficha, álbum y banda); verificar un `<ins>` por página y los
-   eventos `ad_slot_view`/`ad_impression` a 14 días. Pendiente de autorización
-   explícita del usuario para tocar código y desplegar.
+2. Fase 2 desplegada el 2026-12-16 (commit `7007983`): bloque reubicado y
+   verificado en producción (1 `<ins>` por álbum/banda, 0 en `/about/` y
+   `/search/`, home/ficha sin cambios). Pendiente: re-medir LCP/CrUX (el guardarraíl
+   LCP ≤ 2,5 s no queda en verde en el entorno local; CLS 0,003 sí) y decidir
+   mantener o revertir; leer `ad_slot_view`, `publisherAdImpressions`, CLS, LCP
+   y engagement a 14 días desde el despliegue (2026-12-30).
 3. Lectura a 14 y 28 días del lote contra el control y decisión escrita
    (ampliar, ajustar, revertir o cerrar); no mezclar con las lecturas de la
    SPEC 30, SPEC 32, lote del 14 dic ni lote 1.
