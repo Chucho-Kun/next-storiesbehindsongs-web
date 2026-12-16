@@ -182,6 +182,25 @@ explícita. Nunca se resuelve en silencio dentro del código.
   días: ≥ 25 clics continúa, ≥ 100 expande. Detalle en
   [estrategia/01-seo.md](estrategia/01-seo.md) y
   [`specs/30-ctr-y-top-20-nirvana.md`](../specs/30-ctr-y-top-20-nirvana.md).
+- **Crecimiento orgánico y fill (SPEC 33, 2026-12-16):** GSC 2026-11-17 →
+  2026-12-14 deja 100 clics / 21.887 impresiones; el no-home marca **0,30 %**
+  (63/21.326) y álbumes/bandas 0,19 %. Se prepara un lote de metadatos en
+  `src/lib/seo-batch-overrides.ts` (17 álbumes y 4 bandas con ≥ 100 impresiones)
+  más 4 fichas libres en `content/seo/meta/`, con 14 páginas de álbum/banda de
+  20–99 impresiones como control; `seo-overrides.ts` de la SPEC 30 no se toca.
+  La línea base de fill queda en **31,5 %** (53/168, 2026-12-12 → 15) y la
+  reubicación del `AdSlot` de cierre en álbumes/bandas queda condicionada al
+  gate de la SPEC 31 (2026-12-18). Aplicado y desplegado el 2026-12-16:
+  `meta:apply -- --apply` escribió 4 `update` (backup
+  `content/seo/meta/backup/2026-12-16T16-35-03-512Z/meta.json`, manifiesto y
+  segunda pasada 13 `noop`); la verificación SERP de EE. UU. quedó pendiente
+  por decisión del usuario (limitación documentada). GA4 confirma 122
+  impresiones, MXN 1,537951 y fill 31,5 % para el sitio; `requests`/`matched`
+  no están en su API y la UI de AdSense mezcla 2 sitios. Pendientes: filtro
+  interno `internal_dev` de GA4, rama del gate y lecturas a 14/28 días. Detalle en
+  [estrategia/01-seo.md](estrategia/01-seo.md),
+  [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
+  y [`specs/33-crecimiento-organico-ctr-fill-medicion.md`](../specs/33-crecimiento-organico-ctr-fill-medicion.md).
 - **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;
   Google Ads pausado. Se cargan **solo en este proyecto** desde
   `opencode.jsonc` (`sbs-google-analytics`, `sbs-search-console`,
@@ -189,6 +208,10 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `443516093`, flujo `8205413700`, medición `G-G0V37QYLQG`; GSC
   `https://storiesbehindsongs.com/`; canales de YouTube `stories` (EN) y
   `what-a-show` (ES).
+- **YouTube `what-a-show` (2026-12-16):** token OAuth renovado y verificado;
+  procedimiento de renovación periódica en Testing cada 6–7 días documentado en
+  [medicion/03-youtube.md](medicion/03-youtube.md). El etiquetado UTM de los 30
+  videos sigue en la SPEC 25 y no se mezcla con la medición de la SPEC 33.
 - **YouTube (2026-12-07):** canales `stories` (EN, 10.800 subs) y
   `what-a-show` (ES, 15.600 subs) conectados por OAuth. En 28 días generaron
   63.869 vistas y solo 2 sesiones atribuibles al sitio; el referrer de YouTube

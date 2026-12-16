@@ -1128,3 +1128,54 @@ Pendiente:
 
 - Lectura a 14 días (mecanismo) y 28 días (decisión) y commit/merge de la rama
   (pendiente de autorización explícita).
+
+### SPEC 33 — Crecimiento orgánico: CTR no-home, inventario y medición limpia
+
+**Estado: implementado y desplegado (2026-12-16, rama
+`spec-33-crecimiento-organico-ctr-fill-medicion`); pendientes filtro interno
+GA4, gate de fill y lecturas a 14/28 días**
+
+- Línea base congelada: GSC 2026-11-17 → 2026-12-14 con 100 clics, 21.887
+  impresiones (CTR 0,46 %), no-home 0,30 % (63/21.326), álbumes 5.277/10 y
+  bandas 1.578/3 (0,19 %). GA4/AdSense 2026-12-02 → 15: 122 impresiones, 0
+  clics y MXN 1,537951. Fill consolidado 2026-12-12 → 15: **53/168 = 31,5 %**
+  (sustituye al parcial 42/140 del 15 dic). Regla de lectura: excluir
+  `localhost`/`127.0.0.1`, `/admin/*`, y leer sesiones sin Singapur/China;
+  GA4 no tiene filtro de datos por `pagePath`. Documentado en
+  `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
+- Fase 1: `src/lib/seo-batch-overrides.ts` (módulo nuevo, `title` +
+  `description?`) con overrides para 17 álbumes y 4 bandas accionables con ≥ 100
+  impresiones; `band-seo.ts` y `album-seo.ts` lo consultan sin tocar
+  `src/lib/seo-overrides.ts` ni su test. `src/lib/seo-batch-overrides.test.ts`
+  valida claves kebab-case, títulos ≤ 60, descripciones 120–160, unicidad y no
+  solapamiento con SPEC 30. `seo-metadata.test.ts` actualizado: SPEC 30 intacto,
+  batch aplicado y control con plantilla sin cambios.
+- Fichas libres (4): `content/seo/meta/` de
+  `michael-jackson/i-just-cant-stop-loving-you`,
+  `led-zeppelin/stairway-to-heaven`, `the-beatles/here-comes-the-sun` y
+  `the-rolling-stones/jumpin-jack-flash`. `npm run meta:apply -- --apply`
+  aplicado el 2026-12-16 16:35 UTC: 4 `update`, 0 `conflict`, backup en
+  `content/seo/meta/backup/2026-12-16T16-35-03-512Z/meta.json`, manifiesto
+  actualizado y segunda pasada 13 `noop`. Desplegado con el merge a `main`
+  (Railway autodeploy). La verificación SERP de EE. UU. no pudo ejecutarse; el
+  usuario confirmó el 2026-12-16 que no puede validarla y autorizó aplicar y
+  desplegar documentando la limitación.
+- Grupo de control sin tocar: 14 páginas de álbum/banda con 20–99 impresiones
+  (12 álbumes y 2 bandas; 629 imp / 1 clic), más los paneles abiertos de fichas
+  (SPEC 30, lote 14 dic, lote 1). No se toca `/bands/nirvana/`, Physical
+  Graffiti, `/bands/*` index, ni las 12 fichas de la SPEC 30.
+- Fase 2 (reubicar el `AdSlot` de cierre de álbumes y bandas a in-content):
+  **condicionada** al gate de fill de la SPEC 31 (2026-12-18) y a la lectura
+  manual de `requests`/`matched` en la UI de AdSense. Al 2026-12-16 no se movió
+  ningún bloque. Fases 3/4 (acciones manuales de AdSense y mantenimiento
+  YouTube/UTM) quedan en la spec y `docs/medicion/03-youtube.md` (renovación
+  de `what-a-show` verificada 2026-12-16).
+- Docs actualizados: `docs/medicion/04-adsense-ga4-y-trafico-interno.md`,
+  `docs/estrategia/01-seo.md`, `docs/estrategia/02-monetizacion-adsense.md`,
+  `docs/estrategia/04-experimentos-contenido.md`, `docs/README.md` y
+  `specs/TODO.md`. La spec sigue en `specs/` hasta completar lectura y decisión.
+- Pendiente: SERP de EE. UU. (10 consultas; limitación documentada), filtro
+  interno `internal_dev` de GA4 (confirmado no creado), lectura de AdSense
+  `requests`/`matched` y rama del gate (la UI mezcla 2 sitios; GA4 confirma
+  impresiones/ingreso/fill), posible Fase 2 con `npm run perf:audit`, y lecturas
+  a 14/28 días con decisión de ampliar/ajustar/revertir.

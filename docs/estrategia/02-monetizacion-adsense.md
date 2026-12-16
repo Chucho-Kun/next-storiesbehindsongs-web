@@ -1,7 +1,7 @@
 # Monetización con AdSense
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-15
+> **Última actualización:** 2026-12-16
 > **Responsable:** producto / monetización
 
 ## Contexto
@@ -267,6 +267,30 @@ artículo y guardarraíles verdes; expandir a otras bandas solo con ≥ 10 sesio
 en la página y ≥ 3 clics a artículos. Si hay 0 sesiones, la página se mantiene
 como contenido y la siguiente palanca es distribuir el enlace desde YouTube
 (fuera de esta spec). El ingreso se reporta como observación.
+
+## Crecimiento orgánico, fill y reubicación condicionada (SPEC 33)
+
+La lectura consolidada al 2026-12-16 fija el fill en **31,5 %** (53
+`ad_impression` / 168 `ad_slot_view`, 2026-12-12 → 15), por encima del corte
+parcial del 15 dic (42/140 = 0,30). La línea base y la regla de lectura «sin
+centro de datos» (excluir `localhost`/`127.0.0.1`, `/admin/*`, Singapur y
+China) están en
+[../medicion/04-adsense-ga4-y-trafico-interno.md](../medicion/04-adsense-ga4-y-trafico-interno.md).
+No se fija un umbral de fill inventado. GA4 confirma la serie de este sitio
+(2026-12-02 → 15: 122 impresiones, 0 clics y MXN 1,537951; fill 31,5 %), pero
+`requests` y `matched` no están en la Data API y la UI de AdSense mezcla dos
+sitios de la cuenta; la rama del gate de la SPEC 31 (2026-12-18) queda
+pendiente de una lectura filtrada por sitio o de documentar la limitación.
+
+- **Sin densidad nueva:** no se añaden bloques en home ni `/read/*`, ni Auto
+  Ads, anclas, sticky o CMP propia.
+- **Fase 2 condicionada:** mover el único `AdSlot` de cierre de álbumes y
+  bandas a una posición in-content (después de «About the album» / de los temas
+  principales y `AlbumShelf`) solo se ejecuta si el gate cae en rama B/C; en
+  rama A no se toca la colocación y se escala a AdSense. Al 2026-12-16 el gate
+  sigue pendiente, así que la colocación actual no cambió.
+- **Ingreso como observación:** el run-rate es ~MXN 3,3–3,6/mes; la palanca es
+  el CTR no-home (SPEC 33), no exprimir el layout.
 
 ## Riesgos
 

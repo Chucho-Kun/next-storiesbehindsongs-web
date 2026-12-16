@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { BandDetail } from "@/db/queries";
+import { bandBatchSeoOverride } from "@/lib/seo-batch-overrides";
 import { bandSeoOverride } from "@/lib/seo-overrides";
 import { SITE_URL, truncate } from "@/lib/story-seo";
 
@@ -17,15 +18,18 @@ function bandDescription(band: BandDetail): string {
 
 export function buildBandMetadata(band: BandDetail): Metadata {
   const override = bandSeoOverride(band.slug);
-  const title = override?.title ?? `${band.name} Song Stories`;
+  const batchOverride = override ? undefined : bandBatchSeoOverride(band.slug);
+  const title = override?.title ?? batchOverride?.title ?? `${band.name} Song Stories`;
   const baseDescription = bandDescription(band);
-  const description = override?.descriptionPrefix
-    ? truncate(`${override.descriptionPrefix} ${baseDescription}`, 160)
-    : baseDescription;
+  const description =
+    batchOverride?.description ??
+    (override?.descriptionPrefix
+      ? truncate(`${override.descriptionPrefix} ${baseDescription}`, 160)
+      : baseDescription);
   const path = bandPath(band);
 
   return {
-    title: override ? { absolute: title } : title,
+    title: override || batchOverride ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

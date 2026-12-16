@@ -1,7 +1,7 @@
 # YouTube Analytics: dos canales, una marca
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-07
+> **Última actualización:** 2026-12-16
 > **Responsable:** analítica / contenido
 
 ## Contexto
@@ -56,6 +56,11 @@ Cloud independiente) y su propio `refresh_token`.
   cuenta aparece `Error 403: access_denied`.
 - Si un token deja de funcionar (`invalid_grant`), se repite el consentimiento
   con `yt-auth` (ver Operación).
+- **Caducidad en Testing:** en modo Testing los `refresh_token` expiran a los
+  ~7 días aunque el cliente OAuth siga habilitado. En `stories` el token se
+  renueva solo cuando falla; en `what-a-show` la app no se puede publicar
+  porque el dominio ya está verificado con la cuenta del canal inglés, así que
+  se mantiene en Testing y se reautoriza de forma periódica (ver Operación).
 
 ### MCP del proyecto
 
@@ -179,6 +184,31 @@ a `what-a-show`.
 - Rotación: si un `*-client.json` o un `*-token.json` se filtra, se revoca el
   acceso en `https://myaccount.google.com/permissions`, se genera una llave
   nueva en Google Cloud y se repite el consentimiento.
+
+### Renovación periódica de `what-a-show` (modo Testing)
+
+El cliente OAuth de `what-a-show` está habilitado y coincide con el proyecto
+`what-a-show-517016` (`851869933230-pc06ucb2njfj9mpj1qq8g75lo8jfl3ra.apps.googleusercontent.com`),
+pero la app no se puede publicar porque el dominio ya está verificado con la
+cuenta del canal inglés. Se mantiene en **Testing** y se reautoriza cuando el
+`refresh_token` caduca (~7 días):
+
+```bash
+yt-auth \
+  --client ~/.config/gcloud/youtube/what-a-show-client.json \
+  --token ~/.config/gcloud/youtube/what-a-show-token.json \
+  --register-key what-a-show
+```
+
+- Cadencia recomendada: cada **6–7 días** (o en cuanto el MCP devuelva
+  `invalid_grant`), antes de la lectura semanal.
+- Verificación tras renovar: `tools["sbs-youtube-analytics"].list_channels()`
+  debe listar `what-a-show` y `run_report` debe devolver filas para ese canal.
+- `yt-auth` reescribe `channels.json` sin `language`/`country` del canal; no
+  afecta las consultas, pero conviene reponer `es`/`MX` si se quiere conservar
+  la etiqueta de idioma.
+- Última renovación verificada: **2026-12-16 15:24 UTC**; permisos `600`,
+  scopes `youtube.readonly` y `yt-analytics.readonly`.
 
 ## Limitaciones
 

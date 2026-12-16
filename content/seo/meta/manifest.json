@@ -36,6 +36,22 @@
     "the-beatles/love-me-do": {
       "hash": "3aa656acc96f0c8fd5fc62799d1420580e8f1cf0c743d0aecac92bf82fb5bf2b",
       "appliedAt": "2026-12-14T15:44:34.981Z"
+    },
+    "led-zeppelin/stairway-to-heaven": {
+      "hash": "ec5a09bff811d8b10d857d9fd3150e1eade6ac42d1152a92936799d21a397129",
+      "appliedAt": "2026-12-16T16:35:03.524Z"
+    },
+    "michael-jackson/i-just-cant-stop-loving-you": {
+      "hash": "5d51b58cf7b877980d703d5de6ad6518e51f1ea1c6ddecd298c21d9379796fe4",
+      "appliedAt": "2026-12-16T16:35:03.524Z"
+    },
+    "the-beatles/here-comes-the-sun": {
+      "hash": "8f3a3570e3adba33f8fdcee6439ea5afa0fbd86eec56450f9d564a637fd7fc30",
+      "appliedAt": "2026-12-16T16:35:03.524Z"
+    },
+    "the-rolling-stones/jumpin-jack-flash": {
+      "hash": "3bbe98787b56480a798c93dfd7d38d10a960f5c4a248622283bae06508ff3152",
+      "appliedAt": "2026-12-16T16:35:03.524Z"
     }
   }
 }

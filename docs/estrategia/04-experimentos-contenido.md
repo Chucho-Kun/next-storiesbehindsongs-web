@@ -1,7 +1,7 @@
 # Experimentos de contenido
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-07
+> **Última actualización:** 2026-12-16
 > **Responsable:** lead editorial / implementador
 
 ## Regla
@@ -276,6 +276,44 @@ sin esperar al 24 de diciembre:
   de distribución (enlace desde YouTube fuera de alcance).
 - **Estado:** implementado en código (rama `spec-32-top-beatles-songs`);
   lectura pendiente. Detalle en `specs/32-top-the-beatles-songs.md`.
+
+## Lote CTR SPEC 33 — preparado en rama (2026-12-16)
+
+- **Objetivo:** subir el CTR de páginas no-home (línea base GSC 0,30 %,
+  63/21.326; ventana 2026-11-17 → 2026-12-14) sin solaparse con la SPEC 30, el
+  lote del 14 dic ni el lote 1 de la SPEC 18.
+- **Lote de álbumes y bandas (21 páginas):** páginas accionables con ≥ 100
+  impresiones, es decir las prioritarias por impresiones más
+  `guns-n-roses/use-your-illusion-i` (145), `michael-jackson/off-the-wall`
+  (119), `pearl-jam/vs` (115), `nirvana/bleach` (108) y `pearl-jam/ten` (103).
+  Se aplican con `src/lib/seo-batch-overrides.ts`, módulo nuevo con `title` y
+  `description?`; `band-seo.ts` y `album-seo.ts` lo consultan sin tocar
+  `src/lib/seo-overrides.ts` ni su test. Títulos ≤ 60 y descripciones 120–160
+  caracteres, cubiertos por `src/lib/seo-batch-overrides.test.ts`.
+- **Fichas libres (4):** `michael-jackson/i-just-cant-stop-loving-you`,
+  `led-zeppelin/stairway-to-heaven`, `the-beatles/here-comes-the-sun` y
+  `the-rolling-stones/jumpin-jack-flash`. Archivos nuevos en
+  `content/seo/meta/<banda>/<canción>.json`; `npm run meta:apply` (dry-run del
+  2026-12-16) reporta 4 `update` y 0 `conflict`.
+- **Grupo de control (sin tocar):** 14 páginas de álbum/banda con 20–99
+  impresiones (`use-your-illusion-ii`, `let-it-be`, `the-game`,
+  `a-day-at-the-races`, `incesticide`, `sheer-heart-attack`, `the-works`,
+  `led-zeppelin-iv`, `led-zeppelin-ii`, `jazz`, `led-zeppelin-iii`,
+  `mtv-unplugged-in-new-york`, `/bands/the-rolling-stones/`,
+  `/bands/the-beatles/`; 629 impresiones y 1 clic). También quedan intactas las
+  páginas de 7–15 impresiones (`news-of-the-world`, `a-night-at-the-opera`) y
+  los paneles de control abiertos de fichas (SPEC 30, lote 14 dic y lote 1).
+- **Estado:** aplicado en la base de producción el **2026-12-16 16:35 UTC**:
+  `npm run meta:apply -- --apply` escribió 4 `update` (backup en
+  `content/seo/meta/backup/2026-12-16T16-35-03-512Z/meta.json`, manifiesto
+  actualizado) y una segunda pasada da 13 `noop`. Código desplegado con el
+  merge a `main`; `npm test`, `lint`, `tsc` y `build` en verde. La verificación
+  SERP de 10 consultas en EE. UU. no pudo ejecutarse (el usuario confirmó el
+  2026-12-16 que no puede validarla y autorizó aplicar y desplegar documentando
+  la limitación).
+- **Registro completo (URLs, antes/después, baseline y pendientes):**
+  `specs/33-crecimiento-organico-ctr-fill-medicion.md`, sección «Registro de
+  implementación (2026-12-16)».
 
 ## Lotes pendientes
 

@@ -1,7 +1,7 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-15
+> **Última actualización:** 2026-12-16
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
@@ -140,9 +140,9 @@ Lectura con el MCP `sbs-google-analytics` (propiedad `443516093`, zona
 | Clics AdSense | 0 | 0 |
 | Ingreso | MXN 0,711599 | MXN 0,323835 |
 | Impresiones/pv | **0,222** | **0,347** |
-| `ad_slot_view` | — | 140 |
-| `ad_impression` | — | 42 |
-| Fill (`ad_impression ÷ ad_slot_view`) | — | **0,30** |
+| `ad_slot_view` | — | 140 (corte parcial 15 dic; consolidado 16 dic: 168) |
+| `ad_impression` | — | 42 (corte parcial 15 dic; consolidado 16 dic: 53) |
+| Fill (`ad_impression ÷ ad_slot_view`) | — | **0,30** (parcial; consolidado 16 dic: **0,315**) |
 
 - **Cuenta:** `storiesbehindsongs.com` en **Ready**; Policy center sin
   problemas; CMP **publicada** desde antes de la migración y verificada con
@@ -163,6 +163,92 @@ Lectura con el MCP `sbs-google-analytics` (propiedad `443516093`, zona
   `requests`/`matched` de AdSense; esos dos se leen en la UI. El filtro de
   tráfico interno de GA4 queda pendiente de confirmar/aplicar si no se hizo
   antes y no bloquea el gate de 7 días (ventana 2026-12-12 → 18).
+
+## Línea base congelada de la SPEC 33 (2026-12-16)
+
+Corte operativo con datos hasta 2026-12-15 (GSC hasta 2026-12-14 por rezago).
+Las cifras consolidadas de fill **sustituyen el corte parcial del 15 dic**
+(42 `ad_impression` / 140 `ad_slot_view`, fill 0,30) que quedó anotado en la
+SPEC 31: la lectura completa al 16 dic es **53 / 168 = 31,5 %** para
+2026-12-12 → 15 y **67 / 203 = 33,0 %** para 2026-12-11 → 15. Se adopta
+**31,5 %** como línea base; no se fija un umbral de fill inventado.
+
+### Medición y adquisición
+
+| Dato | Valor | Fuente / ventana |
+| --- | ---: | --- |
+| Clics GSC | 100 | GSC, 2026-11-17 → 2026-12-14 |
+| Impresiones GSC | 21.887 | GSC, 2026-11-17 → 2026-12-14 |
+| CTR GSC total | 0,46 % | GSC, 2026-11-17 → 2026-12-14 |
+| CTR GSC no-home | **0,30 % (63 / 21.326)** | GSC, 2026-11-17 → 2026-12-14 |
+| Impresiones GSC `/albums/*` | 5.277 / 10 clics (0,19 %) | GSC, 2026-11-17 → 2026-12-14 |
+| Impresiones GSC `/bands/*` | 1.578 / 3 clics (0,19 %) | GSC, 2026-11-17 → 2026-12-14 |
+| Lote accionable álbumes + bandas (sin las 2 páginas SPEC 30) | **5.361 / 12 clics (0,224 %)** | GSC, 2026-11-17 → 2026-12-14 |
+| Impresiones GSC `/read/*` | 14.138 / 44 clics (0,31 %) | GSC, 2026-11-17 → 2026-12-14 |
+| Fichas libres del lote (4) | 392 / 2 clics (0,51 %) | GSC, 2026-11-17 → 2026-12-14 |
+| Sesiones orgánicas Google | 116 (64,7 % interacción) | GA4, 2026-11-17 → 2026-12-14 |
+| Sesiones y PV en crudo | 585 sesiones (37,1 %), 1.009 PV | GA4, 2026-11-17 → 2026-12-15 (29 días) |
+| Sesiones y PV sin Singapur/China | 376 sesiones, 204 con interacción (54,3 %), 800 PV | GA4, 2026-11-17 → 2026-12-15 (29 días) |
+| Impresiones AdSense | 122 | GA4/AdSense, 2026-12-02 → 2026-12-15 |
+| Ingreso AdSense | MXN 1,537951 | GA4/AdSense, 2026-12-02 → 2026-12-15 |
+| Fill (`ad_impression ÷ ad_slot_view`) | **31,5 % (53 / 168)** | GA4, 2026-12-12 → 2026-12-15 |
+| eCPM implícito | MXN 8,79 | GA4, 2026-12-12 → 2026-12-15 |
+| RPM por página vista | MXN 2,79 | GA4, 2026-12-12 → 2026-12-15 |
+| Clics AdSense | 0 | GA4/AdSense, 2026-12-02 → 2026-12-15 |
+
+### Confirmación con GA4 (2026-12-16)
+
+Consultado el MCP `sbs-google-analytics` sobre la propiedad `443516093`
+(«stories behind the songs»):
+
+- La vinculación AdSense–GA4 devuelve métricas atribuidas a la propiedad, no el
+  total de la cuenta AdSense (que agrupa **2 sitios**). Los totales de la UI de
+  AdSense no sirven como lectura por sitio; la lectura de esta spec usa GA4 para
+  impresiones, clics, ingreso y fill.
+- Los datos reproducen la línea base: **2026-12-02 → 15**: 793 páginas vistas,
+  122 `publisherAdImpressions`, 0 clics, MXN 1,537951; **2026-12-09 → 15**:
+  308 páginas vistas, 83 impresiones, 0 clics, MXN 0,836667; **2026-12-12 →
+  15**: 168 `ad_slot_view` y 53 `ad_impression` (fill **31,5 %**).
+- `requests` y `matched` **no existen en la Data API de GA4** (solo están
+  `publisherAdImpressions`, `publisherAdClicks` y `totalAdRevenue`; la propiedad
+  no tiene métricas personalizadas). Siguen pendientes de la UI de AdSense
+  filtrada por sitio/URL; si no se puede aislar el sitio, se documenta la
+  limitación y no se inventan valores para el gate.
+
+### Regla de lectura sin centro de datos
+
+Toda lectura de sesiones, engagement y conversión de la SPEC 33:
+
+1. Excluye `hostName` `localhost` y `127.0.0.1`.
+2. Excluye `pagePath` `/admin/*` en consultas y reportes.
+3. Excluye los países **Singapur** y **China** (patrón de crawler; ver
+   «Tráfico no humano identificado»).
+4. Se etiqueta como **«sin centro de datos»** cuando aplica el corte anterior.
+
+**Limitación de GA4:** no existe filtro de datos por `pagePath`; solo interno,
+desarrollador y referidos no deseados. La exclusión de `/admin/*` es de análisis
+y no corrige el historial (`/admin/albums/` ya es `noindex`). GSC sigue siendo
+la fuente de adquisición; GA4 es la fuente de eventos y comportamiento. El
+usuario confirmó el 2026-12-16 que el filtro de tráfico interno `internal_dev`
+**no está creado**; queda pendiente de aplicar con los pasos de esta página. La
+regla anterior se aplica aunque el filtro no esté activo.
+
+### Gate de fill de la SPEC 31 (pendiente manual)
+
+La UI de AdSense es la única fuente de `requests`, `matched` e `impressions`
+de los últimos 7 días. La lectura manual debe registrarse aquí con fecha antes
+de decidir la rama del gate (previsto **2026-12-18**):
+
+- **Rama A** (cuenta, política, CMP o IVT; «no se pide»): no se toca la
+  colocación de anuncios y se escala a AdSense.
+- **Rama B/C** (se pide y no se llena o el bloque de cierre tiene
+  `ad_slot_view` casi nulo): habilita la reubicación del `AdSlot` en álbumes y
+  bandas (Fase 2 de la SPEC 33).
+
+Al 2026-12-16 la lectura de UI está **pendiente**: la cuenta mezcla dos sitios
+y sus totales no son una lectura por sitio. No se inventan valores de
+`requests`/`matched`; GA4 sí confirma el fill y las impresiones de este sitio
+(ver «Confirmación con GA4»).
 
 ## Filtro de tráfico interno (paso manual)
 

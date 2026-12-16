@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { AlbumDetail } from "@/db/queries";
+import { albumBatchSeoOverride } from "@/lib/seo-batch-overrides";
 import { albumSeoOverride } from "@/lib/seo-overrides";
 import { SITE_URL, truncate } from "@/lib/story-seo";
 
@@ -19,13 +20,18 @@ export function albumDescription(album: AlbumDetail): string {
 
 export function buildAlbumMetadata(album: AlbumDetail): Metadata {
   const override = albumSeoOverride(album.band.slug, album.slug);
+  const batchOverride = override
+    ? undefined
+    : albumBatchSeoOverride(album.band.slug, album.slug);
   const title =
-    override?.title ?? `${album.name} by ${album.band.name} (${albumYear(album)}) — Full Album`;
-  const description = albumDescription(album);
+    override?.title ??
+    batchOverride?.title ??
+    `${album.name} by ${album.band.name} (${albumYear(album)}) — Full Album`;
+  const description = batchOverride?.description ?? albumDescription(album);
   const path = albumPath(album);
 
   return {
-    title: override ? { absolute: title } : title,
+    title: override || batchOverride ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

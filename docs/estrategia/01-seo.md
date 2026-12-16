@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-10
+> **Última actualización:** 2026-12-16
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -298,6 +298,41 @@ a 28 días, clics del TOP 20 (**≥ 25 continúa, ≥ 100 expande**). Si el CTR 
 sprint no supera 0,8 % a 14 días, se activa la fase 1b (respuestas directas y
 FAQ) y no se añaden más páginas. **Playlists de shorts fuera:** no se curan
 playlists nuevas ni se amplían páginas `/videoclip/`; YouTube se mide en YouTube.
+
+### Crecimiento orgánico y CTR no-home (SPEC 33, 2026-12-16)
+
+La ventana GSC 2026-11-17 → 2026-12-14 cierra con 100 clics y 21.887
+impresiones (CTR 0,46 %, posición 9,3). La home aporta 37 clics con 561
+impresiones (6,60 %); el resto del sitio queda en **63 clics / 21.326
+impresiones = 0,30 %**, y las páginas de álbum y banda suman 6.855 impresiones
+y 13 clics (0,19 %). El cuello de botella es el clic.
+
+- **Lote de metadatos SPEC 33 (25 páginas):** 17 álbumes y 4 bandas accionables
+  con ≥ 100 impresiones, más 4 fichas libres
+  (`i-just-cant-stop-loving-you`, `stairway-to-heaven`, `here-comes-the-sun`,
+  `jumpin-jack-flash`). Los overrides de banda/álbum viven en
+  `src/lib/seo-batch-overrides.ts` (title ≤ 60 y description 120–160) y se
+  aplican en `band-seo.ts` / `album-seo.ts`; `src/lib/seo-overrides.ts` y su
+  test de la SPEC 30 no se modifican. Las fichas usan
+  `content/seo/meta/` + `scripts/apply-story-meta.ts`.
+- **Control:** 14 páginas de álbum/banda con 20–99 impresiones quedan sin
+  tocar; las fichas en experimentos abiertos (SPEC 30, lote 14 dic, lote 1)
+  tampoco se tocan. `/bands/nirvana/` y Physical Graffiti conservan su override
+  de la SPEC 30.
+- **Medición:** KPI principal CTR no-home (objetivo operativo ≥ 0,60 % a 14
+  días y ≥ 0,80 % a 28 días); clics y sesiones orgánicas como secundarios. La
+  lectura se atribuye por separado, sin mezclarla con la SPEC 30, la SPEC 32,
+  el lote 14 dic ni el lote 1.
+- **Estado (2026-12-16):** `npm test`, `lint`, `tsc` y `build` en verde.
+  Metadatos de las 4 fichas aplicados en la base de producción el 2026-12-16
+  16:35 UTC (4 `update`, backup en
+  `content/seo/meta/backup/2026-12-16T16-35-03-512Z/meta.json`, manifiesto
+  actualizado; segunda pasada 13 `noop`) y código desplegado con el merge a
+  `main`. La verificación SERP de EE. UU. no pudo ejecutarse; el usuario
+  confirmó que no puede validarla y autorizó aplicar/desplegar documentando la
+  limitación. La medición a 14/28 días y la ampliación a las páginas en
+  experimento quedan pendientes.
+- **Detalle:** `specs/33-crecimiento-organico-ctr-fill-medicion.md`.
 
 ## Prioridades
 
