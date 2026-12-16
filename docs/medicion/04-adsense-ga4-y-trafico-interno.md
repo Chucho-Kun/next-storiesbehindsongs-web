@@ -228,10 +228,14 @@ Toda lectura de sesiones, engagement y conversión de la SPEC 33:
 **Limitación de GA4:** no existe filtro de datos por `pagePath`; solo interno,
 desarrollador y referidos no deseados. La exclusión de `/admin/*` es de análisis
 y no corrige el historial (`/admin/albums/` ya es `noindex`). GSC sigue siendo
-la fuente de adquisición; GA4 es la fuente de eventos y comportamiento. El
-usuario confirmó el 2026-12-16 que el filtro de tráfico interno `internal_dev`
-**no está creado**; queda pendiente de aplicar con los pasos de esta página. La
-regla anterior se aplica aunque el filtro no esté activo.
+la fuente de adquisición; GA4 es la fuente de eventos y comportamiento.
+
+**Estado del filtro interno (2026-12-16):** el usuario creó dos filtros de datos
+de tipo **Tráfico de nombre de host web** para excluir el tráfico de desarrollo
+en este flujo: `internal_dev_localhost` (host `localhost`) está **Activo** y
+`internal_dev_loopback` (host `127.0.0.1`) está **Pruebas**. Falta validar el
+segundo tras 24–36 h y pasarlo a **Activo**; mientras tanto la regla de lectura
+anterior se aplica en cualquier caso.
 
 ### Gate de fill de la SPEC 31 (pendiente manual)
 
@@ -250,31 +254,42 @@ y sus totales no son una lectura por sitio. No se inventan valores de
 `requests`/`matched`; GA4 sí confirma el fill y las impresiones de este sitio
 (ver «Confirmación con GA4»).
 
-## Filtro de tráfico interno (paso manual)
+## Filtros de tráfico interno (aplicados el 2026-12-16)
 
-No se borra historial ni se cambia de propiedad. En GA4:
+No se borra historial ni se cambia de propiedad. En **esta** propiedad, GA4
+actualizó la etiqueta de Google a un contenedor de Tag Manager: el enlace
+**Configurar ajustes de etiquetas** del flujo web abre Tag Manager, no la
+pantalla de tráfico interno. En la versión actual de GA4 las reglas de
+**tráfico interno** se definen por dirección IP; para excluir `localhost` y
+`127.0.0.1` se usan filtros de datos de tipo **Tráfico de nombre de host web**.
 
-1. **Administrador → Flujos de datos →** flujo web
-   `storiesbehindsongs.com` **→ Configurar ajustes de etiquetas → Definir el
-   tráfico interno.**
-2. **Crear** una regla llamada `internal_dev`:
-   - **Tipo de coincidencia:** `Hostname`
-   - **Operador:** `coincide con la expresión regular`
-   - **Valor:** `^(localhost|127\.0\.0\.1)$`
-3. Guardar. La regla marca los eventos con el parámetro `Traffic_Type` =
-   `internal_dev`; no filtra por sí sola.
-4. **Administrador → Configuración de datos → Filtros de datos → Crear filtro
-   → Tráfico interno.** Seleccionar la regla `internal_dev` y empezar en estado
-   **Testing** durante una semana; después pasarla a **Active**.
-5. Verificar que funciona: el filtro **no** se aplica a Tiempo real (GA4 lo
-   ignora). Abrir el sitio desde `localhost`, esperar 24 h y comprobar en
-   **Informes → Adquisición** o **Explorar** que la sesión no aparece; también
-   se puede crear un segmento temporal con `Traffic_Type` para ver el tráfico
-   marcado antes de activar el filtro.
+### Estado actual
 
-El filtro no se aplica al historial. Para el periodo anterior se documenta el
-sesgo en lugar de corregirlo: 26 sesiones de `localhost` y el tráfico de
-Singapur/China siguen dentro de las cifras viejas.
+- `internal_dev_localhost`: tipo **Tráfico de nombre de host web**, operación
+  **Excluir**, concordancia **coincide exactamente con**, nombre de host
+  `localhost`. Estado: **Activo** (creado el 2026-12-16).
+- `internal_dev_loopback`: misma configuración con nombre de host `127.0.0.1`.
+  Estado: **Pruebas** (creado el 2026-12-16). Cambiar a **Activo** tras validar
+  el marcado de eventos (GA4 tarda 24–36 h en aplicar cambios).
+
+### Cómo se crean o revisan
+
+1. **Administrador → Recogida y modificación de datos → Filtros de datos.**
+2. **Crear filtro → Tráfico de nombre de host web.**
+3. Nombre, operación `Excluir`, concordancia `coincide exactamente con`,
+   nombre de host `localhost` o `127.0.0.1`, estado `Pruebas` primero.
+4. **Crear.** Se pueden tener hasta 10 filtros de datos por propiedad.
+5. **Validar** en **Explorar → Formato libre**: filas
+   `Nombre de filtro de datos de prueba` y `Nombre del evento`, valores
+   `Número de eventos`, filtro por `Nombre de filtro de datos de prueba`
+   `contiene` `internal_dev`; cuando aparezca el tráfico marcado, pasar el
+   filtro a **Activo** en **Filtros de datos**.
+
+Los filtros no se aplican al historial ni corrigen las cifras anteriores: las
+26 sesiones de `localhost` y el tráfico de Singapur/China siguen dentro de los
+periodos viejos. Para el periodo anterior se documenta el sesgo en lugar de
+corregirlo. La exclusión de `/admin/*` y de Singapur/China sigue siendo de
+lectura, porque GA4 no ofrece filtros de datos por `pagePath` ni por país.
 
 ### Tráfico no humano identificado (2026-12-09)
 

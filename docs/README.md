@@ -196,8 +196,10 @@ explícita. Nunca se resuelve en silencio dentro del código.
   segunda pasada 13 `noop`); la verificación SERP de EE. UU. quedó pendiente
   por decisión del usuario (limitación documentada). GA4 confirma 122
   impresiones, MXN 1,537951 y fill 31,5 % para el sitio; `requests`/`matched`
-  no están en su API y la UI de AdSense mezcla 2 sitios. Pendientes: filtro
-  interno `internal_dev` de GA4, rama del gate y lecturas a 14/28 días. Detalle en
+  no están en su API y la UI de AdSense mezcla 2 sitios. Filtros GA4 de
+  hostname creados el 2026-12-16 (`localhost` en Activo, `127.0.0.1` en
+  Pruebas). Pendientes: validar/activar el segundo, rama del gate y lecturas a
+  14/28 días. Detalle en
   [estrategia/01-seo.md](estrategia/01-seo.md),
   [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
   y [`specs/33-crecimiento-organico-ctr-fill-medicion.md`](../specs/33-crecimiento-organico-ctr-fill-medicion.md).

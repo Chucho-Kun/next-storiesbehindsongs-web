@@ -1132,8 +1132,9 @@ Pendiente:
 ### SPEC 33 — Crecimiento orgánico: CTR no-home, inventario y medición limpia
 
 **Estado: implementado y desplegado (2026-12-16, rama
-`spec-33-crecimiento-organico-ctr-fill-medicion`); pendientes filtro interno
-GA4, gate de fill y lecturas a 14/28 días**
+`spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4
+creados (localhost activo, loopback en pruebas); pendientes gate de fill y
+lecturas a 14/28 días**
 
 - Línea base congelada: GSC 2026-11-17 → 2026-12-14 con 100 clics, 21.887
   impresiones (CTR 0,46 %), no-home 0,30 % (63/21.326), álbumes 5.277/10 y
@@ -1174,8 +1175,12 @@ GA4, gate de fill y lecturas a 14/28 días**
   `docs/estrategia/01-seo.md`, `docs/estrategia/02-monetizacion-adsense.md`,
   `docs/estrategia/04-experimentos-contenido.md`, `docs/README.md` y
   `specs/TODO.md`. La spec sigue en `specs/` hasta completar lectura y decisión.
-- Pendiente: SERP de EE. UU. (10 consultas; limitación documentada), filtro
-  interno `internal_dev` de GA4 (confirmado no creado), lectura de AdSense
-  `requests`/`matched` y rama del gate (la UI mezcla 2 sitios; GA4 confirma
-  impresiones/ingreso/fill), posible Fase 2 con `npm run perf:audit`, y lecturas
-  a 14/28 días con decisión de ampliar/ajustar/revertir.
+- Filtros de tráfico de desarrollo GA4 (2026-12-16): `internal_dev_localhost`
+  (`localhost`) **Activo** e `internal_dev_loopback` (`127.0.0.1`) en
+  **Pruebas**; validar el segundo tras 24–36 h y activarlo. Son filtros de datos
+  de tipo **Tráfico de nombre de host web**.
+- Pendiente: SERP de EE. UU. (10 consultas; limitación documentada), validar y
+  activar `internal_dev_loopback`, lectura de AdSense `requests`/`matched` y
+  rama del gate (la UI mezcla 2 sitios; GA4 confirma impresiones/ingreso/fill),
+  posible Fase 2 con `npm run perf:audit`, y lecturas a 14/28 días con decisión
+  de ampliar/ajustar/revertir.

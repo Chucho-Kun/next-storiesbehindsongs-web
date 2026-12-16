@@ -1,6 +1,6 @@
 # SPEC 33 — Crecimiento orgánico: CTR no-home, inventario en álbumes y bandas, fill y medición limpia
 
-> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); pendientes filtro interno GA4, gate de fill y lecturas 14/28 días (ver «Registro de implementación»)
+> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); pendientes gate de fill y lecturas 14/28 días (ver «Registro de implementación»)
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 22 (`AdSlot`, rendimiento y CWV), SPEC 25 (adquisición y UTM), SPEC 29 y SPEC 31 (política y fill de AdSense), SPEC 30 (sprint de CTR y TOP 20 de Nirvana), SPEC 32 (TOP The Beatles Songs)
 > **Fecha:** 2026-12-16
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y GSC `https://storiesbehindsongs.com/`, corte operativo 2026-12-15; GSC disponible hasta 2026-12-14 por rezago. YouTube Analytics `stories` y `what-a-show` hasta 2026-12-15 (datos consolidados hasta 2026-12-13); token ES renovado y verificado el 2026-12-16.
@@ -428,10 +428,13 @@ Registrar siempre si la lectura es «sin centro de datos», y excluir `hostName`
 - **Filtro interno GA4:** el usuario confirmó el 2026-12-16 que no está creado;
   quedan los pasos manuales de `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
 - **Fase 0:** línea base y regla «sin centro de datos» congeladas en
-  `docs/medicion/04-adsense-ga4-y-trafico-interno.md`. El filtro interno
-  `internal_dev` sigue pendiente de confirmar/aplicar. La lectura de
-  `requests`/`matched`/`impressions` en la UI de AdSense y la rama del gate de
-  la SPEC 31 (**2026-12-18**) quedan pendientes; no se inventan valores.
+  `docs/medicion/04-adsense-ga4-y-trafico-interno.md`. El usuario creó el
+  2026-12-16 dos filtros de datos de tipo **Tráfico de nombre de host web**:
+  `internal_dev_localhost` (`localhost`) **Activo** y `internal_dev_loopback`
+  (`127.0.0.1`) en **Pruebas**, pendiente de validar y activar tras 24–36 h.
+  La lectura de `requests`/`matched`/`impressions` en la UI de AdSense y la
+  rama del gate de la SPEC 31 (**2026-12-18**) quedan pendientes; no se
+  inventan valores.
 - **Fase 2:** no se movió ningún `AdSlot` porque el gate aún no ha caído; la
   reubicación queda condicionada a rama B/C.
 - **Fase 4:** la renovación de `what-a-show` y el procedimiento de Testing ya
@@ -551,5 +554,6 @@ Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: pendien
 3. Lectura a 14 y 28 días del lote contra el control y decisión escrita
    (ampliar, ajustar, revertir o cerrar); no mezclar con las lecturas de la
    SPEC 30, SPEC 32, lote del 14 dic ni lote 1.
-4. Aplicar el filtro interno `internal_dev` de GA4 (confirmado no creado el
-   2026-12-16) y registrar el estado con fecha.
+4. Validar `internal_dev_loopback` (`127.0.0.1`) tras 24–36 h y pasarlo a
+   **Activo**; `internal_dev_localhost` (`localhost`) ya está **Activo** desde
+   el 2026-12-16. Registrar la fecha de activación de ambos.
