@@ -1,7 +1,7 @@
 # Adquisición: YouTube y búsqueda
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-08
+> **Última actualización:** 2026-12-18
 > **Responsable:** producto / SEO / analítica
 
 ## Contexto
@@ -12,16 +12,32 @@ cargan rápido y quien entra las lee: la sesión orgánica media dura entre 3 y
 4 minutos y la tasa de interacción del canal `Organic Search` es del 65 %. Lo
 que falta es que alguien llegue.
 
-Hoy el sitio recibe **alrededor de una sesión orgánica al día**. En el mismo
-trimestre, los dos canales de YouTube sumaron **242.280 vistas**. La distancia
-entre esos dos números es la mayor oportunidad disponible y no cuesta dinero:
-cuesta editar descripciones y ordenar la medición.
+Hoy el sitio recibe **alrededor de una sesión orgánica al día** en la ventana
+10 nov–7 dic (antes del salto del 6 de diciembre; desde entonces GA4 registra
+~10 sesiones orgánicas/día en el corte sin centro de datos: 106 sesiones en
+7–17 dic). En el mismo trimestre, los dos canales de YouTube sumaron
+**242.280 vistas**. La distancia entre esos dos números sigue siendo la mayor
+oportunidad de distribución disponible y no cuesta dinero: cuesta editar
+descripciones y ordenar la medición.
 
 Este documento fija el diagnóstico, las fases y las metas. La implementación
 paso a paso vive en
 [`specs/25-adquisicion-youtube-y-search.md`](../../specs/implementados/25-adquisicion-youtube-y-search.md)
 y el procedimiento manual en
 [`docs/operacion/09-adquisicion-utm.md`](../operacion/09-adquisicion-utm.md).
+
+> **Actualización 2026-12-18 (SPEC 34).** Las cifras de adquisición de este
+> documento son de la ventana 2026-11-10 → 2026-12-07, anteriores al salto del
+> 6 de diciembre. La lectura vigente es GSC 7–16 dic: **95 clics y 24.079
+> impresiones en 10 días** (~9,5 clics/día, ~285/mes), posición 8,96 y CTR
+> 0,395 %; **no-home 0,287 % (68 / 23.676)**. En GA4 sin Singapur/China
+> (7–17 dic) hay **106 sesiones orgánicas** con 68,9 % de interacción. El
+> diagnóstico de CTR se mantiene y se refuerza: el cuello de botella ya no es
+> el volumen absoluto de clics frente a 55/mes, sino la conversión de
+> impresiones a clic. Las metas revisadas están en
+> [`00-objetivos-y-kpis.md`](00-objetivos-y-kpis.md) y en la
+> [SPEC 34](../../specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md);
+> el plan de YouTube/UTM de este documento sigue vigente.
 
 ## Evidencia
 
@@ -268,16 +284,22 @@ Meta al día 180 (fuera de esta spec): decisión de idioma documentada con datos
 
 ## Metas
 
-| Horizonte | Meta | Cómo se verifica |
-| --- | --- | --- |
-| 2027-01-07 (30 d) | Piloto de 5 videos, comparaciones documentadas, un solo sitemap, ≥25 sesiones/mes desde YouTube, ≥40 clics/mes | GA4 por `utm_campaign`; GSC |
-| 2027-02-06 (60 d) | 30/30 videos etiquetados, ≥50 sesiones/mes desde YouTube | GA4 |
-| 2027-03-07 (90 d) | ≥55 clics/mes, CTR de páginas distintas de la home ≥1,5 %, posición ≤11 por URL en las dos fichas, ≥80 sesiones/mes desde YouTube | GSC; GA4 |
-| 2027-06-07 (180 d) | ≥100 clics/mes, CTR no-home ≥2,2 %, 20 consultas en top 10, ≥150 sesiones/mes desde YouTube | GSC; GA4 |
+**Metas revisadas el 2026-12-18 (SPEC 34).** Las metas originales del 2026-12-08
+(≥40, ≥55 y ≥100 clics/mes; CTR no-home ≥1,5 % y ≥2,2 %) quedan superadas en
+clics por el salto del 6 de diciembre (~285 clics/mes de run-rate) y sustituidas
+por un objetivo de CTR y de clics absolutos coherente con la nueva base. Las
+metas de YouTube se mantienen.
 
-Las metas son hipótesis hasta la lectura de los 28 días completos posteriores al
-2026-12-07. Se revisan cada mes y se sustituyen por evidencia; no se reescriben
-para que cuadren.
+| Horizonte | Meta revisada (2026-12-18) | Cómo se verifica |
+| --- | --- | --- |
+| 2027-01-07 (30 d) | Piloto de 5 videos, comparaciones documentadas, un solo sitemap, ≥25 sesiones/mes desde YouTube, lectura de CTR no-home (base 0,287 %) | GA4 por `utm_campaign`; GSC |
+| 2027-02-06 (60 d) | 30/30 videos etiquetados, ≥50 sesiones/mes desde YouTube, CTR no-home ≥0,50 % (~430–460 clics/mes) | GA4; GSC |
+| 2027-03-07 (90 d) | **~600–800 clics/mes, CTR no-home ≥0,80–1,00 %**, posición ≤11 por URL en las dos fichas, ≥80 sesiones/mes desde YouTube | GSC; GA4 |
+| 2027-06-07 (180 d) | **≥1.000–1.200 clics/mes, CTR no-home ≥1,5 %**, 20 consultas en top 10, ≥150 sesiones/mes desde YouTube | GSC; GA4 |
+
+Las metas de 60, 90 y 180 días son hipótesis hasta la lectura de los 28 días
+completos posteriores al 2026-12-07 (2027-01-04). Se revisan cada mes y se
+sustituyen por evidencia; no se reescriben para que cuadren.
 
 ## Lo que no se hace
 

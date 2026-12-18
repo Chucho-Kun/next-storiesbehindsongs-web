@@ -1,7 +1,7 @@
 # Taxonomía de eventos
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-11
+> **Última actualización:** 2026-12-18
 > **Responsable:** analítica / desarrollo
 
 ## Convenciones
@@ -286,6 +286,13 @@
   | `ad_format` | string | `auto`, `fluid` o `autorelaxed`. |
   | `ad_layout` | string | `in-article` cuando aplica; `none` en el resto. |
   | `page_path` | string | Pathname sin query (`/read/nirvana/polly/`). |
+
+  **Límite de consulta (2026-12-18):** `ad_slot`, `ad_format` y `ad_layout` se
+  envían como parámetros de evento, pero **no están registrados como
+  dimensiones personalizadas de evento** en GA4; `customEvent:ad_slot` devuelve
+  400 en la Data API. Registrar las tres dimensiones en la UI (no rellena el
+  historial) para poder consultar el fill por unidad/formato. El `layoutKey`
+  del bloque in-feed no viaja en el evento, solo en el `<ins>`.
 
   `page_path` viaja como **campo de página** de GA4 (`dp`), no como
   `ep.page_path`: es un nombre que GA4 reserva y consume para atribuir el

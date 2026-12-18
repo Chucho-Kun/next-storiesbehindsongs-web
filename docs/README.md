@@ -209,6 +209,43 @@ explícita. Nunca se resuelve en silencio dentro del código.
   [estrategia/01-seo.md](estrategia/01-seo.md),
   [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
   y [`specs/33-crecimiento-organico-ctr-fill-medicion.md`](../specs/33-crecimiento-organico-ctr-fill-medicion.md).
+- **Rentabilidad AdSense y CTR cualificado (SPEC 34, aprobada tras grilling el
+  2026-12-18; Fase 0/1 y preparación de Fase 2 ejecutadas el 2026-12-18):**
+  lectura con MCP (GSC hasta 16 dic; GA4/AdSense
+  hasta 17 dic): GSC 7–16 dic = 95 clics y 24.079 impresiones (CTR 0,395 %,
+  posición 8,96; run-rate ~285 clics/mes); no-home 0,287 % (68/23.676). GA4 sin
+  Singapur/China 7–17 dic = 232 sesiones, 458 PV, 148 con interacción (63,8 %);
+  Organic Search 106 sesiones / 222 PV / MXN 1,378 (EE. UU. orgánico = 76 % del
+  ingreso); 28 días (20 nov–17 dic) = 404 sesiones / 832 PV / 229 con
+  interacción (56,7 %). AdSense 7–17 dic = 115 impresiones, 0 clics, MXN 1,408
+  bruto (1,400 limpio); eCPM MXN 12,24; RPM/PV bruto MXN 2,55; fill 32,7 %
+  (69/211, 12–17 dic); 28 días = 138 impresiones, 0 clics, MXN 1,8186;
+  run-rate ~MXN 3,8–3,9/mes. Estrategia en cuatro carriles: cierre de medición,
+  auditoría de fill por unidad sin añadir densidad, CTR cualificado por
+  intención (preparación 18–30 dic; aplicación por ventanas) y distribución
+  (YouTube SPEC 25, push SPEC 26 con ≥3 suscripciones, TOP según gate SPEC 30).
+  Metas actualizadas en `estrategia/00` y `estrategia/07`: CTR no-home ≥0,50 %
+  a 60 días y ≥0,80–1,00 % a 90 días (~600–800 clics/mes). Implementado el
+  2026-12-18 en la rama `spec-34-ingresos-adsense-ctr-cualificado-fill-distribucion`:
+  auditoría de fill por página sin tocar anuncios (sitio limpio 12–17 dic:
+  **69/200 = 34,5 %**; la línea base congelada 69/211 = 32,7 % incluye 11
+  `ad_slot_view` de `localhost` del 14 dic; home 49/23 = 46,9 %, `/read/*`
+  134/41 = 30,6 %; 16 páginas generan las 69 impresiones y 34 tienen
+  `ad_slot_view` sin impresión; `customEvent:ad_slot` no existe aún en GA4 y
+  `requests`/`matched` de la UI están pendientes). Triage GSC 14 días (3–16 dic:
+  2.286 consultas, 11.511 impresiones, 31 clics; 23 con clic): se prioriza
+  significado/historia/autoría y se dejan de perseguir ad-libs, letras y
+  nombres de álbum sin clic; todas las páginas del top 60 están en ventanas
+  activas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene). SERP EE. UU. con
+  `gl=us&hl=en` intentado y bloqueado por anti-bot; dispensa explícita del
+  usuario pendiente antes de aplicar lotes. Sin cambios de código ni de
+  anuncios; candidatos de unidades/sidebar/colapso documentados para después
+  del 13 ene. Pendientes: validar/activar `internal_dev_loopback`, registrar
+  dimensiones de evento en GA4, lectura manual de `requests`/`matched` y
+  lecturas de ventanas. Detalle en la
+  [auditoría de fill](medicion/06-auditoria-fill-unidad-2026-12-18.md), el
+  [triage de consultas](estrategia/08-triage-consultas-ctr-2026-12-18.md) y
+  [`specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md`](../specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md).
 - **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;
   Google Ads pausado. Se cargan **solo en este proyecto** desde
   `opencode.jsonc` (`sbs-google-analytics`, `sbs-search-console`,
@@ -314,12 +351,14 @@ Lo inmediato, en orden:
 - [estrategia/05-linea-base-urls-clasicas.md](estrategia/05-linea-base-urls-clasicas.md)
 - [estrategia/06-podcast-rss-retirado.md](estrategia/06-podcast-rss-retirado.md)
 - [estrategia/07-adquisicion-youtube-y-search.md](estrategia/07-adquisicion-youtube-y-search.md)
+- [estrategia/08-triage-consultas-ctr-2026-12-18.md](estrategia/08-triage-consultas-ctr-2026-12-18.md)
 - [medicion/00-inventario-de-datos.md](medicion/00-inventario-de-datos.md)
 - [medicion/01-taxonomia-eventos.md](medicion/01-taxonomia-eventos.md)
 - [medicion/02-mcp-y-credenciales.md](medicion/02-mcp-y-credenciales.md)
 - [medicion/03-youtube.md](medicion/03-youtube.md)
 - [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
 - [medicion/05-linea-base-adquisicion.md](medicion/05-linea-base-adquisicion.md)
+- [medicion/06-auditoria-fill-unidad-2026-12-18.md](medicion/06-auditoria-fill-unidad-2026-12-18.md)
 - [operacion/00-runbook-medicion.md](operacion/00-runbook-medicion.md)
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
 - [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)

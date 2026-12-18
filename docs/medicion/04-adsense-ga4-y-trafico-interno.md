@@ -1,7 +1,7 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-16
+> **Última actualización:** 2026-12-18
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
@@ -325,6 +325,112 @@ El patrón de Singapur y China es de crawler (una vista por sesión, engagement
 casi nulo). México desktop es navegación interna o de desarrollo. **Al leer
 sesiones o engagement, excluir Singapur y China**; el tráfico humano de la
 semana ronda las 100–150 páginas vistas, no 485.
+
+## Lectura 2026-12-18 (SPEC 34)
+
+Consulta con `sbs-google-analytics` (propiedad `443516093`, MXN) y
+`sbs-search-console` (GSC hasta **2026-12-16**; GA4/AdSense hasta
+**2026-12-17**). Corte de sesiones y engagement **sin Singapur/China**; se
+excluyen `localhost`/`127.0.0.1` y `/admin/*`. Esta lectura añade la ventana
+del 7–17 dic y el fill del 12–17 dic; **no sobrescribe** la línea base histórica
+de la SPEC 33 (31,5 % = 53/168, 12–15 dic).
+
+### GA4 28 días (20 nov → 17 dic)
+
+> Ventana de 28 días reales: 20 nov–17 dic. La lectura previa «19 nov → 17 dic»
+> era de 29 días y se corrigió en el grilling del 2026-12-18.
+
+| Dato | Bruto | Sin Singapur/China |
+| --- | ---: | ---: |
+| Sesiones | 608 | **404** |
+| Páginas vistas | 1.035 | **832** |
+| Sesiones con interacción | 241 (39,6 %) | **229 (56,7 %)** |
+| Impresiones AdSense | 138 | 136 |
+| Ingreso AdSense | MXN 1,8186 | **MXN 1,8107** |
+
+### GA4 post-migración (7 → 17 dic)
+
+| Canal | Sesiones | PV | Con interacción | Impresiones ads | Ingreso |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct | 111 | 184 | 64 | 2 | MXN 0,008 |
+| Organic Search | **106** | **222** | **73 (68,9 %)** | **103** | **MXN 1,378** |
+| Unassigned | 10 | 33 | 8 | 8 | MXN 0,014 |
+| Push / social / vídeo | 5 | 19 | 3 | 0 | MXN 0 |
+| **Total limpio** | **232** | **458** | **148 (63,8 %)** | **113** | **MXN 1,400** |
+
+- Bruto de la misma ventana: 325 sesiones, 551 PV, 152 con interacción
+  (46,8 %), 115 impresiones, 0 clics y MXN 1,4077. Singapur/China siguen
+  aportando ~29 % de las sesiones brutas (85 + 8 de 325) y ~17 % de las PV
+  brutas (93 de 551).
+- **AdSense 7–17 dic:** 115 impresiones, 0 clics, MXN 1,4077 bruto (MXN 1,3997
+  limpio); eCPM implícito MXN 12,24 bruto (MXN 12,39 limpio); RPM por 1.000 PV
+  bruto MXN 2,55 (MXN 3,06 limpio). **28 días:** 138 impresiones, 0 clics,
+  MXN 1,8186. Run-rate ≈ **MXN 3,8–3,9/mes**.
+- **Geografía (limpia):** EE. UU. orgánico 32 sesiones / 54 PV / 53 impresiones
+  / **MXN 1,059 (76 % del ingreso limpio)**; Reino Unido orgánico 11 / 21 / 13 /
+  MXN 0,126 (~9 %). El directo limpio casi no monetiza (2 impresiones).
+- **Páginas:** home 197 PV brutos (36 %) y 43 impresiones; `/read/*` es la mayor
+  sección por impresiones e ingreso. Álbumes y bandas casi no generan PV ni
+  impresiones todavía (el `AdSlot` in-content se desplegó el 16 dic).
+
+### Fill visible (12 → 17 dic)
+
+| Ventana | `ad_slot_view` | `ad_impression` | Fill |
+| --- | ---: | ---: | ---: |
+| 12–15 dic (base SPEC 33) | 168 | 53 | 31,5 % |
+| **12–17 dic (SPEC 34)** | **211** | **69** | **32,7 %** |
+| 16–17 dic (primera ventana mixta tras la reubicación del 16 dic 19:38 UTC) | 43 | 16 | 37,2 % |
+
+- Home: 23/51 = 45 %. `/read/*` ronda el 35 %.
+- Páginas con `ad_slot_view` > 0 y 0 impresiones (12–17 dic): `polly` 0/9,
+  `yesterday` 0/7, `smooth-criminal` 0/2, `dont-stop-me-now` 0/4,
+  `top-the-beatles-songs` 0/6, `estranged` 0/2, `we-are-the-champions` 0/2,
+  `come-together` 0/2, `appetite-for-destruction` (álbum) 0/2 y
+  `/bands/the-beatles/` 0/2.
+- Muestras pequeñas: ratios > 100 % (`drain-you` 5/4) o elevados
+  (`killer-queen` 80 %) no se usan como umbral.
+- `requests`, `matched` y visibles siguen fuera de la API de GA4: última lectura
+  manual del 2026-12-16 (417 solicitudes, 98 coincidentes = 23,50 %, 96
+  impresiones, 0 clics, MXN 0,87, 55,43 % visibles). SPEC 34 Fase 0 actualizará
+  esa lectura con la fila `storiesbehindsongs.com` del informe Sites.
+- Filtros de hostname: según la última lectura documentada (16 dic),
+  `internal_dev_localhost` está activo e `internal_dev_loopback` en Pruebas. El
+  estado no es verificable por API; SPEC 34 Fase 0 lo valida en la UI de GA4. La
+  regla de lectura sin centro de datos se sigue aplicando.
+
+### Fase 0 y auditoría de fill (2026-12-18)
+
+- **Filtro loopback:** sin sesiones ni eventos de `127.0.0.1` en 12–17 dic; el
+  estado en la UI de GA4 sigue pendiente de validación manual (último estado:
+  Pruebas). Se documenta como limitación de lectura.
+- **Contaminación de `localhost` en la línea base:** la ventana 12–17 dic
+  contiene 2 sesiones / 11 páginas vistas / **11 `ad_slot_view`** de
+  `localhost` el 14 dic (`/top-the-beatles-songs/` 6, `/` 2,
+  `/read/the-beatles/come-together/` 2, `/videos/the-beatles/yesterday/` 1).
+  Esas 11 vistas están dentro de los 211 de la línea base congelada (32,7 %) y
+  no tienen impresiones. El corte del sitio `storiesbehindsongs.com` da
+  **69/200 = 34,5 %** (home 49/23 = 46,9 %, `/read/*` 134/41 = 30,6 %,
+  `/albums/*` 7/3 = 42,9 %, `/bands/*` 8/2 = 25,0 %; 16 páginas generan las 69
+  impresiones y 34 tienen `ad_slot_view` sin impresión).
+- **Unidad/formato:** `ad_slot`, `ad_format` y `ad_layout` se envían en
+  `ad_slot_view`, pero **no están registrados como dimensiones personalizadas
+  de evento** en GA4; `customEvent:ad_slot` devuelve 400. El desglose por
+  bloque/formato queda pendiente de registrarlas en la UI (no corrige el
+  historial) y de leer `requests`/`matched` en AdSense Sites.
+- **Lectura manual pendiente:** `requests`/`matched`/impresiones/clics/ingreso/
+  visibles de la fila `storiesbehindsongs.com` a 7 días no es accesible por
+  API; última lectura documentada 2026-12-16. No se inventan valores.
+- **Sin cambios de anuncios:** detalle por página, clasificación provisional y
+  plan de cambios en
+  [`06-auditoria-fill-unidad-2026-12-18.md`](06-auditoria-fill-unidad-2026-12-18.md).
+
+### Contexto de adquisición (GSC, 7 → 16 dic)
+
+95 clics / 24.079 impresiones / CTR 0,395 % / posición media 8,96; no-home
+68 / 23.676 = **0,287 %**; home 27 / 403 = 6,70 %. El detalle por sección,
+página y consulta está en
+[../estrategia/01-seo.md](../estrategia/01-seo.md) y en la
+[SPEC 34](../../specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md).
 
 ## Cómo se lee
 

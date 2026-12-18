@@ -1,7 +1,7 @@
 # Objetivos y KPIs
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-08
+> **Última actualización:** 2026-12-18
 > **Responsable:** producto / SEO
 
 ## Contexto
@@ -111,16 +111,24 @@ que exista, las metas son provisionales y se marcan como hipótesis.
 
 | Horizonte | Meta | Estado |
 | --- | --- | --- |
-| 28 días | Línea base documentada de GSC, GA4 y AdSense | Parcial: primera lectura registrada; faltan 28 días del sitio nuevo |
-| 90 días | ≥55 clics orgánicos/mes (línea base 31) y CTR ≥1,5 % en páginas distintas de la home | Vigente desde 2026-12-08 |
-| 90 días | RPM de página ≥ línea base (sin caída) | Hipótesis |
+| 28 días | Línea base documentada de GSC, GA4 y AdSense | Lectura operativa al 2026-12-18 (GSC hasta 16 dic; GA4/AdSense hasta 17 dic); línea base histórica en `medicion/04`; cierre formal de 28 días post-DNS el 2027-01-04 |
+| 90 días (revisada 2026-12-18) | **CTR de páginas no-home ≥ 0,80–1,00 % y ~600–800 clics GSC/mes** (meta intermedia a 60 días: CTR ≥ 0,50 %, ~430–460 clics/mes) | Vigente; run-rate 7–16 dic: 95 clics en 10 días (~285/mes, ~204 no-home) y CTR no-home 0,287 % |
+| 90 días | RPM de página ≥ línea base (sin caída); fill visible ≥ 45–50 % si la auditoría encuentra causa accionable | Vigente; con <1.000 impresiones/mes el ingreso se reporta como observación (SPEC 34) |
 | 180 días | 150 historias publicadas o actualizadas | Hipótesis |
 | 180 días | Top 10 en ≥ 30 consultas objetivo | Hipótesis |
 
-El objetivo anterior de «+25 % clics a 90 días» se sustituye: se fijó antes de
-tener línea base y con 25 clics de referencia, así que un +25 % habría sido 31
-clics, indistinguible del ruido. El cálculo y la escalera completa están en
+El objetivo anterior de «+25 % clics a 90 días» se sustituyó el 2026-12-08: se
+fijó antes de tener línea base y con 25 clics de referencia. La meta del
+2026-12-08 de **≥55 clics/mes y CTR no-home ≥1,5 %** queda también superada por
+el salto del 6 de diciembre: el run-rate ya es de ~285 clics/mes y el problema
+real es el CTR no-home (0,287 %). La revisión y las metas vigentes están en la
+SPEC 34 (`specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md`); el
+plan de adquisición se mantiene en
 [`07-adquisicion-youtube-y-search.md`](07-adquisicion-youtube-y-search.md).
+La preparación del 2026-12-18 (auditoría de fill y triage de consultas) está en
+[`../medicion/06-auditoria-fill-unidad-2026-12-18.md`](../medicion/06-auditoria-fill-unidad-2026-12-18.md)
+y
+[`08-triage-consultas-ctr-2026-12-18.md`](08-triage-consultas-ctr-2026-12-18.md).
 
 **Regla de decisión:** ningún cambio de monetización se evalúa solo por ingreso.
 Si sube el RPM pero cae la tasa de interacción o empeora CLS/LCP, se revierte.
@@ -134,6 +142,10 @@ Si sube el RPM pero cae la tasa de interacción o empeora CLS/LCP, se revierte.
 | **Search Console (dominio nuevo)** | **2026-11-09 → 2026-12-06** | **25 clics, 1.749 impresiones, CTR 1,43 %, posición media ≈ 18** |
 | **GA4 (dominio nuevo)** | **2026-11-09 → 2026-12-06** | **448 `session_start`, 412 primeras visitas, 663 páginas vistas. 388 directas y 36 orgánicas; 26 desde `localhost`/`127.0.0.1`, 195 de Singapur y 42 de China (patrón de crawler)** |
 | **AdSense vía GA4** | **2026-12-02 → 2026-12-06** | **23 impresiones, 0 clics, MXN 0,410949** |
+| **Search Console (run-rate post-salto)** | **2026-12-07 → 2026-12-16** | **95 clics, 24.079 impresiones, CTR 0,39 %, posición media ≈ 8,9; no-home 68 / 23.676 = 0,287 %; home 27 / 403 = 6,70 %** |
+| **GA4 (sin centro de datos)** | **2026-12-07 → 2026-12-17** | **232 sesiones, 458 páginas vistas, 148 con interacción (63,8 %), 113 impresiones AdSense y MXN 1,3997. Organic Search: 106 sesiones / 222 PV / MXN 1,378 (EE. UU. orgánico = 76 % del ingreso). 28 días (20 nov–17 dic): 404 sesiones / 832 PV / 229 con interacción (56,7 %)** |
+| **AdSense vía GA4** | **2026-12-07 → 2026-12-17** | **115 impresiones, 0 clics, MXN 1,4077 bruto (1,3997 limpio); eCPM MXN 12,24; RPM/PV bruto MXN 2,55; fill 32,7 % (69/211, 12–17 dic)** |
+| **AdSense vía GA4 (28 días)** | **2026-11-20 → 2026-12-17** | **138 impresiones, 0 clics, MXN 1,8186; run-rate ≈ MXN 3,8–3,9/mes** |
 
 Desglose de adquisición del 2026-12-07:
 

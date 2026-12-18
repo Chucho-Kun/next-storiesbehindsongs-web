@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-16
+> **Última actualización:** 2026-12-18
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -333,6 +333,66 @@ y 13 clics (0,19 %). El cuello de botella es el clic.
   limitación. La medición a 14/28 días y la ampliación a las páginas en
   experimento quedan pendientes.
 - **Detalle:** `specs/33-crecimiento-organico-ctr-fill-medicion.md`.
+
+### Lectura 2026-12-18 (SPEC 34)
+
+GSC hasta 2026-12-16; GA4/AdSense hasta 2026-12-17. El salto del 6 de diciembre
+se consolida y cambia la base de trabajo:
+
+| Ventana GSC | Clics | Impresiones | CTR | Posición media |
+| --- | ---: | ---: | ---: | ---: |
+| 19 nov → 5 dic (pre-salto) | 15 | 1.184 | 1,27 % | 15,0 |
+| 6 → 16 dic (post-salto) | 102 | 24.351 | 0,42 % | 8,96 |
+| **7 → 16 dic (run-rate, 10 días)** | **95** | **24.079** | **0,395 %** | **8,96** |
+
+- El run-rate es **~9,5 clics/día (~285 clics/mes)** y ~2.400 impresiones/día,
+  con posición media ponderada 8,96. El problema ya no es el volumen absoluto de
+  clics frente a 55/mes (meta superada), sino convertir impresiones en clic:
+  **no-home 68 / 23.676 = 0,287 %** frente a home 27 / 403 = 6,70 %. Las 28
+  jornadas completas (19 nov–16 dic) cierran en 117 clics / 25.535 impresiones,
+  CTR 0,46 % y posición 9,24.
+- **Por sección (28 días, 19 nov → 16 dic):** home 614 / 43 (7,0 %);
+  `/read/*` 16.041 / 49 (0,31 %); `/albums/*` 6.595 / 13 (0,20 %);
+  `/bands/*` 1.944 / 6 (0,31 %).
+- **Top de páginas (7–16 dic):** `smooth-criminal` 2.385 / 1 (0,04 %),
+  `dont-cry` 1.667 / 7, `we-are-the-world` 1.492 / 4,
+  `another-one-bites-the-dust` 1.410 / 4, `patience` 1.398 / 6,
+  `polly` 1.107 / 10 (0,90 %), `killer-queen` 1.046 / 6 (0,57 %),
+  `physical-graffiti` (álbum) 1.026 / 1, `/bands/nirvana/` 773 / 2.
+- **Intención:** de 2.236 consultas visibles, solo **23 tuvieron clics**. Las
+  mayores son de intención baja o potencialmente *zero-click*: `physical
+  graffiti` 886/0, `another one bites the dust meaning` 616/0, `annie are you
+  ok` 569/0, `beggars banquet` 311/0, `hot space` 129/0, `what genre is
+  nirvana` 111/0, `gnr lies` 93/0, `appetite for destruction` 79/0, `killer
+  queen meaning` 83/0, `drain you nirvana meaning` 69/0, `breed nirvana
+  meaning` 66/0. Sigue siendo **hipótesis** hasta la verificación SERP de EE. UU.
+  pendiente de la SPEC 33.
+- **Decisiones:** no se toca ninguna página en ventana activa antes de su fecha
+  de lectura (lote 14 dic 29/30 dic; lote 1 SPEC 18 31 dic; SPEC 30 7 ene;
+  lote SPEC 33 y Fase 2 30 dic / 13 ene; SPEC 32 sus lecturas). El siguiente
+  trabajo de CTR debe priorizar intención de significado/historia/autoría sobre
+  letras y nombres de álbum, y requiere verificación SERP previa. Las metas de
+  clics y CTR se actualizan en
+  [`00-objetivos-y-kpis.md`](00-objetivos-y-kpis.md) y
+  [`07-adquisicion-youtube-y-search.md`](07-adquisicion-youtube-y-search.md).
+- **Detalle:** `specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md`.
+
+### Triage de consultas (2026-12-18, preparación Fase 2)
+
+Ventana GSC 3–16 dic (14 días): **2.286 consultas visibles, 11.511 impresiones
+y 31 clics; solo 23 consultas tienen algún clic**. Las 60 consultas con más
+impresiones suman 5.225 impresiones y 10 clics. Se prioriza
+**significado/historia/autoría** (469 consultas / 4.254 impresiones / 10 clics
+en la clasificación heurística) y se documentan como **no perseguibles**
+ad-libs (`annie are you ok` 569/0), nombres/tracklist/fecha de álbum
+(`physical graffiti` 886/0, `beggars banquet` 311/0, etc.) y solo-letra
+(0 clics). El top 60 aterriza en páginas que están en ventanas activas
+(29/30 dic, 31 dic, 7 ene, 30 dic/13 ene; SPEC 32): **no hay páginas
+desbloqueadas con volumen material del 18 al 30 dic** y no se fuerza lote.
+Verificación SERP de EE. UU. (`gl=us&hl=en`) intentada el 2026-12-18 y bloqueada
+por anti-bot; la dispensa explícita del usuario queda pendiente antes de aplicar
+cualquier lote. Detalle, tabla top 60 y borradores propuestos (no aplicados) en
+[`08-triage-consultas-ctr-2026-12-18.md`](08-triage-consultas-ctr-2026-12-18.md).
 
 ## Prioridades
 

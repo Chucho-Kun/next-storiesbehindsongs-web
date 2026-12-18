@@ -1,7 +1,7 @@
 # Monetización con AdSense
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-16
+> **Última actualización:** 2026-12-18
 > **Responsable:** producto / monetización
 
 ## Contexto
@@ -144,6 +144,10 @@ no se considera evaluado.
 | 5 | Un bloque dentro del cuerpo multiplica las impresiones sin bajar lectura | In-article tras el 2.º párrafo (y tras el 6.º con ≥ 9 párrafos) más multiplex entre las cuadrículas de home (SPEC 29) | Impresiones/pv, engagement, CLS | Aprobado en el grilling del 2026-12-09 |
 | 6 | Desktop está submonetizado | Sidebar después de la 2.ª tarjeta en `md+` y display en bandas y álbumes (SPEC 29) | Impresiones/pv desktop | Aprobado en el grilling del 2026-12-09 |
 | 7 | La playlist vertical de The Beatles lleva tráfico a fichas y monetiza una página propia | Sección TOP The Beatles Songs en `/bands/the-beatles/`, página `/top-the-beatles-songs/` con 30 vídeos y 3 bloques manuales (SPEC 32) | `video_play` y `short_to_story` con `location=top_beatles_songs`, sesiones, `ad_impression` | Montado en código (2026-12-14); lectura a 14/28 días |
+| 8 | El fill bajo se debe a unidades/formato sin demanda, no a falta de bloques | Auditoría `requests`/`matched` por unidad + validar `layoutKey` in-feed y formato/tamaño del sidebar (SPEC 34) | Fill, RPM, CLS/LCP | Auditoría 18–22 dic; cambios de unidades desde 14 ene (tras ventana SPEC 33) |
+| 9 | El hueco vacío de un bloque `unfilled` perjudica el scroll | Colapsar la altura reservada solo cuando AdSense marque `data-ad-status="unfilled"`, sin desplazar contenido visible (SPEC 34) | Engagement, páginas/sesión, CLS | Condicionado a la auditoría de fill; se descarta si provoca CLS |
+| 10 | El piloto UTM de YouTube convierte audiencia propia en sesiones monetizables | Etiquetar 5 vídeos con UTM (SPEC 25) y medir sesiones → impresiones → ingreso | Sesiones `utm_campaign`, `ad_impression`, ingreso | Pendiente de ejecución (SPEC 25); SPEC 34 mide el impacto |
+| 11 | Una lista push activa aporta tráfico recurrente a home/fichas | Verificación manual de SPEC 26 + una campaña con UTM | Suscriptores, sesiones `push`, impresiones | Pendiente de SPEC 26 |
 
 **Regla:** un experimento dura mínimo 14 días o 10.000 impresiones, lo que
 llegue primero. Se compara contra el periodo anterior completo, no contra un día.
@@ -306,8 +310,80 @@ y el bloque de cierre de álbumes/bandas tiene `ad_slot_view` casi nulo,
   de LCP/CLS es del sitio/entorno de medición y no se atribuye a la
   reubicación, pero el guardarraíl LCP ≤ 2,5 s no queda en verde. Re-medir con
   CrUX/otra red y decidir si se mantiene o revierte.
-- **Ingreso como observación:** el run-rate es ~MXN 3,3–3,6/mes; la palanca es
-  el CTR no-home (SPEC 33), no exprimir el layout.
+- **Ingreso como observación:** el run-rate es ~MXN 3,3–3,6/mes en la ventana
+  de la SPEC 33 (lectura 2026-12-18: ~MXN 3,8–3,9/mes); la palanca es el CTR
+  no-home (SPEC 33), no exprimir el layout.
+
+## Lectura y estrategia 2026-12-18 (SPEC 34)
+
+Lectura con los MCP de GA4/GSC (GA4 y vínculo AdSense hasta 2026-12-17; GSC
+hasta 2026-12-16). El detalle, las consultas reproducibles y los cortes brutos
+están en
+[../medicion/04-adsense-ga4-y-trafico-interno.md](../medicion/04-adsense-ga4-y-trafico-interno.md)
+y en [`specs/34-ingresos-adsense-ctr-fill-distribucion.md`](../../specs/34-ingresos-adsense-ctr-fill-distribucion.md).
+
+| Dato | Valor (7–17 dic; fill 12–17 dic) |
+| --- | ---: |
+| Sesiones limpias (sin Singapur/China) | 232 |
+| Páginas vistas limpias | 458 |
+| Sesiones con interacción | 148 (63,8 %) |
+| Organic Search limpio | 106 sesiones / 222 PV / MXN 1,378 |
+| Direct limpio | 111 sesiones / 184 PV / 2 impresiones / MXN 0,008 |
+| Impresiones AdSense | **115** |
+| Clics AdSense | 0 |
+| Ingreso AdSense | **MXN 1,408** bruto (MXN 1,400 limpio) |
+| eCPM implícito / RPM por 1.000 PV (bruto) | MXN 12,24 / MXN 2,55 (limpio: 12,39 / 3,06) |
+| 28 días GA4/AdSense (20 nov–17 dic) | 138 impresiones / 0 clics / MXN 1,8186 |
+| Fill visible (`ad_impression ÷ ad_slot_view`) | **32,7 % (69/211)**; base SPEC 33: 31,5 % (53/168, 12–15 dic) |
+| Run-rate mensual | ~MXN 3,8–3,9/mes |
+
+- **Geografía:** EE. UU. orgánico concentra **76 % del ingreso** (53 impresiones,
+  MXN 1,059, eCPM ~MXN 20); Reino Unido ~9 % (13 impresiones, MXN 0,126). El
+  directo limpio casi no monetiza (2 impresiones en 11 días).
+- **Secciones:** la home suma 197 PV brutos (36 %) y 43 impresiones (fill 45 %);
+  `/read/*` sigue siendo la mayor sección por impresiones e ingreso por página.
+  Álbumes y bandas reciben 8.539 impresiones GSC en 28 días pero apenas generan
+  PV, clics ni impresiones; el `AdSlot` in-content del 16 dic no tiene lectura.
+- **Páginas con fill 0 y `ad_slot_view` > 0 (12–17 dic):** `polly` 0/9,
+  `yesterday` 0/7, `smooth-criminal` 0/2, `dont-stop-me-now` 0/4,
+  `top-the-beatles-songs` 0/6, `appetite-for-destruction` 0/2,
+  `/bands/the-beatles/` 0/2.
+- **Ecuación de ingreso:** `Ingreso = PV × (impresiones / PV) × eCPM / 1000`.
+  Con el RPM bruto actual (~MXN 2,55/1.000 PV), MXN 1.000/mes exige ~390.000
+  PV/mes; incluso con RPM 6×, ~65.000 PV/mes. Hoy hay ~1.500 PV brutos/mes
+  (~1.250 limpios). Por eso la palanca primaria es el **CTR no-home (0,287 %)**,
+  la segunda el **fill/RPM sin más densidad** y la tercera la **distribución**
+  (YouTube SPEC 25, push SPEC 26, páginas TOP según gate de SPEC 30).
+- **Decisiones:** se mantienen CMP publicada y NPA apagado por defecto; Auto Ads,
+  anclas y sticky siguen fuera; no se añaden bloques en home ni `/read/*`; la
+  auditoría por unidad (`requests`/`matched` de la UI) precede a cualquier cambio
+  de formato o `layoutKey`. **Los cambios de unidades en páginas con ventana
+  activa esperan a la lectura del 13 ene (SPEC 33) o a dispensa explícita con
+  ventana propia**; un cambio por ventana, con lectura a 14/28 días y reversión
+  si CLS > 0,05, LCP > 2,5 s o cae el engagement. Un tamaño fijo del sidebar
+  requiere extender `AdSlot` y sus pruebas; el colapso de huecos `unfilled` se
+  descarta si provoca CLS. La campaña push solo se plantea con SPEC 26 verificada
+  y ≥3 suscripciones activas. El ancla inferior (experimento #4) sigue en backlog
+  y no se aprueba.
+- **Límite:** 0 clics sobre 138 impresiones no es concluyente; la línea base de
+  la SPEC 33 (31,5 %) no se sobrescribe, se compara contra ella.
+- **Auditoría de fill 2026-12-18 (Fase 1, sin cambios de anuncios):** sitio
+  limpio (`storiesbehindsongs.com`) 12–17 dic = **69/200 = 34,5 %** (la línea
+  base congelada 69/211 = 32,7 % incluye 11 `ad_slot_view` de `localhost` del
+  14 dic: `/top-the-beatles-songs/` 6, `/` 2, `come-together` 2 y
+  `/videos/the-beatles/yesterday/` 1). Fill por sección: home 49/23 = 46,9 %;
+  `/read/*` 134/41 = 30,6 %; `/albums/*` 7/3 = 42,9 % (muestra mínima);
+  `/bands/*` 8/2 = 25,0 %. **16 páginas generan las 69 impresiones; 34 tienen
+  `ad_slot_view` y 0 impresión y 16 con `AdSlot` tienen PV y 0 vista.** No se
+  pudo desglosar por bloque/formato porque `ad_slot`/`ad_format`/`ad_layout`
+  no están registrados como dimensiones personalizadas en GA4 (`customEvent:
+  ad_slot` da 400) y `requests`/`matched` de AdSense UI siguen pendientes de
+  lectura manual. Candidatos propuestos para después del 13 ene (un cambio por
+  ventana): sidebar de escritorio y su formato/tamaño (requiere extender
+  `AdSlot` con pruebas), validez del `layoutKey` in-feed y separar la unidad
+  display `SLOT_HOME` reutilizada en seis familias; **el colapso de `unfilled`
+  queda descartado por ahora** por riesgo de CLS. Detalle en
+  [`../medicion/06-auditoria-fill-unidad-2026-12-18.md`](../medicion/06-auditoria-fill-unidad-2026-12-18.md).
 
 ## Riesgos
 

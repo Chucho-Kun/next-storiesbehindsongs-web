@@ -1199,3 +1199,41 @@ lecturas a 14/28 días**
   activar `internal_dev_loopback`, re-medir LCP/CrUX de la Fase 2 y decidir
   mantener/revertir, y lecturas a 14/28 días con decisión de
   ampliar/ajustar/revertir.
+
+### SPEC 34 — Ingresos AdSense: CTR cualificado, fill por unidad y distribución
+
+**Estado: Fase 0/1 y preparación de Fase 2 ejecutadas el 2026-12-18 (rama
+`spec-34-ingresos-adsense-ctr-cualificado-fill-distribucion`); sin cambios de
+código ni de anuncios; ventanas y decisiones humanas pendientes**
+
+- Línea base y metas actualizadas el 2026-12-18 en `docs/estrategia/00`, `01`,
+  `07`, `docs/medicion/04`, `docs/README.md` y `specs/TODO.md` (GSC 7–16 dic:
+  95 clics / 24.079 imp / CTR 0,395 %; no-home 0,287 %; GA4 limpio 7–17 dic:
+  232 sesiones / 458 PV / MXN 1,400; AdSense: 115 imp / MXN 1,408; fill 32,7 %;
+  metas CTR no-home ≥0,50 % a 60 d y ≥0,80–1,00 % a 90 d).
+- **Fase 0/1:** `docs/medicion/06-auditoria-fill-unidad-2026-12-18.md`. Fill
+  limpio del sitio 12–17 dic **69/200 = 34,5 %**; la base congelada 69/211 =
+  32,7 % incluye 11 `ad_slot_view` de `localhost` del 14 dic
+  (`/top-the-beatles-songs/` 6, `/` 2, `come-together` 2,
+  `/videos/the-beatles/yesterday/` 1). Home 49/23 = 46,9 %; `/read/*` 134/41 =
+  30,6 %; `/albums/*` 7/3; `/bands/*` 8/2. 16 páginas generan las 69
+  impresiones; 34 tienen `ad_slot_view` sin impresión y 16 con `AdSlot` tienen
+  PV y 0 vista. `customEvent:ad_slot` devuelve 400: registrar `ad_slot`,
+  `ad_format` y `ad_layout` como dimensiones de evento en GA4. Mapa de los 5
+  bloques y plan de cambios propuestos (sidebar/tamaño fijo con extensión de
+  `AdSlot` y tests, validez del `layoutKey` in-feed, `SLOT_HOME` reutilizada en
+  6 familias); colapso de `unfilled` descartado por ahora por CLS. Nada
+  aplicado.
+- **Fase 2 (preparación):** `docs/estrategia/08-triage-consultas-ctr-2026-12-18.md`.
+  GSC 3–16 dic: 2.286 consultas, 11.511 impresiones, 31 clics, 23 con clic.
+  Prioridad significado/historia/autoría; no perseguir ad-libs, álbum/tracklist
+  y solo-letra. El top 60 está en páginas de ventanas activas (29/30 dic,
+  31 dic, 7 ene, 30 dic/13 ene): no hay páginas desbloqueadas con volumen
+  material antes del 30 dic. Borradores de metadatos/Quick answer propuestos
+  sin aplicar. SERP de EE. UU. (`gl=us&hl=en`) intentada y bloqueada por
+  anti-bot; dispensa explícita del usuario pendiente antes del primer lote.
+- Pendiente: validar/activar `internal_dev_loopback`; registrar dimensiones GA4;
+  leer `requests`/`matched` en AdSense UI (fila `storiesbehindsongs.com`);
+  dispensa SERP; lecturas de ventanas y cambios de unidades desde el 14 ene (un
+  cambio por ventana, con reversión si CLS > 0,05, LCP > 2,5 s o cae el
+  engagement); fases 3–4 y revisión del 2027-03-18. La spec sigue en `specs/`.
