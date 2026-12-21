@@ -1,6 +1,6 @@
 # SPEC 33 — Crecimiento orgánico: CTR no-home, inventario en álbumes y bandas, fill y medición limpia
 
-> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); gate de fill en rama B (2026-12-16), Fase 2 desplegada el 2026-12-16; lecturas 14/28 días y re-medición de LCP pendientes (ver «Registro de implementación»)
+> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); gate de fill en rama B (2026-12-16), Fase 2 desplegada el 2026-12-16; lecturas 14/28 días y re-medición de LCP pendientes (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 22 (`AdSlot`, rendimiento y CWV), SPEC 25 (adquisición y UTM), SPEC 29 y SPEC 31 (política y fill de AdSense), SPEC 30 (sprint de CTR y TOP 20 de Nirvana), SPEC 32 (TOP The Beatles Songs)
 > **Fecha:** 2026-12-16
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y GSC `https://storiesbehindsongs.com/`, corte operativo 2026-12-15; GSC disponible hasta 2026-12-14 por rezago. YouTube Analytics `stories` y `what-a-show` hasta 2026-12-15 (datos consolidados hasta 2026-12-13); token ES renovado y verificado el 2026-12-16.
@@ -578,3 +578,34 @@ Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: pendien
 4. Validar `internal_dev_loopback` (`127.0.0.1`) tras 24–36 h y pasarlo a
    **Activo**; `internal_dev_localhost` (`localhost`) ya está **Activo** desde
    el 2026-12-16. Registrar la fecha de activación de ambos.
+
+---
+
+## Evaluación de cierre (2026-12-21)
+
+Revisada tras el grilling de SPEC 35 (`specs/35-ingresos-adsense-estrategia-enfoque-mixto.md`).
+**No se puede cerrar ni mover a `specs/implementados/` todavía.** El código y
+el despliegue están hechos, pero quedan criterios de aceptación ligados a
+ventanas, LCP y SERP que SPEC 35 no absorbe.
+
+| Criterio | Estado al 2026-12-21 | Qué falta |
+| ---: | --- | --- |
+| 1. Línea base escrita con fecha/fuente, corte limpio y exclusión `/admin/*` | ✅ Cumplido | — |
+| 2. Filtro interno GA4 aplicado o estado documentado; lecturas sin bruto SG/CN | ⚠️ Parcial | `internal_dev_localhost` está Activo; `internal_dev_loopback` sigue en Pruebas sin validar/activar. Hay que activarlo o registrar su estado final como limitación de lectura. |
+| 3. Lectura `requests`/`matched`/`impressions` de AdSense con fecha y rama del gate aplicada | ✅ Cumplido | Lectura 2026-12-16 (rama B) y Fase 2 desplegada el 2026-12-16. |
+| 4. Lote CTR con verificación SERP, URLs, antes/después, control, backup y fecha; módulo nuevo sin tocar `seo-overrides` | ⚠️ Parcial | URLs, metadatos, control, backup (2026-12-16T16-35-03-512Z), fecha y módulo están; **falta la verificación SERP de 10 consultas** (el usuario aplicó el 2026-12-16 documentando la limitación). Para cerrar: ejecutar la verificación o registrar un waiver explícito que enmiende el criterio con fecha. |
+| 5. No tocar fichas Sprint/control SPEC 30, lote 14 dic ni lote 1 SPEC 18 antes de sus lecturas | ✅ Cumplido hasta hoy | Mantener hasta 29/30 dic, 31 dic y 7 ene. |
+| 6. Un solo `AdSlot` por álbum/banda, fuera del primer viewport, con `minHeight`, sin Auto Ads/anclas/sticky; rutas excluidas sin bloques | ✅ Cumplido y verificado en producción (1 `<ins>` por página; 0 en `/about/` y `/search/`) | — |
+| 7. `lint`, `tsc`, `test`, `build` en verde | ✅ Cumplido (2026-12-16) | — |
+| 8. `perf:audit` mantiene CLS ≤0,05 y LCP ≤2,5 s en ficha y álbum/banda tras la reubicación | ❌ No cumplido | CLS 0,003 pasa, pero LCP local supera 2,5 s en álbum (5,376 s) y banda (2,531 s) y también falla en la ficha no tocada (5,806 s); falta re-medir con campo/CrUX u otra red y decidir mantener o revertir la reubicación. SPEC 35 no cambia este criterio. |
+| 9. Lectura a 14/28 días con decisión escrita (ampliar, ajustar, revertir o cerrar) | ❌ Pendiente | Lectura de 14 días el **2026-12-30** y de 28 días el **2027-01-13** (lote y Fase 2, desde el 2026-12-16) contra el control; decisión escrita. |
+| 10. Docs, `CLAUDE.md`, `specs/TODO.md` reflejan el resultado | ⚠️ Parcial | Actualizados con la implementación del 16 dic; refrescar con las lecturas y la decisión final al cerrar. |
+| 11. Token `what-a-show` renovado y procedimiento documentado | ✅ Cumplido (2026-12-16; MCP responde el 2026-12-21) | Mantener renovación periódica en Testing. |
+
+**Requisitos mínimos para moverla a `specs/implementados/`:** cerrar el
+criterio 8 (medición de campo/CrUX que demuestre LCP ≤2,5 s o waiver/decisión
+explícita mantener con limitación documentada), la verificación SERP o waiver
+explícito del criterio 4, la lectura a 14/28 días con decisión del criterio 9
+(30 dic / 13 ene), la validación de `internal_dev_loopback` o su estado final
+documentado, y la actualización final de docs/TODO. La primera fecha posible
+de cierre es **2027-01-13**, tras la lectura de 28 días y su decisión.

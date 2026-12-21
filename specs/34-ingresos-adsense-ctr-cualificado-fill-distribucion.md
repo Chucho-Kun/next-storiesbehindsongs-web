@@ -1,6 +1,6 @@
 # SPEC 34 — Ingresos AdSense: CTR cualificado, fill por unidad y distribución
 
-> **Estado:** Aprobado tras grilling (2026-12-18). Fase 0/1 y preparación de Fase 2 ejecutadas el 2026-12-18 en la rama `spec-34-ingresos-adsense-ctr-cualificado-fill-distribucion` (sin cambios de código ni de anuncios); pendientes validaciones manuales de UI, dispensa SERP, ventanas de lectura y fases 3–4 (ver «Registro de implementación»).
+> **Estado:** Aprobado tras grilling (2026-12-18). Fase 0/1 y preparación de Fase 2 ejecutadas el 2026-12-18 en la rama `spec-34-ingresos-adsense-ctr-cualificado-fill-distribucion` (sin cambios de código ni de anuncios); pendientes validaciones manuales de UI, dispensa SERP, ventanas de lectura y fases 3–4 (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 18 (contenido editorial por lotes), SPEC 22 (rendimiento), SPEC 25 (adquisición YouTube/UTM), SPEC 26 (push), SPEC 29 y 31 (inventario y fill), SPEC 30 (sprint de CTR y TOP 20 Nirvana), SPEC 32 (TOP The Beatles Songs), SPEC 33 (crecimiento orgánico, lote de metadatos y reubicación del `AdSlot` en álbumes/bandas).
 > **Fecha:** 2026-12-18
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y su vínculo AdSense, hasta **2026-12-17**; GSC `https://storiesbehindsongs.com/`, hasta **2026-12-16** (rezago ~2 días).
@@ -330,7 +330,7 @@ RPM**; se reporta como escenario, no como compromiso.
 - **KPI secundario:** clics GSC no-home y sesiones orgánicas limpias; run-rate actual ~285 clics totales/mes (~204 no-home) → objetivo **~430–460 clics totales/mes a 60 días y ~650–800 a 90 días** (hipótesis a 180 días: ≥1.000–1.200 clics/mes y CTR no-home ≥1,5 %); sesiones orgánicas limpias ~106 en 11 días (~290/mes) → al menos +50 % en 60 días.
 - **KPI de mecanismo (fill):** `ad_impression ÷ ad_slot_view` por página/unidad, y `requests ÷ matched ÷ impresiones` en la UI. Comparar contra 32,7 % (12–17 dic); objetivo operativo de trabajo ≥45–50 % a 60 días si la auditoría identifica causa accionable; sin umbral inventado si no.
 - **KPI de comportamiento:** engagement sin centro de datos ≥20 % (hoy 63,8 % en la ventana limpia), páginas/sesión ≥1,27 (línea base histórica) o superior.
-- **Guardarraíles:** CLS ≤0,05 y LCP ≤2,5 s en ficha, álbum y banda (`npm run perf:audit`, mediana de 3; queda pendiente la decisión de LCP de la SPEC 33 y se aplica la misma regla); sin tres días seguidos con `ad_slot_view > 0` y `ad_impression = 0`; sin caída del CTR de la home por debajo de 6 %; sesiones/ingreso siempre sin Singapur ni China y sin `localhost`/`127.0.0.1`.
+- **Guardarraíles:** CLS ≤0,05 y LCP ≤2,5 s en ficha, álbum y banda (`npm run perf:audit`, mediana de 3; queda pendiente la decisión de LCP de la SPEC 33 y se aplica la misma regla). **Actualizado 2026-12-21 (SPEC 35):** para los experimentos de unidad desde el 2027-01-14, el guardarraíl de LCP es relativo al mismo entorno (+10 % o +100 ms como máximo, el mayor de ambos, contra línea base local; CLS ≤0,05 absoluto); el umbral absoluto de 2,5 s se evalúa con campo/CrUX cuando exista. Sin tres días seguidos con `ad_slot_view > 0` y `ad_impression = 0`; sin caída del CTR de la home por debajo de 6 %; sesiones/ingreso siempre sin Singapur ni China y sin `localhost`/`127.0.0.1`.
 - **Gate SERP (CTR):** verificación SERP previa para el lote de metadatos: intento documentado con Google.com (`gl=us&hl=en`) o navegador manual. Si no puede ejecutarse, el usuario decide explícitamente por lote y se registra la dispensa (como en SPEC 33), sin presentarla como hecha ni omitirla en silencio.
 - **Gate YouTube (heredado SPEC 25):** 0,1 % de sesiones por vista a 14 días; si no pasa, no se escala a los 25 vídeos.
 - **Gate TOP (heredado SPEC 30):** ≥25 clics a 28 días continúa; ≥100 expande a Queen/MJ/GNR.
@@ -407,7 +407,7 @@ run_report
 5. No se añade ningún bloque nuevo ni se activan Auto Ads, anclas, sticky o NPA por defecto.
 6. El triage de consultas distingue intención ganable (significado/historia) de letra/nombre de álbum; no se usa «zero-click» como hecho sin verificación SERP.
 7. Si se aplica un lote de CTR, tiene verificación SERP (o dispensa explícita documentada), lista de URLs, antes/después, grupo de control, backup y fecha.
-8. Todo cambio de anuncio se revierte si CLS > 0,05, LCP > 2,5 s o cae engagement; las lecturas a 14/28 días quedan documentadas.
+8. Todo cambio de anuncio se revierte si CLS > 0,05, LCP > 2,5 s o cae engagement; las lecturas a 14/28 días quedan documentadas. *Actualizado 2026-12-21 por SPEC 35:* para los experimentos de unidad desde el 2027-01-14 aplica el guardarraíl relativo local + CLS de SPEC 35 mientras no exista lectura de campo/CrUX o se cierre la decisión de LCP de SPEC 33.
 9. Distribución: el piloto UTM de YouTube tiene sesiones atribuidas medidas y lectura a 14 días; la campaña push solo existe si SPEC 26 está operativa, verificada y con ≥3 suscripciones activas con señal de uso.
 10. La cadena YouTube/push → sesiones → `ad_impression`/`totalAdRevenue` se mide con el corte sin centro de datos y se separa de los experimentos de CTR.
 11. `docs/estrategia/00-objetivos-y-kpis.md`, `01-seo.md`, `02-monetizacion-adsense.md`, `07-adquisicion-youtube-y-search.md`, `docs/medicion/04-adsense-ga4-y-trafico-interno.md`, `docs/README.md` y `specs/TODO.md` reflejan las metas actualizadas y apuntan a esta spec.
@@ -533,3 +533,34 @@ run_report
    el engagement).
 5. Fase 3 (piloto UTM YouTube y push condicionado) y revisión a 90 días
    (2027-03-18).
+
+---
+
+## Evaluación de cierre (2026-12-21)
+
+Revisada tras el grilling de SPEC 35 (`specs/35-ingresos-adsense-estrategia-enfoque-mixto.md`).
+**No se puede cerrar ni mover a `specs/implementados/` todavía.**
+SPEC 35 coordina y cubre parte de la Fase 0 y de la medición, pero no satisface
+los criterios ligados a ventanas, distribución ni revisión a 90 días.
+
+| Criterio | Estado al 2026-12-21 | Qué falta |
+| ---: | --- | --- |
+| 1. Línea base 2026-12-18 reproducible sin sobrescribir SPEC 33 | ✅ Cumplido | Mantener la base histórica al añadir la lectura del 21 dic (SPEC 35). |
+| 2. Fase 0 cerrada: loopback, lectura UI `requests`/`matched`, `docs/medicion/04` actualizado | ⚠️ Parcial | `internal_dev_loopback` sigue en Pruebas sin validar/activar; la última lectura UI es del 16 dic y `docs/medicion/04` no incluye aún la lectura del fin de semana/semana. Lo cierra el Carril 1 de SPEC 35 (21–23 dic) o se documenta como limitación final. |
+| 3. Auditoría de fill por unidad/página con causa y fecha | ⚠️ Parcial | Existe la auditoría del 18 dic con clasificación provisional; falta el desglose por unidad/formato (dimensiones GA4 + UI) para causa definitiva. |
+| 4. No tocar páginas/unidades en ventana activa antes de su fecha | ✅ Cumplido hasta hoy | Mantener hasta 29/30 dic, 31 dic, 7 ene y 30 dic/13 ene. |
+| 5. Sin bloques nuevos, Auto Ads, anclas, sticky ni NPA por defecto | ✅ Cumplido | Mantener. |
+| 6. Triage de intención y no afirmar zero-click sin SERP | ✅ Cumplido (docs/estrategia/08) | Mantener el gate SERP. |
+| 7. Lote de CTR con verificación SERP o dispensa, URLs, antes/después, control, backup y fecha | ⏳ No aplicado todavía por SPEC 34 | Al aplicar desde las ventanas abiertas: verificación SERP o dispensa explícita registrada por lote, lista de URLs, antes/después, control, backup y fecha. |
+| 8. Cambios de anuncio con guardarraíl y lecturas 14/28 días | ⏳ Sin cambios de anuncio de SPEC 34 aún | Experimentos de unidad desde 14 ene con el guardarraíl de LCP actualizado (nota prospectiva de SPEC 35), CLS/engagement y lecturas a 14/28 días. |
+| 9. Piloto UTM YouTube con sesiones atribuidas y lectura a 14 días; push solo con SPEC 26 verificada y ≥3 suscripciones | ❌ Pendiente | Ejecutar el piloto de 5 vídeos (SPEC 25), medir sesiones y leer a 14 días. Push sigue condicionado. |
+| 10. Cadena YouTube/push → sesiones → `ad_impression`/`totalAdRevenue` limpia y separada de CTR | ❌ Pendiente | Depende del criterio 9. |
+| 11. Docs de estrategia/medición/README/TODO actualizados | ✅ Cumplido el 18 dic | Refrescar al cierre con resultados de SPEC 35 y lecturas. |
+| 12. Revisión a 90 días (2027-03-18) documentada | ❌ Pendiente | Fecha futura; decisión escrita de continuar, ajustar o cerrar. |
+
+**Requisitos mínimos para moverla a `specs/implementados/`:** cerrar los
+criterios 2, 7, 8, 9, 10 y 12; los criterios 7/8 se cierran con los gates y
+lecturas de cada lote/experimento, y el 12 con la revisión del **2027-03-18**.
+La primera fecha posible de cierre es **2027-03-18**. Si se opta por retirarla
+antes como «reemplazada por SPEC 35», debe ser una decisión explícita del
+usuario y registrarse; no se hizo en este grilling.
