@@ -1,7 +1,7 @@
 # Monetización con AdSense
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-18
+> **Última actualización:** 2026-12-21
 > **Responsable:** producto / monetización
 
 ## Contexto
@@ -384,6 +384,64 @@ y en [`specs/34-ingresos-adsense-ctr-fill-distribucion.md`](../../specs/34-ingre
   display `SLOT_HOME` reutilizada en seis familias; **el colapso de `unfilled`
   queda descartado por ahora** por riesgo de CLS. Detalle en
   [`../medicion/06-auditoria-fill-unidad-2026-12-18.md`](../medicion/06-auditoria-fill-unidad-2026-12-18.md).
+
+## Lectura y estrategia 2026-12-21 (SPEC 35 — enfoque mixto C)
+
+Lectura base con GA4/AdSense hasta el 2026-12-20, GSC hasta el 2026-12-19 y
+YouTube hasta el 2026-12-18. El detalle, las consultas y la cadencia semanal
+están en
+[`../medicion/04-adsense-ga4-y-trafico-interno.md`](../medicion/04-adsense-ga4-y-trafico-interno.md);
+el triage de GSC, en
+[`../medicion/07-triage-gsc-2026-12-21.md`](../medicion/07-triage-gsc-2026-12-21.md).
+
+| Dato | Fin de semana 19–20 dic | Semana 14–20 dic | Referencia 7–13 dic |
+| --- | ---: | ---: | ---: |
+| Sesiones brutas / limpias | 45 / 35 | 182 / 144 | 229 / — |
+| Páginas vistas brutas / limpias | 57 / 47 | 279 / 241 | 392 / — |
+| Con interacción (limpio) | 17 (48,6 %) | 82 | — |
+| Impresiones AdSense | 19 | **78** | 68 |
+| Clics AdSense | 0 | 0 | 0 |
+| Ingreso | MXN 0,06735 | **MXN 0,6908** | MXN 0,9288 |
+| eCPM implícito | MXN 3,55 | MXN 8,86 | MXN 13,66 |
+| `ad_slot_view` / fill | 38 / 50,0 % | **199 / 39,2 %** | — |
+| GSC clics / impresiones | — | 41 / 9.336 (14–19) | 68 / 17.834 |
+
+- **El fill sube, el ingreso no.** El fill limpio semanal pasa de 34,5 % (12–17
+  dic) a **39,2 % (78/199)** y el fin de semana marca 50,0 % (19/38) frente a
+  28,6 % del fin de semana previo; las impresiones suben 14,7 %, pero el ingreso
+  cae 25,6 % por mezcla geográfica/eCPM. En limpio, Organic Search aporta 63
+  impresiones y MXN 0,6628 (96 % del ingreso semanal); Direct 11 impresiones y
+  MXN 0,0187. El 19 dic una sesión de Italia generó 9 de las 14 impresiones del
+  día con eCPM ~MXN 1,6.
+- **Cero clics no es concluyente:** 0 clics sobre 19 impresiones del fin de
+  semana, 78 de la semana y 169 en 28 días (23 nov–20 dic: MXN 2,0305, ventana
+  nueva que no sobrescribe la base de SPEC 34).
+- **Enfoque mixto (C):** (1) Carril inmediato 21–23 dic: cerrar medición y
+  triage GSC, sin tocar anuncios ni páginas en ventana activa; (2) Carril
+  principal: tráfico cualificado y distribución (Fase 2 de CTR de SPEC 34 en
+  sus ventanas y piloto UTM de YouTube de SPEC 25), midiendo hasta
+  impresiones/ingreso; (3) Carril de unidades desde **2027-01-14**, tras la
+  lectura del 13 ene: un cambio por ventana (validar `layoutKey` in-feed →
+  sidebar con tamaño fijo → separar `SLOT_HOME` → revisar páginas con 0
+  impresión), sin crear unidades/variables ni bloques nuevos sin aprobación
+  explícita; (4) cadencia semanal documentada.
+- **Capacidad lista:** `AdSlot` admite `width`/`height` opcionales para un
+  tamaño fijo con reserva exacta y `data-full-width-responsive="false"`
+  (`src/lib/ad-slot.ts` + tests). No se ha activado en ninguna página ni unidad;
+  el gate del 13 ene decidirá si se usa. El colapso de `unfilled` sigue
+  descartado por ahora por CLS y el ancla inferior sigue fuera de alcance.
+- **Guardarraíl de LCP desde el 2027-01-14:** relativo al mismo entorno
+  (`npm run perf:audit` antes/después, mediana de 3, contra línea base local de
+  la misma plantilla; tolerancia máxima del mayor entre +10 % o +100 ms) más
+  CLS ≤0,05 absoluto. El umbral absoluto de 2,5 s se evalúa con campo/CrUX
+  cuando exista y se incorpora la decisión de SPEC 33 cuando se cierre.
+- **Pendientes manuales de UI:** dimensiones de evento `ad_slot`/`ad_format`/
+  `ad_layout` en GA4, validación/activación de `internal_dev_loopback` y lectura
+  de la fila `storiesbehindsongs.com` en AdSense Sites. No bloquean la lectura
+  limpia; siguen registrados como limitación.
+- **SPEC 33 y SPEC 34 siguen abiertas:** SPEC 35 coordina y mide, no las
+  reemplaza ni las archiva. Detalle en la
+  [SPEC 35](../../specs/35-ingresos-adsense-estrategia-enfoque-mixto.md).
 
 ## Riesgos
 

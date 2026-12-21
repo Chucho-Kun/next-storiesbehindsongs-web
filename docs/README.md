@@ -246,6 +246,35 @@ explícita. Nunca se resuelve en silencio dentro del código.
   [auditoría de fill](medicion/06-auditoria-fill-unidad-2026-12-18.md), el
   [triage de consultas](estrategia/08-triage-consultas-ctr-2026-12-18.md) y
   [`specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md`](../specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md).
+- **Ingresos AdSense — enfoque mixto (SPEC 35, 2026-12-21):** lectura base con
+  GA4/AdSense hasta el 20 dic, GSC hasta el 19 dic y YouTube hasta el 18 dic.
+  Semana 14–20: **78 impresiones, 0 clics, MXN 0,6908, eCPM MXN 8,86 y fill
+  limpio 39,2 % (78/199)** frente a 34,5 % limpio (12–17 dic) y 32,7 % congelada;
+  el fin de semana 19–20 suma 19 impresiones, MXN 0,06735 y fill 50,0 % (19/38).
+  El ingreso baja 25,6 % frente a 7–13 (MXN 0,9288) por mezcla geográfica/eCPM:
+  Organic Search limpio aporta 63 impresiones y MXN 0,6628 (96 % del ingreso
+  semanal). 28 días (23 nov–20 dic): 169 impresiones, MXN 2,0305 (ventana nueva,
+  no sobrescribe la base de SPEC 34). **Triage GSC:** la caída del 17–19
+  (14–19: 41 clics / 9.336 impresiones / posición 9,64 frente a 7–13: 68 /
+  17.834 / 8,86) es amplia por país, dispositivo e intención y se concentra en
+  `/read/*`; las 6 URLs inspeccionadas están indexadas con canónica propia y el
+  lote de metadatos del 16 dic no explica la caída (lote −26,4 % vs control
+  −29,1 %; `/read/*` sin lote −58,8 %). No se revierte ni se tocan páginas en
+  ventana activa; se vigila el 20 dic. **Estrategia (enfoque C):** triage y
+  cierre de medición ahora; tráfico cualificado/distribución como carril
+  principal (CTR de SPEC 34 por ventanas y piloto UTM de SPEC 25); cambios de
+  unidades desde 2027-01-14, uno por ventana; cadencia semanal documentada en
+  `medicion/04`. `AdSlot` incorpora la capacidad genérica de tamaño fijo
+  (`width`/`height`) con tests, sin activar unidades ni bloques nuevos. Guardarraíl
+  de LCP desde el 14 ene: relativo local (+10 % o +100 ms, el mayor) + CLS ≤0,05;
+  2,5 s absoluto solo con campo/CrUX. Pendientes manuales de UI: dimensiones
+  `ad_slot`/`ad_format`/`ad_layout` en GA4, validar/activar
+  `internal_dev_loopback` y leer `requests`/`matched` en AdSense Sites. SPEC 33 y
+  SPEC 34 siguen abiertas. Detalle en
+  [medicion/04](medicion/04-adsense-ga4-y-trafico-interno.md),
+  [medicion/06](medicion/06-auditoria-fill-unidad-2026-12-18.md),
+  [medicion/07](medicion/07-triage-gsc-2026-12-21.md) y
+  [`specs/35-ingresos-adsense-estrategia-enfoque-mixto.md`](../specs/35-ingresos-adsense-estrategia-enfoque-mixto.md).
 - **MCPs:** Railway, Search Console, GA4 y YouTube Analytics operativos;
   Google Ads pausado. Se cargan **solo en este proyecto** desde
   `opencode.jsonc` (`sbs-google-analytics`, `sbs-search-console`,
@@ -359,6 +388,7 @@ Lo inmediato, en orden:
 - [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
 - [medicion/05-linea-base-adquisicion.md](medicion/05-linea-base-adquisicion.md)
 - [medicion/06-auditoria-fill-unidad-2026-12-18.md](medicion/06-auditoria-fill-unidad-2026-12-18.md)
+- [medicion/07-triage-gsc-2026-12-21.md](medicion/07-triage-gsc-2026-12-21.md)
 - [operacion/00-runbook-medicion.md](operacion/00-runbook-medicion.md)
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
 - [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)

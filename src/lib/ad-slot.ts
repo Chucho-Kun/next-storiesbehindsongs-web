@@ -26,6 +26,68 @@ export function isSlotVisible(entries: readonly SlotIntersection[]): boolean {
   );
 }
 
+export type AdSlotLayoutInput = {
+  format: string;
+  layout?: string;
+  minHeight: string;
+  /** Ancho en px para un bloque de tamaño fijo (SPEC 35). */
+  width?: number;
+  /** Alto en px para un bloque de tamaño fijo (SPEC 35). */
+  height?: number;
+};
+
+export type AdSlotLayout = {
+  containerStyle: { minHeight: string; width?: string };
+  insStyle: {
+    display: "block" | "inline-block";
+    textAlign?: "center";
+    width?: string;
+    height?: string;
+  };
+  fullWidthResponsive: "true" | "false" | undefined;
+};
+
+function fixedAdSlotSize(
+  width: number | undefined,
+  height: number | undefined,
+): { width: number; height: number } | null {
+  if (typeof width !== "number" || typeof height !== "number") return null;
+  if (!Number.isFinite(width) || !Number.isFinite(height)) return null;
+  if (width <= 0 || height <= 0) return null;
+  return { width, height };
+}
+
+/**
+ * Estilos y atributo responsive del bloque. Sin ancho y alto válidos conserva
+ * el comportamiento responsive actual (`minHeight` reservada, `auto` a ancho
+ * completo). Con ambos valores positivos reserva una caja fija y desactiva la
+ * expansión responsive; los parámetros de `ad_slot_view` no cambian.
+ */
+export function adSlotLayout(input: AdSlotLayoutInput): AdSlotLayout {
+  const { format, layout, minHeight, width, height } = input;
+  const fixed = fixedAdSlotSize(width, height);
+  const centered = layout === "in-article" ? { textAlign: "center" as const } : {};
+
+  if (fixed) {
+    return {
+      containerStyle: { minHeight: `${fixed.height}px`, width: `${fixed.width}px` },
+      insStyle: {
+        display: "inline-block",
+        ...centered,
+        width: `${fixed.width}px`,
+        height: `${fixed.height}px`,
+      },
+      fullWidthResponsive: "false",
+    };
+  }
+
+  return {
+    containerStyle: { minHeight },
+    insStyle: { display: "block", ...centered },
+    fullWidthResponsive: format === "auto" ? "true" : undefined,
+  };
+}
+
 export type AdSlotViewParams = {
   ad_slot: string;
   ad_format: string;

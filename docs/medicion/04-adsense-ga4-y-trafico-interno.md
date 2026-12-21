@@ -1,7 +1,7 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-18
+> **Última actualización:** 2026-12-21
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
@@ -431,6 +431,190 @@ de la SPEC 33 (31,5 % = 53/168, 12–15 dic).
 página y consulta está en
 [../estrategia/01-seo.md](../estrategia/01-seo.md) y en la
 [SPEC 34](../../specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md).
+
+## Lectura 2026-12-21 (SPEC 35)
+
+Lectura base del enfoque mixto (C) de la
+[SPEC 35](../../specs/35-ingresos-adsense-estrategia-enfoque-mixto.md), con
+`GA4/AdSense` hasta el **2026-12-20**, GSC hasta el **2026-12-19** y YouTube
+hasta el **2026-12-18** (rezagos de fuente sin extrapolar). El corte limpio de
+sesiones, engagement y canales excluye Singapur/China, `localhost`/`127.0.0.1`
+y `/admin/*`; el bruto solo se muestra en tablas etiquetadas. **No sobrescribe**
+la línea base de la SPEC 33 (31,5 %) ni la de la SPEC 34 (32,7 % congelada /
+34,5 % limpia); añade la ventana 14–20 dic y el fin de semana 19–20.
+
+### Fin de semana 19–20 dic
+
+| Dato | 19 dic | 20 dic | Fin de semana 19–20 | Fin de semana previo 12–13 (bruto) |
+| --- | ---: | ---: | ---: | ---: |
+| Sesiones brutas | 19 | 26 | **45** | 52 |
+| Sesiones limpias (sin Singapur/China) | 13 | 22 | **35** | — |
+| Sesiones con interacción | 6 | 11 | **17 (48,6 % limpio)** | 19 |
+| Páginas vistas brutas / limpias | 29 / 23 | 28 / 24 | **57 / 47** | 70 |
+| Impresiones AdSense | 14 | 5 | **19** | 22 |
+| Clics AdSense | 0 | 0 | **0** | 0 |
+| Ingreso | MXN 0,04549 | MXN 0,02186 | **MXN 0,06735** | MXN 0,26766 |
+| eCPM implícito | MXN 3,25 | MXN 4,37 | **MXN 3,55** | MXN 12,17 |
+| `ad_slot_view` / fill | 26 / 53,8 % | 12 / 41,7 % | **38 / 50,0 %** | 77 / 28,6 % |
+
+El fin de semana previo (12–13 dic) se reporta en bruto porque no se consultó
+su corte limpio.
+
+### Semana 14–20 dic frente a 7–13 dic
+
+| Dato | 14–20 dic | 7–13 dic | Variación |
+| --- | ---: | ---: | ---: |
+| Sesiones brutas | 182 | 229 | −20,5 % |
+| Páginas vistas brutas | 279 | 392 | −28,8 % |
+| Sesiones limpias (sin Singapur/China) | **144** | — | — |
+| Sesiones limpias con interacción | **82** | — | — |
+| Páginas vistas limpias | **241** | — | — |
+| Impresiones AdSense | **78** | 68 | **+14,7 %** |
+| Clics AdSense | 0 | 0 | — |
+| Ingreso | **MXN 0,6908** | MXN 0,9288 | **−25,6 %** |
+| eCPM implícito | MXN 8,86 | MXN 13,66 | −35,1 % |
+| Fill limpio (`ad_impression ÷ ad_slot_view`) | **39,2 % (78/199)** | — | Base limpia 34,5 % / congelada 32,7 % |
+
+- **El fill mejora, el ingreso no.** Con `localhost` fuera desde el 14 dic
+  (11 `ad_slot_view`), quedan 199 vistas y 78 impresiones = **39,2 %** frente a
+  34,5 % (12–17 dic limpio) y 32,7 % (línea base congelada con todos los
+  hosts). Las impresiones semanales suben 14,7 %, pero el ingreso cae 25,6 %
+  por mezcla geográfica/eCPM.
+- **El eCPM depende de pocos países y sesiones.** El 19 dic una sola sesión de
+  Italia produjo 9 de las 14 impresiones del día con eCPM ~MXN 1,6; EE. UU. y
+  Reino Unido aportaron impresiones a ~MXN 13,6–15,9. En el fin de semana,
+  Organic Search generó 9 impresiones y MXN 0,0522 (eCPM MXN 5,80); Direct
+  generó 10 impresiones y MXN 0,0151 (eCPM MXN 1,51).
+- **Reparto limpio por canal (14–20 dic):** Organic Search **47 sesiones / 30
+  con interacción / 106 PV / 63 impresiones / MXN 0,6628 (96 % del ingreso
+  semanal)**; Direct **93 / 49 / 120 PV / 11 impresiones / MXN 0,0187**;
+  Unassigned 3 / 3 / 14 PV / 4 impresiones / MXN 0,0094; Organic Video 1
+  sesión / 0 con interacción / 1 PV. El corte bruto de la tabla (182 sesiones /
+  279 PV) incluye 36 sesiones y 36 PV de bot en Direct y 2/2 en Organic Search;
+  no se usa para leer canales.
+- **Cero clics no es concluyente:** 0 clics sobre 19 impresiones del fin de
+  semana, 78 de la semana y 169 en 28 días (23 nov–20 dic: MXN 2,0305). Con un
+  CTR display típico de 0,1–0,5 %, el valor esperado sigue siendo 0–1 clics.
+  La ventana de 28 días 23 nov–20 dic es nueva y no sobrescribe la base de la
+  SPEC 34 (20 nov–17 dic: 138 imp / MXN 1,8186).
+- **GSC (hasta 19 dic):** el 19 dic hubo 4 clics / 1.025 impresiones / CTR
+  0,39 % / posición 10,78; la semana 14–19 (6 días) suma 41 clics / 9.336
+  impresiones / posición ponderada ≈9,64, frente a 68 clics / 17.834
+  impresiones / posición ~8,86 en 7–13. Impresiones/día ~2.548 → ~1.556
+  (−39 %); clics/día 9,7 → 6,8. La posición diaria pasa de 9,22 (14 dic) y
+  9,20 (15) a 9,35 (16), 9,73 (17), 10,85 (18) y 10,78 (19). El triage del
+  Carril 0 está en
+  [`07-triage-gsc-2026-12-21.md`](07-triage-gsc-2026-12-21.md): no hay
+  evidencia de problema técnico ni del lote de metadatos del 16 dic; no se
+  revierte nada y se vigila.
+- **YouTube (12–18 dic):** `stories` 9.247 vistas / 3.031 minutos;
+  `what-a-show` 7.132 vistas / 10.087 minutos; 16.379 vistas combinadas y ~1
+  sesión orgánica de vídeo en GA4 en la semana 14–20, con 0 impresiones/ingreso
+  atribuibles. El piloto UTM de 5 vídeos (SPEC 25) sigue pendiente.
+
+### Cierre de medición — Carril 1 (estado 2026-12-21)
+
+| Tarea manual de UI | Estado | Nota |
+| --- | --- | --- |
+| Registrar en GA4 dimensiones de evento `ad_slot`, `ad_format` y `ad_layout` | **Pendiente de UI** | No rellena historial; sin API para registrarlas. `customEvent:ad_slot` sigue devolviendo 400 hasta registrarlas |
+| Validar/activar `internal_dev_loopback` (`127.0.0.1`) en GA4 | **Pendiente de UI** | Último estado documentado: Pruebas; no verificable por API. La regla sin centro de datos y la exclusión de loopback se siguen aplicando en la lectura |
+| Leer fila `storiesbehindsongs.com` en AdSense UI (Sites, 7 días) | **Pendiente de UI** | `requests`/`matched`/visibilidad no están en la Data API; última lectura documentada: 2026-12-16 (417/98/23,50 %/96 imp/0 clics/MXN 0,87/55,43 % visibles) |
+| Actualizar `docs/medicion/04` y `06` con la lectura del fin de semana/semana | **Hecho** | Esta sección y la actualización de `06` (2026-12-21) |
+
+Los pendientes manuales no bloquean la lectura limpia: el ingreso se reporta
+como observación y las decisiones de unidades siguen condicionadas al gate del
+2027-01-13.
+
+### Límites de la lectura
+
+- `requests` y `matched` de AdSense no existen en la Data API de GA4; la
+  lectura manual de la UI filtrada por `storiesbehindsongs.com` sigue pendiente
+  (última conocida: 2026-12-16).
+- Las dimensiones personalizadas `ad_slot`, `ad_format` y `ad_layout` no están
+  registradas en GA4; no hay fill por bloque/formato todavía.
+- El volumen mensual sigue por debajo de 1.000 impresiones: el ingreso se
+  reporta como observación y no se usa como umbral estadístico.
+- GSC publica con ~2 días de rezago y YouTube con ~2–3 días; falta el 20 dic en
+  GSC y el fin de semana en YouTube. No se extrapolan días ausentes.
+
+## Cadencia semanal (SPEC 35)
+
+Protocolo **documentado y manual** (o ejecutado por un agente con los MCP del
+proyecto), sin scripts, comandos nuevos ni tareas programadas. Se ejecuta cada
+**lunes o primer día hábil con datos completos**; si un MCP publica con rezago,
+se registra la fecha real de cobertura y no se extrapola. La primera lectura
+bajo este protocolo es la del **2026-12-21** (arriba).
+
+### Checklist de la lectura semanal
+
+1. **GA4/AdSense** (`sbs-google-analytics`, propiedad `443516093`, MXN,
+   `America/Mexico_City`): ventana semanal (lunes–domingo) y 28 días móviles.
+   Leer bruto **y** limpio (sin Singapur/China, sin `localhost`/`127.0.0.1`,
+   sin `/admin/*`): sesiones, `engagedSessions`, `screenPageViews`,
+   `publisherAdImpressions`, `publisherAdClicks`, `totalAdRevenue`; reparto por
+   `sessionDefaultChannelGroup` en el corte limpio.
+2. **Fill:** `eventCount` de `ad_slot_view` y `ad_impression` por `pagePath`
+   (y por `ad_slot`/`ad_format`/`ad_layout` cuando existan las dimensiones
+   personalizadas de evento); fill = `ad_impression ÷ ad_slot_view` del sitio
+   limpio. Anotar `ad_slot_view` de `localhost`/`127.0.0.1` si aparece.
+3. **GSC** (`sbs-search-console`, `https://storiesbehindsongs.com/`): fecha
+   máxima disponible; clics, impresiones, CTR, posición media por fecha, y por
+   `page`, `query`, `device` y `country`. Excluir `/admin/*` en el análisis;
+   separar CTR home/no-home y no presentar consultas anonimizadas como
+   ausencia de demanda.
+4. **YouTube** (`sbs-youtube-analytics`, canales `stories` y `what-a-show`):
+   vistas y minutos de la última semana completa disponible (con fecha real);
+   `map_videos` solo si se cruzan referidos de YouTube; medir sesiones
+   atribuidas por `utm_campaign` y su cadena a impresiones/ingreso, no solo
+   vistas.
+5. **AdSense UI (manual, cuando se pueda):** informe Sites, fila
+   `storiesbehindsongs.com`, últimos 7 días: `requests`, `matched`,
+   `impressions`, clics, ingreso, visibilidad; por unidad si la vista lo
+   permite. Anotar fecha de lectura y limitación de la API.
+6. **Cálculos:** eCPM = ingreso ÷ impresiones × 1.000; RPM/PV = ingreso ÷ PV ×
+   1.000; fill = impresiones ÷ `ad_slot_view`; variaciones contra la semana
+   anterior y contra la línea base histórica sin sobrescribirla.
+7. **Registro:** añadir una sección `Lectura YYYY-MM-DD (SPEC 35)` a este
+   documento con ventana, cortes, canales, fill, eCPM/RPM, GSC, YouTube, límites
+   y decisión; actualizar los docs de estrategia afectados y las ventanas si
+   corresponde.
+
+### Plantilla de consultas reproducibles
+
+```text
+# GA4/AdSense — corte limpio semanal (ajustar fechas)
+sbs-google-analytics.run_report
+  property_id: "443516093"
+  date_ranges: [{ start_date: "YYYY-MM-DD", end_date: "YYYY-MM-DD" }]
+  dimensions: ["sessionDefaultChannelGroup"]
+  metrics: ["sessions","engagedSessions","screenPageViews",
+            "publisherAdImpressions","publisherAdClicks","totalAdRevenue"]
+  currency_code: "MXN"
+  dimension_filter: country not in ["Singapore","China"]   # + hostName not in ["localhost","127.0.0.1"]
+
+# GA4/AdSense — fill por página (repetir con ad_impression)
+run_report  dimensions: ["pagePath"]  metrics: ["eventCount"]
+  dimension_filter: eventName = "ad_slot_view"
+
+# GSC — semana (repetir por dimensión page/query/device/country)
+sbs-search-console.query_search_analytics
+  site_url: "https://storiesbehindsongs.com/"
+  start_date: "YYYY-MM-DD"  end_date: "YYYY-MM-DD"
+  dimensions: ["date"]
+
+# YouTube — última semana completa disponible
+sbs-youtube-analytics.run_report
+  channel: "stories" | "what-a-show"
+  start_date: "YYYY-MM-DD"  end_date: "YYYY-MM-DD"
+  metrics: ["views","estimatedMinutesWatched"]
+
+# AdSense UI (manual): Sites → fila storiesbehindsongs.com → últimos 7 días
+# requests, matched, impressions, clicks, revenue, visibility
+```
+
+| Lectura | Cobertura GA4/AdSense | Cobertura GSC | Cobertura YouTube | Fill limpio | Ingreso (observación) | Nota |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | hasta 2026-12-20 | hasta 2026-12-19 | hasta 2026-12-18 | 39,2 % (78/199) | MXN 0,6908 | Lectura base de SPEC 35; ver sección anterior |
 
 ## Cómo se lee
 

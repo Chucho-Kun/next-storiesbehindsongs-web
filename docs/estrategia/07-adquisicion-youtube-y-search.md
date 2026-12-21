@@ -1,7 +1,7 @@
 # Adquisición: YouTube y búsqueda
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-18
+> **Última actualización:** 2026-12-21
 > **Responsable:** producto / SEO / analítica
 
 ## Contexto
@@ -300,6 +300,19 @@ metas de YouTube se mantienen.
 Las metas de 60, 90 y 180 días son hipótesis hasta la lectura de los 28 días
 completos posteriores al 2026-12-07 (2027-01-04). Se revisan cada mes y se
 sustituyen por evidencia; no se reescriben para que cuadren.
+
+### Lectura 2026-12-21 (SPEC 35)
+
+Última semana completa disponible de YouTube Analytics: **12–18 dic**. `stories`
+suma 9.247 vistas / 3.031 minutos; `what-a-show` 7.132 vistas / 10.087 minutos;
+**16.379 vistas combinadas** y ~1 sesión orgánica de vídeo en GA4 en la semana
+14–20, con 0 impresiones/ingreso atribuibles. El piloto UTM de 5 vídeos de la
+SPEC 25 sigue pendiente de ejecución: sin UTM no se puede atribuir la visita al
+canal ni medir la cadena `utm_campaign` → sesiones → `ad_impression`/
+`totalAdRevenue`. La puerta de 0,1 % sesiones/vista a 14 días y los runbooks de
+edición siguen siendo propiedad de SPEC 25; SPEC 35 solo coordina la lectura
+semanal en
+[`../medicion/04-adsense-ga4-y-trafico-interno.md`](../medicion/04-adsense-ga4-y-trafico-interno.md).
 
 ## Lo que no se hace
 

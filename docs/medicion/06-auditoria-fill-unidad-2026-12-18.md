@@ -1,7 +1,7 @@
 # Auditoría de fill por página y unidad (SPEC 34)
 
-> **Estado:** Vigente (auditoría 2026-12-18; sin cambios de anuncios)
-> **Última actualización:** 2026-12-18
+> **Estado:** Vigente (auditoría 2026-12-18; sin cambios de anuncios; actualización de lectura 2026-12-21)
+> **Última actualización:** 2026-12-21
 > **Responsable:** analítica / desarrollo
 
 ## Contexto y alcance
@@ -69,6 +69,49 @@ empírico por ID de bloque o formato.
   32,7 %) queda en
   [`04-adsense-ga4-y-trafico-interno.md`](04-adsense-ga4-y-trafico-interno.md)
   y en la SPEC 34; esta auditoría no la sobrescribe.
+
+## Actualización 2026-12-21 (SPEC 35)
+
+Lectura base de la
+[SPEC 35](../../specs/35-ingresos-adsense-estrategia-enfoque-mixto.md) con
+GA4/AdSense hasta el 2026-12-20. No cambia la auditoría del 2026-12-18 ni
+ningún bloque:
+
+| Ventana | `ad_slot_view` | `ad_impression` | Fill | Nota |
+| --- | ---: | ---: | ---: | --- |
+| 12–15 dic (base SPEC 33) | 168 | 53 | 31,5 % | Línea base histórica |
+| 12–17 dic con todos los hosts (congelada SPEC 34) | 211 | 69 | 32,7 % | Incluye 11 vistas de `localhost` del 14 dic |
+| 12–17 dic limpia | 200 | 69 | 34,5 % | Sitio `storiesbehindsongs.com` |
+| **14–20 dic limpia** | **199** | **78** | **39,2 %** | Base operativa vigente de SPEC 35; `localhost` fuera desde el 14 dic |
+| **19–20 dic** (fin de semana) | **38** | **19** | **50,0 %** | Muestra pequeña; no es umbral ni conclusión |
+
+El fill semanal **sube de 34,5 % a 39,2 %** (78/199), mientras el ingreso cae
+25,6 % (MXN 0,6908 frente a MXN 0,9288 en 7–13 dic) por mezcla geográfica/eCPM:
+las impresiones dependen de pocas sesiones de países con eCPM distinto (el 19
+dic una sesión de Italia produjo 9 de las 14 impresiones del día). Las 78
+impresiones de la semana son el 96 % orgánico en corte limpio (63 de Organic
+Search, MXN 0,6628). La lectura detallada, el corte por canal y la cadencia
+semanal están en
+[`04-adsense-ga4-y-trafico-interno.md`](04-adsense-ga4-y-trafico-interno.md).
+El objetivo operativo de ≥45–50 % sigue **condicionado a que la auditoría/UI
+confirme causa accionable**; no se fija como umbral de aceptación y las muestras
+de fin de semana no se usan para cerrar el gate.
+
+- **Pendientes manuales de UI (Carril 1):** dimensiones personalizadas de evento
+  `ad_slot`/`ad_format`/`ad_layout`, validación/activación de
+  `internal_dev_loopback` y lectura de la fila `storiesbehindsongs.com` en
+  AdSense Sites siguen pendientes; no son accesibles desde la API ni se
+  inventan valores.
+- **Carril 3 (desde 2027-01-14):** `AdSlot` ya dispone de la capacidad genérica
+  de **tamaño fijo opcional** (`width`/`height`, con estilos y atributos
+  probados en `src/lib/ad-slot.test.ts`), sin activar ninguna unidad ni bloque.
+  El gate del 2027-01-13 decide si algún experimento la usa y con qué tamaño.
+- **Guardarraíl de LCP desde 2027-01-14 (SPEC 35):** relativo al mismo entorno
+  (`npm run perf:audit` antes/después, mediana de 3, contra línea base local de
+  la misma plantilla; tolerancia máxima del mayor entre +10 % o +100 ms) más
+  CLS ≤0,05 absoluto. El umbral absoluto de LCP ≤2,5 s se evalúa con
+  campo/CrUX cuando exista y se incorpora la decisión de SPEC 33 cuando se
+  cierre.
 
 ## Mapa de bloques en código (2026-12-18)
 
@@ -245,7 +288,7 @@ causa escrita y lectura 14/28 días.
 | ---: | --- | --- | --- | --- |
 | 1 | Registrar en GA4 las dimensiones personalizadas de evento `ad_slot`, `ad_format` y `ad_layout` | `AdSlot` ya las envía; hoy no se pueden consultar (`customEvent:ad_slot` inválida) y sin ellas no hay fill por unidad/formato | Manual en GA4; no toca anuncios ni páginas | **Pendiente de UI** |
 | 2 | Leer en AdSense UI, fila `storiesbehindsongs.com`, `requests`/`matched`/impresiones/clics/ingreso/visibles de 7 días, y por unidad si la vista lo permite | Única fuente para separar «no se pide» de «se pide y no llena»; última lectura 16 dic | Manual; documentar en `04-adsense-ga4-y-trafico-interno.md` | **Pendiente de UI** |
-| 3 | Revisar por bloque el sidebar de escritorio (hoy `auto`, 250 px, `md+`) y su demanda | `SLOT_SIDEBAR` existe en producción; sin dimensiones no se sabe si se ve, se pide o llena. Un tamaño fijo exige extender `AdSlot` (hoy solo `auto\|fluid\|autorelaxed`) con pruebas | Auditoría con UI/dimensiones; cambio desde 14 ene, un cambio por ventana | Propuesto |
+| 3 | Revisar por bloque el sidebar de escritorio (hoy `auto`, 250 px, `md+`) y su demanda | `SLOT_SIDEBAR` existe en producción; sin dimensiones no se sabe si se ve, se pide o llena. Un tamaño fijo exige extender `AdSlot` (hoy solo `auto\|fluid\|autorelaxed`) con pruebas | Auditoría con UI/dimensiones; cambio desde 14 ene, un cambio por ventana | **Capacidad de tamaño fijo lista en `AdSlot` (2026-12-21, con tests); experimento pendiente de gate 13 ene** |
 | 4 | Confirmar en AdSense que el `layoutKey` in-feed configurado en producción es válido para el bloque y revisar su fill | El código y la variable existen, pero el layout no se mide por evento; un `layoutKey` inválido o sin demanda solo se ve en UI | Manual; cambio solo con causa y tras 13 ene | Propuesto |
 | 5 | Separar la unidad display `SLOT_HOME` reutilizada en home, álbumes, bandas, tags, vídeos, TOP 20 y TOP Beatles, o asumir que se lee por `page_path` + dimensión de bloque | El mismo `data-ad-slot` aparece en 6 familias; el informe por unidad de AdSense las agrega y el evento no lleva `layoutKey` | Evaluar con #1/#2; si se cambia, una unidad por ventana desde 14 ene | Propuesto |
 | 6 | Colapsar huecos `unfilled` tras pintar | Hipótesis de que el hueco vacío perjudica el scroll; un colapso puede desplazar contenido y provocar CLS; `minHeight` reservada es el guardarraíl actual | Solo si los datos de engagement lo justifican, con predicado testeado en `AdSlot`, sin tocar el `push` diferido y con `perf:audit` previo | **Descartado por ahora** |
@@ -253,6 +296,11 @@ causa escrita y lectura 14/28 días.
 | 8 | Revisar páginas con 0 impresiones y más de una vista (`polly` 0/9, `yesterday` 0/7, `dont-stop-me-now` 0/4) | Son las únicas con muestra mínima; `polly` está en SPEC 30 (hasta 7 ene) y las demás comparten ventana de fill de SPEC 33 | Leer UI/downloads por URL en cada ventana; no cambiar unidad antes | **En espera de ventana** |
 
 Reglas de aceptación para cualquier cambio futuro: `npm run perf:audit` antes y
-después (CLS ≤ 0,05, LCP ≤ 2,5 s, mediana de 3), sin tres días seguidos con
-`ad_slot_view > 0` y `ad_impression = 0`, engagement sin centro de datos ≥ 20 %
-y reversión inmediata si empeora. La medición de retorno se hace a 14 y 28 días.
+después (mediana de 3), CLS ≤ 0,05 absoluto y, para los experimentos de unidad
+desde el **2027-01-14**, LCP **relativo al mismo entorno** contra una línea base
+local de la misma plantilla con tolerancia máxima del mayor entre **+10 % o
++100 ms** (SPEC 35; el umbral absoluto de LCP ≤ 2,5 s se evalúa con campo/CrUX
+cuando exista y se incorpora la decisión de SPEC 33 cuando se cierre). Sin tres
+días seguidos con `ad_slot_view > 0` y `ad_impression = 0`, engagement sin
+centro de datos ≥ 20 % y reversión inmediata si empeora. La medición de retorno
+se hace a 14 y 28 días.

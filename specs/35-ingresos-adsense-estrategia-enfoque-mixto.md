@@ -1,6 +1,6 @@
 # Estrategia para mejorar el ingreso por AdSense — enfoque mixto (C)
 
-> **Estado:** Aprobado revisado tras grilling (2026-12-21);
+> **Estado:** Aprobado tras grilling y builder check (2026-12-21); implementación ejecutada el 2026-12-21 en la rama `spec-35-ingresos-adsense-estrategia-enfoque-mixto` (Carriles 0–1, capacidad genérica de tamaño fijo en `AdSlot`, protocolo semanal y docs); estrategia abierta con pendientes manuales de UI y carriles 2–3 por ventana (ver «Registro de implementación»).
 > **Última actualización:** 2026-12-21
 > **Responsable:** producto / monetización / SEO
 
@@ -443,9 +443,101 @@ No quedan preguntas abiertas del builder check.
   Carril 2 y guardarraíl de LCP, 2026-12-21.
 - **Grilling aplicado:** 2026-12-21; correcciones y decisiones registradas
   arriba. Estado de cierre de SPEC 33 y SPEC 34 evaluado sin archivar.
-- **Pendiente:** aprobación final de este documento; después se pasa a plan de
-  implementación con la skill `writing-plans` (plan por fases, verificable,
-  sin tocar código antes de la aprobación).
+- **Aprobación final e implementación:** el 2026-12-21 el usuario invocó
+  `/spec-impl` para esta spec y creó la rama
+  `spec-35-ingresos-adsense-estrategia-enfoque-mixto`; el plan se guardó en
+  `docs/superpowers/plans/2026-12-21-ingresos-adsense-enfoque-mixto.md` y se
+  ejecutó la parte no bloqueada por ventanas ni por UI (ver «Registro de
+  implementación»).
+
+## Registro de implementación (2026-12-21)
+
+> **Estado de esta pasada:** implementados el Carril 0 (triage GSC), la parte
+> documental del Carril 1 (lectura semanal, protocolo y estado de pendientes
+> manuales de UI), la capacidad genérica de tamaño fijo en `AdSlot` con tests y
+> la actualización de docs/estrategia. **Sin cambios de anuncios, bloques,
+> unidades, variables de entorno, contenido ni páginas en ventana activa.** La
+> spec no se archiva: los pendientes manuales de UI, las ventanas, el Carril 2
+> y el Carril 3 siguen abiertos.
+
+### Hecho
+
+- **Carril 0 — triage GSC (2026-12-21):**
+  `docs/medicion/07-triage-gsc-2026-12-21.md`. Cobertura GSC hasta el
+  2026-12-19 (20 dic no publicado al consultar). Serie diaria, comparativa
+  7–13 (68 clics / 17.834 imp / posición 8,86) vs 14–19 (41 / 9.336 / 9,64),
+  secciones (`/read/*` −58,0 %), páginas (top caídas), dispositivo, país,
+  intención de consulta (significado/historia −60,1 %; letra/ad-lib −74,8 %;
+  álbum/navegación −28,1 %), inspección de 6 URLs (`PASS`, indexadas, canónica
+  propia) y cotejo del lote del 16 dic (lote −26,4 % vs control −29,1 %;
+  `/read/*` sin lote −58,8 %; `better-man` cayó el 11–12 dic). **Decisión:** no
+  hay evidencia de problema técnico ni de metadatos del lote; no se revierte ni
+  se tocan páginas en ventana activa; reconsultar el 20 dic y vigilar la
+  siguiente semana; si persiste, SERP de EE. UU. y matriz página × consulta.
+- **Carril 1 — medición:**
+  - `docs/medicion/04-adsense-ga4-y-trafico-interno.md`: nueva sección
+    «Lectura 2026-12-21 (SPEC 35)» (fin de semana 19–20, semana 14–20, 28 días
+    23 nov–20 dic, reparto limpio por canal, límites y estado del Carril 1) y
+    nueva sección «Cadencia semanal (SPEC 35)» con checklist y plantilla de
+    consultas reproducibles para GA4/AdSense, GSC, YouTube y UI de AdSense,
+    **sin scripts ni automatización nueva**.
+  - `docs/medicion/06-auditoria-fill-unidad-2026-12-18.md`: actualización
+    2026-12-21 (fill limpio semanal 39,2 % = 78/199; fin de semana 50,0 % =
+    19/38; bases históricas intactas), estado de la fila #3 (capacidad de
+    `AdSlot` lista, experimento pendiente del gate del 13 ene) y guardarraíl
+    LCP relativo local + CLS desde el 14 ene.
+  - **Pendientes manuales de UI registrados, sin inventar valores:** registrar
+    dimensiones de evento `ad_slot`/`ad_format`/`ad_layout` en GA4, validar y
+    activar `internal_dev_loopback` y leer la fila `storiesbehindsongs.com` en
+    AdSense Sites (última lectura 2026-12-16: 417/98/23,50 %/96 imp/0 clics/
+    MXN 0,87/55,43 % visibles).
+- **Carril 2 — coordinación:** se mantiene como carril principal de tráfico
+  cualificado y distribución; no se duplican ediciones de SPEC 18/25/30/32/33/
+  34 ni se tocan sus páginas/ventanas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene).
+  El piloto UTM de YouTube de SPEC 25 sigue pendiente y se medirá por sesiones
+  atribuidas y cadena a impresiones/ingreso.
+- **Carril 3 — capacidad de tamaño fijo en `AdSlot`:**
+  - `src/lib/ad-slot.ts`: nuevo helper puro `adSlotLayout({ format, layout,
+    minHeight, width, height })` que devuelve estilos de contenedor/`<ins>` y
+    `fullWidthResponsive`. Con `width` y `height` positivos finitos activa caja
+    fija (`inline-block`, ancho/alto en px, `minHeight` = alto) y
+    `data-full-width-responsive="false"`; sin ambos (o con valores inválidos)
+    conserva el layout responsive actual (`minHeight`, `auto` a ancho completo,
+    centrado `in-article`). No cambia `ad_slot_view` ni sus parámetros.
+  - `src/shared/analytics/AdSlot.tsx`: props opcionales `width` y `height` y uso
+    del helper; mismo `IntersectionObserver`, `push` diferido y reserva de
+    altura. Ninguna página ni unidad se ha modificado para usar tamaño fijo.
+  - `src/lib/ad-slot.test.ts`: 6 tests nuevos (layout `auto`, `in-article`+
+    `fluid`, tamaño fijo exacto, centrado con tamaño fijo, tamaño parcial cae a
+    responsive y valores no positivos/no finitos caen a responsive).
+- **Documentación de estrategia:** `docs/estrategia/00-objetivos-y-kpis.md`,
+  `01-seo.md`, `02-monetizacion-adsense.md`, `07-adquisicion-youtube-y-search.md`,
+  `docs/README.md`, `CLAUDE.md`, `specs/TODO.md` y esta spec actualizados con la
+  lectura, el triage, el enfoque
+  mixto, la capacidad de `AdSlot` y el guardarraíl de LCP. Plan:
+  `docs/superpowers/plans/2026-12-21-ingresos-adsense-enfoque-mixto.md`.
+- **Verificación:** `npm test` (231/231), `npx tsc --noEmit`, `npm run lint` y
+  `git diff --check` en verde. Sin credenciales/secretos nuevos.
+
+### Pendientes al cerrar esta pasada
+
+1. **UI (Carril 1):** dimensiones de evento `ad_slot`/`ad_format`/`ad_layout` en
+   GA4; validar/activar `internal_dev_loopback`; leer `requests`/`matched`/
+   impresiones/clics/ingreso/visibles de `storiesbehindsongs.com` en AdSense
+   Sites y registrar fecha.
+2. **Triage (Carril 0):** reconsultar GSC el 20 dic cuando se publique y
+   comparar 14–20 vs 7–13; si la caída persiste o se extiende, ejecutar SERP de
+   EE. UU. y matriz página × consulta antes de proponer cambios.
+3. **Carril 2:** ejecutar el piloto UTM de 5 vídeos de SPEC 25 y medir la cadena
+   hasta impresiones/ingreso; respetar gates y ventanas de SPEC 18/30/32/33/34 y
+   push solo con SPEC 26 verificada y ≥3 suscripciones activas.
+4. **Carril 3:** a partir del 2027-01-14, tras lectura del 13 ene, decidir con
+   auditoría/UI si se usa la capacidad de tamaño fijo de `AdSlot` en el sidebar
+   u otro experimento; un cambio por ventana, con causa, copia/reversión,
+   `perf:audit` y lectura a 14/28 días; cualquier unidad/variable nueva requiere
+   aprobación explícita.
+5. **SPEC 33 y SPEC 34:** siguen abiertas y dueñas de sus ventanas/cierre; no se
+   mueven a `specs/implementados/`.
 
 ## Referencias
 

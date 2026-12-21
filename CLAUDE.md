@@ -1237,3 +1237,60 @@ código ni de anuncios; ventanas y decisiones humanas pendientes**
   dispensa SERP; lecturas de ventanas y cambios de unidades desde el 14 ene (un
   cambio por ventana, con reversión si CLS > 0,05, LCP > 2,5 s o cae el
   engagement); fases 3–4 y revisión del 2027-03-18. La spec sigue en `specs/`.
+
+### SPEC 35 — Ingresos AdSense: estrategia con enfoque mixto (C)
+
+**Estado: implementada la parte ejecutable el 2026-12-21 (rama
+`spec-35-ingresos-adsense-estrategia-enfoque-mixto`); estrategia abierta con
+pendientes manuales de UI, ventanas y carriles 2–3. Sin cambios de anuncios,
+bloques, contenido ni variables de entorno.**
+
+- **Lectura base (2026-12-21):** GA4/AdSense hasta 2026-12-20, GSC hasta
+  2026-12-19, YouTube hasta 2026-12-18. Fin de semana 19–20: 19 impresiones,
+  0 clics, MXN 0,06735, fill 19/38 = 50,0 %. Semana 14–20: 78 impresiones, 0
+  clics, MXN 0,6908, eCPM MXN 8,86, fill limpio **39,2 % (78/199)** frente a
+  34,5 % limpio (12–17 dic) y 32,7 % congelada; ingreso −25,6 % frente a 7–13
+  (MXN 0,9288) por mezcla geográfica/eCPM. En corte limpio Organic Search
+  aporta 63 impresiones y MXN 0,6628 (96 % del ingreso semanal); Direct 11
+  impresiones y MXN 0,0187. 28 días (23 nov–20 dic): 169 impresiones, MXN
+  2,0305 (ventana nueva; no sobrescribe la base de SPEC 34). Registrado en
+  `docs/medicion/04-adsense-ga4-y-trafico-interno.md` y
+  `docs/medicion/06-auditoria-fill-unidad-2026-12-18.md`.
+- **Carril 0 — triage GSC:** `docs/medicion/07-triage-gsc-2026-12-21.md`.
+  GSC 14–19: 41 clics / 9.336 impresiones / posición ponderada 9,64 frente a
+  7–13: 68 / 17.834 / 8,86; impresiones/día 2.547,7 → 1.556,0 (−39 %), clics/día
+  9,71 → 6,83 (−30 %); posición diaria 9,22 (14), 9,20 (15), 9,35 (16), 9,73
+  (17), 10,85 (18), 10,78 (19). Caída amplia por dispositivo y país, concentrada
+  en `/read/*` (−58 % en la suma por página) y presente en significado/historia
+  (−60 %), letra/ad-lib (−75 %) y álbum/navegación (−28 %). Las 6 URLs
+  inspeccionadas están `PASS`, indexadas y con canónica propia; el lote de
+  metadatos del 16 dic no explica la caída (lote −26,4 % vs control −29,1 %;
+  `/read/*` sin lote −58,8 %; `better-man` cayó el 11–12 dic). No se revierte ni
+  se tocan páginas en ventana activa; se vigila el 20 dic y la siguiente semana.
+- **Carril 1 — cierre de medición:** lectura y protocolo **Cadencia semanal
+  (SPEC 35)** documentados en `docs/medicion/04` (checklist y consultas
+  reproducibles, sin scripts ni tareas programadas). Pendientes manuales de UI
+  registrados: dimensiones de evento `ad_slot`/`ad_format`/`ad_layout` en GA4,
+  validar/activar `internal_dev_loopback` y leer `requests`/`matched` de la fila
+  `storiesbehindsongs.com` en AdSense Sites.
+- **Carril 2 — coordinación:** tráfico cualificado/distribución sigue siendo el
+  carril principal; se coordinan y referencian SPEC 18/25/30/32/33/34 y sus
+  runbooks sin duplicar ediciones. Ventanas: 29/30 dic, 31 dic, 7 ene, 30 dic/13
+  ene. El piloto UTM de YouTube (SPEC 25) sigue pendiente y se mide hasta
+  sesiones atribuidas e impresiones/ingreso.
+- **Carril 3 — capacidad de unidades:** `AdSlot` admite `width`/`height`
+  opcionales para un tamaño fijo con reserva exacta y
+  `data-full-width-responsive="false"` mediante `adSlotLayout` en
+  `src/lib/ad-slot.ts`, con tests en `src/lib/ad-slot.test.ts`; los usos
+  actuales conservan su comportamiento responsive. **No se crea ninguna unidad,
+  variable ni bloque ni se aplica a páginas**; el gate del 2027-01-13 decidirá
+  si algún experimento (sidebar de escritorio, `layoutKey`, separar
+  `SLOT_HOME`, páginas con 0 impresión) la usa, con un cambio por ventana desde
+  el 2027-01-14 y aprobación explícita si toca AdSense/Railway. Colapso de
+  `unfilled` descartado por ahora por CLS; ancla inferior fuera de alcance.
+- **Guardarraíl de LCP desde 2027-01-14:** relativo al mismo entorno
+  (`npm run perf:audit` antes/después, mediana de 3, contra línea base local;
+  tolerancia máxima del mayor entre +10 % o +100 ms) + CLS ≤0,05 absoluto;
+  2,5 s absoluto solo con campo/CrUX cuando exista. SPEC 33 y SPEC 34 siguen
+  abiertas (primeras fechas posibles 2027-01-13 y 2027-03-18). Plan:
+  `docs/superpowers/plans/2026-12-21-ingresos-adsense-enfoque-mixto.md`.

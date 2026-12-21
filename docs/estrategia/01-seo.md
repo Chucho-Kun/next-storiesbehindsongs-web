@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-18
+> **Última actualización:** 2026-12-21
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -393,6 +393,28 @@ Verificación SERP de EE. UU. (`gl=us&hl=en`) intentada el 2026-12-18 y bloquead
 por anti-bot; la dispensa explícita del usuario queda pendiente antes de aplicar
 cualquier lote. Detalle, tabla top 60 y borradores propuestos (no aplicados) en
 [`08-triage-consultas-ctr-2026-12-18.md`](08-triage-consultas-ctr-2026-12-18.md).
+
+### Triage de la caída del 17–19 de diciembre (2026-12-21, SPEC 35)
+
+GSC hasta el 2026-12-19 (el 20 dic aún no está publicado al consultar). La
+semana 14–19 suma **41 clics / 9.336 impresiones / posición ponderada 9,64**
+frente a **68 clics / 17.834 impresiones / posición 8,86** en 7–13;
+impresiones/día caen ~39 % (2.547,7 → 1.556,0) y clics/día ~30 % (9,71 → 6,83).
+La posición diaria pasa de 9,22 (14 dic) y 9,20 (15) a 9,35 (16), 9,73 (17),
+10,85 (18) y 10,78 (19). La caída es amplia por dispositivo y país
+(EE. UU. −53 %, Reino Unido −42 %, Australia −54 %, Canadá −47 %), se
+concentra en `/read/*` (−58 % en la suma por página) y afecta tanto a
+significado/historia (−60 % en consultas visibles) como a letra/ad-lib (−75 %)
+y álbum/navegación (−28 %).
+
+El triage descarta problema técnico en las 6 URLs inspeccionadas (todas `PASS`,
+indexadas, canónica propia) y **no sostiene como causa el lote de metadatos del
+16 dic** (lote −26,4 % frente a control álbum/banda −29,1 %; `/read/*` sin lote
+−58,8 %; `better-man` ya cayó el 11–12 dic). No se revierten metadatos ni se
+tocan páginas en ventana activa. Se vigila el 20 dic y la siguiente semana; si
+persiste o se extiende, se abrirá SERP de EE. UU. y matriz página × consulta.
+Detalle en
+[`../medicion/07-triage-gsc-2026-12-21.md`](../medicion/07-triage-gsc-2026-12-21.md).
 
 ## Prioridades
 

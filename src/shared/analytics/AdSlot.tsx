@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { adSlotViewParams, isSlotVisible, SLOT_VIEW_THRESHOLD } from "@/lib/ad-slot";
+import {
+  adSlotLayout,
+  adSlotViewParams,
+  isSlotVisible,
+  SLOT_VIEW_THRESHOLD,
+} from "@/lib/ad-slot";
 import { ADSENSE_CLIENT, trackEvent } from "@/lib/analytics";
 
 declare global {
@@ -23,6 +28,13 @@ type AdSlotProps = {
   label?: string;
   /** Altura reservada mientras el bloque no llena. Se conserva para evitar CLS. */
   minHeight?: string;
+  /**
+   * Ancho fijo en px para un bloque no responsive (SPEC 35). Requiere `height`
+   * positiva; sin ambos se mantiene el layout responsive actual.
+   */
+  width?: number;
+  /** Alto fijo en px para un bloque no responsive (SPEC 35). */
+  height?: number;
 };
 
 /**
@@ -46,8 +58,11 @@ export function AdSlot({
   className,
   label = "Advertisement",
   minHeight = "280px",
+  width,
+  height,
 }: AdSlotProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const layoutStyles = adSlotLayout({ format, layout, minHeight, width, height });
   const pushedRef = useRef(false);
   const viewedRef = useRef(false);
 
@@ -123,19 +138,19 @@ export function AdSlot({
     <div
       ref={containerRef}
       className={className}
-      style={{ minHeight }}
+      style={layoutStyles.containerStyle}
       aria-label={label}
       role="complementary"
     >
       <ins
         className="adsbygoogle"
-        style={{ display: "block", textAlign: layout === "in-article" ? "center" : undefined }}
+        style={layoutStyles.insStyle}
         data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={slot}
         data-ad-format={format}
         data-ad-layout={layout}
         data-ad-layout-key={layoutKey}
-        data-full-width-responsive={format === "auto" ? "true" : undefined}
+        data-full-width-responsive={layoutStyles.fullWidthResponsive}
       />
     </div>
   );

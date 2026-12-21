@@ -1,7 +1,7 @@
 # Objetivos y KPIs
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-18
+> **Última actualización:** 2026-12-21
 > **Responsable:** producto / SEO
 
 ## Contexto
@@ -146,6 +146,20 @@ Si sube el RPM pero cae la tasa de interacción o empeora CLS/LCP, se revierte.
 | **GA4 (sin centro de datos)** | **2026-12-07 → 2026-12-17** | **232 sesiones, 458 páginas vistas, 148 con interacción (63,8 %), 113 impresiones AdSense y MXN 1,3997. Organic Search: 106 sesiones / 222 PV / MXN 1,378 (EE. UU. orgánico = 76 % del ingreso). 28 días (20 nov–17 dic): 404 sesiones / 832 PV / 229 con interacción (56,7 %)** |
 | **AdSense vía GA4** | **2026-12-07 → 2026-12-17** | **115 impresiones, 0 clics, MXN 1,4077 bruto (1,3997 limpio); eCPM MXN 12,24; RPM/PV bruto MXN 2,55; fill 32,7 % (69/211, 12–17 dic)** |
 | **AdSense vía GA4 (28 días)** | **2026-11-20 → 2026-12-17** | **138 impresiones, 0 clics, MXN 1,8186; run-rate ≈ MXN 3,8–3,9/mes** |
+| **GA4/AdSense (SPEC 35)** | **2026-12-14 → 2026-12-20** | **78 impresiones, 0 clics, MXN 0,6908, eCPM MXN 8,86, fill limpio 39,2 % (78/199); fin de semana 19–20: 19 impresiones, MXN 0,06735, fill 50,0 % (19/38); 28 días 23 nov–20 dic: 169 impresiones, MXN 2,0305 (ventana nueva, no sobrescribe la base de SPEC 34)** |
+| **GSC (SPEC 35)** | **2026-12-14 → 2026-12-19** | **41 clics, 9.336 impresiones, posición ponderada 9,64; frente a 7–13: 68 clics / 17.834 impresiones / 8,86. Caída de impresiones/día −39 % y deterioro de posición el 18–19; triage sin causa técnica ni de metadatos demostrada, sin reversión (ver `medicion/07`)** |
+
+**Enfoque vigente desde 2026-12-21 (SPEC 35 — mixto C):** carril inmediato de
+triage GSC y cierre de medición; carril principal de tráfico cualificado y
+distribución (continuar Fase 2 de CTR de SPEC 34 y piloto UTM de SPEC 25);
+carril de unidades desde 2027-01-14 (un cambio por ventana, tras la lectura del
+13 ene); cadencia semanal documentada en
+[`../medicion/04-adsense-ga4-y-trafico-interno.md`](../medicion/04-adsense-ga4-y-trafico-interno.md).
+Se mantienen las metas de CTR de SPEC 34 y el ingreso como observación. Para
+experimentos de unidad desde el 2027-01-14 el guardarraíl de LCP es relativo
+local (+10 % o +100 ms, el mayor, contra línea base del mismo entorno) con CLS
+≤0,05 absoluto; el umbral absoluto LCP ≤2,5 s se evalúa con campo/CrUX cuando
+exista. SPEC 33 y SPEC 34 siguen abiertas con sus propias fechas.
 
 Desglose de adquisición del 2026-12-07:
 
