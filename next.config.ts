@@ -4,6 +4,9 @@ import { legacyRedirectsForNext } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  // Evita la caché LRU en memoria (50 MB por defecto) de páginas ISR;
+  // el filesystem cache de .next/server sigue sirviendo los prerenders.
+  cacheMaxMemorySize: 0,
   trailingSlash: true,
   images: {
     // Las portadas de álbum llegan con URL versionada (?v=) y ya responden
@@ -23,6 +26,8 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     proxyClientMaxBodySize: "20mb",
+    imgOptOperationCache: false,
+    imgOptConcurrency: 1,
   },
   async redirects() {
     return legacyRedirectsForNext();
