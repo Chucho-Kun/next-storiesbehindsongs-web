@@ -70,18 +70,16 @@ export function AlbumDetail({
               >
                 {album.name}
               </h1>
-              <p className="mt-2 flex items-center gap-1 text-neutral-600">
-                <span>{year}</span>
-                <span className="flex items-center gap-1">
-                  <AlbumViews albumId={album.id} initialViews={album.views} />
-                  <Image
-                    src="/brand/eye.svg"
-                    alt="views"
-                    width={14}
-                    height={14}
-                    className="h-3.5 w-3.5"
-                  />
-                </span>
+              <p className="mt-2 text-neutral-600">{year}</p>
+              <p className="mt-1 flex items-center gap-1 text-neutral-600">
+                <AlbumViews albumId={album.id} initialViews={album.views} />
+                <Image
+                  src="/brand/eye.svg"
+                  alt="views"
+                  width={14}
+                  height={14}
+                  className="h-3.5 w-3.5"
+                />
               </p>
 
               {youtubeHref && (
