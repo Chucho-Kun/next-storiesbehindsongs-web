@@ -525,9 +525,15 @@ No quedan preguntas abiertas del builder check.
    GA4; validar/activar `internal_dev_loopback`; leer `requests`/`matched`/
    impresiones/clics/ingreso/visibles de `storiesbehindsongs.com` en AdSense
    Sites y registrar fecha.
-2. **Triage (Carril 0):** reconsultar GSC el 20 dic cuando se publique y
-   comparar 14–20 vs 7–13; si la caída persiste o se extiende, ejecutar SERP de
-   EE. UU. y matriz página × consulta antes de proponer cambios.
+2. **Triage (Carril 0):** **actualización 2026-12-22** — GSC ya publicó el
+   20 dic y se comparó 14–20 vs 7–13 con matriz página × consulta en
+   `docs/medicion/07-triage-gsc-2026-12-21.md`: 44 clics / 10.164 impresiones
+   / posición 9,74 frente a 68 / 17.834 / 8,86; la caída persiste (20 dic:
+   3 clics / 828 impresiones / posición 10,83) y se extiende a `/read/*`
+   (−54,3 %) y `/bands/*` (−42,9 %). Sin evidencia técnica ni de metadatos; no
+   se toca contenido, páginas ni anuncios. Queda **pendiente la comprobación
+   SERP de EE. UU. (manual) con intento documentado o dispensa explícita**; la
+   próxima lectura semanal es el lunes 28 dic.
 3. **Carril 2:** ejecutar el piloto UTM de 5 vídeos de SPEC 25 y medir la cadena
    hasta impresiones/ingreso; respetar gates y ventanas de SPEC 18/30/32/33/34 y
    push solo con SPEC 26 verificada y ≥3 suscripciones activas.

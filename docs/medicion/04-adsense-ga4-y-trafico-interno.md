@@ -523,7 +523,9 @@ su corte limpio.
 
 Los pendientes manuales no bloquean la lectura limpia: el ingreso se reporta
 como observación y las decisiones de unidades siguen condicionadas al gate del
-2027-01-13.
+2027-01-13. Checklist accionable de estas tareas (GA4, AdSense, SERP, GSC,
+YouTube y LCP):
+[`08-checklist-manual-2026-12-22.md`](08-checklist-manual-2026-12-22.md).
 
 ### Límites de la lectura
 
@@ -534,8 +536,10 @@ como observación y las decisiones de unidades siguen condicionadas al gate del
   registradas en GA4; no hay fill por bloque/formato todavía.
 - El volumen mensual sigue por debajo de 1.000 impresiones: el ingreso se
   reporta como observación y no se usa como umbral estadístico.
-- GSC publica con ~2 días de rezago y YouTube con ~2–3 días; falta el 20 dic en
-  GSC y el fin de semana en YouTube. No se extrapolan días ausentes.
+- GSC publica con ~2 días de rezago y YouTube con ~2–3 días; en la lectura del
+  21 dic faltaba el 20 dic en GSC (ya publicado y leído el 22 dic; ver
+  [`07-triage-gsc-2026-12-21.md`](07-triage-gsc-2026-12-21.md)) y faltaba el
+  fin de semana en YouTube. No se extrapolan días ausentes.
 
 ## Cadencia semanal (SPEC 35)
 
@@ -615,6 +619,7 @@ sbs-youtube-analytics.run_report
 | Lectura | Cobertura GA4/AdSense | Cobertura GSC | Cobertura YouTube | Fill limpio | Ingreso (observación) | Nota |
 | --- | --- | --- | --- | ---: | ---: | --- |
 | 2026-12-21 | hasta 2026-12-20 | hasta 2026-12-19 | hasta 2026-12-18 | 39,2 % (78/199) | MXN 0,6908 | Lectura base de SPEC 35; ver sección anterior |
+| 2026-12-22 | — | hasta 2026-12-20 | — | — | — | Actualización del triage GSC del Carril 0 (20 dic publicado, 14–20 vs 7–13 y matriz página × consulta en `07-triage-gsc-2026-12-21.md`); sin nueva lectura de GA4/AdSense ni YouTube |
 
 ## Cómo se lee
 

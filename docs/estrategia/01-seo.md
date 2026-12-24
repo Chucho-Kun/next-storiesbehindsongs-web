@@ -418,6 +418,19 @@ persiste o se extiende, se abrirá SERP de EE. UU. y matriz página × consulta.
 Detalle en
 [`../medicion/07-triage-gsc-2026-12-21.md`](../medicion/07-triage-gsc-2026-12-21.md).
 
+**Actualización 2026-12-22 (20 dic ya publicado, ventana 14–20 completa):** la
+semana 14–20 suma **44 clics / 10.164 impresiones / posición 9,74** frente a
+68 / 17.834 / 8,86 en 7–13 (impresiones/día −43,0 %, clics/día −35,3 %); el
+20 dic marca el mínimo de la serie con 3 clics / 828 impresiones / posición
+10,83. La caída persiste y se amplía a `/read/*` (−54,3 %), `/bands/*`
+(−42,9 %) y a los tres dispositivos; la matriz página × consulta muestra
+caídas en casi todas las consultas de `another-one-bites-the-dust`,
+`smooth-criminal`, `polly` y `better-man`. Sin evidencia técnica ni de
+metadatos: no se toca contenido, páginas ni anuncios. **Pendiente:** comprobación
+SERP de EE. UU. (manual) con intento documentado o dispensa explícita; próxima
+lectura semanal el lunes 28 dic. Todo el detalle y la matriz están en
+[`../medicion/07-triage-gsc-2026-12-21.md`](../medicion/07-triage-gsc-2026-12-21.md).
+
 ## Prioridades
 
 ### P0 — Fundamentos que ya no se tocan

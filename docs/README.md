@@ -389,6 +389,7 @@ Lo inmediato, en orden:
 - [medicion/05-linea-base-adquisicion.md](medicion/05-linea-base-adquisicion.md)
 - [medicion/06-auditoria-fill-unidad-2026-12-18.md](medicion/06-auditoria-fill-unidad-2026-12-18.md)
 - [medicion/07-triage-gsc-2026-12-21.md](medicion/07-triage-gsc-2026-12-21.md)
+- [medicion/08-checklist-manual-2026-12-22.md](medicion/08-checklist-manual-2026-12-22.md)
 - [operacion/00-runbook-medicion.md](operacion/00-runbook-medicion.md)
 - [operacion/01-cmp-adsense.md](operacion/01-cmp-adsense.md)
 - [operacion/02-formulario-albumes.md](operacion/02-formulario-albumes.md)
