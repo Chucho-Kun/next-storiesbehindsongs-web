@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { useAlbumPlayer } from "@/shared/album/AlbumPlayerProvider";
 import {
   playlistPlayParams,
   videoPlayParams,
@@ -39,11 +40,15 @@ export function VideoFacade(props: VideoFacadeProps) {
   const { title, location, orientation = "landscape" } = props;
   const playlistId = props.playlistId ?? null;
   const videoId = props.youtubeId ?? null;
-  const [playing, setPlaying] = useState(false);
+  const albumPlayer = useAlbumPlayer();
+  const [localPlaying, setLocalPlaying] = useState(false);
   const [thumbnailIndex, setThumbnailIndex] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const isPlaylist = playlistId !== null;
+  const controlledByAlbum = isPlaylist && albumPlayer !== null;
+  const playing = controlledByAlbum ? albumPlayer.playing : localPlaying;
+  const selectedVideoId = controlledByAlbum ? albumPlayer.selectedVideoId : null;
   const thumbnailVideoId = isPlaylist ? (props.thumbnailVideoId ?? null) : videoId;
   const thumbnails =
     isPlaylist
@@ -65,7 +70,11 @@ export function VideoFacade(props: VideoFacadeProps) {
     } else if (videoId) {
       trackEvent("video_play", videoPlayParams(videoId, location));
     }
-    setPlaying(true);
+    if (controlledByAlbum) {
+      albumPlayer.startPlaylist();
+    } else {
+      setLocalPlaying(true);
+    }
   }
 
   if (playing) {
@@ -73,9 +82,14 @@ export function VideoFacade(props: VideoFacadeProps) {
       <div className={frameClass}>
         <iframe
           ref={iframeRef}
+          key={isPlaylist ? selectedVideoId ?? "playlist" : videoId}
           src={
             isPlaylist
-              ? youtubePlaylistEmbedUrl(playlistId)
+              ? youtubePlaylistEmbedUrl(
+                  playlistId,
+                  selectedVideoId,
+                  window.location.origin,
+                )
               : youtubeEmbedUrl(videoId!)
           }
           title={title}

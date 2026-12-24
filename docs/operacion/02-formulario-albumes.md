@@ -56,7 +56,11 @@ aparecen enlazados desde el sitio.
   la miniatura de la fachada (`youtube_thumbnail_id`); si esa consulta falla,
   la ficha sigue funcionando con el marco y el botón de reproducción. Una fila
   existente puede conservar una URL legacy inválida si no la tocas; si la
-  modificas, debe ser válida.
+  modificas, debe ser válida. Cambiar o añadir una URL de playlist no actualiza
+  el `Tracklist`: hay que ejecutar `npm run albums:sync-playlists` para
+  regenerar `content/album-playlists.json` (ver
+  [12-auditoria-videos-albumes.md](12-auditoria-videos-albumes.md)); mientras
+  tanto la ficha muestra la playlist sin lista de canciones.
 - **Portada**: obligatoria al crear, opcional al editar. JPEG, PNG, WebP o AVIF
   de hasta 2 MiB. Se convierte a WebP de máximo 1200 px y se guarda en la base.
   El archivo original no se guarda.

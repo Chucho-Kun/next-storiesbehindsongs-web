@@ -64,13 +64,15 @@
 
   | Parámetro | Tipo | Descripción |
   | --- | --- | --- |
-  | `youtube_id` | string | ID de 11 caracteres del video. Ausente cuando se reproduce una playlist. |
-  | `youtube_playlist_id` | string | ID de la playlist cuando la fachada abre una playlist de álbum (p. ej. `OLAK5uy_…`). Ausente en videos individuales. |
+  | `youtube_id` | string | ID de 11 caracteres del video. Ausente cuando se reproduce una playlist desde la fachada; **presente** cuando se elige una pista del `Tracklist` de un álbum (SPEC 37), junto con `youtube_playlist_id`. |
+  | `youtube_playlist_id` | string | ID de la playlist cuando la fachada abre una playlist de álbum (p. ej. `OLAK5uy_…`) o cuando el clic viene del `Tracklist` (SPEC 37). Ausente en videos individuales. |
   | `location` | string | `story_video` (ficha), `album_video` (álbum), `video_page` (`/videos/`), `short_page` (`/videoclip/`) o `top_beatles_songs` (`/top-the-beatles-songs/`, SPEC 32). |
 
-- **Uso:** mide cuánta gente reproduce desde la fachada. Sin JavaScript el clic
-  abre YouTube y el evento no se emite; esa diferencia es esperada, no una
-  pérdida de datos que se pueda corregir en el cliente.
+- **Uso:** mide cuánta gente reproduce desde la fachada o elige una pista del
+  `Tracklist` (SPEC 37). En `album_video` pueden venir ambos ids cuando la
+  reproducción empieza por una canción de la lista. Sin JavaScript el clic abre
+  YouTube y el evento no se emite; esa diferencia es esperada, no una pérdida
+  de datos que se pueda corregir en el cliente.
 
 ### `short_to_story`
 

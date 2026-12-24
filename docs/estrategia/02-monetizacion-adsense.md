@@ -26,6 +26,7 @@ que produce las impresiones.
 | Sidebar | Ficha, columna de «Most Popular Stories», tras la 2.ª tarjeta y solo en `md+` | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
 | Multiplex | Home, entre «Recent Articles» y «Most Popular Songs»; y cierre de la ficha después del FAQ | `NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX` |
 | Display de bandas y álbumes | In-content (SPEC 33 Fase 2): tras `AlbumShelf` en `/bands/[band]/` y tras «About the album» en `/albums/[band]/[album]/` | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
+| Display de cierre del Tracklist (SPEC 37) | Solo en `/albums/[band]/[album]/` con playlist y snapshot: segundo bloque después del `Tracklist` (250 px). Excepción aprobada a 1 `<ins>` por página de álbum; el bloque de «About the album» se conserva | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
 | TOP 20 de Nirvana (SPEC 30) | `/bands/nirvana/top-20/`, un solo bloque después de la 10.ª entrada | `NEXT_PUBLIC_ADSENSE_SLOT_HOME` |
 | `ads.txt` | `public/ads.txt` | valor fijo `pub-1429265610923949` |
 

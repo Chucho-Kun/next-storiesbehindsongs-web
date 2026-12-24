@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import type { AlbumDetail } from "@/db/queries";
+import {
+  secondsToIsoDuration,
+  type AlbumPlaylistItem,
+} from "@/lib/album-playlists";
 import { albumBatchSeoOverride } from "@/lib/seo-batch-overrides";
 import { albumSeoOverride } from "@/lib/seo-overrides";
 import { SITE_URL, truncate } from "@/lib/story-seo";
@@ -49,7 +53,11 @@ export function buildAlbumMetadata(album: AlbumDetail): Metadata {
   };
 }
 
-export function buildAlbumJsonLd(album: AlbumDetail) {
+export function buildAlbumJsonLd(
+  album: AlbumDetail,
+  tracks?: readonly AlbumPlaylistItem[] | null,
+) {
+  const trackList = tracks && tracks.length > 0 ? tracks : null;
   return {
     "@context": "https://schema.org",
     "@type": "MusicAlbum",
@@ -65,6 +73,20 @@ export function buildAlbumJsonLd(album: AlbumDetail) {
       name: album.band.name,
       url: `${SITE_URL}/bands/${album.band.slug}/`,
     },
+    ...(trackList
+      ? {
+          numTracks: trackList.length,
+          track: trackList.map((item, index) => {
+            const duration = secondsToIsoDuration(item.durationSeconds);
+            return {
+              "@type": "MusicRecording",
+              position: index + 1,
+              name: item.title,
+              ...(duration ? { duration } : {}),
+            };
+          }),
+        }
+      : {}),
   };
 }
 

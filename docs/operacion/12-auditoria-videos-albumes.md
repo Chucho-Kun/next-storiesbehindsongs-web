@@ -70,6 +70,23 @@ Las 16 playlists se guardaron normalizadas como
 `https://www.youtube.com/playlist?list={id}` y con `youtube_thumbnail_id`
 resuelto por oEmbed para la fachada.
 
+## Actualización 2026-12-24: Use Your Illusion I y II (SPEC 37)
+
+Tras implementar la SPEC 37, se sustituyeron dos videos individuales por playlists
+officiales de YouTube Music para habilitar el Tracklist:
+
+| Banda | Álbum | Ruta | Video anterior | Playlist oficial nueva | Pistas |
+| --- | --- | --- | --- | --- | ---: |
+| Guns N' Roses | Use Your Illusion I | `/albums/guns-n-roses/use-your-illusion-i/` | `7WFVhKWoPWU` | `OLAK5uy_llbiwWjwlRC6554PAK85FIRT10WsgIWlY` | 16 |
+| Guns N' Roses | Use Your Illusion II | `/albums/guns-n-roses/use-your-illusion-ii/` | `si8CkCQmYgQ` | `OLAK5uy_lwKwguxJSAvoH4l1fruQIIJjp4Eeod37U` | 14 |
+
+Ambas playlists se verificaron con oEmbed, embed `youtube-nocookie.com` (200) y
+primeras/últimas pistas con `playabilityStatus=OK` y `playableInEmbed=true`. Se
+aplicaron desde la API de admin (solo esas dos filas; `updated_at` y portadas
+versionadas cambiaron únicamente en esos dos álbumes) y se regeneró el snapshot
+con `npm run albums:sync-playlists` (**18 playlists, 207 pistas**). El total de
+álbumes con playlist pasa a 18; los 14 restantes conservan video individual.
+
 ## Verificación final (2026-12-24)
 
 - **32/32** álbumes reproducibles y embebibles: 16 playlists verificadas con
@@ -103,3 +120,31 @@ resuelto por oEmbed para la fachada.
 
 El procedimiento de edición del formulario está en
 [02-formulario-albumes.md](02-formulario-albumes.md).
+
+## Tracklist y snapshot de playlists (SPEC 37)
+
+Las páginas de álbum con playlist muestran debajo de «About the album» (y del
+anuncio existente) la sección **Tracklist**, alimentada por el snapshot
+versionado `content/album-playlists.json`. El snapshot guarda por `playlistId`
+el título de la playlist y todas sus entradas en orden (`videoId`, `position`,
+`title` crudo de YouTube y `durationSeconds`).
+
+Para regenerarlo tras cambiar una URL de playlist o si YouTube modifica una
+lista:
+
+1. Verifica que la URL del álbum en la base es una playlist
+   (`https://www.youtube.com/playlist?list=…`) y que el OAuth del canal inglés
+   exista en `~/.config/gcloud/youtube/channels.json` (o en
+   `YOUTUBE_CHANNELS_CONFIG`).
+2. Ejecuta `npm run albums:sync-playlists`. El script lee las URLs de la base,
+   consulta `playlistItems.list` y `videos.list` (duración) y reescribe el JSON
+   de forma atómica; si una playlist falla o devuelve datos inválidos, aborta sin
+   sobreescribir el snapshot anterior.
+3. Revisa el resumen (`18 playlists, 207 items` al 2026-12-24) y confirma que el
+   archivo cambió solo en las playlists esperadas. El contenido se sirve en
+   build/ISR; no hay fetch a YouTube en runtime.
+4. Si se añade una playlist nueva y todavía no está en el snapshot, la página
+   sigue funcionando sin `Tracklist`, sin el segundo anuncio y sin `track` en el
+   JSON-LD hasta que se ejecute el script.
+
+No se sincroniza automáticamente desde `/admin/albums/`.

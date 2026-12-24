@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { AlbumDetail as AlbumDetailData, StoryCard as StoryCardData } from "@/db/queries";
+import type { AlbumPlaylist } from "@/lib/album-playlists";
 import { parseYouTubeSource } from "@/lib/youtube";
 import { AdSlot } from "@/shared/analytics/AdSlot";
+import { AlbumPlayerProvider } from "@/shared/album/AlbumPlayerProvider";
+import { AlbumTracklist } from "@/shared/album/AlbumTracklist";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
 import { AlbumViews } from "@/shared/ui/AlbumViews";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
@@ -15,21 +18,28 @@ export function AlbumDetail({
   relatedStories = [],
   relatedTitle,
   adSlot,
+  playlist = null,
 }: {
   album: AlbumDetailData;
   relatedStories?: StoryCardData[];
   relatedTitle?: string;
   adSlot?: string;
+  playlist?: AlbumPlaylist | null;
 }) {
   const year = album.releaseDate.slice(0, 4);
   const youtubeSource = parseYouTubeSource(album.url);
+  const showTracklist =
+    youtubeSource?.kind === "playlist" &&
+    playlist !== null &&
+    playlist.playlistId === youtubeSource.id &&
+    playlist.items.length > 0;
   const bandHref = `/bands/${album.band.slug}/`;
   const paragraphs = album.context
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
     .filter((paragraph) => paragraph.length > 0);
 
-  return (
+  const content = (
     <main className="bg-[#efefef] text-neutral-900">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8">
         <Breadcrumb
@@ -118,6 +128,13 @@ export function AlbumDetail({
 
         {adSlot ? <AdSlot slot={adSlot} minHeight="250px" className="my-8" /> : null}
 
+        {showTracklist && playlist ? (
+          <>
+            <AlbumTracklist playlistId={playlist.playlistId} items={playlist.items} />
+            {adSlot ? <AdSlot slot={adSlot} minHeight="250px" className="my-8" /> : null}
+          </>
+        ) : null}
+
         {relatedStories.length > 0 && (
           <section className="mt-6 rounded-lg bg-white p-4 sm:p-6">
             <h2 className="text-xl font-bold text-neutral-900">
@@ -152,5 +169,13 @@ export function AlbumDetail({
         )}
       </div>
     </main>
+  );
+
+  return showTracklist ? (
+    <AlbumPlayerProvider initialVideoId={playlist?.items[0]?.videoId ?? null}>
+      {content}
+    </AlbumPlayerProvider>
+  ) : (
+    content
   );
 }

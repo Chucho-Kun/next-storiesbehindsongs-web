@@ -1341,3 +1341,12 @@ bloques, contenido ni variables de entorno.**
   aplicar/verificar migraciones antes del deploy en Railway; medir a 14 y 28
   días la navegación desde `/` a `/albums/*`, PV de `/` y `/albums/*` y
   impresiones AdSense home/álbumes.
+
+## SPEC 37 — Tracklist de la playlist en la página de álbum (implementada en código, rama `feat/spec-37-album-tracklist`, 2026-12-24)
+
+- **Datos:** `content/album-playlists.json` versionado (18 playlists, 207 pistas con duración) generado con `npm run albums:sync-playlists` (`scripts/sync-album-playlists.ts`, OAuth del canal inglés). Lib pura `src/lib/album-playlists.ts` (validación, duración/ISO 8601, `getAlbumPlaylist`) y loader de servidor `src/lib/album-playlists-server.ts`; si falta el snapshot de una playlist, la página degrada sin Tracklist, sin segundo anuncio y sin `track` en JSON-LD.
+- **UI:** en `/albums/[band]/[album]/` con playlist el orden es About → `AdSlot` actual → `Tracklist` → segundo `AdSlot` (`SLOT_HOME`, 250 px). `AlbumPlayerProvider` (cliente) comparte estado entre `VideoFacade` y `AlbumTracklist`; al pulsar una canción se carga `embed/{videoId}?list={playlistId}&autoplay=1&enablejsapi=1` y se emite `video_play` con `youtube_id`, `youtube_playlist_id` y `location=album_video`. La fila que está sonando se resalta con `bg-red-50` sincronizada por los mensajes `infoDelivery`/`onStateChange` del iframe (sin cargar la IFrame API), incluido el avance automático. Títulos crudos, duración `m:ss`/`h:mm:ss`, playlist de 1 pista visible, enlaces reales a YouTube sin JS. Páginas con video individual sin cambios (1 `<ins>`, sin Tracklist).
+- **SEO:** `buildAlbumJsonLd(album, tracks)` añade `numTracks` y `track[]` (`MusicRecording` con `position`, `name` y `duration` ISO 8601 cuando existe).
+- **Docs:** `docs/medicion/01-taxonomia-eventos.md`, `docs/estrategia/02-monetizacion-adsense.md`, `docs/operacion/12-auditoria-videos-albumes.md` y `docs/operacion/02-formulario-albumes.md`.
+- **Verificación:** `npm test` (245/245), `npx tsc --noEmit`, `npm run lint` (0 errores; 4 warnings preexistentes) y `npm run build` pasan; HTML generado verificado (in-utero 2 `<ins>`, 12 filas, JSON-LD con `numTracks=12`; nevermind 1 `<ins>` sin Tracklist; We Are the World 1 fila).
+- **Pendiente:** merge/push a `main` y deploy en Railway (requiere autorización); medición a 14/28 días del segundo bloque y del clic en pistas.

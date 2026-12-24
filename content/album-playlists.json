@@ -1,0 +1,1356 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T19:20:25.325Z",
+  "playlists": {
+    "OLAK5uy_kRnD72BBpcEmACe9F77nZMXmaZykiTa7s": {
+      "playlistId": "OLAK5uy_kRnD72BBpcEmACe9F77nZMXmaZykiTa7s",
+      "title": "The Spaghetti Incident?",
+      "items": [
+        {
+          "videoId": "IYOYlqOitDA",
+          "position": 0,
+          "title": "Guns N' Roses - Since I Don't Have You",
+          "durationSeconds": 269
+        },
+        {
+          "videoId": "tD9EbDd7wag",
+          "position": 1,
+          "title": "New Rose",
+          "durationSeconds": 159
+        },
+        {
+          "videoId": "s8sly0nN1zE",
+          "position": 2,
+          "title": "Down On The Farm",
+          "durationSeconds": 209
+        },
+        {
+          "videoId": "gIucYWojfUE",
+          "position": 3,
+          "title": "Human Being",
+          "durationSeconds": 409
+        },
+        {
+          "videoId": "SXiUrGyE5v0",
+          "position": 4,
+          "title": "Raw Power",
+          "durationSeconds": 192
+        },
+        {
+          "videoId": "emRAZ9S86Us",
+          "position": 5,
+          "title": "Ain't It Fun",
+          "durationSeconds": 306
+        },
+        {
+          "videoId": "8RrN7ymVJv4",
+          "position": 6,
+          "title": "Buick Makane / Big Dumb Sex",
+          "durationSeconds": 160
+        },
+        {
+          "videoId": "wkTB1et7AUc",
+          "position": 7,
+          "title": "Hair Of The Dog",
+          "durationSeconds": 235
+        },
+        {
+          "videoId": "r3wxWj8cnz0",
+          "position": 8,
+          "title": "Attitude",
+          "durationSeconds": 87
+        },
+        {
+          "videoId": "E5QyEcya9Kg",
+          "position": 9,
+          "title": "Black Leather",
+          "durationSeconds": 249
+        },
+        {
+          "videoId": "Nvb5lxUrDu0",
+          "position": 10,
+          "title": "You Can't Put Your Arms Around A Memory",
+          "durationSeconds": 216
+        },
+        {
+          "videoId": "19HeiysQVrk",
+          "position": 11,
+          "title": "I Don't Care About You / Look At Your Game, Girl",
+          "durationSeconds": 292
+        }
+      ]
+    },
+    "OLAK5uy_llbiwWjwlRC6554PAK85FIRT10WsgIWlY": {
+      "playlistId": "OLAK5uy_llbiwWjwlRC6554PAK85FIRT10WsgIWlY",
+      "title": "Album - Use Your Illusion I",
+      "items": [
+        {
+          "videoId": "Zqo7j2yFoFs",
+          "position": 0,
+          "title": "Right Next Door To Hell",
+          "durationSeconds": 183
+        },
+        {
+          "videoId": "kPtCILgte10",
+          "position": 1,
+          "title": "Dust N' Bones",
+          "durationSeconds": 299
+        },
+        {
+          "videoId": "RywqQ_AKB9M",
+          "position": 2,
+          "title": "Live And Let Die",
+          "durationSeconds": 183
+        },
+        {
+          "videoId": "G-oRhCHID_4",
+          "position": 3,
+          "title": "Don't Cry (Original)",
+          "durationSeconds": 284
+        },
+        {
+          "videoId": "eZW1XpW_Uws",
+          "position": 4,
+          "title": "Perfect Crime",
+          "durationSeconds": 144
+        },
+        {
+          "videoId": "ng8uBPp8BNQ",
+          "position": 5,
+          "title": "You Ain't The First",
+          "durationSeconds": 157
+        },
+        {
+          "videoId": "ZeWRkQqUdec",
+          "position": 6,
+          "title": "Bad Obsession",
+          "durationSeconds": 327
+        },
+        {
+          "videoId": "8DQM8hnD9cQ",
+          "position": 7,
+          "title": "Back Off Bitch",
+          "durationSeconds": 303
+        },
+        {
+          "videoId": "wOKGJDuc6dE",
+          "position": 8,
+          "title": "Double Talkin' Jive",
+          "durationSeconds": 203
+        },
+        {
+          "videoId": "y6lfK3bH4z8",
+          "position": 9,
+          "title": "November Rain",
+          "durationSeconds": 537
+        },
+        {
+          "videoId": "0mOLeHATeLA",
+          "position": 10,
+          "title": "The Garden",
+          "durationSeconds": 320
+        },
+        {
+          "videoId": "jBJyI_tEKi4",
+          "position": 11,
+          "title": "Garden Of Eden",
+          "durationSeconds": 161
+        },
+        {
+          "videoId": "lVA3Q4APHFA",
+          "position": 12,
+          "title": "Don't Damn Me",
+          "durationSeconds": 319
+        },
+        {
+          "videoId": "BVzdQZINWM8",
+          "position": 13,
+          "title": "Bad Apples",
+          "durationSeconds": 268
+        },
+        {
+          "videoId": "bxWiawb6jNI",
+          "position": 14,
+          "title": "Dead Horse",
+          "durationSeconds": 258
+        },
+        {
+          "videoId": "biNGPkOVaBE",
+          "position": 15,
+          "title": "Coma",
+          "durationSeconds": 614
+        }
+      ]
+    },
+    "OLAK5uy_lwKwguxJSAvoH4l1fruQIIJjp4Eeod37U": {
+      "playlistId": "OLAK5uy_lwKwguxJSAvoH4l1fruQIIJjp4Eeod37U",
+      "title": "Album - Use Your Illusion II",
+      "items": [
+        {
+          "videoId": "isCh4kCeNYU",
+          "position": 0,
+          "title": "Civil War",
+          "durationSeconds": 463
+        },
+        {
+          "videoId": "Cvwod3GWgqk",
+          "position": 1,
+          "title": "14 Years",
+          "durationSeconds": 262
+        },
+        {
+          "videoId": "OU7dfhYRw90",
+          "position": 2,
+          "title": "Yesterdays",
+          "durationSeconds": 197
+        },
+        {
+          "videoId": "f8OHybVhQwc",
+          "position": 3,
+          "title": "Knockin' On Heaven's Door",
+          "durationSeconds": 336
+        },
+        {
+          "videoId": "Z2QCORi-u0U",
+          "position": 4,
+          "title": "Get In The Ring",
+          "durationSeconds": 342
+        },
+        {
+          "videoId": "lCNQVtxp-0k",
+          "position": 5,
+          "title": "Shotgun Blues",
+          "durationSeconds": 203
+        },
+        {
+          "videoId": "7M7aSWQ1OVw",
+          "position": 6,
+          "title": "Breakdown",
+          "durationSeconds": 425
+        },
+        {
+          "videoId": "uOzA23ibxjU",
+          "position": 7,
+          "title": "Pretty Tied Up (The Perils Of Rock N' Roll Decadence)",
+          "durationSeconds": 288
+        },
+        {
+          "videoId": "NAxwmaCDYcI",
+          "position": 8,
+          "title": "Locomotive (Complicity)",
+          "durationSeconds": 523
+        },
+        {
+          "videoId": "2bM4sdnrNf0",
+          "position": 9,
+          "title": "So Fine",
+          "durationSeconds": 247
+        },
+        {
+          "videoId": "8VgRL8Htv7k",
+          "position": 10,
+          "title": "Estranged",
+          "durationSeconds": 564
+        },
+        {
+          "videoId": "DVzcQ4_khsM",
+          "position": 11,
+          "title": "You Could Be Mine",
+          "durationSeconds": 344
+        },
+        {
+          "videoId": "-DPomaw9Sl0",
+          "position": 12,
+          "title": "Don't Cry",
+          "durationSeconds": 285
+        },
+        {
+          "videoId": "sLxUrMb8rFU",
+          "position": 13,
+          "title": "My World",
+          "durationSeconds": 87
+        }
+      ]
+    },
+    "OLAK5uy_m9ELAPGUnHtlIMV6T_bDb6YsiSKu5cI7M": {
+      "playlistId": "OLAK5uy_m9ELAPGUnHtlIMV6T_bDb6YsiSKu5cI7M",
+      "title": "Album - Bad",
+      "items": [
+        {
+          "videoId": "-DlMoJ2V6uk",
+          "position": 0,
+          "title": "Bad (2012 Remaster)",
+          "durationSeconds": 248
+        },
+        {
+          "videoId": "VtM-rHPwN7o",
+          "position": 1,
+          "title": "The Way You Make Me Feel (2012 Remaster)",
+          "durationSeconds": 299
+        },
+        {
+          "videoId": "MCE5MfEnVXw",
+          "position": 2,
+          "title": "Speed Demon (2012 Remaster)",
+          "durationSeconds": 243
+        },
+        {
+          "videoId": "7UoONw5ABpE",
+          "position": 3,
+          "title": "Liberian Girl (2012 Remastered Version)",
+          "durationSeconds": 233
+        },
+        {
+          "videoId": "kLkbrdO5umE",
+          "position": 4,
+          "title": "Just Good Friends (2012 Remaster)",
+          "durationSeconds": 247
+        },
+        {
+          "videoId": "GeAlVg5uehc",
+          "position": 5,
+          "title": "Another Part of Me (2012 Remaster)",
+          "durationSeconds": 235
+        },
+        {
+          "videoId": "8gqMRlN6mAA",
+          "position": 6,
+          "title": "Man in the Mirror (2012 Remaster)",
+          "durationSeconds": 319
+        },
+        {
+          "videoId": "P4bsgkiSGd4",
+          "position": 7,
+          "title": "I Just Can't Stop Loving You (2012 Remaster)",
+          "durationSeconds": 252
+        },
+        {
+          "videoId": "kCOmfSAdle8",
+          "position": 8,
+          "title": "Dirty Diana (2012 Remaster)",
+          "durationSeconds": 281
+        },
+        {
+          "videoId": "wkJTd_wKl0k",
+          "position": 9,
+          "title": "Smooth Criminal (2012 Remaster)",
+          "durationSeconds": 258
+        },
+        {
+          "videoId": "ToSon4gWsX0",
+          "position": 10,
+          "title": "Leave Me Alone (2012 Remaster)",
+          "durationSeconds": 281
+        }
+      ]
+    },
+    "OLAK5uy_nsZm9AscLdmJf4wE2Af8D3JvFzfPCKdEs": {
+      "playlistId": "OLAK5uy_nsZm9AscLdmJf4wE2Af8D3JvFzfPCKdEs",
+      "title": "Album - Dangerous",
+      "items": [
+        {
+          "videoId": "UGT_9ah_YFo",
+          "position": 0,
+          "title": "Jam",
+          "durationSeconds": 339
+        },
+        {
+          "videoId": "VL3oj6aYbrA",
+          "position": 1,
+          "title": "Why You Wanna Trip on Me",
+          "durationSeconds": 324
+        },
+        {
+          "videoId": "A5DXQVpkrvc",
+          "position": 2,
+          "title": "In the Closet",
+          "durationSeconds": 391
+        },
+        {
+          "videoId": "8IQS_8y-si0",
+          "position": 3,
+          "title": "She Drives Me Wild",
+          "durationSeconds": 220
+        },
+        {
+          "videoId": "qM19eRgOK1Q",
+          "position": 4,
+          "title": "Remember the Time",
+          "durationSeconds": 240
+        },
+        {
+          "videoId": "pjkAydPh8mI",
+          "position": 5,
+          "title": "Can't Let Her Get Away",
+          "durationSeconds": 299
+        },
+        {
+          "videoId": "cyCMuCFCkdk",
+          "position": 6,
+          "title": "Heal the World",
+          "durationSeconds": 385
+        },
+        {
+          "videoId": "m-y_IxPcx8U",
+          "position": 7,
+          "title": "Black or White",
+          "durationSeconds": 255
+        },
+        {
+          "videoId": "1dspo0Esmy0",
+          "position": 8,
+          "title": "Who Is It",
+          "durationSeconds": 394
+        },
+        {
+          "videoId": "dqjP5rTOQFc",
+          "position": 9,
+          "title": "Give In to Me",
+          "durationSeconds": 329
+        },
+        {
+          "videoId": "aIuPDFw9dRU",
+          "position": 10,
+          "title": "Will You Be There",
+          "durationSeconds": 460
+        },
+        {
+          "videoId": "0U28a3BvU1o",
+          "position": 11,
+          "title": "Keep the Faith",
+          "durationSeconds": 357
+        },
+        {
+          "videoId": "MId7TrChkHA",
+          "position": 12,
+          "title": "Gone Too Soon",
+          "durationSeconds": 202
+        },
+        {
+          "videoId": "anLXXtlgOTg",
+          "position": 13,
+          "title": "Dangerous",
+          "durationSeconds": 418
+        }
+      ]
+    },
+    "OLAK5uy_kcoRvXuX8AWWr5W2HyOPnwp4i11UfdryY": {
+      "playlistId": "OLAK5uy_kcoRvXuX8AWWr5W2HyOPnwp4i11UfdryY",
+      "title": "Album - Off the Wall",
+      "items": [
+        {
+          "videoId": "n3qQtSRmHxo",
+          "position": 0,
+          "title": "Don't Stop 'Til You Get Enough",
+          "durationSeconds": 366
+        },
+        {
+          "videoId": "OvzJZTkWYoY",
+          "position": 1,
+          "title": "Rock with You (Single Version)",
+          "durationSeconds": 221
+        },
+        {
+          "videoId": "zWaRajBJGiU",
+          "position": 2,
+          "title": "Workin' Day and Night",
+          "durationSeconds": 314
+        },
+        {
+          "videoId": "bzb2He1C_UU",
+          "position": 3,
+          "title": "Get on the Floor",
+          "durationSeconds": 278
+        },
+        {
+          "videoId": "g0ViBH7m4XA",
+          "position": 4,
+          "title": "Off the Wall",
+          "durationSeconds": 246
+        },
+        {
+          "videoId": "7He5c6PGDns",
+          "position": 5,
+          "title": "Girlfriend",
+          "durationSeconds": 185
+        },
+        {
+          "videoId": "BtjO1gyBzPg",
+          "position": 6,
+          "title": "She's Out of My Life",
+          "durationSeconds": 219
+        },
+        {
+          "videoId": "_3h7wQxdM3A",
+          "position": 7,
+          "title": "I Can't Help It",
+          "durationSeconds": 270
+        },
+        {
+          "videoId": "G1fll9DHS1w",
+          "position": 8,
+          "title": "It's the Falling in Love",
+          "durationSeconds": 228
+        },
+        {
+          "videoId": "3w75_OUcRXs",
+          "position": 9,
+          "title": "Burn This Disco Out",
+          "durationSeconds": 222
+        }
+      ]
+    },
+    "OLAK5uy_k5vlPXVL5q1Hecoga1_JJVZ41W3BzNDY4": {
+      "playlistId": "OLAK5uy_k5vlPXVL5q1Hecoga1_JJVZ41W3BzNDY4",
+      "title": "Album - We Are The World",
+      "items": [
+        {
+          "videoId": "mIqhl0rH0Wc",
+          "position": 0,
+          "title": "We Are The World",
+          "durationSeconds": 428
+        }
+      ]
+    },
+    "OLAK5uy_ntPPj4_x9NnIkT2ySBbOojRMuI4giHcZw": {
+      "playlistId": "OLAK5uy_ntPPj4_x9NnIkT2ySBbOojRMuI4giHcZw",
+      "title": "Album - Incesticide",
+      "items": [
+        {
+          "videoId": "paxCkni3ahU",
+          "position": 0,
+          "title": "Dive",
+          "durationSeconds": 235
+        },
+        {
+          "videoId": "21JfDpX8ulg",
+          "position": 1,
+          "title": "Sliver",
+          "durationSeconds": 137
+        },
+        {
+          "videoId": "Hu1J03v-nY4",
+          "position": 2,
+          "title": "Stain",
+          "durationSeconds": 161
+        },
+        {
+          "videoId": "2jPzr16mWTQ",
+          "position": 3,
+          "title": "Been A Son (BBC Mark Goodier Session)",
+          "durationSeconds": 116
+        },
+        {
+          "videoId": "629MUSrZVVs",
+          "position": 4,
+          "title": "Turnaround (BBC John Peel Session 1990)",
+          "durationSeconds": 140
+        },
+        {
+          "videoId": "sIg1ApHMO2E",
+          "position": 5,
+          "title": "Molly's Lips (BBC John Peel Session 1990)",
+          "durationSeconds": 115
+        },
+        {
+          "videoId": "tw4VCu6JKkY",
+          "position": 6,
+          "title": "Son Of A Gun (BBC John Peel Session 1990)",
+          "durationSeconds": 169
+        },
+        {
+          "videoId": "euqdJRKbMdg",
+          "position": 7,
+          "title": "(New Wave) Polly (BBC Mark Goodier Session)",
+          "durationSeconds": 108
+        },
+        {
+          "videoId": "hOF9BwumtNg",
+          "position": 8,
+          "title": "Beeswax",
+          "durationSeconds": 171
+        },
+        {
+          "videoId": "FnHdS2H18MQ",
+          "position": 9,
+          "title": "Downer",
+          "durationSeconds": 104
+        },
+        {
+          "videoId": "DgGb7oULss8",
+          "position": 10,
+          "title": "Mexican Seafood",
+          "durationSeconds": 116
+        },
+        {
+          "videoId": "goDwSBqUUbM",
+          "position": 11,
+          "title": "Hairspray Queen",
+          "durationSeconds": 254
+        },
+        {
+          "videoId": "swbawezUc3k",
+          "position": 12,
+          "title": "Aero Zeppelin",
+          "durationSeconds": 282
+        },
+        {
+          "videoId": "273w2H_9kMM",
+          "position": 13,
+          "title": "Big Long Now",
+          "durationSeconds": 304
+        },
+        {
+          "videoId": "AE3ynTXTm_8",
+          "position": 14,
+          "title": "Aneurysm",
+          "durationSeconds": 276
+        }
+      ]
+    },
+    "OLAK5uy_nswo1jp2sgcPk7n2cCRlEiEMfA6xLEqHE": {
+      "playlistId": "OLAK5uy_nswo1jp2sgcPk7n2cCRlEiEMfA6xLEqHE",
+      "title": "Album - In Utero (20th Anniversary Remaster)",
+      "items": [
+        {
+          "videoId": "GrLUUVfKeUw",
+          "position": 0,
+          "title": "Serve The Servants",
+          "durationSeconds": 218
+        },
+        {
+          "videoId": "1ppZcWfmKCc",
+          "position": 1,
+          "title": "Scentless Apprentice",
+          "durationSeconds": 229
+        },
+        {
+          "videoId": "8eGY-4OALgM",
+          "position": 2,
+          "title": "Heart-Shaped Box",
+          "durationSeconds": 282
+        },
+        {
+          "videoId": "JtWaCViY_tc",
+          "position": 3,
+          "title": "Rape Me",
+          "durationSeconds": 170
+        },
+        {
+          "videoId": "C-deMfnLtMI",
+          "position": 4,
+          "title": "Frances Farmer Will Have Her Revenge On Seattle",
+          "durationSeconds": 251
+        },
+        {
+          "videoId": "11G9j9utRCs",
+          "position": 5,
+          "title": "Dumb",
+          "durationSeconds": 152
+        },
+        {
+          "videoId": "Uyen5gPGEC8",
+          "position": 6,
+          "title": "Very Ape",
+          "durationSeconds": 116
+        },
+        {
+          "videoId": "X0d2f_EqXNc",
+          "position": 7,
+          "title": "Milk It",
+          "durationSeconds": 235
+        },
+        {
+          "videoId": "16R8njf0a74",
+          "position": 8,
+          "title": "Pennyroyal Tea",
+          "durationSeconds": 219
+        },
+        {
+          "videoId": "Q-AtW4wfnDE",
+          "position": 9,
+          "title": "Radio Friendly Unit Shifter",
+          "durationSeconds": 292
+        },
+        {
+          "videoId": "alP0TiwehM0",
+          "position": 10,
+          "title": "Tourette's",
+          "durationSeconds": 96
+        },
+        {
+          "videoId": "Ba_08WWIWV8",
+          "position": 11,
+          "title": "All Apologies",
+          "durationSeconds": 234
+        }
+      ]
+    },
+    "OLAK5uy_ky-ihvTuvMxTWOsW_ICT6ZQQgqU62NrTA": {
+      "playlistId": "OLAK5uy_ky-ihvTuvMxTWOsW_ICT6ZQQgqU62NrTA",
+      "title": "Album - MTV Unplugged In New York",
+      "items": [
+        {
+          "videoId": "gyOF8CopyGo",
+          "position": 0,
+          "title": "About A Girl (Live)",
+          "durationSeconds": 218
+        },
+        {
+          "videoId": "5BUOdyGcJ8U",
+          "position": 1,
+          "title": "Come As You Are (Live)",
+          "durationSeconds": 254
+        },
+        {
+          "videoId": "vv0qb5oo-cA",
+          "position": 2,
+          "title": "Jesus Doesn't Want Me For A Sunbeam (Live)",
+          "durationSeconds": 278
+        },
+        {
+          "videoId": "pXBvuBSYaxc",
+          "position": 3,
+          "title": "The Man Who Sold The World (Live)",
+          "durationSeconds": 262
+        },
+        {
+          "videoId": "O7_RCk9nClM",
+          "position": 4,
+          "title": "Pennyroyal Tea (Live)",
+          "durationSeconds": 221
+        },
+        {
+          "videoId": "gvMBgihe3n8",
+          "position": 5,
+          "title": "Dumb (Live)",
+          "durationSeconds": 173
+        },
+        {
+          "videoId": "u0TTnzv8lOo",
+          "position": 6,
+          "title": "Polly (Live)",
+          "durationSeconds": 197
+        },
+        {
+          "videoId": "VHn7BpHRUfU",
+          "position": 7,
+          "title": "On A Plain (Live)",
+          "durationSeconds": 225
+        },
+        {
+          "videoId": "qFA6eC-F6nE",
+          "position": 8,
+          "title": "Something In The Way (Live)",
+          "durationSeconds": 242
+        },
+        {
+          "videoId": "fLnRP8SiLvA",
+          "position": 9,
+          "title": "Plateau (Live)",
+          "durationSeconds": 219
+        },
+        {
+          "videoId": "2UlDhu9ye00",
+          "position": 10,
+          "title": "Oh Me (Live)",
+          "durationSeconds": 207
+        },
+        {
+          "videoId": "5udeKRQFt80",
+          "position": 11,
+          "title": "Lake Of Fire (Live)",
+          "durationSeconds": 176
+        },
+        {
+          "videoId": "foHC99n3hTM",
+          "position": 12,
+          "title": "All Apologies (Live)",
+          "durationSeconds": 264
+        },
+        {
+          "videoId": "IZFYTp8bZ00",
+          "position": 13,
+          "title": "Where Did You Sleep Last Night (Live)",
+          "durationSeconds": 307
+        }
+      ]
+    },
+    "OLAK5uy_mgHASFQiRsEQ7h6nYuUmCcKJVyf6yiR4M": {
+      "playlistId": "OLAK5uy_mgHASFQiRsEQ7h6nYuUmCcKJVyf6yiR4M",
+      "title": "Album - A Day At The Races",
+      "items": [
+        {
+          "videoId": "qyu0ubOLgO0",
+          "position": 0,
+          "title": "Tie Your Mother Down",
+          "durationSeconds": 288
+        },
+        {
+          "videoId": "LndaKc295gY",
+          "position": 1,
+          "title": "You Take My Breath Away",
+          "durationSeconds": 307
+        },
+        {
+          "videoId": "c2SWp_gO0L8",
+          "position": 2,
+          "title": "Long Away",
+          "durationSeconds": 214
+        },
+        {
+          "videoId": "x_lzCVI9sb8",
+          "position": 3,
+          "title": "The Millionaire Waltz",
+          "durationSeconds": 296
+        },
+        {
+          "videoId": "rSBhz5DQsC8",
+          "position": 4,
+          "title": "You And I",
+          "durationSeconds": 207
+        },
+        {
+          "videoId": "poobWJNbucs",
+          "position": 5,
+          "title": "Somebody To Love",
+          "durationSeconds": 297
+        },
+        {
+          "videoId": "0NqUsaSf8mg",
+          "position": 6,
+          "title": "White Man",
+          "durationSeconds": 299
+        },
+        {
+          "videoId": "kg6KmV-SAMk",
+          "position": 7,
+          "title": "Good Old-Fashioned Lover Boy",
+          "durationSeconds": 174
+        },
+        {
+          "videoId": "gOXe8cTLsvE",
+          "position": 8,
+          "title": "Drowse",
+          "durationSeconds": 224
+        },
+        {
+          "videoId": "e8pF5bEtBkI",
+          "position": 9,
+          "title": "Teo Torriatte (Let Us Cling Together)",
+          "durationSeconds": 356
+        }
+      ]
+    },
+    "OLAK5uy_mQGa-V4qspfisNHu1kXthY1w93yJNT0rw": {
+      "playlistId": "OLAK5uy_mQGa-V4qspfisNHu1kXthY1w93yJNT0rw",
+      "title": "Album - A Night At The Opera",
+      "items": [
+        {
+          "videoId": "FJNGJZPlkmw",
+          "position": 0,
+          "title": "Death On Two Legs (Dedicated To...)",
+          "durationSeconds": 224
+        },
+        {
+          "videoId": "uLc8MNNxP-s",
+          "position": 1,
+          "title": "Lazing On A Sunday Afternoon",
+          "durationSeconds": 68
+        },
+        {
+          "videoId": "ZKq2DsMZwdo",
+          "position": 2,
+          "title": "I'm In Love With My Car",
+          "durationSeconds": 185
+        },
+        {
+          "videoId": "ir2Wo-jYnL4",
+          "position": 3,
+          "title": "You're My Best Friend",
+          "durationSeconds": 171
+        },
+        {
+          "videoId": "59CawSTBUTk",
+          "position": 4,
+          "title": "'39",
+          "durationSeconds": 211
+        },
+        {
+          "videoId": "GjPJRXpZyIk",
+          "position": 5,
+          "title": "Sweet Lady",
+          "durationSeconds": 243
+        },
+        {
+          "videoId": "TsJlVVcuvGQ",
+          "position": 6,
+          "title": "Seaside Rendezvous",
+          "durationSeconds": 135
+        },
+        {
+          "videoId": "4CiYXKo5DJk",
+          "position": 7,
+          "title": "The Prophet's Song",
+          "durationSeconds": 501
+        },
+        {
+          "videoId": "_IL77qFKgRw",
+          "position": 8,
+          "title": "Love of My Life",
+          "durationSeconds": 218
+        },
+        {
+          "videoId": "vzRU8LbCdqA",
+          "position": 9,
+          "title": "Good Company",
+          "durationSeconds": 204
+        },
+        {
+          "videoId": "BSTsnWoslP4",
+          "position": 10,
+          "title": "Bohemian Rhapsody",
+          "durationSeconds": 355
+        },
+        {
+          "videoId": "UKqccFzRXnc",
+          "position": 11,
+          "title": "God Save the Queen",
+          "durationSeconds": 76
+        }
+      ]
+    },
+    "OLAK5uy_mCDOdcHY6mzvx9UpBrntSeI1-Rz6ms_4M": {
+      "playlistId": "OLAK5uy_mCDOdcHY6mzvx9UpBrntSeI1-Rz6ms_4M",
+      "title": "Album - Jazz",
+      "items": [
+        {
+          "videoId": "2Nhs80rLocs",
+          "position": 0,
+          "title": "Mustapha",
+          "durationSeconds": 182
+        },
+        {
+          "videoId": "bIxyugO_Sd4",
+          "position": 1,
+          "title": "Fat Bottomed Girls",
+          "durationSeconds": 258
+        },
+        {
+          "videoId": "jBnErOSUad4",
+          "position": 2,
+          "title": "Jealousy",
+          "durationSeconds": 194
+        },
+        {
+          "videoId": "FsfDz6jXZ6s",
+          "position": 3,
+          "title": "Bicycle Race",
+          "durationSeconds": 184
+        },
+        {
+          "videoId": "-BV9QaHP7ok",
+          "position": 4,
+          "title": "If You Can't Beat Them",
+          "durationSeconds": 256
+        },
+        {
+          "videoId": "mPzBiFXx3_Y",
+          "position": 5,
+          "title": "Let Me Entertain You",
+          "durationSeconds": 187
+        },
+        {
+          "videoId": "hAvPRuXYJhQ",
+          "position": 6,
+          "title": "Dead On Time",
+          "durationSeconds": 204
+        },
+        {
+          "videoId": "Zi8Rc2i2g8c",
+          "position": 7,
+          "title": "In Only Seven Days",
+          "durationSeconds": 150
+        },
+        {
+          "videoId": "aLaOgZ8-Lg8",
+          "position": 8,
+          "title": "Dreamer's Ball",
+          "durationSeconds": 211
+        },
+        {
+          "videoId": "HxLZVmwycmE",
+          "position": 9,
+          "title": "Fun It",
+          "durationSeconds": 210
+        },
+        {
+          "videoId": "m9QF66QM2dg",
+          "position": 10,
+          "title": "Leaving Home Ain't Easy",
+          "durationSeconds": 196
+        },
+        {
+          "videoId": "ixCZBef9Hws",
+          "position": 11,
+          "title": "Don't Stop Me Now",
+          "durationSeconds": 210
+        },
+        {
+          "videoId": "dYOo2TrM5DQ",
+          "position": 12,
+          "title": "More Of That Jazz",
+          "durationSeconds": 257
+        }
+      ]
+    },
+    "OLAK5uy_np9GpkNyTba7d4krH5tDtKpBGtkE8XgBk": {
+      "playlistId": "OLAK5uy_np9GpkNyTba7d4krH5tDtKpBGtkE8XgBk",
+      "title": "Album - News Of The World",
+      "items": [
+        {
+          "videoId": "6eCIQSHY8UI",
+          "position": 0,
+          "title": "We Will Rock You",
+          "durationSeconds": 123
+        },
+        {
+          "videoId": "32C0ohT-JFU",
+          "position": 1,
+          "title": "We Are the Champions",
+          "durationSeconds": 180
+        },
+        {
+          "videoId": "bfOFI5CG1So",
+          "position": 2,
+          "title": "Sheer Heart Attack",
+          "durationSeconds": 208
+        },
+        {
+          "videoId": "kOeqGZ9GNt0",
+          "position": 3,
+          "title": "All Dead, All Dead",
+          "durationSeconds": 190
+        },
+        {
+          "videoId": "zvR2u6Htpd8",
+          "position": 4,
+          "title": "Spread Your Wings",
+          "durationSeconds": 275
+        },
+        {
+          "videoId": "n_s98ZSHNec",
+          "position": 5,
+          "title": "Fight From The Inside",
+          "durationSeconds": 187
+        },
+        {
+          "videoId": "Hk4NwZiIS4g",
+          "position": 6,
+          "title": "Get Down, Make Love",
+          "durationSeconds": 231
+        },
+        {
+          "videoId": "fNxrXxvOgd0",
+          "position": 7,
+          "title": "Sleeping On The Sidewalk",
+          "durationSeconds": 188
+        },
+        {
+          "videoId": "Mri_gyGxP80",
+          "position": 8,
+          "title": "Who Needs You",
+          "durationSeconds": 189
+        },
+        {
+          "videoId": "UUSUxwiAFd4",
+          "position": 9,
+          "title": "It's Late",
+          "durationSeconds": 388
+        },
+        {
+          "videoId": "ChhhDCgdy-4",
+          "position": 10,
+          "title": "My Melancholy Blues",
+          "durationSeconds": 212
+        }
+      ]
+    },
+    "OLAK5uy_lSoXQZ7J7hAxiHFcj42u3cYs2eTD1fXCs": {
+      "playlistId": "OLAK5uy_lSoXQZ7J7hAxiHFcj42u3cYs2eTD1fXCs",
+      "title": "Album - Sheer Heart Attack",
+      "items": [
+        {
+          "videoId": "zH31RUUoPSI",
+          "position": 0,
+          "title": "Brighton Rock",
+          "durationSeconds": 311
+        },
+        {
+          "videoId": "cC_9nc4QOgQ",
+          "position": 1,
+          "title": "Killer Queen",
+          "durationSeconds": 181
+        },
+        {
+          "videoId": "hl6XT0Hjty4",
+          "position": 2,
+          "title": "Tenement Funster",
+          "durationSeconds": 167
+        },
+        {
+          "videoId": "pk2uDgSzRjk",
+          "position": 3,
+          "title": "Flick Of The Wrist",
+          "durationSeconds": 198
+        },
+        {
+          "videoId": "gtNYXaRspwg",
+          "position": 4,
+          "title": "Lily Of The Valley",
+          "durationSeconds": 105
+        },
+        {
+          "videoId": "lDFkS5MPDsI",
+          "position": 5,
+          "title": "Now I'm Here",
+          "durationSeconds": 253
+        },
+        {
+          "videoId": "s8J0kWXMhlY",
+          "position": 6,
+          "title": "In The Lap Of The Gods",
+          "durationSeconds": 203
+        },
+        {
+          "videoId": "8CC8c-3ZpSs",
+          "position": 7,
+          "title": "Stone Cold Crazy",
+          "durationSeconds": 134
+        },
+        {
+          "videoId": "lPcQEe-U6mg",
+          "position": 8,
+          "title": "Dear Friends",
+          "durationSeconds": 68
+        },
+        {
+          "videoId": "lpxwmKKaE8o",
+          "position": 9,
+          "title": "Misfire",
+          "durationSeconds": 110
+        },
+        {
+          "videoId": "Q29gLzf036E",
+          "position": 10,
+          "title": "Bring Back That Leroy Brown",
+          "durationSeconds": 136
+        },
+        {
+          "videoId": "1tfxhZYQbpg",
+          "position": 11,
+          "title": "She Makes Me (Stormtrooper In Stilettos)",
+          "durationSeconds": 250
+        },
+        {
+          "videoId": "vJzpR_7OBmA",
+          "position": 12,
+          "title": "In the Lap of the Gods...Revisited",
+          "durationSeconds": 227
+        }
+      ]
+    },
+    "OLAK5uy_n2kCu60rakm74hHNASKeTOJ7FrA3m5aJI": {
+      "playlistId": "OLAK5uy_n2kCu60rakm74hHNASKeTOJ7FrA3m5aJI",
+      "title": "Album - The Game",
+      "items": [
+        {
+          "videoId": "vRfaPCsEfg0",
+          "position": 0,
+          "title": "Play The Game",
+          "durationSeconds": 213
+        },
+        {
+          "videoId": "qUwYtFA_nMo",
+          "position": 1,
+          "title": "Dragon Attack",
+          "durationSeconds": 259
+        },
+        {
+          "videoId": "uff4dVm0lrM",
+          "position": 2,
+          "title": "Another One Bites The Dust",
+          "durationSeconds": 215
+        },
+        {
+          "videoId": "81jLTt5zbwA",
+          "position": 3,
+          "title": "Need Your Loving Tonight",
+          "durationSeconds": 170
+        },
+        {
+          "videoId": "pSnWoUZJSj8",
+          "position": 4,
+          "title": "Crazy Little Thing Called Love",
+          "durationSeconds": 164
+        },
+        {
+          "videoId": "iNJJldNwfuM",
+          "position": 5,
+          "title": "Rock It (Prime Jive)",
+          "durationSeconds": 274
+        },
+        {
+          "videoId": "FS_MExfUCfQ",
+          "position": 6,
+          "title": "Don't Try Suicide",
+          "durationSeconds": 233
+        },
+        {
+          "videoId": "WplseYTktiQ",
+          "position": 7,
+          "title": "Sail Away Sweet Sister",
+          "durationSeconds": 214
+        },
+        {
+          "videoId": "ipvFrmSjvHw",
+          "position": 8,
+          "title": "Coming Soon",
+          "durationSeconds": 171
+        },
+        {
+          "videoId": "h-aOKVOAqDo",
+          "position": 9,
+          "title": "Save Me",
+          "durationSeconds": 230
+        }
+      ]
+    },
+    "OLAK5uy_lxnp1PBAQXGhfc16CC_caReFH9eST9BDs": {
+      "playlistId": "OLAK5uy_lxnp1PBAQXGhfc16CC_caReFH9eST9BDs",
+      "title": "Album - The Works",
+      "items": [
+        {
+          "videoId": "g9L-hOwKcHQ",
+          "position": 0,
+          "title": "Radio Ga Ga",
+          "durationSeconds": 349
+        },
+        {
+          "videoId": "otY2yW4oBFg",
+          "position": 1,
+          "title": "Tear It Up",
+          "durationSeconds": 205
+        },
+        {
+          "videoId": "UhlYnrJimow",
+          "position": 2,
+          "title": "It's A Hard Life",
+          "durationSeconds": 247
+        },
+        {
+          "videoId": "KVlqLn24FSM",
+          "position": 3,
+          "title": "Man On The Prowl",
+          "durationSeconds": 206
+        },
+        {
+          "videoId": "K4HW_hyE7XI",
+          "position": 4,
+          "title": "Machines (or 'Back To Humans')",
+          "durationSeconds": 308
+        },
+        {
+          "videoId": "tiLWy9zZSRQ",
+          "position": 5,
+          "title": "I Want to Break Free",
+          "durationSeconds": 199
+        },
+        {
+          "videoId": "bKzSwrCWTTY",
+          "position": 6,
+          "title": "Keep Passing The Open Windows",
+          "durationSeconds": 322
+        },
+        {
+          "videoId": "DFnYRJGMIIY",
+          "position": 7,
+          "title": "Hammer to Fall",
+          "durationSeconds": 266
+        },
+        {
+          "videoId": "DHXUKrKQxaE",
+          "position": 8,
+          "title": "Is This the World We Created...?",
+          "durationSeconds": 135
+        }
+      ]
+    },
+    "OLAK5uy_mDzzNv1S3QAdePtznu_t9im6abyj5_QEM": {
+      "playlistId": "OLAK5uy_mDzzNv1S3QAdePtznu_t9im6abyj5_QEM",
+      "title": "Album - Beggars Banquet",
+      "items": [
+        {
+          "videoId": "DfgmjtukS7g",
+          "position": 0,
+          "title": "Sympathy For The Devil",
+          "durationSeconds": 378
+        },
+        {
+          "videoId": "KrdoLrPrX0U",
+          "position": 1,
+          "title": "No Expectations",
+          "durationSeconds": 236
+        },
+        {
+          "videoId": "5ri6FtCktCw",
+          "position": 2,
+          "title": "Dear Doctor",
+          "durationSeconds": 202
+        },
+        {
+          "videoId": "hBPEDYDO2Vc",
+          "position": 3,
+          "title": "Parachute Woman",
+          "durationSeconds": 140
+        },
+        {
+          "videoId": "5O8wa3vY1pM",
+          "position": 4,
+          "title": "Jigsaw Puzzle",
+          "durationSeconds": 366
+        },
+        {
+          "videoId": "hU8o6usr_oU",
+          "position": 5,
+          "title": "Street Fighting Man",
+          "durationSeconds": 195
+        },
+        {
+          "videoId": "yQg-J3wS9IM",
+          "position": 6,
+          "title": "Prodigal Son",
+          "durationSeconds": 171
+        },
+        {
+          "videoId": "umWuNsJKRps",
+          "position": 7,
+          "title": "Stray Cat Blues",
+          "durationSeconds": 278
+        },
+        {
+          "videoId": "3hzlCHl7PWc",
+          "position": 8,
+          "title": "Factory Girl",
+          "durationSeconds": 129
+        },
+        {
+          "videoId": "zGFjF3qkOX4",
+          "position": 9,
+          "title": "Salt Of The Earth",
+          "durationSeconds": 288
+        }
+      ]
+    }
+  }
+}

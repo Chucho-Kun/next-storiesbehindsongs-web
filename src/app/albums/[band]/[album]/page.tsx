@@ -7,12 +7,15 @@ import {
   getPopularStories,
   getStoriesByAlbum,
 } from "@/db/queries";
+import { getAlbumPlaylist } from "@/lib/album-playlists";
+import { loadAlbumPlaylists } from "@/lib/album-playlists-server";
 import {
   buildAlbumBreadcrumbJsonLd,
   buildAlbumJsonLd,
   buildAlbumMetadata,
 } from "@/lib/album-seo";
 import { jsonLdString } from "@/lib/story-seo";
+import { parseYouTubeSource } from "@/lib/youtube";
 import { AlbumDetail } from "@/shared/sections/AlbumDetail";
 
 type Params = { band: string; album: string };
@@ -21,6 +24,7 @@ type Params = { band: string; album: string };
 export const revalidate = 60;
 
 const loadAlbum = cache(getAlbumBySlugs);
+const loadPlaylists = cache(loadAlbumPlaylists);
 
 export async function generateStaticParams(): Promise<Params[]> {
   return getAllAlbumSlugs();
@@ -43,7 +47,15 @@ export default async function AlbumPage({ params }: { params: Promise<Params> })
   const data = await loadAlbum(band, album);
   if (!data) notFound();
 
-  const jsonLd = [buildAlbumBreadcrumbJsonLd(data), buildAlbumJsonLd(data)];
+  const source = parseYouTubeSource(data.url);
+  const playlist =
+    source?.kind === "playlist"
+      ? getAlbumPlaylist(await loadPlaylists(), source.id)
+      : null;
+  const jsonLd = [
+    buildAlbumBreadcrumbJsonLd(data),
+    buildAlbumJsonLd(data, playlist?.items ?? null),
+  ];
 
   const albumStories = await getStoriesByAlbum(data.band.slug, data.name, undefined, 3);
   const relatedStories =
@@ -69,6 +81,7 @@ export default async function AlbumPage({ params }: { params: Promise<Params> })
         relatedStories={relatedStories}
         relatedTitle={relatedTitle}
         adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+        playlist={playlist}
       />
     </>
   );
