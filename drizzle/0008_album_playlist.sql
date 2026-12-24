@@ -1,0 +1,1 @@
+ALTER TABLE "albums" ADD COLUMN "youtube_thumbnail_id" varchar(16);

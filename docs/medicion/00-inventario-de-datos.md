@@ -48,7 +48,7 @@ vínculo AdSense–GA4 se validó el 2026-12-07 con las métricas
 | `stories` | 75 | Universo de URLs y señal de popularidad; `views` se incrementa en cada carga de `/read/`. |
 | `bands` | 8 | Agrupación de contenido y páginas de banda. |
 | `tags` | 51 | Clústeres temáticos y enlazado interno. |
-| `albums` | 32 | Contexto editorial, no se mide. |
+| `albums` | 32 | Contexto editorial y señal de popularidad; `views` se incrementa en cada carga de `/albums/{banda}/{álbum}/`. |
 | `story_tags` | puente | Distribución de historias por tag. |
 
 **`stories.views` es un contador en vivo (SPEC 12):** cada carga de
@@ -77,6 +77,32 @@ Límites que hay que tener presentes al interpretarlo:
 - **Coste de escritura:** `views` está indexado (`stories_views_idx`) y cada
   incremento es un update no-HOT (reescribe heap e índice). A esta escala es
   aceptable; el esquema no se toca.
+
+**`albums.views` es un contador en vivo (SPEC 36):** cada carga de
+`/albums/{banda}/{álbum}/` incrementa la cifra del álbum en 1 mediante un beacon
+al endpoint interno `/api/album-views/`. El incremento es atómico (`UPDATE ...
+SET views = views + 1 ... RETURNING views`) y el número de la ficha se corrige
+en la misma carga con el total devuelto por el servidor. El contador no toca
+`updated_at`, de modo que la URL versionada de la portada (`?v=`) no cambia con
+las visitas.
+
+Límites y uso:
+
+- **Misma configuración que `stories.views`:** cada carga cuenta sin
+  deduplicación, anónimo y sin cookies; no hay filtro de bots ni rate limit. Un
+  F5, back/forward y la navegación cliente A→B→A cuentan; el bfcache no, y los
+  bots que no ejecutan JavaScript tampoco.
+- **Solo `/albums/{banda}/{álbum}/` incrementa.** La portada, `/bands/{banda}/`,
+  el `AlbumShelf`, la búsqueda y la sección «Albums More Popular» solo enlazan.
+- **La portada ordena con `albums.views`** («Albums More Popular», top 10 con
+  `views > 0` y desempate `id DESC`, oculta si no hay ninguno). Es una señal de
+  popularidad editorial, no una métrica comparable con GA4.
+- **El resto del sitio va por ISR** de 60 s por instancia (la sección de la
+  portada puede mostrar el orden con hasta un minuto de retraso en recarga
+  dura; la ficha del álbum se corrige al instante).
+- **Coste de escritura:** `views` está indexado (`albums_views_idx`) y cada
+  incremento es un update no-HOT. A 32 filas y el volumen actual es
+  despreciable; se acepta sin tocar el esquema de escritura.
 
 ## Eventos del sitio (GA4)
 

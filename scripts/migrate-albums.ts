@@ -9,7 +9,7 @@ import {
 } from "../src/lib/album-cover";
 import {
   normalizeLegacyYouTubeUrl,
-  parseYouTubeId,
+  parseYouTubeSource,
 } from "../src/lib/youtube";
 
 const COVER_USER_AGENT = "storiesbehindsongs-album-migration/1.0";
@@ -30,7 +30,7 @@ async function migrateUrls() {
   const pending: { id: number; url: string }[] = [];
 
   for (const row of rows) {
-    if (parseYouTubeId(row.url)) {
+    if (parseYouTubeSource(row.url)) {
       alreadyValid += 1;
       continue;
     }

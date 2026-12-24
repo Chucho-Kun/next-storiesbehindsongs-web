@@ -45,6 +45,18 @@ export function youtubeEmbedUrl(youtubeId: string): string {
   return `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1`;
 }
 
+export function youtubePlaylistUrl(playlistId: string): string {
+  return `https://www.youtube.com/playlist?list=${playlistId}`;
+}
+
+export function youtubePlaylistEmbedUrl(playlistId: string): string {
+  return `https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}&autoplay=1`;
+}
+
 export function videoPlayParams(youtubeId: string, location: VideoLocation) {
   return { youtube_id: youtubeId, location };
+}
+
+export function playlistPlayParams(playlistId: string, location: VideoLocation) {
+  return { youtube_playlist_id: playlistId, location };
 }

@@ -29,6 +29,8 @@ function album(overrides: Partial<AlbumDetail> = {}): AlbumDetail {
     coverUrl: null,
     sources: null,
     url: "https://example.com",
+    youtubeThumbnailId: null,
+    views: 0,
     band: {
       id: 1,
       slug: "the-beatles",

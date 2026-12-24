@@ -1294,3 +1294,50 @@ bloques, contenido ni variables de entorno.**
   2,5 s absoluto solo con campo/CrUX cuando exista. SPEC 33 y SPEC 34 siguen
   abiertas (primeras fechas posibles 2027-01-13 y 2027-03-18). Plan:
   `docs/superpowers/plans/2026-12-21-ingresos-adsense-enfoque-mixto.md`.
+
+### SPEC 36 — Contador de visitas en álbumes, «Albums More Popular» y videos de YouTube
+
+**Estado: implementado en código y datos el 2026-12-24 en la rama
+`feat/spec-36-album-views-popular-albums`; pendiente de merge y push a `main`
+(Railway autodespliega `main`).**
+
+- **Contador de álbumes:** `albums.views` (`integer NOT NULL DEFAULT 0`) e
+  índice `albums_views_idx (views DESC, id DESC)` (migración
+  `drizzle/0007_album_views.sql`, aplicada en Railway). `getAlbumBySlugs`
+  devuelve `views`; `incrementAlbumViews` hace un único `UPDATE ... RETURNING`
+  sin tocar `updated_at`; `getPopularAlbums` filtra `views > 0`, ordena
+  `views DESC, id DESC` y no expone `views`.
+- **Endpoint y UI:** `POST /api/album-views/` con la misma validación que
+  `/api/views/` (200 con `Cache-Control: no-store`, 400, 404, 405 en GET, sin
+  308 en la barra final). `AlbumViews` muestra el valor inicial y lo corrige al
+  montar con un solo incremento por montaje; icono de ojo junto al año en
+  `AlbumDetail`. Verificado en dev/headless: `Bleach` suma 1, `/bands/` no
+  incrementa, `updated_at` y `?v=` no cambian.
+- **«Albums More Popular»:** `PopularAlbums` (servidor) en el home entre
+  `PopularBands` y el `AdSlot`; oculta si no hay `views > 0`, hasta 10
+  portadas clicables de 120 px con `AlbumCover` (`sizes="120px"`, `fit="cover"`),
+  sin nombres visibles ni totales, `aria-label` con álbum y banda, scroll
+  interno por debajo de `xl` y sin scroll horizontal de página a 390–1440 px.
+- **Playlists oficiales de YouTube (aprobado 2026-12-24):** `albums.url` acepta
+  video o playlist (`parsers` nuevos en `src/lib/youtube.ts`, `parseYouTubeId`
+  intacto para historias). Migración `drizzle/0008_album_playlist.sql` añade
+  `albums.youtube_thumbnail_id` nullable (aplicada en Railway). El admin
+  valida/normaliza ambas URLs y resuelve la miniatura por oEmbed; `VideoFacade`
+  reproduce con `youtube-nocookie.com/embed/videoseries?list=…` y emite
+  `video_play` con `youtube_playlist_id`. Las 16 páginas caídas se actualizaron
+  desde `/admin/albums/` con playlists oficiales `OLAK5uy_…` (We Are the World
+  usa la playlist oficial de 1 pista aprobada); las otras 16 conservan su video
+  individual. 5 bandas afectadas, 25 `updated_at` cambiados; nombre, año,
+  contexto, fuentes y bytes de portada intactos. Auditoría final **32/32**
+  reproducibles y embebibles. Registro en
+  `docs/operacion/12-auditoria-videos-albumes.md` y
+  `docs/operacion/02-formulario-albumes.md`.
+- **Docs y verificación:** `docs/medicion/00-inventario-de-datos.md`,
+  `docs/estrategia/01-seo.md`, `docs/medicion/01-taxonomia-eventos.md`,
+  `docs/README.md`. `npm run build`, `npx tsc --noEmit`, `npm run lint`
+  (0 errores; 4 warnings preexistentes) y `npm test` (236/236) pasan. Los datos
+  de prueba de `albums.views` se revirtieron a 0 antes de cerrar.
+- **Pendiente:** merge y push a `main` (requiere autorización explícita);
+  aplicar/verificar migraciones antes del deploy en Railway; medir a 14 y 28
+  días la navegación desde `/` a `/albums/*`, PV de `/` y `/albums/*` y
+  impresiones AdSense home/álbumes.

@@ -64,7 +64,8 @@
 
   | Parámetro | Tipo | Descripción |
   | --- | --- | --- |
-  | `youtube_id` | string | ID de 11 caracteres del video. |
+  | `youtube_id` | string | ID de 11 caracteres del video. Ausente cuando se reproduce una playlist. |
+  | `youtube_playlist_id` | string | ID de la playlist cuando la fachada abre una playlist de álbum (p. ej. `OLAK5uy_…`). Ausente en videos individuales. |
   | `location` | string | `story_video` (ficha), `album_video` (álbum), `video_page` (`/videos/`), `short_page` (`/videoclip/`) o `top_beatles_songs` (`/top-the-beatles-songs/`, SPEC 32). |
 
 - **Uso:** mide cuánta gente reproduce desde la fachada. Sin JavaScript el clic
@@ -350,6 +351,10 @@ código:
   `views` es una señal de popularidad con sus propios límites (ver
   [00-inventario-de-datos.md](00-inventario-de-datos.md)), no una métrica de
   tráfico.
+- Las vistas de `albums.views` tampoco emiten evento de GA4: el beacon a
+  `/api/album-views/` solo incrementa el contador del álbum y devuelve el total.
+  La sección «Albums More Popular» de la portada no añade eventos de clic; su
+  efecto se lee con las páginas vistas actuales de `/` y `/albums/*`.
 - Ingresos por evento: AdSense no expone ingreso por evento en el cliente.
 - Datos de menores o categorías sensibles: no aplica al contenido actual, pero
   se revisa si se publican historias con temáticas de riesgo.

@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  playlistPlayParams,
   videoPlayParams,
   youtubeEmbedUrl,
+  youtubePlaylistEmbedUrl,
+  youtubePlaylistUrl,
   youtubeShortThumbnail,
   youtubeThumbnails,
   youtubeVerticalThumbnails,
@@ -10,6 +13,7 @@ import {
 } from "./video-facade";
 
 const ID = "7NXz2sy6h40";
+const PLAYLIST_ID = "OLAK5uy_kRnD72BBpcEmACe9F77nZMXmaZykiTa7s";
 
 test("uses maxres first and hq as the fallback thumbnail", () => {
   assert.deepEqual(youtubeThumbnails(ID), [
@@ -41,6 +45,24 @@ test("builds a no-cookie embed that autoplays after the click", () => {
     youtubeEmbedUrl(ID),
     `https://www.youtube-nocookie.com/embed/${ID}?autoplay=1`,
   );
+});
+
+test("builds the playlist watch link and no-cookie embed", () => {
+  assert.equal(
+    youtubePlaylistUrl(PLAYLIST_ID),
+    `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`,
+  );
+  assert.equal(
+    youtubePlaylistEmbedUrl(PLAYLIST_ID),
+    `https://www.youtube-nocookie.com/embed/videoseries?list=${PLAYLIST_ID}&autoplay=1`,
+  );
+});
+
+test("video_play carries the youtube playlist id for playlists", () => {
+  assert.deepEqual(playlistPlayParams(PLAYLIST_ID, "album_video"), {
+    youtube_playlist_id: PLAYLIST_ID,
+    location: "album_video",
+  });
 });
 
 test("video_play carries the youtube id and the placement", () => {

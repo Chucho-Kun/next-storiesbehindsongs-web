@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getPopularStories, getRecentStories } from "@/db/queries";
 import { AdSlot } from "@/shared/analytics/AdSlot";
+import { PopularAlbums } from "@/shared/sections/PopularAlbums";
 import { PopularBands } from "@/shared/sections/PopularBands";
 import { PopularTags } from "@/shared/sections/PopularTags";
 import { StoryGrid } from "@/shared/sections/StoryGrid";
@@ -66,6 +67,7 @@ export default async function Home() {
       <YoutubeBanner />
       <PopularTags />
       <PopularBands />
+      <PopularAlbums />
       <AdSlot
         slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
         className="mx-auto max-w-6xl px-4 py-8 sm:px-8"

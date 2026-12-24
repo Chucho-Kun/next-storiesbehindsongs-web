@@ -13,7 +13,10 @@ import {
 import { albumSlugify } from "@/lib/album-slug";
 import { parseAlbumSources, type AlbumSource } from "@/lib/album-sources";
 import { isUniqueViolation } from "@/lib/db-errors";
-import { parseYouTubeId } from "@/lib/youtube";
+import {
+  parseYouTubeSource,
+  thumbnailVideoIdFromUrl,
+} from "@/lib/youtube";
 
 export const runtime = "nodejs";
 
@@ -22,6 +25,7 @@ const MAX_COVERS = 8;
 const MAX_CONTEXT = 20_000;
 const MAX_BODY_BYTES = 20 * 1024 * 1024;
 const MAX_SLUG_ATTEMPTS = 5;
+const OEMBED_TIMEOUT_MS = 5_000;
 const NO_STORE = { "Cache-Control": "no-store" };
 
 class HttpError extends Error {
@@ -39,6 +43,7 @@ type ExistingAlbum = {
   slug: string;
   releaseDate: string;
   url: string;
+  youtubeThumbnailId: string | null;
 };
 
 type PreparedRow = {
@@ -47,6 +52,7 @@ type PreparedRow = {
   name: string;
   year: number;
   url: string;
+  youtubeThumbnailId: string | null;
   context: string;
   sources: AlbumSource[] | null;
   cover: { data: Buffer; mime: "image/webp" } | null;
@@ -89,6 +95,28 @@ function isCsrfRequest(request: NextRequest): boolean {
 
 function normalizeContext(value: string): string {
   return value.replace(/\r\n?/g, "\n").trim();
+}
+
+/** oEmbed devuelve una miniatura de la playlist; guardamos solo el id del video. */
+async function resolvePlaylistThumbnailId(playlistId: string): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), OEMBED_TIMEOUT_MS);
+  try {
+    const target = encodeURIComponent(
+      `https://www.youtube.com/playlist?list=${playlistId}`,
+    );
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=${target}&format=json`,
+      { signal: controller.signal, cache: "no-store" },
+    );
+    if (!response.ok) return null;
+    const data = (await response.json()) as { thumbnail_url?: unknown };
+    return thumbnailVideoIdFromUrl(data.thumbnail_url);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function pickSlug(base: string, used: Set<string>): string {
@@ -152,15 +180,26 @@ async function parseRows(
     }
 
     const rawUrl = String(form.get(`${prefix}_url`) ?? "").trim();
-    const urlId = parseYouTubeId(rawUrl);
-    if (urlId) {
+    const youtubeSource = parseYouTubeSource(rawUrl);
+    if (youtubeSource) {
       // normaliza más abajo
     } else if (existing && rawUrl === existing.url) {
       // Una fila existente puede conservar una URL legacy inválida sin tocarla.
     } else {
-      throw new HttpError(400, "Enter a valid YouTube URL.", `${prefix}_url`);
+      throw new HttpError(400, "Enter a valid YouTube video or playlist URL.", `${prefix}_url`);
     }
-    const url = urlId ? `https://www.youtube.com/watch?v=${urlId}` : existing!.url;
+    const url = youtubeSource
+      ? youtubeSource.kind === "playlist"
+        ? `https://www.youtube.com/playlist?list=${youtubeSource.id}`
+        : `https://www.youtube.com/watch?v=${youtubeSource.id}`
+      : existing!.url;
+    let youtubeThumbnailId: string | null = null;
+    if (youtubeSource?.kind === "playlist") {
+      youtubeThumbnailId =
+        existing && existing.url === url && existing.youtubeThumbnailId
+          ? existing.youtubeThumbnailId
+          : await resolvePlaylistThumbnailId(youtubeSource.id);
+    }
 
     const context = normalizeContext(String(form.get(`${prefix}_context`) ?? ""));
     if (context.length > MAX_CONTEXT) {
@@ -221,6 +260,7 @@ async function parseRows(
       name,
       year,
       url,
+      youtubeThumbnailId,
       context,
       sources,
       cover: null,
@@ -270,6 +310,7 @@ export async function POST(request: NextRequest) {
         slug: albums.slug,
         releaseDate: albums.releaseDate,
         url: albums.url,
+        youtubeThumbnailId: albums.youtubeThumbnailId,
       })
       .from(albums)
       .where(eq(albums.bandId, bandId));
@@ -312,6 +353,7 @@ export async function POST(request: NextRequest) {
                   context: row.context,
                   sources: row.sources,
                   url: row.url,
+                  youtubeThumbnailId: row.youtubeThumbnailId,
                   releaseDate: sameYear ? row.existing.releaseDate : `${row.year}-01-01`,
                   updatedAt: new Date(),
                   ...(row.cover
@@ -334,6 +376,7 @@ export async function POST(request: NextRequest) {
                 context: row.context,
                 sources: row.sources,
                 url: row.url,
+                youtubeThumbnailId: row.youtubeThumbnailId,
                 coverPath: "",
                 coverData: row.cover!.data,
                 coverMime: row.cover!.mime,

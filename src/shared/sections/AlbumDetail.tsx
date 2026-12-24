@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { AlbumDetail as AlbumDetailData, StoryCard as StoryCardData } from "@/db/queries";
-import { parseYouTubeId } from "@/lib/youtube";
+import { parseYouTubeSource } from "@/lib/youtube";
 import { AdSlot } from "@/shared/analytics/AdSlot";
 import { AlbumCover } from "@/shared/ui/AlbumCover";
+import { AlbumViews } from "@/shared/ui/AlbumViews";
 import { Breadcrumb } from "@/shared/ui/Breadcrumb";
 import { StoryCard } from "@/shared/ui/StoryCard";
 import { VideoFacade } from "@/shared/ui/VideoFacade";
@@ -20,7 +22,13 @@ export function AlbumDetail({
   adSlot?: string;
 }) {
   const year = album.releaseDate.slice(0, 4);
-  const youtubeId = parseYouTubeId(album.url);
+  const youtubeSource = parseYouTubeSource(album.url);
+  const youtubeHref =
+    youtubeSource?.kind === "playlist"
+      ? `https://www.youtube.com/playlist?list=${youtubeSource.id}`
+      : youtubeSource?.kind === "video"
+        ? `https://www.youtube.com/watch?v=${youtubeSource.id}`
+        : null;
   const bandHref = `/bands/${album.band.slug}/`;
   const paragraphs = album.context
     .split(/\n{2,}/)
@@ -62,11 +70,23 @@ export function AlbumDetail({
               >
                 {album.name}
               </h1>
-              <p className="mt-2 text-neutral-600">{year}</p>
+              <p className="mt-2 flex items-center gap-1 text-neutral-600">
+                <span>{year}</span>
+                <span className="flex items-center gap-1">
+                  <AlbumViews albumId={album.id} initialViews={album.views} />
+                  <Image
+                    src="/brand/eye.svg"
+                    alt="views"
+                    width={14}
+                    height={14}
+                    className="h-3.5 w-3.5"
+                  />
+                </span>
+              </p>
 
-              {youtubeId && (
+              {youtubeHref && (
                 <a
-                  href={`https://www.youtube.com/watch?v=${youtubeId}`}
+                  href={youtubeHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-block text-sm text-neutral-500 hover:underline"
@@ -80,12 +100,21 @@ export function AlbumDetail({
 
         <div className="mt-6 overflow-hidden rounded-lg">
           <p className="bg-black py-2 text-center font-bold text-white">Full Album</p>
-          {youtubeId ? (
-            <VideoFacade
-              youtubeId={youtubeId}
-              title={`${album.name} by ${album.band.name}`}
-              location="album_video"
-            />
+          {youtubeSource ? (
+            youtubeSource.kind === "playlist" ? (
+              <VideoFacade
+                playlistId={youtubeSource.id}
+                thumbnailVideoId={album.youtubeThumbnailId}
+                title={`${album.name} by ${album.band.name}`}
+                location="album_video"
+              />
+            ) : (
+              <VideoFacade
+                youtubeId={youtubeSource.id}
+                title={`${album.name} by ${album.band.name}`}
+                location="album_video"
+              />
+            )
           ) : (
             <p className="bg-neutral-800 px-4 py-10 text-center text-neutral-200">
               This album video is not available yet.

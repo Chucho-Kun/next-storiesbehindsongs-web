@@ -72,7 +72,17 @@ export type AlbumDetail = {
   coverUrl: string | null;
   sources: AlbumSource[] | null;
   url: string;
+  youtubeThumbnailId: string | null;
+  views: number;
   band: { id: number; slug: string; name: string; logoPath: string };
+};
+
+export type PopularAlbum = {
+  id: number;
+  slug: string;
+  name: string;
+  band: { slug: string; name: string };
+  coverUrl: string | null;
 };
 
 export type AdminAlbum = {
@@ -798,6 +808,8 @@ export async function getAlbumBySlugs(
       sources: albums.sources,
       updatedAt: albums.updatedAt,
       url: albums.url,
+      youtubeThumbnailId: albums.youtubeThumbnailId,
+      views: albums.views,
       bandId: bands.id,
       bandSlug: bands.slug,
       bandName: bands.name,
@@ -819,6 +831,8 @@ export async function getAlbumBySlugs(
     coverUrl: coverUrl(row),
     sources: row.sources ?? null,
     url: row.url,
+    youtubeThumbnailId: row.youtubeThumbnailId,
+    views: row.views,
     band: {
       id: row.bandId,
       slug: row.bandSlug,
@@ -826,6 +840,55 @@ export async function getAlbumBySlugs(
       logoPath: row.bandLogoPath,
     },
   };
+}
+
+/**
+ * Incrementa `views` en una sola sentencia atómica y devuelve el total nuevo.
+ * Devuelve `null` si el `id` no existe. No toca `updated_at`: la URL versionada
+ * de la portada depende de ese campo y debe permanecer estable.
+ */
+export async function incrementAlbumViews(albumId: number): Promise<number | null> {
+  const [row] = await db
+    .update(albums)
+    .set({ views: sql`${albums.views} + 1` })
+    .where(eq(albums.id, albumId))
+    .returning({ views: albums.views });
+
+  return row?.views ?? null;
+}
+
+/**
+ * Álbumes con visitas, ordenados por popularidad con desempate determinista.
+ * Nunca devuelve `views` ni álbumes con 0 visitas.
+ */
+export async function getPopularAlbums(
+  limit: number,
+  offset = 0,
+): Promise<PopularAlbum[]> {
+  const rows = await db
+    .select({
+      id: albums.id,
+      slug: albums.slug,
+      name: albums.name,
+      coverMime: albums.coverMime,
+      updatedAt: albums.updatedAt,
+      bandSlug: bands.slug,
+      bandName: bands.name,
+    })
+    .from(albums)
+    .innerJoin(bands, eq(albums.bandId, bands.id))
+    .where(sql`${albums.views} > 0`)
+    .orderBy(desc(albums.views), desc(albums.id))
+    .limit(limit)
+    .offset(offset);
+
+  return rows.map((row) => ({
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    band: { slug: row.bandSlug, name: row.bandName },
+    coverUrl: coverUrl(row),
+  }));
 }
 
 /** Resuelve la ficha del álbum de una historia por nombre exacto. */

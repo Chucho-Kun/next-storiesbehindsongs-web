@@ -19,10 +19,12 @@ Ya implementado y verificado:
 
 - Renderizado estático (SSG) con `generateStaticParams` de 75 historias, 8
   bandas, 51 tags y 32 álbumes.
-- ISR de 60 s **por instancia** en las rutas que muestran `views`: home,
-  `/read/{banda}/{canción}/`, `/bands/{banda}/`, `/tags/{tag}/` y
-  `/videos/{banda}/{canción}/`. El build las sigue pre-renderizando; la
-  regeneración no las convierte en dinámicas.
+- ISR de 60 s **por instancia** en las rutas que muestran `views` o el ranking
+  de popularidad: home, `/read/{banda}/{canción}/`, `/bands/{banda}/`,
+  `/albums/{banda}/{álbum}/`, `/tags/{tag}/` y `/videos/{banda}/{canción}/`.
+  El build las sigue pre-renderizando; la regeneración no las convierte en
+  dinámicas. La página de álbum muestra el contador `albums.views` en vivo y la
+  home ordena «Albums More Popular» por ese contador (SPEC 36).
 - Canonical en todas las rutas de contenido; `trailingSlash` consistente.
 - Metadatos por página: `title`, `description`, Open Graph y Twitter.
 - JSON-LD: `WebSite` + `SearchAction` (home), `BlogPosting`, `FAQPage`,

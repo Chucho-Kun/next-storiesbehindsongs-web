@@ -3,8 +3,11 @@
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import {
+  playlistPlayParams,
   videoPlayParams,
   youtubeEmbedUrl,
+  youtubePlaylistEmbedUrl,
+  youtubePlaylistUrl,
   youtubeThumbnails,
   youtubeVerticalThumbnails,
   youtubeWatchUrl,
@@ -18,35 +21,50 @@ const FRAME_CLASSES: Record<VideoOrientation, string> = {
   portrait: "relative mx-auto aspect-[9/16] w-full max-w-[420px] bg-black",
 };
 
-/**
- * Fachada de YouTube: el HTML inicial solo lleva la miniatura y un enlace real
- * al video. El iframe entra al hacer clic, así que ni el reproductor ni sus
- * peticiones forman parte de la carga crítica (SPEC 22).
- */
-export function VideoFacade({
-  youtubeId,
-  title,
-  location,
-  orientation = "landscape",
-}: {
-  youtubeId: string;
+export type VideoFacadeProps = {
   title: string;
   location: VideoLocation;
   orientation?: VideoOrientation;
-}) {
+} & (
+  | { youtubeId: string; playlistId?: undefined; thumbnailVideoId?: undefined }
+  | { playlistId: string; youtubeId?: undefined; thumbnailVideoId?: string | null }
+);
+
+/**
+ * Fachada de YouTube: el HTML inicial solo lleva la miniatura y un enlace real
+ * al video o playlist. El iframe entra al hacer clic, así que ni el reproductor
+ * ni sus peticiones forman parte de la carga crítica (SPEC 22).
+ */
+export function VideoFacade(props: VideoFacadeProps) {
+  const { title, location, orientation = "landscape" } = props;
+  const playlistId = props.playlistId ?? null;
+  const videoId = props.youtubeId ?? null;
   const [playing, setPlaying] = useState(false);
   const [thumbnailIndex, setThumbnailIndex] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
+  const isPlaylist = playlistId !== null;
+  const thumbnailVideoId = isPlaylist ? (props.thumbnailVideoId ?? null) : videoId;
   const thumbnails =
-    orientation === "portrait"
-      ? youtubeVerticalThumbnails(youtubeId)
-      : youtubeThumbnails(youtubeId);
+    isPlaylist
+      ? thumbnailVideoId
+        ? youtubeThumbnails(thumbnailVideoId)
+        : []
+      : orientation === "portrait"
+        ? youtubeVerticalThumbnails(videoId!)
+        : youtubeThumbnails(videoId!);
   const thumbnail = thumbnails[thumbnailIndex];
   const frameClass = FRAME_CLASSES[orientation];
+  const watchUrl = isPlaylist
+    ? youtubePlaylistUrl(playlistId)
+    : youtubeWatchUrl(videoId!);
 
   function startPlayback() {
-    trackEvent("video_play", videoPlayParams(youtubeId, location));
+    if (isPlaylist) {
+      trackEvent("video_play", playlistPlayParams(playlistId, location));
+    } else if (videoId) {
+      trackEvent("video_play", videoPlayParams(videoId, location));
+    }
     setPlaying(true);
   }
 
@@ -55,7 +73,11 @@ export function VideoFacade({
       <div className={frameClass}>
         <iframe
           ref={iframeRef}
-          src={youtubeEmbedUrl(youtubeId)}
+          src={
+            isPlaylist
+              ? youtubePlaylistEmbedUrl(playlistId)
+              : youtubeEmbedUrl(videoId!)
+          }
           title={title}
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
@@ -69,8 +91,8 @@ export function VideoFacade({
   return (
     <div className={frameClass}>
       <a
-        href={youtubeWatchUrl(youtubeId)}
-        aria-label={`Play video: ${title}`}
+        href={watchUrl}
+        aria-label={`Play ${isPlaylist ? "playlist" : "video"}: ${title}`}
         onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
             return;

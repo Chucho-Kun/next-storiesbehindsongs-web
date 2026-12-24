@@ -1,4 +1,5 @@
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+const YOUTUBE_PLAYLIST_ID = /^[A-Za-z0-9_-]{12,64}$/;
 
 const YOUTUBE_HOSTS = new Set([
   "youtube.com",
@@ -22,6 +23,14 @@ function parseUrl(value: string): URL | null {
 function validId(value: string | null | undefined): string | null {
   return value && YOUTUBE_ID.test(value) ? value : null;
 }
+
+function validPlaylistId(value: string | null | undefined): string | null {
+  return value && YOUTUBE_PLAYLIST_ID.test(value) ? value : null;
+}
+
+export type YouTubeSource =
+  | { kind: "video"; id: string }
+  | { kind: "playlist"; id: string };
 
 /**
  * Devuelve el id de 11 caracteres de una URL de YouTube, o `null` si la URL
@@ -60,6 +69,53 @@ export function parseYouTubeId(url: string): string | null {
 export function normalizeYouTubeUrl(url: string): string | null {
   const id = parseYouTubeId(url);
   return id ? `https://www.youtube.com/watch?v=${id}` : null;
+}
+
+/**
+ * Id de una playlist de YouTube (`/playlist?list=`, `/embed/videoseries?list=`)
+ * o `null`. Un `watch?v=...&list=...` se sigue tratando como video individual.
+ */
+export function parseYouTubePlaylistId(url: string): string | null {
+  const parsed = parseUrl(url);
+  if (!parsed) return null;
+
+  const host = parsed.hostname.toLowerCase();
+  if (!YOUTUBE_HOSTS.has(host)) return null;
+
+  const segments = parsed.pathname.split("/").filter(Boolean);
+  if (segments[0] === "playlist") {
+    return validPlaylistId(parsed.searchParams.get("list"));
+  }
+  if (segments[0] === "embed" && segments[1] === "videoseries") {
+    return validPlaylistId(parsed.searchParams.get("list"));
+  }
+
+  return null;
+}
+
+/** Acepta tanto un video individual como una playlist de YouTube. */
+export function parseYouTubeSource(url: string): YouTubeSource | null {
+  const playlistId = parseYouTubePlaylistId(url);
+  if (playlistId) return { kind: "playlist", id: playlistId };
+
+  const videoId = parseYouTubeId(url);
+  return videoId ? { kind: "video", id: videoId } : null;
+}
+
+/** Normaliza video o playlist a su URL canónica de YouTube. */
+export function normalizeYouTubeSourceUrl(url: string): string | null {
+  const source = parseYouTubeSource(url);
+  if (!source) return null;
+  return source.kind === "playlist"
+    ? `https://www.youtube.com/playlist?list=${source.id}`
+    : `https://www.youtube.com/watch?v=${source.id}`;
+}
+
+/** Extrae el id de 11 caracteres de la miniatura que devuelve oEmbed. */
+export function thumbnailVideoIdFromUrl(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const match = /\/vi\/([A-Za-z0-9_-]{11})\//.exec(value);
+  return match ? match[1] : null;
 }
 
 /**

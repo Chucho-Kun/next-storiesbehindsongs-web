@@ -2,13 +2,13 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import type { AdminAlbum, BandOption } from "@/db/queries";
+import { parseYouTubeSource } from "@/lib/youtube";
 
 const MAX_ROWS = 10;
 const MAX_COVERS = 8;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_CONTEXT = 20_000;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
-const YOUTUBE_ID = /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
 
 type Row = {
   key: string;
@@ -78,8 +78,8 @@ function parseSourceLines(value: string): { sources: Source[]; error: string | n
   return { sources, error: null };
 }
 
-function validYouTubeId(url: string): boolean {
-  return YOUTUBE_ID.test(url);
+function validYouTubeSource(url: string): boolean {
+  return parseYouTubeSource(url) !== null;
 }
 
 export function AlbumForm({
@@ -164,8 +164,8 @@ export function AlbumForm({
         setError("Year must be a 4-digit number.");
         return;
       }
-      if (row.id === null && !validYouTubeId(row.url)) {
-        setError("Enter a valid YouTube URL for the new album.");
+      if (row.id === null && !validYouTubeSource(row.url)) {
+        setError("Enter a valid YouTube video or playlist URL for the new album.");
         return;
       }
       const parsedSources = parseSourceLines(row.sources);
@@ -339,7 +339,7 @@ export function AlbumForm({
 
                 <div>
                   <label htmlFor={`album-${index}-url`} className="text-sm font-semibold">
-                    YouTube URL
+                    YouTube URL (video or playlist)
                   </label>
                   <input
                     id={`album-${index}-url`}
@@ -350,6 +350,10 @@ export function AlbumForm({
                     onChange={(event) => updateRow(row.key, { url: event.target.value })}
                     className="mt-1 w-full rounded-md border border-neutral-400 px-3 py-2 text-sm"
                   />
+                  <p className="mt-1 text-xs text-neutral-600">
+                    Single video or playlist URL. Playlists are normalized to
+                    https://www.youtube.com/playlist?list=…
+                  </p>
                 </div>
 
                 <div>

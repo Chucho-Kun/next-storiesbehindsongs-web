@@ -42,11 +42,21 @@ aparecen enlazados desde el sitio.
 
 - **Nombre y año** son obligatorios. El año debe tener 4 dígitos entre 1900 y el
   año actual + 1.
-- **URL de YouTube**: obligatoria al crear. Acepta `youtube.com/watch?v=`,
-  `m.youtube.com`, `music.youtube.com`, `youtu.be/{id}`, `shorts`, `embed` y
-  `live`; se guarda normalizada como `https://www.youtube.com/watch?v={id}`.
-  Una fila existente puede conservar una URL legacy inválida si no la tocas; si
-  la modificas, debe ser válida.
+- **URL de YouTube**: obligatoria al crear. Acepta video individual
+  (`youtube.com/watch?v=`, `m.youtube.com`, `music.youtube.com`,
+  `youtu.be/{id}`, `shorts`, `embed`, `live`) o playlist
+  (`youtube.com/playlist?list=`, `music.youtube.com/playlist?list=`,
+  `youtube.com/embed/videoseries?list=`). Los videos se guardan normalizados
+  como `https://www.youtube.com/watch?v={id}` y las playlists como
+  `https://www.youtube.com/playlist?list={id}`. Un `watch?v={id}&list={playlist}`
+  se guarda como video individual. Las playlists son la opción preferida para
+  álbumes completos: las playlists oficiales de álbum de YouTube Music
+  (`OLAK5uy_…`) son más estables frente a retiradas que las subidas de
+  usuarios. Al guardar una playlist se consulta su oEmbed para guardar el id de
+  la miniatura de la fachada (`youtube_thumbnail_id`); si esa consulta falla,
+  la ficha sigue funcionando con el marco y el botón de reproducción. Una fila
+  existente puede conservar una URL legacy inválida si no la tocas; si la
+  modificas, debe ser válida.
 - **Portada**: obligatoria al crear, opcional al editar. JPEG, PNG, WebP o AVIF
   de hasta 2 MiB. Se convierte a WebP de máximo 1200 px y se guarda en la base.
   El archivo original no se guarda.
@@ -134,6 +144,27 @@ El script imprime una línea por cada conversión con el id del álbum, la URL
 original y la URL nueva. Revisa el listado y corrige desde el formulario los
 videos que no correspondan al álbum. Los ids legacy son válidos en YouTube, pero
 pueden no ser el video que quieres mostrar.
+
+## Revisar y sustituir URLs de YouTube caídas
+
+Si un video de álbum deja de reproducirse (privado, eliminado, bloqueado por
+derechos o `playableInEmbed: false`), revisa primero el procedimiento y el
+historial de [12-auditoria-videos-albumes.md](12-auditoria-videos-albumes.md).
+
+1. Comprueba el estado con la página de reproducción de YouTube
+   (`playabilityStatus.status === "OK"` y `playableInEmbed === true`) y prueba
+   el embed real; oEmbed por sí solo no demuestra que se pueda reproducir.
+2. Busca una playlist oficial del álbum (`youtube.com/playlist?list=OLAK5uy_…`)
+   o un video del canal oficial. Si no hay reemplazo oficial, propón la mejor
+   alternativa y espera aprobación explícita antes de escribir en la base.
+3. Abre `/admin/albums/`, carga la banda, cambia solo el campo **YouTube URL
+   (video or playlist)** y pulsa **Save albums**. El servidor normaliza la URL
+   y, si es una playlist, guarda el id de su miniatura.
+4. Guardar actualiza `updated_at` y la URL `?v=` de las portadas de toda la
+   banda (los bytes de portada, nombre, año, contexto y fuentes no cambian) y
+   revalida las páginas y el sitemap.
+5. Verifica la ficha y registra la auditoría y el resultado en
+   [12-auditoria-videos-albumes.md](12-auditoria-videos-albumes.md).
 
 ## Rotar credenciales
 

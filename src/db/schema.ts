@@ -54,6 +54,8 @@ export const albums = pgTable(
     coverMime: varchar("cover_mime", { length: 64 }),
     sources: jsonb("sources").$type<AlbumSource[]>(),
     url: text("url").notNull(),
+    youtubeThumbnailId: varchar("youtube_thumbnail_id", { length: 16 }),
+    views: integer("views").notNull().default(0),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
@@ -61,6 +63,7 @@ export const albums = pgTable(
     unique("albums_band_slug_unique").on(table.bandId, table.slug),
     index("albums_band_name_idx").on(table.bandId, table.name),
     index("albums_band_id_idx").on(table.bandId),
+    index("albums_views_idx").on(table.views.desc(), table.id.desc()),
   ],
 );
 

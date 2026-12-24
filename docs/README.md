@@ -401,3 +401,4 @@ Lo inmediato, en orden:
 - [operacion/09-adquisicion-utm.md](operacion/09-adquisicion-utm.md)
 - [operacion/10-lista-30-videos.md](operacion/10-lista-30-videos.md)
 - [operacion/10-notificaciones-push.md](operacion/10-notificaciones-push.md)
+- [operacion/12-auditoria-videos-albumes.md](operacion/12-auditoria-videos-albumes.md)
