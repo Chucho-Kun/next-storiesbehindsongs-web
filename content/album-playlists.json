@@ -1,7 +1,139 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T19:20:25.325Z",
+  "generatedAt": "2026-12-24T19:51:22.179Z",
   "playlists": {
+    "OLAK5uy_ltQiuNnoBifeiEYSjm5Ac1Z-x3ydiYrq4": {
+      "playlistId": "OLAK5uy_ltQiuNnoBifeiEYSjm5Ac1Z-x3ydiYrq4",
+      "title": "Album - Appetite For Destruction",
+      "items": [
+        {
+          "videoId": "xFe2vxVZWkY",
+          "position": 0,
+          "title": "Welcome To The Jungle",
+          "durationSeconds": 273
+        },
+        {
+          "videoId": "6uNtbMdzahw",
+          "position": 1,
+          "title": "It's So Easy",
+          "durationSeconds": 202
+        },
+        {
+          "videoId": "aujKauhYsgA",
+          "position": 2,
+          "title": "Nightrain",
+          "durationSeconds": 267
+        },
+        {
+          "videoId": "RbItpD0qAk4",
+          "position": 3,
+          "title": "Out Ta Get Me",
+          "durationSeconds": 261
+        },
+        {
+          "videoId": "-CmMFRr9RMo",
+          "position": 4,
+          "title": "Mr. Brownstone",
+          "durationSeconds": 226
+        },
+        {
+          "videoId": "WJUInYShJYo",
+          "position": 5,
+          "title": "Paradise City",
+          "durationSeconds": 406
+        },
+        {
+          "videoId": "6nhIdHpzHxM",
+          "position": 6,
+          "title": "My Michelle",
+          "durationSeconds": 219
+        },
+        {
+          "videoId": "0bjPk-wmfRQ",
+          "position": 7,
+          "title": "Think About You",
+          "durationSeconds": 231
+        },
+        {
+          "videoId": "jq_FWScqyG8",
+          "position": 8,
+          "title": "Sweet Child O' Mine",
+          "durationSeconds": 355
+        },
+        {
+          "videoId": "6PO9B83mHDI",
+          "position": 9,
+          "title": "You're Crazy",
+          "durationSeconds": 196
+        },
+        {
+          "videoId": "qcCl-QVfBuI",
+          "position": 10,
+          "title": "Anything Goes",
+          "durationSeconds": 206
+        },
+        {
+          "videoId": "WO0OUoCDlBE",
+          "position": 11,
+          "title": "Rocket Queen",
+          "durationSeconds": 374
+        }
+      ]
+    },
+    "OLAK5uy_niWwBZzVmo7rEL2WwKOIArwgbBmLBjB64": {
+      "playlistId": "OLAK5uy_niWwBZzVmo7rEL2WwKOIArwgbBmLBjB64",
+      "title": "Album - G N' R Lies",
+      "items": [
+        {
+          "videoId": "G96ix4DkLk0",
+          "position": 0,
+          "title": "Reckless Life",
+          "durationSeconds": 203
+        },
+        {
+          "videoId": "tpMzXf_FoE4",
+          "position": 1,
+          "title": "Nice Boys",
+          "durationSeconds": 183
+        },
+        {
+          "videoId": "biqMdOcaiD0",
+          "position": 2,
+          "title": "Move To The City",
+          "durationSeconds": 223
+        },
+        {
+          "videoId": "zP2Kw3xvgYU",
+          "position": 3,
+          "title": "Mama Kin",
+          "durationSeconds": 236
+        },
+        {
+          "videoId": "uYGZR9eaVvw",
+          "position": 4,
+          "title": "Patience",
+          "durationSeconds": 355
+        },
+        {
+          "videoId": "VpDefS3C83k",
+          "position": 5,
+          "title": "Used To Love Her",
+          "durationSeconds": 192
+        },
+        {
+          "videoId": "tdkaRbS5dc4",
+          "position": 6,
+          "title": "You're Crazy",
+          "durationSeconds": 250
+        },
+        {
+          "videoId": "ulvmdYMyT80",
+          "position": 7,
+          "title": "One In A Million",
+          "durationSeconds": 372
+        }
+      ]
+    },
     "OLAK5uy_kRnD72BBpcEmACe9F77nZMXmaZykiTa7s": {
       "playlistId": "OLAK5uy_kRnD72BBpcEmACe9F77nZMXmaZykiTa7s",
       "title": "The Spaghetti Incident?",
@@ -272,6 +404,282 @@
         }
       ]
     },
+    "OLAK5uy_mCa_VnoTj2pPi-qZv2dubgIN8knJNtalo": {
+      "playlistId": "OLAK5uy_mCa_VnoTj2pPi-qZv2dubgIN8knJNtalo",
+      "title": "Album - Led Zeppelin II (Remaster)",
+      "items": [
+        {
+          "videoId": "9byQTDXP_ys",
+          "position": 0,
+          "title": "Whole Lotta Love (Remaster)",
+          "durationSeconds": 335
+        },
+        {
+          "videoId": "32KKSF5Mbmo",
+          "position": 1,
+          "title": "What Is and What Should Never Be (Remaster)",
+          "durationSeconds": 287
+        },
+        {
+          "videoId": "5se_2PGviGM",
+          "position": 2,
+          "title": "The Lemon Song (Remaster)",
+          "durationSeconds": 380
+        },
+        {
+          "videoId": "CIfNXKA-I_s",
+          "position": 3,
+          "title": "Thank You (Remaster)",
+          "durationSeconds": 290
+        },
+        {
+          "videoId": "3SPydxns8zg",
+          "position": 4,
+          "title": "Heartbreaker (Remaster)",
+          "durationSeconds": 255
+        },
+        {
+          "videoId": "lZGrEVKI8Wo",
+          "position": 5,
+          "title": "Living Loving Maid (She's Just a Woman) [Remaster]",
+          "durationSeconds": 160
+        },
+        {
+          "videoId": "87v_pQbenro",
+          "position": 6,
+          "title": "Ramble On (Remaster)",
+          "durationSeconds": 275
+        },
+        {
+          "videoId": "nviYhfXdNEk",
+          "position": 7,
+          "title": "Moby Dick (Remaster)",
+          "durationSeconds": 261
+        },
+        {
+          "videoId": "3qFbKWAdnR0",
+          "position": 8,
+          "title": "Bring It on Home (Remaster)",
+          "durationSeconds": 260
+        }
+      ]
+    },
+    "OLAK5uy_lGQF0wFfqfFkG_sTpOeJR9cSwJIo_JOx8": {
+      "playlistId": "OLAK5uy_lGQF0wFfqfFkG_sTpOeJR9cSwJIo_JOx8",
+      "title": "Album - Led Zeppelin III (Remaster)",
+      "items": [
+        {
+          "videoId": "5eHkjPCGXKQ",
+          "position": 0,
+          "title": "Immigrant Song (Remaster)",
+          "durationSeconds": 147
+        },
+        {
+          "videoId": "Vl_2uqYW6FM",
+          "position": 1,
+          "title": "Friends (Remaster)",
+          "durationSeconds": 234
+        },
+        {
+          "videoId": "_JITbbj49Ew",
+          "position": 2,
+          "title": "Celebration Day (Remaster)",
+          "durationSeconds": 211
+        },
+        {
+          "videoId": "N_lSJ-0Gl7Q",
+          "position": 3,
+          "title": "Since I've Been Loving You (Remaster)",
+          "durationSeconds": 445
+        },
+        {
+          "videoId": "_3ioOxQ76dA",
+          "position": 4,
+          "title": "Out on the Tiles (Remaster)",
+          "durationSeconds": 248
+        },
+        {
+          "videoId": "RSZca1Q9IWA",
+          "position": 5,
+          "title": "Gallows Pole (Remaster)",
+          "durationSeconds": 298
+        },
+        {
+          "videoId": "_0Auvlsv860",
+          "position": 6,
+          "title": "Tangerine (Remaster)",
+          "durationSeconds": 192
+        },
+        {
+          "videoId": "GGsmyqIrZRo",
+          "position": 7,
+          "title": "That's the Way (Remaster)",
+          "durationSeconds": 338
+        },
+        {
+          "videoId": "oC-9aEf0Q-A",
+          "position": 8,
+          "title": "Bron-Y-Aur Stomp (Remaster)",
+          "durationSeconds": 258
+        },
+        {
+          "videoId": "sM_Czps7sgU",
+          "position": 9,
+          "title": "Hats off To (Roy) Harper [Remaster]",
+          "durationSeconds": 223
+        }
+      ]
+    },
+    "OLAK5uy_lzZvS4QYhfLUAS-jJV_rtQwalwEh9CYPQ": {
+      "playlistId": "OLAK5uy_lzZvS4QYhfLUAS-jJV_rtQwalwEh9CYPQ",
+      "title": "Album - Led Zeppelin IV (Remaster)",
+      "items": [
+        {
+          "videoId": "Q0ifFtMCFv8",
+          "position": 0,
+          "title": "Black Dog (Remaster)",
+          "durationSeconds": 296
+        },
+        {
+          "videoId": "gRGAU0lv0bE",
+          "position": 1,
+          "title": "Rock and Roll (Remaster)",
+          "durationSeconds": 221
+        },
+        {
+          "videoId": "SvjGc3a74uU",
+          "position": 2,
+          "title": "The Battle of Evermore (Remaster)",
+          "durationSeconds": 352
+        },
+        {
+          "videoId": "5sVfBHon2-8",
+          "position": 3,
+          "title": "Stairway to Heaven (Remaster)",
+          "durationSeconds": 483
+        },
+        {
+          "videoId": "0E1VXKkCvhc",
+          "position": 4,
+          "title": "Misty Mountain Hop (Remaster)",
+          "durationSeconds": 279
+        },
+        {
+          "videoId": "abOiHWcOiuA",
+          "position": 5,
+          "title": "Four Sticks (Remaster)",
+          "durationSeconds": 286
+        },
+        {
+          "videoId": "0JuejtG6-tY",
+          "position": 6,
+          "title": "Going to California (Remaster)",
+          "durationSeconds": 213
+        },
+        {
+          "videoId": "28ZOwVAZS0o",
+          "position": 7,
+          "title": "When the Levee Breaks (Remaster)",
+          "durationSeconds": 429
+        }
+      ]
+    },
+    "OLAK5uy_nXBkfUrDF3y0NS6xdCm_fpGQgPaThkQKE": {
+      "playlistId": "OLAK5uy_nXBkfUrDF3y0NS6xdCm_fpGQgPaThkQKE",
+      "title": "Album - Physical Graffiti (Remaster)",
+      "items": [
+        {
+          "videoId": "hB43v5rWBF0",
+          "position": 0,
+          "title": "Custard Pie (Remaster)",
+          "durationSeconds": 256
+        },
+        {
+          "videoId": "teO03JUx-xI",
+          "position": 1,
+          "title": "The Rover (Remaster)",
+          "durationSeconds": 340
+        },
+        {
+          "videoId": "kTdvekG949c",
+          "position": 2,
+          "title": "In My Time of Dying (Remaster)",
+          "durationSeconds": 669
+        },
+        {
+          "videoId": "7GkuTeGui6Y",
+          "position": 3,
+          "title": "Houses of the Holy (Remaster)",
+          "durationSeconds": 245
+        },
+        {
+          "videoId": "jswVIOU62A4",
+          "position": 4,
+          "title": "Trampled Under Foot (Remaster)",
+          "durationSeconds": 337
+        },
+        {
+          "videoId": "gEYqSorzOZs",
+          "position": 5,
+          "title": "Kashmir (Remaster)",
+          "durationSeconds": 518
+        },
+        {
+          "videoId": "PTLSvw6xTPM",
+          "position": 6,
+          "title": "In the Light (Remaster)",
+          "durationSeconds": 528
+        },
+        {
+          "videoId": "TIAnR8nAMbc",
+          "position": 7,
+          "title": "Bron-Yr-Aur (Remaster)",
+          "durationSeconds": 127
+        },
+        {
+          "videoId": "pvGxEP4aF9E",
+          "position": 8,
+          "title": "Down by the Seaside (Remaster)",
+          "durationSeconds": 316
+        },
+        {
+          "videoId": "5Ybz6q34xA0",
+          "position": 9,
+          "title": "Ten Years Gone (Remaster)",
+          "durationSeconds": 395
+        },
+        {
+          "videoId": "CrFh_P0yaS0",
+          "position": 10,
+          "title": "Night Flight (Remaster)",
+          "durationSeconds": 219
+        },
+        {
+          "videoId": "KTypf_JMFis",
+          "position": 11,
+          "title": "The Wanton Song (Remaster)",
+          "durationSeconds": 249
+        },
+        {
+          "videoId": "REAP66zFhxU",
+          "position": 12,
+          "title": "Boogie with Stu (Remaster)",
+          "durationSeconds": 233
+        },
+        {
+          "videoId": "1cVuETI4Pl0",
+          "position": 13,
+          "title": "Black Country Woman (Remaster)",
+          "durationSeconds": 265
+        },
+        {
+          "videoId": "S8KDXntYwGQ",
+          "position": 14,
+          "title": "Sick Again (Remaster)",
+          "durationSeconds": 283
+        }
+      ]
+    },
     "OLAK5uy_m9ELAPGUnHtlIMV6T_bDb6YsiSKu5cI7M": {
       "playlistId": "OLAK5uy_m9ELAPGUnHtlIMV6T_bDb6YsiSKu5cI7M",
       "title": "Album - Bad",
@@ -497,6 +905,66 @@
           "position": 9,
           "title": "Burn This Disco Out",
           "durationSeconds": 222
+        }
+      ]
+    },
+    "OLAK5uy_l1U925dsiDi2DqlG-KCbODG6BaibpxbQE": {
+      "playlistId": "OLAK5uy_l1U925dsiDi2DqlG-KCbODG6BaibpxbQE",
+      "title": "Album - Thriller",
+      "items": [
+        {
+          "videoId": "8KWf_-ofYgI",
+          "position": 0,
+          "title": "Wanna Be Startin' Somethin'",
+          "durationSeconds": 364
+        },
+        {
+          "videoId": "COSMzAASQj4",
+          "position": 1,
+          "title": "Baby Be Mine",
+          "durationSeconds": 261
+        },
+        {
+          "videoId": "SX5vM6F57_E",
+          "position": 2,
+          "title": "The Girl Is Mine",
+          "durationSeconds": 223
+        },
+        {
+          "videoId": "Z85lxckrtzg",
+          "position": 3,
+          "title": "Thriller",
+          "durationSeconds": 358
+        },
+        {
+          "videoId": "kOn-HdEg6AQ",
+          "position": 4,
+          "title": "Beat It",
+          "durationSeconds": 259
+        },
+        {
+          "videoId": "Kr4EQDVETuA",
+          "position": 5,
+          "title": "Billie Jean",
+          "durationSeconds": 295
+        },
+        {
+          "videoId": "oqLpko9Gprs",
+          "position": 6,
+          "title": "Human Nature",
+          "durationSeconds": 247
+        },
+        {
+          "videoId": "y32ejtuxSjM",
+          "position": 7,
+          "title": "P.Y.T. (Pretty Young Thing)",
+          "durationSeconds": 240
+        },
+        {
+          "videoId": "Eqcw7tLnrd8",
+          "position": 8,
+          "title": "The Lady in My Life",
+          "durationSeconds": 301
         }
       ]
     },
@@ -776,6 +1244,258 @@
         }
       ]
     },
+    "OLAK5uy_lYnxawfGdkGePjdFhIYaS6LjP-Md6UYf0": {
+      "playlistId": "OLAK5uy_lYnxawfGdkGePjdFhIYaS6LjP-Md6UYf0",
+      "title": "Album - Nevermind",
+      "items": [
+        {
+          "videoId": "ljUtuoFt-8c",
+          "position": 0,
+          "title": "Smells Like Teen Spirit",
+          "durationSeconds": 302
+        },
+        {
+          "videoId": "ng_vqlKtxLs",
+          "position": 1,
+          "title": "In Bloom",
+          "durationSeconds": 256
+        },
+        {
+          "videoId": "ZEMBDKMtHqM",
+          "position": 2,
+          "title": "Come As You Are",
+          "durationSeconds": 219
+        },
+        {
+          "videoId": "ox_BG6sLPq8",
+          "position": 3,
+          "title": "Breed",
+          "durationSeconds": 185
+        },
+        {
+          "videoId": "_oWUgfpGi0M",
+          "position": 4,
+          "title": "Lithium",
+          "durationSeconds": 258
+        },
+        {
+          "videoId": "h5cZvNWxnho",
+          "position": 5,
+          "title": "Polly",
+          "durationSeconds": 174
+        },
+        {
+          "videoId": "W64Bz9wXvRs",
+          "position": 6,
+          "title": "Territorial Pissings",
+          "durationSeconds": 143
+        },
+        {
+          "videoId": "jFU6xiWbHT0",
+          "position": 7,
+          "title": "Drain You",
+          "durationSeconds": 224
+        },
+        {
+          "videoId": "jwcq2Ci6jx0",
+          "position": 8,
+          "title": "Lounge Act",
+          "durationSeconds": 157
+        },
+        {
+          "videoId": "UGA6zBEyo8Y",
+          "position": 9,
+          "title": "Stay Away",
+          "durationSeconds": 212
+        },
+        {
+          "videoId": "INFH5bt8hxM",
+          "position": 10,
+          "title": "On A Plain",
+          "durationSeconds": 195
+        },
+        {
+          "videoId": "SVSjcS-N224",
+          "position": 11,
+          "title": "Something In The Way",
+          "durationSeconds": 233
+        },
+        {
+          "videoId": "MCBzJ2vjYyg",
+          "position": 12,
+          "title": "Endless, Nameless",
+          "durationSeconds": 404
+        }
+      ]
+    },
+    "OLAK5uy_nCmmq03HsHVw9jrLUPm1SfKXIwuCQ1hXk": {
+      "playlistId": "OLAK5uy_nCmmq03HsHVw9jrLUPm1SfKXIwuCQ1hXk",
+      "title": "Album - Ten",
+      "items": [
+        {
+          "videoId": "7z7_NCc_gZY",
+          "position": 0,
+          "title": "Once",
+          "durationSeconds": 232
+        },
+        {
+          "videoId": "u7T2OR-O2Vk",
+          "position": 1,
+          "title": "Even Flow",
+          "durationSeconds": 293
+        },
+        {
+          "videoId": "3MutXUvS37k",
+          "position": 2,
+          "title": "Alive",
+          "durationSeconds": 341
+        },
+        {
+          "videoId": "kzJu4r5vvo8",
+          "position": 3,
+          "title": "Why Go",
+          "durationSeconds": 201
+        },
+        {
+          "videoId": "IpwHB2U3J1s",
+          "position": 4,
+          "title": "Black",
+          "durationSeconds": 343
+        },
+        {
+          "videoId": "bQtPzo-7AHs",
+          "position": 5,
+          "title": "Jeremy",
+          "durationSeconds": 319
+        },
+        {
+          "videoId": "BCMzw-5RlbE",
+          "position": 6,
+          "title": "Oceans",
+          "durationSeconds": 162
+        },
+        {
+          "videoId": "_FxyzoOsE2M",
+          "position": 7,
+          "title": "Porch",
+          "durationSeconds": 211
+        },
+        {
+          "videoId": "Zbdn3FhXIDM",
+          "position": 8,
+          "title": "Garden",
+          "durationSeconds": 299
+        },
+        {
+          "videoId": "P1W9RZXGnsY",
+          "position": 9,
+          "title": "Deep",
+          "durationSeconds": 259
+        },
+        {
+          "videoId": "_NKeJGUVY88",
+          "position": 10,
+          "title": "Release",
+          "durationSeconds": 547
+        }
+      ]
+    },
+    "OLAK5uy_lAfntKnDoESPIyOlo06thePfhfE8YrBf4": {
+      "playlistId": "OLAK5uy_lAfntKnDoESPIyOlo06thePfhfE8YrBf4",
+      "title": "Album - Vs.",
+      "items": [
+        {
+          "videoId": "gBt8DnKC1_Y",
+          "position": 0,
+          "title": "Go (Remastered)",
+          "durationSeconds": 194
+        },
+        {
+          "videoId": "vR7OWzvf5uM",
+          "position": 1,
+          "title": "Animal (Remastered)",
+          "durationSeconds": 168
+        },
+        {
+          "videoId": "KTl_GAPu1ZY",
+          "position": 2,
+          "title": "Daughter (Remastered)",
+          "durationSeconds": 235
+        },
+        {
+          "videoId": "CyPMgPa6RbE",
+          "position": 3,
+          "title": "Glorified G (Remastered)",
+          "durationSeconds": 205
+        },
+        {
+          "videoId": "4cpJ982JGOo",
+          "position": 4,
+          "title": "Dissident (Remastered)",
+          "durationSeconds": 215
+        },
+        {
+          "videoId": "Q2bZS_nPPNA",
+          "position": 5,
+          "title": "W.M.A. (Remastered)",
+          "durationSeconds": 358
+        },
+        {
+          "videoId": "p84QQvrL74s",
+          "position": 6,
+          "title": "Blood (Remastered)",
+          "durationSeconds": 170
+        },
+        {
+          "videoId": "bf2LDmkzmwo",
+          "position": 7,
+          "title": "Rearviewmirror (Remastered)",
+          "durationSeconds": 284
+        },
+        {
+          "videoId": "NW_YwJNcZyY",
+          "position": 8,
+          "title": "Rats (Remastered)",
+          "durationSeconds": 256
+        },
+        {
+          "videoId": "2jcp8X-OnFg",
+          "position": 9,
+          "title": "Elderly Woman Behind the Counter in a Small Town (Remastered)",
+          "durationSeconds": 197
+        },
+        {
+          "videoId": "x3pRrMz_Uqk",
+          "position": 10,
+          "title": "Leash (Remastered)",
+          "durationSeconds": 189
+        },
+        {
+          "videoId": "vZCMgm6Z-8M",
+          "position": 11,
+          "title": "Indifference (Remastered)",
+          "durationSeconds": 303
+        },
+        {
+          "videoId": "GzjIVfxtvjc",
+          "position": 12,
+          "title": "Hold On (bonus track)",
+          "durationSeconds": 280
+        },
+        {
+          "videoId": "sSjhvbiyBog",
+          "position": 13,
+          "title": "Cready Stomp (bonus track)",
+          "durationSeconds": 202
+        },
+        {
+          "videoId": "agBf56AGskk",
+          "position": 14,
+          "title": "Crazy Mary (Remastered)",
+          "durationSeconds": 340
+        }
+      ]
+    },
     "OLAK5uy_mgHASFQiRsEQ7h6nYuUmCcKJVyf6yiR4M": {
       "playlistId": "OLAK5uy_mgHASFQiRsEQ7h6nYuUmCcKJVyf6yiR4M",
       "title": "Album - A Day At The Races",
@@ -917,6 +1637,78 @@
           "position": 11,
           "title": "God Save the Queen",
           "durationSeconds": 76
+        }
+      ]
+    },
+    "OLAK5uy_naJEVtIBEeJEafNO4K9d2keI2LS3_hruA": {
+      "playlistId": "OLAK5uy_naJEVtIBEeJEafNO4K9d2keI2LS3_hruA",
+      "title": "Album - Hot Space",
+      "items": [
+        {
+          "videoId": "2iyV1rsnCzQ",
+          "position": 0,
+          "title": "Staying Power",
+          "durationSeconds": 253
+        },
+        {
+          "videoId": "HY5zipy9yWI",
+          "position": 1,
+          "title": "Dancer",
+          "durationSeconds": 231
+        },
+        {
+          "videoId": "1Y1bRdFzo-E",
+          "position": 2,
+          "title": "Back Chat",
+          "durationSeconds": 276
+        },
+        {
+          "videoId": "Vhk4-dPeX9Q",
+          "position": 3,
+          "title": "Body Language",
+          "durationSeconds": 272
+        },
+        {
+          "videoId": "7iXTZHl_r1U",
+          "position": 4,
+          "title": "Action This Day",
+          "durationSeconds": 215
+        },
+        {
+          "videoId": "VyFGYT8S-js",
+          "position": 5,
+          "title": "Put Out The Fire",
+          "durationSeconds": 199
+        },
+        {
+          "videoId": "EsFBH7YjqRE",
+          "position": 6,
+          "title": "Life Is Real (Song For Lennon)",
+          "durationSeconds": 212
+        },
+        {
+          "videoId": "d7KOBV-TPVU",
+          "position": 7,
+          "title": "Calling All Girls",
+          "durationSeconds": 232
+        },
+        {
+          "videoId": "t8kHT5haS0E",
+          "position": 8,
+          "title": "Las Palabras De Amor (The Words of Love)",
+          "durationSeconds": 272
+        },
+        {
+          "videoId": "YUYHeldYuUg",
+          "position": 9,
+          "title": "Cool Cat",
+          "durationSeconds": 210
+        },
+        {
+          "videoId": "BaxnrepwXck",
+          "position": 10,
+          "title": "Under Pressure",
+          "durationSeconds": 249
         }
       ]
     },
@@ -1286,6 +2078,84 @@
         }
       ]
     },
+    "OLAK5uy_kk6rwCXYYWgzj2mqgMFUJ1vj6YCUlLb3c": {
+      "playlistId": "OLAK5uy_kk6rwCXYYWgzj2mqgMFUJ1vj6YCUlLb3c",
+      "title": "Album - Let It Be (2021 Mix)",
+      "items": [
+        {
+          "videoId": "k61IpRUIHhE",
+          "position": 0,
+          "title": "Two Of Us (2021 Mix)",
+          "durationSeconds": 217
+        },
+        {
+          "videoId": "WPaBd0YJsLU",
+          "position": 1,
+          "title": "Dig A Pony (2021 Mix)",
+          "durationSeconds": 235
+        },
+        {
+          "videoId": "BOrcXhIhCjU",
+          "position": 2,
+          "title": "Across The Universe (2021 Mix)",
+          "durationSeconds": 229
+        },
+        {
+          "videoId": "lEWuXKOjcVE",
+          "position": 3,
+          "title": "I Me Mine (2021 Mix)",
+          "durationSeconds": 146
+        },
+        {
+          "videoId": "X83HM2ho67I",
+          "position": 4,
+          "title": "Dig It (2021 Mix)",
+          "durationSeconds": 51
+        },
+        {
+          "videoId": "l1_JDtWXo2o",
+          "position": 5,
+          "title": "Let It Be (2021 Mix)",
+          "durationSeconds": 244
+        },
+        {
+          "videoId": "_MbNf5wSHas",
+          "position": 6,
+          "title": "Maggie Mae (2021 Mix)",
+          "durationSeconds": 41
+        },
+        {
+          "videoId": "WEFHZO-HeBQ",
+          "position": 7,
+          "title": "I've Got A Feeling (2021 Mix)",
+          "durationSeconds": 218
+        },
+        {
+          "videoId": "svGpYZlZOzU",
+          "position": 8,
+          "title": "One After 909 (2021 Mix)",
+          "durationSeconds": 175
+        },
+        {
+          "videoId": "KYXlDieKXOw",
+          "position": 9,
+          "title": "The Long And Winding Road (2021 Mix)",
+          "durationSeconds": 218
+        },
+        {
+          "videoId": "4Yrlnv9cf64",
+          "position": 10,
+          "title": "For You Blue (2021 Mix)",
+          "durationSeconds": 153
+        },
+        {
+          "videoId": "LOLarDmw6pE",
+          "position": 11,
+          "title": "Get Back (2021 Mix)",
+          "durationSeconds": 189
+        }
+      ]
+    },
     "OLAK5uy_mDzzNv1S3QAdePtznu_t9im6abyj5_QEM": {
       "playlistId": "OLAK5uy_mDzzNv1S3QAdePtznu_t9im6abyj5_QEM",
       "title": "Album - Beggars Banquet",
@@ -1349,6 +2219,66 @@
           "position": 9,
           "title": "Salt Of The Earth",
           "durationSeconds": 288
+        }
+      ]
+    },
+    "OLAK5uy_majeP4GW8tafu1VFAPhs9ABgwjPh7qKGI": {
+      "playlistId": "OLAK5uy_majeP4GW8tafu1VFAPhs9ABgwjPh7qKGI",
+      "title": "Album - Let It Bleed (50th Anniversary Edition / Remastered 2019)",
+      "items": [
+        {
+          "videoId": "QeglgSWKSIY",
+          "position": 0,
+          "title": "Gimme Shelter (Remastered 2019)",
+          "durationSeconds": 271
+        },
+        {
+          "videoId": "yZYhhjyGXoU",
+          "position": 1,
+          "title": "Love In Vain (Remastered 2019)",
+          "durationSeconds": 260
+        },
+        {
+          "videoId": "AmCjpY4hqKE",
+          "position": 2,
+          "title": "Country Honk (Remastered 2019)",
+          "durationSeconds": 188
+        },
+        {
+          "videoId": "R_UArnXmEZc",
+          "position": 3,
+          "title": "Live With Me (Remastered 2019)",
+          "durationSeconds": 214
+        },
+        {
+          "videoId": "60ucKFdNv-I",
+          "position": 4,
+          "title": "Let It Bleed (Remastered 2019)",
+          "durationSeconds": 328
+        },
+        {
+          "videoId": "4B2hZx6GWYE",
+          "position": 5,
+          "title": "Midnight Rambler (Remastered 2019)",
+          "durationSeconds": 413
+        },
+        {
+          "videoId": "Gxktlk8NCJ8",
+          "position": 6,
+          "title": "You Got The Silver (Remastered 2019)",
+          "durationSeconds": 171
+        },
+        {
+          "videoId": "yZJaCqrxCT4",
+          "position": 7,
+          "title": "Monkey Man (Remastered 2019)",
+          "durationSeconds": 252
+        },
+        {
+          "videoId": "ZUqSNbJuGOw",
+          "position": 8,
+          "title": "You Can't Always Get What You Want (Remastered 2019)",
+          "durationSeconds": 451
         }
       ]
     }

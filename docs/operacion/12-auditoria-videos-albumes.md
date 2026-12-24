@@ -84,8 +84,45 @@ Ambas playlists se verificaron con oEmbed, embed `youtube-nocookie.com` (200) y
 primeras/últimas pistas con `playabilityStatus=OK` y `playableInEmbed=true`. Se
 aplicaron desde la API de admin (solo esas dos filas; `updated_at` y portadas
 versionadas cambiaron únicamente en esos dos álbumes) y se regeneró el snapshot
-con `npm run albums:sync-playlists` (**18 playlists, 207 pistas**). El total de
-álbumes con playlist pasa a 18; los 14 restantes conservan video individual.
+con `npm run albums:sync-playlists` (18 playlists, 207 pistas en ese momento).
+Tras esa actualización quedaron 18 álbumes con playlist y 14 con video
+individual; la sección siguiente migró 13 de esos 14.
+
+## Migración masiva a playlists (2026-12-24)
+
+Tras el grilling de la SPEC 37 se migraron los videos individuales restantes a
+playlists oficiales de YouTube Music para habilitar el Tracklist. Se aplicaron
+**13 álbumes** desde la API de admin (solo esas filas; contexto, fuentes, nombre,
+año y portadas de los demás álbumes quedaron intactos) y se regeneró el snapshot
+con `npm run albums:sync-playlists`: **31 playlists, 349 pistas**. Los 32 álbumes
+quedan con 31 playlists y 1 video individual.
+
+| Banda | Álbum | Ruta | Playlist oficial | Pistas |
+| --- | --- | --- | --- | ---: |
+| Guns N' Roses | Appetite for Destruction | `/albums/guns-n-roses/appetite-for-destruction/` | `OLAK5uy_ltQiuNnoBifeiEYSjm5Ac1Z-x3ydiYrq4` | 12 |
+| Guns N' Roses | GNR Lies | `/albums/guns-n-roses/gnr-lies/` | `OLAK5uy_niWwBZzVmo7rEL2WwKOIArwgbBmLBjB64` | 8 |
+| Led Zeppelin | Led Zeppelin II | `/albums/led-zeppelin/led-zeppelin-ii/` | `OLAK5uy_mCa_VnoTj2pPi-qZv2dubgIN8knJNtalo` | 9 |
+| Led Zeppelin | Led Zeppelin III | `/albums/led-zeppelin/led-zeppelin-iii/` | `OLAK5uy_lGQF0wFfqfFkG_sTpOeJR9cSwJIo_JOx8` | 10 |
+| Led Zeppelin | Led Zeppelin IV | `/albums/led-zeppelin/led-zeppelin-iv/` | `OLAK5uy_lzZvS4QYhfLUAS-jJV_rtQwalwEh9CYPQ` | 8 |
+| Led Zeppelin | Physical Graffiti | `/albums/led-zeppelin/physical-graffiti/` | `OLAK5uy_nXBkfUrDF3y0NS6xdCm_fpGQgPaThkQKE` | 15 |
+| Michael Jackson | Thriller | `/albums/michael-jackson/thriller/` | `OLAK5uy_l1U925dsiDi2DqlG-KCbODG6BaibpxbQE` | 9 |
+| Nirvana | Nevermind | `/albums/nirvana/nevermind/` | `OLAK5uy_lYnxawfGdkGePjdFhIYaS6LjP-Md6UYf0` | 13 |
+| Pearl Jam | Ten | `/albums/pearl-jam/ten/` | `OLAK5uy_nCmmq03HsHVw9jrLUPm1SfKXIwuCQ1hXk` | 11 |
+| Pearl Jam | Vs. | `/albums/pearl-jam/vs/` | `OLAK5uy_lAfntKnDoESPIyOlo06thePfhfE8YrBf4` | 15 (12 estándar + 3 bonus) |
+| Queen | Hot Space | `/albums/queen/hot-space/` | `OLAK5uy_naJEVtIBEeJEafNO4K9d2keI2LS3_hruA` | 11 |
+| The Beatles | Let It Be | `/albums/the-beatles/let-it-be/` | `OLAK5uy_kk6rwCXYYWgzj2mqgMFUJ1vj6YCUlLb3c` | 12 |
+| The Rolling Stones | Let It Bleed | `/albums/the-rolling-stones/let-it-bleed/` | `OLAK5uy_majeP4GW8tafu1VFAPhs9ABgwjPh7qKGI` | 9 |
+
+**No migrado:** `nirvana/bleach` sigue como video individual. No se encontró
+playlist oficial de la edición estándar de *Bleach*; solo aparece la **Deluxe
+Edition** de 25 pistas (13 de estudio + 12 en vivo en Pine Street Theatre), que
+no representa el tracklist estándar. Se deja como está hasta que exista una
+playlist oficial estándar o se decida aceptar la Deluxe.
+
+Verificación: oEmbed y embed 200; primeras y últimas pistas de las 13 playlists
+con `playabilityStatus=OK` y `playableInEmbed=true`; HTML generado revisado para
+los 32 álbumes (31 con 2 `<ins>`, Tracklist y filas coincidentes con el
+snapshot; Bleach con 1 `<ins>` y sin Tracklist).
 
 ## Verificación final (2026-12-24)
 
@@ -140,7 +177,7 @@ lista:
    consulta `playlistItems.list` y `videos.list` (duración) y reescribe el JSON
    de forma atómica; si una playlist falla o devuelve datos inválidos, aborta sin
    sobreescribir el snapshot anterior.
-3. Revisa el resumen (`18 playlists, 207 items` al 2026-12-24) y confirma que el
+3. Revisa el resumen (`31 playlists, 349 items` al 2026-12-24) y confirma que el
    archivo cambió solo en las playlists esperadas. El contenido se sirve en
    build/ISR; no hay fetch a YouTube en runtime.
 4. Si se añade una playlist nueva y todavía no está en el snapshot, la página

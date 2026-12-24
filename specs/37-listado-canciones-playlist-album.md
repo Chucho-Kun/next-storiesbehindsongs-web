@@ -22,9 +22,9 @@
 - Orden actual de secciones en `AlbumDetail`: cabecera → «Full Album» (fachada) → `YoutubeBanner` → «About the album» → `AdSlot` de cierre (`NEXT_PUBLIC_ADSENSE_SLOT_HOME`, `minHeight="250px"`, `className="my-8"`) → «Stories from this album» → «Sources».
 - No existe ninguna fuente de datos con las canciones de una playlist: solo se guarda `albums.url` y `youtube_thumbnail_id`. El único antecedente es `content/top-beatles-songs.json` + `scripts/sync-beatles-playlist.ts` (SPEC 32), que usa el OAuth del canal inglés contra YouTube Data API v3.
 - Consulta real a la base y a YouTube Data API v3 (2026-12-24):
-  - **32 álbumes**, **18 con playlist** oficial de YouTube Music (`OLAK5uy_…`) y 14 con video individual.
-  - Las 18 playlists suman **207 canciones**: 17 playlists de 9–16 pistas y 1 playlist de 1 pista (*We Are the World*, `OLAK5uy_k5vlPXVL5q1Hecoga1_JJVZ41W3BzNDY4`).
-  - Los 16 álbumes con playlist tienen `context` no vacío (hoy todos renderizan «About the album»).
+  - **32 álbumes**, **31 con playlist** oficial de YouTube Music (`OLAK5uy_…`) y 1 con video individual (`nirvana/bleach`).
+  - Las 31 playlists suman **349 canciones**: 30 playlists de 8–16 pistas y 1 playlist de 1 pista (*We Are the World*, `OLAK5uy_k5vlPXVL5q1Hecoga1_JJVZ41W3BzNDY4`).
+  - Los 31 álbumes con playlist tienen `context` no vacío (todos renderizan «About the album»).
   - Los títulos de los videos vienen limpios en su mayoría; casos visibles: `Guns N' Roses - Since I Don't Have You`, sufijos `(2012 Remaster)`, `(Live)`, `(BBC … Session)`.
   - `videos.list` con el OAuth existente devuelve duraciones ISO 8601 (p. ej. `We Are The World` → `PT7M8S`), por lo que la duración se puede incluir en el snapshot.
 - `docs/operacion/12-auditoria-videos-albumes.md` registra las 16 playlists aprobadas y verificadas como reproducibles/embebibles.
@@ -55,7 +55,7 @@
 
 **Fuera de alcance:**
 
-- Cambiar los 16 álbumes con video individual o convertirlos a playlist.
+- Convertir a playlist los álbumes con video individual que no tengan una playlist oficial de la edición estándar (hoy solo `nirvana/bleach`).
 - Limpiar títulos, quitar remasters/live o corregir erratas mediante overrides.
 - Sincronizar automáticamente desde `/admin/albums/` o durante el build.
 - Reproducir audio fuera de YouTube, mostrar letras o enlazar canciones a fichas `/read/…`, `/videos/…` o shorts.
