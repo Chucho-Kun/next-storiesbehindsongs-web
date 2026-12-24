@@ -23,12 +23,6 @@ export function AlbumDetail({
 }) {
   const year = album.releaseDate.slice(0, 4);
   const youtubeSource = parseYouTubeSource(album.url);
-  const youtubeHref =
-    youtubeSource?.kind === "playlist"
-      ? `https://www.youtube.com/playlist?list=${youtubeSource.id}`
-      : youtubeSource?.kind === "video"
-        ? `https://www.youtube.com/watch?v=${youtubeSource.id}`
-        : null;
   const bandHref = `/bands/${album.band.slug}/`;
   const paragraphs = album.context
     .split(/\n{2,}/)
@@ -81,17 +75,6 @@ export function AlbumDetail({
                   className="h-3.5 w-3.5"
                 />
               </p>
-
-              {youtubeHref && (
-                <a
-                  href={youtubeHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-block text-sm text-neutral-500 hover:underline"
-                >
-                  Watch on YouTube
-                </a>
-              )}
             </div>
           </div>
         </div>
