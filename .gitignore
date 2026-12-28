@@ -57,3 +57,6 @@ screenshots/Google Cloud/
 
 # artefactos de Playwright MCP (snapshots y logs de verificación)
 .playwright-mcp/
+
+# heap snapshots locales del diagnóstico de memoria (SPEC 38)
+*.heapsnapshot
