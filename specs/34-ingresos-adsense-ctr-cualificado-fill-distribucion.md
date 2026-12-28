@@ -109,8 +109,8 @@ Cortes de la ventana post-migración (7–17 dic, «sin centro de datos»):
   - 16–17 dic (primera ventana mixta tras la reubicación del 16 dic 19:38 UTC; aún no atribuible): 16/43 = 37,2 %.
   - La home: 23/51 = 45 %; `/read/*` ~35 %. Páginas con 0 impresiones y `ad_slot_view` > 0 del 12 al 17 dic: `polly` 0/9, `yesterday` 0/7, `smooth-criminal` 0/2, `dont-stop-me-now` 0/4, `top-the-beatles-songs` 0/6, `estranged` 0/2, `we-are-the-champions` 0/2, `come-together` 0/2, `appetite-for-destruction` (álbum) 0/2, `/bands/the-beatles/` 0/2.
 - **Lectura de fill por página (12–17 dic, top):** `territorial-pissings` 5/7 (71 %), `bohemian-rhapsody` 4/7 (57 %), `killer-queen` 4/5 (80 %), `rape-me` 3/7 (43 %), `patience` 5/17 (29 %), `dont-cry` 6/15 (40 %), `we-are-the-world` 4/11 (36 %), `billie-jean` 2/9 (22 %), `somebody-to-love` 2/6 (33 %). Las muestras son pequeñas y algunos ratios superan 100 % (`drain-you` 5/4) o son altos (`killer-queen` 80 %) por eventos de impresión/unidades; no se usan como umbral.
-- **Límite de la fuente:** GA4 solo expone `publisherAdImpressions`, `publisherAdClicks` y `totalAdRevenue`. `requests`, `matched` y visibilidad siguen pendientes de la UI de AdSense filtrada por `storiesbehindsongs.com` (última lectura conocida, 2026-12-16: 417 solicitudes, 98 coincidentes, 96 impresiones, 0 clics, MXN 0,87, 55,43 % visibles).
-- **Cuenta y cumplimiento:** sitio en Ready, Policy center sin problemas, CMP publicada, Auto Ads/anclas desactivados, NPA apagado por defecto. Según la última lectura documentada (16 dic), `internal_dev_localhost` está activo e `internal_dev_loopback` en Pruebas; el estado no es verificable por API, así que la Fase 0 lo valida o lo documenta como limitación.
+- **Límite de la fuente:** GA4 solo expone `publisherAdImpressions`, `publisherAdClicks` y `totalAdRevenue`. `requests`, `matched` y visibilidad se leyeron el **2026-12-28** con `sbs-adsense` (dominio aislado `storiesbehindsongs.com`, ventana 21–27 dic): 267 solicitudes, 72 coincidentes (26,97 %), 68 impresiones, 0 clics, MXN 0,74, 74,63 % de visibilidad (lectura previa 2026-12-16: 417/98/96/0/MXN 0,87/55,43 %).
+- **Cuenta y cumplimiento:** sitio en Ready, Policy center sin problemas, CMP publicada, Auto Ads/anclas desactivados, NPA apagado por defecto. `internal_dev_localhost` e `internal_dev_loopback` están **Activo** (el segundo confirmado por el usuario el 2026-12-28; el estado no es verificable por API).
 
 ### 4. Ecuación de ingreso y tamaño del problema
 
@@ -136,7 +136,7 @@ Documentos revisados el 2026-12-18: `docs/estrategia/00-objetivos-y-kpis.md`, `0
 | `docs/estrategia/02-monetizacion-adsense.md` | Fill base 31,5 % (12–15 dic); run-rate ~MXN 3,3–3,6/mes; «la palanca es el CTR no-home (SPEC 33), no exprimir el layout»; experimento #4 ancla pendiente de línea base. | De acuerdo en la palanca; se añade la lectura 7–17 dic (fill 32,7 %, 115 imp, MXN 1,408, eCPM MXN 12,24), la calidad del tráfico (EE. UU. orgánico 76 % del ingreso; directo casi nulo), la auditoría por unidad y la regla de no añadir densidad. El ancla sigue fuera de alcance. | Nueva sección «Lectura y estrategia 2026-12-18 (SPEC 34)»; se amplía el backlog de experimentos y se actualiza la fecha. |
 | `docs/estrategia/01-seo.md` | Solo tiene la lectura de la SPEC 33 (100 clics / 21.887 imp a 14 dic) y dice que no se toca plantilla ni títulos. | De acuerdo en no tocar mientras haya ventanas abiertas. Se añade la lectura 7–16 dic, el desglose por sección y consultas, y la prioridad de intención (significado/historia frente a letra/nombre de álbum). | Nueva sección «Lectura 2026-12-18 (SPEC 34)»; no se cambia ninguna decisión vigente. |
 | `docs/medicion/04-adsense-ga4-y-trafico-interno.md` | Última lectura consolidada: 122 imp y MXN 1,5379 (2–15 dic); fill 31,5 %; regla sin centro de datos. | Los MCP ya devuelven datos hasta 17 dic: 28 días = 138 imp / 0 clics / MXN 1,819; 7–17 dic = 115 / 0 / MXN 1,408; fill 12–17 = 32,7 %. `requests`/`matched` siguen sin API. | Nueva sección «Lectura 2026-12-18 (SPEC 34)» con tablas brutas y limpias y consultas reproducibles; se conserva la línea base histórica de la SPEC 33 sin sobrescribirla. |
-| `specs/33-crecimiento-organico-ctr-fill-medicion.md` | Abierta: Fase 0 con pendientes (loopback, `requests`/`matched`, verificación SERP); lote de metadatos del 16 dic y Fase 2 del `AdSlot` en lectura. | Esta spec **no duplica** su trabajo ni toca sus páginas antes de las lecturas: 14 días = 30 dic, 28 días = 13 ene. Sus pendientes son prerrequisitos de la Fase 0 de esta spec. | Se declara la dependencia y se fijan fechas de lectura; las páginas del lote SPEC 33 y de la SPEC 30 quedan bloqueadas hasta su lectura. |
+| `specs/33-crecimiento-organico-ctr-fill-medicion.md` | Abierta: Fase 0 con pendiente de verificación SERP (`internal_dev_loopback` confirmado Activo y `requests`/`matched` leídos con `sbs-adsense` el 2026-12-28); lote de metadatos del 16 dic y Fase 2 del `AdSlot` en lectura. | Esta spec **no duplica** su trabajo ni toca sus páginas antes de las lecturas: 14 días = 30 dic, 28 días = 13 ene. Sus pendientes son prerrequisitos de la Fase 0 de esta spec. | Se declara la dependencia y se fijan fechas de lectura; las páginas del lote SPEC 33 y de la SPEC 30 quedan bloqueadas hasta su lectura. |
 | `specs/25-adquisicion-youtube-y-search.md` | Piloto de 5 vídeos con UTM pendiente de ejecución; puerta 0,1 % sesiones/vista a 14 días. | Medio millón de vistas trimestrales y ~11 sesiones de referidos en 90 días: la mayor audiencia propia sin convertir. SPEC 34 no reimplementa UTM ni descripciones. | SPEC 34 **solo** mide el efecto de las sesiones YouTube sobre impresiones/ingreso AdSense y coordina la prioridad; la ejecución sigue en SPEC 25. |
 | `specs/26-notificaciones-push-manuales.md` | Implementación lista; pendientes migración de producción, claves VAPID, verificación real y lectura de suscripciones. | 222 eventos `push_alerts_available` y solo 2 suscripciones en 11 días; hay margen para tráfico recurrente. | SPEC 34 incluye una campaña push **solo** cuando la SPEC 26 esté operativa; no duplica su implementación. |
 | `specs/30-ctr-y-top-20-nirvana.md` y `specs/32-top-the-beatles-songs.md` | Sprint de 5 fichas + 7 control + TOP 20 Nirvana hasta lectura del 7 ene; TOP Beatles en lectura 14/28 días; umbral TOP 20 ≥25 clics continúa, ≥100 expande. | No se tocan sus páginas antes de la lectura. La expansión de TOP a Queen/MJ/GNR ya está condicionada a ese gate; no se inventa un umbral nuevo. | SPEC 34 respeta las ventanas y enlaza el gate existente; no modifica plantillas globales. |
@@ -216,7 +216,7 @@ documentos afectados antes de pasar a estado aprobado.
 
 | # | Recomendación | Impacto esperado | Esfuerzo | Riesgo | Fase | Dependencia |
 | ---: | --- | --- | ---: | --- | --- | --- |
-| 1 | **Cerrar medición y ventanas abiertas:** activar/validar loopback, leer `requests`/`matched` por sitio en AdSense UI, congelar baseline 18 dic | Alto: sin esto no se distingue mecanismo de ruido | 0,5 día | Nulo | **P0** | SPEC 33 abierta |
+| 1 | **Cerrar medición y ventanas abiertas:** ~~activar/validar loopback~~ y ~~leer `requests`/`matched` por sitio en AdSense~~ (hechos el 2026-12-28; lectura con `sbs-adsense`), congelar baseline 18 dic | Alto: sin esto no se distingue mecanismo de ruido | 0,5 día | Nulo | **P0** | SPEC 33 abierta |
 | 2 | **Auditoría de fill por unidad/página:** cruzar `ad_slot_view`/`ad_impression` de GA4 con `requests`/`matched`/impresiones de la UI por bloque y formato | Alto en mecanismo; en dinero MXN 1–3/mes al volumen actual | 1 día + ventana 14/28 d | Bajo/Medio (UX/CWV si se toca un formato) | **P1** | #1 |
 | 3 | **CTR cualificado e intención:** dejar de perseguir letras/nombres de álbum, SERP check, metadatos + Quick answer cuando abran ventanas; enlazado interno desde páginas de mayor visibilidad | **Muy alto:** de 0,29 % a 0,8–1,0 % son ~+364 a +506 clics no-home/mes (~650–800 clics totales/mes frente a ~285 actuales) | 2–3 días + ventanas | Medio (SEO/atribución) | **P1** | #1; lecturas 29/30 dic, 31 dic, 7 ene, 30 dic/13 ene; SERP check o dispensa |
 | 4 | **Auditoría de fill por unidad y correcciones sin añadir bloques:** cruzar GA4/UI, validar `layoutKey` in-feed, formato/tamaño del sidebar (requiere extender `AdSlot`), revisar unidades con 0 impresiones; opcional, colapsar hueco `unfilled` si no provoca CLS | Medio en mecanismo; sube RPM/PV sin densidad | 1 día auditoría; cambios desde 13 ene + 14/28 d | Medio (CWV/revenue) | **P1–P2** | #2; cierre de ventanas activas |
@@ -330,7 +330,7 @@ RPM**; se reporta como escenario, no como compromiso.
 - **KPI secundario:** clics GSC no-home y sesiones orgánicas limpias; run-rate actual ~285 clics totales/mes (~204 no-home) → objetivo **~430–460 clics totales/mes a 60 días y ~650–800 a 90 días** (hipótesis a 180 días: ≥1.000–1.200 clics/mes y CTR no-home ≥1,5 %); sesiones orgánicas limpias ~106 en 11 días (~290/mes) → al menos +50 % en 60 días.
 - **KPI de mecanismo (fill):** `ad_impression ÷ ad_slot_view` por página/unidad, y `requests ÷ matched ÷ impresiones` en la UI. Comparar contra 32,7 % (12–17 dic); objetivo operativo de trabajo ≥45–50 % a 60 días si la auditoría identifica causa accionable; sin umbral inventado si no.
 - **KPI de comportamiento:** engagement sin centro de datos ≥20 % (hoy 63,8 % en la ventana limpia), páginas/sesión ≥1,27 (línea base histórica) o superior.
-- **Guardarraíles:** CLS ≤0,05 y LCP ≤2,5 s en ficha, álbum y banda (`npm run perf:audit`, mediana de 3; queda pendiente la decisión de LCP de la SPEC 33 y se aplica la misma regla). **Actualizado 2026-12-21 (SPEC 35):** para los experimentos de unidad desde el 2027-01-14, el guardarraíl de LCP es relativo al mismo entorno (+10 % o +100 ms como máximo, el mayor de ambos, contra línea base local; CLS ≤0,05 absoluto); el umbral absoluto de 2,5 s se evalúa con campo/CrUX cuando exista. Sin tres días seguidos con `ad_slot_view > 0` y `ad_impression = 0`; sin caída del CTR de la home por debajo de 6 %; sesiones/ingreso siempre sin Singapur ni China y sin `localhost`/`127.0.0.1`.
+- **Guardarraíles:** CLS ≤0,05 y LCP ≤2,5 s en ficha, álbum y banda (`npm run perf:audit`, mediana de 3; la decisión de LCP de la SPEC 33 quedó cerrada el 2026-12-28 con waiver del umbral absoluto y se aplica la misma regla). **Actualizado 2026-12-21 (SPEC 35):** para los experimentos de unidad desde el 2027-01-14, el guardarraíl de LCP es relativo al mismo entorno (+10 % o +100 ms como máximo, el mayor de ambos, contra línea base local; CLS ≤0,05 absoluto); el umbral absoluto de 2,5 s se evalúa con campo/CrUX cuando exista. Sin tres días seguidos con `ad_slot_view > 0` y `ad_impression = 0`; sin caída del CTR de la home por debajo de 6 %; sesiones/ingreso siempre sin Singapur ni China y sin `localhost`/`127.0.0.1`.
 - **Gate SERP (CTR):** verificación SERP previa para el lote de metadatos: intento documentado con Google.com (`gl=us&hl=en`) o navegador manual. Si no puede ejecutarse, el usuario decide explícitamente por lote y se registra la dispensa (como en SPEC 33), sin presentarla como hecha ni omitirla en silencio.
 - **Gate YouTube (heredado SPEC 25):** 0,1 % de sesiones por vista a 14 días; si no pasa, no se escala a los 25 vídeos.
 - **Gate TOP (heredado SPEC 30):** ≥25 clics a 28 días continúa; ≥100 expande a Queen/MJ/GNR.
@@ -469,9 +469,9 @@ run_report
     `docs/medicion/04-adsense-ga4-y-trafico-interno.md` y en `docs/estrategia/00`,
     `01`, `02`, `07`, `docs/README.md` y `specs/TODO.md`; la línea base histórica
     de SPEC 33 (31,5 %) no se sobrescribe.
-  - `internal_dev_loopback`: sin tráfico de `127.0.0.1` en 12–17 dic; estado en
-    UI no verificable por API, sigue pendiente de validación manual (último
-    estado: Pruebas).
+  - `internal_dev_loopback`: sin tráfico de `127.0.0.1` en 12–17 dic; el
+    usuario confirmó el 2026-12-28 que ya estaba **Activo** (no verificable por
+    API).
   - Hallazgo de limpieza: la ventana 12–17 dic contiene **11 `ad_slot_view` de
     `localhost`** el 14 dic (2 sesiones / 11 PV; `/top-the-beatles-songs/` 6,
     `/` 2, `come-together` 2, `/videos/the-beatles/yesterday/` 1). El fill del
@@ -487,9 +487,10 @@ run_report
   total 200/69 = 34,5 %); **16 páginas generan las 69 impresiones, 34 tienen
   `ad_slot_view` sin impresión y 16 con `AdSlot` tienen PV y 0 vista**. Se
   intentó consultar `customEvent:ad_slot` y GA4 devolvió 400: los parámetros
-  `ad_slot`/`ad_format`/`ad_layout` **no están registrados como dimensiones
-  personalizadas**, así que no hay desglose empírico por bloque/formato hasta
-  registrarlos en la UI (no rellena historial). Clasificación provisional por
+  `ad_slot`/`ad_format`/`ad_layout` **no estaban registrados como dimensiones
+  personalizadas**, así que no había desglose empírico por bloque/formato
+  (**resuelto el 2026-12-28**: registradas y validadas; valores desde el
+  2026-12-23; ver `docs/medicion/04`). Clasificación provisional por
   familia y plan de cambios propuestos (sidebar/tamaño fijo con extensión de
   `AdSlot` y tests, validez del `layoutKey` in-feed, unidad `SLOT_HOME`
   reutilizada en 6 familias, revisión de páginas 0 impresión); colapso de
@@ -520,11 +521,14 @@ run_report
 
 ### Pendiente (requiere UI o decisión humana)
 
-1. Validar/activar `internal_dev_loopback` en GA4 y registrar el estado.
-2. Registrar dimensiones personalizadas de evento `ad_slot`, `ad_format` y
-   `ad_layout` en GA4; leer `requests`/`matched`/impresiones en AdSense UI
-   (fila `storiesbehindsongs.com`, 7 días) y actualizar
-   `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
+1. ~~Validar/activar `internal_dev_loopback` en GA4 y registrar el estado.~~
+   **Hecho (2026-12-28):** reportado por el usuario que ya estaba Active.
+2. ~~Registrar dimensiones personalizadas de evento `ad_slot`, `ad_format` y
+   `ad_layout` en GA4~~ y ~~leer `requests`/`matched`/impresiones en AdSense
+   (fila `storiesbehindsongs.com`, 7 días)~~ (**hechos el 2026-12-28**: la
+   lectura se hizo con `sbs-adsense`: 21–27 dic, 267 solicitudes / 72
+   coincidentes / 68 impresiones / 0 clics / MXN 0,74 / 74,63 % visibilidad);
+   actualizar `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
 3. Decisión explícita del usuario sobre la dispensa SERP para el primer lote
    de la siguiente ronda; sin ella se mantiene el gate.
 4. Lecturas de ventanas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene) y después
@@ -546,7 +550,7 @@ los criterios ligados a ventanas, distribución ni revisión a 90 días.
 | Criterio | Estado al 2026-12-21 | Qué falta |
 | ---: | --- | --- |
 | 1. Línea base 2026-12-18 reproducible sin sobrescribir SPEC 33 | ✅ Cumplido | Mantener la base histórica al añadir la lectura del 21 dic (SPEC 35). |
-| 2. Fase 0 cerrada: loopback, lectura UI `requests`/`matched`, `docs/medicion/04` actualizado | ⚠️ Parcial | `internal_dev_loopback` sigue en Pruebas sin validar/activar; la última lectura UI es del 16 dic y `docs/medicion/04` no incluye aún la lectura del fin de semana/semana. Lo cierra el Carril 1 de SPEC 35 (21–23 dic) o se documenta como limitación final. |
+| 2. Fase 0 cerrada: loopback, lectura UI `requests`/`matched`, `docs/medicion/04` actualizado | ✅ Cumplido (2026-12-28) | `internal_dev_loopback` confirmado **Activo** (reportado por el usuario), `requests`/`matched` leídos con `sbs-adsense` (21–27 dic: 267/72/68 imp/MXN 0,74/74,63 % visibilidad) y `docs/medicion/04` actualizado (dimensiones de evento validadas). |
 | 3. Auditoría de fill por unidad/página con causa y fecha | ⚠️ Parcial | Existe la auditoría del 18 dic con clasificación provisional; falta el desglose por unidad/formato (dimensiones GA4 + UI) para causa definitiva. |
 | 4. No tocar páginas/unidades en ventana activa antes de su fecha | ✅ Cumplido hasta hoy | Mantener hasta 29/30 dic, 31 dic, 7 ene y 30 dic/13 ene. |
 | 5. Sin bloques nuevos, Auto Ads, anclas, sticky ni NPA por defecto | ✅ Cumplido | Mantener. |

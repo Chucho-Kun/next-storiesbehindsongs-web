@@ -20,51 +20,75 @@ documentos indicados en cada bloque.
 
 ## 1. Carril 1 — Cierre de medición en GA4 (prioridad alta, ventana 21–23 dic)
 
-### 1.1 Dimensiones personalizadas de evento
+### 1.1 Dimensiones personalizadas de evento — **Hecho (2026-12-28)**
 
-- [ ] GA4 → Administrar → Definiciones personalizadas → Crear dimensión personalizada.
-- [ ] Crear `ad_slot` (ámbito **Evento**, parámetro `ad_slot`).
-- [ ] Crear `ad_format` (ámbito **Evento**, parámetro `ad_format`).
-- [ ] Crear `ad_layout` (ámbito **Evento**, parámetro `ad_layout`).
-- [ ] Confirmar que las tres aparecen en la lista de dimensiones personalizadas.
-- [ ] Pasadas 24–48 h, validar que `customEvent:ad_slot` ya no devuelve 400 y
+- [x] GA4 → Administrar → Definiciones personalizadas → Crear dimensión personalizada.
+- [x] Crear `ad_slot` (ámbito **Evento**, parámetro `ad_slot`).
+- [x] Crear `ad_format` (ámbito **Evento**, parámetro `ad_format`).
+- [x] Crear `ad_layout` (ámbito **Evento**, parámetro `ad_layout`).
+- [x] Confirmar que las tres aparecen en la lista de dimensiones personalizadas.
+- [x] Pasadas 24–48 h, validar que `customEvent:ad_slot` ya no devuelve 400 y
       que aparecen valores en eventos `ad_slot_view`/`ad_impression`.
+
+**Validación 2026-12-28 (vía `sbs-google-analytics`):** las tres dimensiones
+existen con ámbito evento; `run_report` con `customEvent:ad_slot`,
+`customEvent:ad_format` y `customEvent:ad_layout` responde 200 y devuelve
+valores desde el **2026-12-23**. Ventana 23–28 dic: **211/211** `ad_slot_view`
+con las tres informadas (0 `(not set)`). `ad_impression` no lleva parámetros
+del sitio, así que el desglose por bloque/formato solo se lee en
+`ad_slot_view`. Detalle en `docs/medicion/04`.
 
 **Resultado esperado:** dimensiones registradas; no rellenan historial (solo
 eventos nuevos). Registro en `docs/medicion/04`.
 
-### 1.2 Filtro `internal_dev_loopback`
+### 1.2 Filtro `internal_dev_loopback` — **Hecho (2026-12-28)**
 
-- [ ] GA4 → Administrar → Filtros de datos → `internal_dev_loopback` (`127.0.0.1`).
-- [ ] Validar el filtro en estado **Pruebas** (revisar tráfico de prueba/entorno).
-- [ ] Cambiar el filtro a **Activo**.
-- [ ] Anotar fecha y estado final (último documentado: Pruebas).
+- [x] GA4 → Administrar → Filtros de datos → `internal_dev_loopback` (`127.0.0.1`).
+- [x] Validar el filtro en estado **Pruebas** (revisar tráfico de prueba/entorno).
+- [x] Cambiar el filtro a **Activo**.
+- [x] Anotar fecha y estado final (último documentado: Pruebas).
+
+**Estado 2026-12-28:** el usuario confirmó que `internal_dev_loopback` **ya
+estaba Activo** (no en Pruebas como decía el registro del 16 dic). El estado de
+los filtros de datos no es verificable por API/MCP; queda como reportado por el
+usuario. No hizo falta generar tráfico de validación: el hit de prueba desde
+`http://127.0.0.1:3000/read/pearl-jam/alive/` del 28 dic queda cubierto por el
+filtro al estar activo.
 
 **Resultado esperado:** filtro activo o decisión registrada de mantenerlo en
 Pruebas. Registro en `docs/medicion/04`.
 
 ---
 
-## 2. AdSense UI — fila del sitio en informe Sites (prioridad alta)
+## 2. AdSense — fila del sitio y por unidad (hecho vía MCP `sbs-adsense`, 2026-12-28)
 
-- [ ] AdSense → Informes → **Sites** → últimos **7 días**.
-- [ ] Localizar la fila `storiesbehindsongs.com` y anotar:
-  - [ ] fecha de lectura
-  - [ ] `requests`
-  - [ ] `matched`
-  - [ ] `impressions`
-  - [ ] `clicks`
-  - [ ] `revenue` (MXN)
-  - [ ] `visibility` (%)
-  - [ ] desglose por unidad, si la vista lo permite
-- [ ] Registrar la limitación de la API (`requests`/`matched` no están en la
-      Data API de GA4).
+- [x] AdSense → Informes → **Sites** → últimos **7 días** (lectura real por
+      `sbs-adsense.run_report`, dominio aislado `storiesbehindsongs.com`).
+- [x] Localizar la fila `storiesbehindsongs.com` y anotar:
+  - [x] fecha de lectura: **2026-12-28** (ventana **2026-12-21 → 2026-12-27**)
+  - [x] `requests`: **267**
+  - [x] `matched`: **72** (cobertura 26,97 %)
+  - [x] `impressions`: **68**
+  - [x] `clicks`: **0**
+  - [x] `revenue` (MXN): **0,74**
+  - [x] `visibility` (%): **74,63 %** (`ACTIVE_VIEW_VIEWABILITY`)
+  - [x] desglose por unidad (`AD_UNIT_NAME`): `in-article-sbs` 66/34/30/MXN
+        0,31/51,52 %/82,76 %; `Display Vertical` 49/20/20/MXN 0,27/40,82 %/70 %;
+        `multiplex-sbs` 145/17/17/MXN 0,17/11,72 %/64,71 %; `in-feed-sbs`
+        7/1/1/MXN 0/14,29 %/100 %; `Multiplex Vertical` (sidebar `1528336569`)
+        sin filas en la ventana
+- [x] Registrar la limitación de la API (`requests`/`matched` no están en la
+      Data API de GA4; sí en la API de AdSense vía `sbs-adsense`).
 
-**Última lectura conocida (2026-12-16):** 417 solicitudes / 98 coincidentes
+**Lectura anterior (2026-12-16, UI):** 417 solicitudes / 98 coincidentes
 (23,50 %) / 96 impresiones / 0 clics / MXN 0,87 / 55,43 % visibles.
+**Lectura 2026-12-28 vía MCP:** 267 / 72 (26,97 %) / 68 / 0 / MXN 0,74 /
+74,63 % visibles; semana previa 14–20 dic: 269 / 97 (36,06 %) / 94 / 0 /
+MXN 0,82 / 50,00 %. El vínculo AdSense–GA4 de la misma ventana da 47
+impresiones y MXN 0,6044: son fuentes distintas y no se mezclan.
 
 **Resultado esperado:** fila leída y registrada en `docs/medicion/04`,
-`docs/medicion/06` y esta checklist.
+`docs/medicion/06`, `docs/medicion/10` y esta checklist.
 
 ---
 
@@ -96,12 +120,17 @@ el criterio 4 de cierre de SPEC 33 (verificación SERP o waiver).
 
 ---
 
-## 4. GSC UI — acciones manuales y seguridad (prioridad alta)
+## 4. GSC UI — acciones manuales y seguridad — **Hecho (2026-12-28)**
 
-- [ ] Search Console → `storiesbehindsongs.com` → **Seguridad y acciones manuales**.
-- [ ] Confirmar que no hay acciones manuales ni problemas de seguridad.
-- [ ] Anotar fecha y resultado (la API no consulta este dato; en el triage del
-      21–22 dic quedó como «no verificado»).
+- [x] Search Console → `storiesbehindsongs.com` → **Seguridad y acciones manuales**.
+- [x] Confirmar que no hay acciones manuales ni problemas de seguridad.
+- [x] Anotar fecha y resultado (la API no consulta este dato; en el triage del
+      21–22 dic quedaba como «no verificado»).
+
+**Resultado 2026-12-28 (reportado por el usuario):** «No se ha detectado ningún
+problema». No hay acciones manuales ni problemas de seguridad. La API/MCP de
+Search Console no expone esta sección, así que el estado queda como reportado
+por el usuario.
 
 **Resultado esperado:** confirmación registrada en `docs/medicion/07`.
 
@@ -117,8 +146,8 @@ el criterio 4 de cierre de SPEC 33 (verificación SERP o waiver).
 - [x] Colocar el enlace UTM de la **portada/links de cada canal** con
       `utm_medium=channel&utm_content=channel-links` (reportado por el usuario
       el 2026-12-28; ver `docs/operacion/09-adquisicion-utm.md`).
-- [ ] Confirmar el **comentario fijado** en Studio (no confirmado en el reporte
-      del 2026-12-28).
+- [x] Confirmar el **comentario fijado** en Studio (reportado por el usuario el
+      2026-12-28: fijados en el canal EN y en el canal ES).
 - [ ] Añadir CTA en el outro del vídeo.
 - [x] Anotar: IDs de vídeo, URLs UTM, campaña/UTM usados y fecha de inicio
       (**2026-12-28**; registro en `docs/operacion/10-lista-30-videos.md` y
@@ -136,18 +165,41 @@ el MCP de YouTube no expone descripción ni pantalla final, así que el estado
 queda como reportado por el usuario. El mismo día quedó puesto en los dos
 canales el enlace de portada con `utm_medium=channel` y
 `utm_content=channel-links` (se lee aparte de la métrica puente por vídeo).
-Comentario fijado y CTA en el outro pendientes de confirmar.
+Comentario fijado confirmado en el canal EN y en el canal ES (reportado por el
+usuario el 2026-12-28). CTA en el outro sigue pendiente de confirmar.
 
 ---
 
 ## 6. SPEC 33 — Guardarraíl de LCP de campo (antes del gate 2027-01-13)
 
-- [ ] Leer LCP de campo/CrUX para las plantillas de álbum y banda (o registrar
-      que no hay datos de campo disponibles).
-- [ ] Si no hay lectura de campo, tomar decisión explícita y registrada:
-      - [ ] mantener la reubicación de `AdSlot` (Fase 2) con waiver, o
+- [x] Leer LCP de campo/CrUX para las plantillas de álbum y banda (o registrar
+      que no hay datos de campo disponibles). **2026-12-28:** PageSpeed
+      Insights móvil sin datos de campo («No hay datos») para álbum
+      `/albums/guns-n-roses/use-your-illusion-i/`, banda
+      `/bands/guns-n-roses/` y control `/read/guns-n-roses/patience/`.
+- [x] Re-medición de laboratorio en producción (2026-12-28, `npm run
+      perf:audit`, 3 corridas, móvil simulado): `/read/guns-n-roses/patience/`
+      (control no tocado por la Fase 2) **Performance 46, LCP 5.890 ms, TBT
+      3.575 ms, CLS 0,095, peso 0,89 MiB, 59 peticiones**; incumple los
+      presupuestos. La corrida de la home se interrumpió por timeout de
+      DevTools (`CSS.enable`), así que no hay dato válido de home en esta
+      pasada. Confirma en producción el fallo de LCP/CLS que ya se veía en
+      local el 16 dic y no es atribuible a la reubicación del `AdSlot`.
+- [x] Si no hay lectura de campo, tomar decisión explícita y registrada:
+      - [x] mantener la reubicación de `AdSlot` (Fase 2) con waiver, o
       - [ ] revertirla con justificación.
-- [ ] Anotar fecha, fuente y decisión.
+- [x] Anotar fecha, fuente y decisión.
+
+**Decisión criterio 8 (2026-12-28, decisión del usuario):** **mantener** la
+reubicación del `AdSlot` de la Fase 2 (commit `7007983`) con **waiver** del
+umbral absoluto LCP ≤ 2,5 s. Fuentes: PSI móvil sin datos de campo en álbum,
+banda y control; `npm run perf:audit` en producción con el control `patience`
+incumpliendo (Performance 46, LCP 5.890 ms, TBT 3.575 ms, CLS 0,095, 59
+peticiones); local 16 dic con CLS 0,003 en álbum/banda y LCP fallido también
+en el control. Condiciones: guardarraíl relativo local (+10 % o +100 ms, el
+mayor) + CLS ≤ 0,05 absoluto desde el 2027-01-14; revertir si CLS > 0,05, si
+el LCP relativo empeora o si CrUX muestra LCP > 2,5 s atribuible. Revisión:
+cuando CrUX tenga datos o el 2027-03-18.
 
 **Resultado esperado:** criterio 8 de SPEC 33 cerrado con medición o decisión
 explícita; actualizar `specs/33-crecimiento-organico-ctr-fill-medicion.md`.
@@ -166,6 +218,11 @@ explícita; actualizar `specs/33-crecimiento-organico-ctr-fill-medicion.md`.
 
 | Fecha | Ítem | Resultado / valores | Doc actualizado |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| 2026-12-28 | Carril 1 · 1.1 Dimensiones de evento `ad_slot`/`ad_format`/`ad_layout` | Existen (ámbito evento); API responde 200; valores desde 2026-12-23; 211/211 `ad_slot_view` con las tres dimensiones en 23–28 dic | `docs/medicion/04` |
+| 2026-12-28 | Carril 1 · 1.2 Filtro `internal_dev_loopback` | Reportado por el usuario: ya estaba **Activo** (no Pruebas); no verificable por API | `docs/medicion/04` |
+| 2026-12-28 | Carril 1 · 2 AdSense Sites vía `sbs-adsense` | 21–27 dic: 267 solicitudes / 72 coincidentes (26,97 %) / 68 impresiones / 0 clics / MXN 0,74 / 74,63 % visibilidad; desglose por 4 unidades | `docs/medicion/04`, `06`, `10` |
+| 2026-12-28 | GSC · 4 Seguridad y acciones manuales | «No se ha detectado ningún problema» (reportado por el usuario; no verificable por API/MCP) | `docs/medicion/07`, `09` |
+| 2026-12-28 | SPEC 25 · 5 Comentario fijado en Studio | Fijados en el canal EN y en el canal ES (reportado por el usuario; no verificable por API/MCP) | `docs/medicion/03`, `04`, `operacion/09`, `10` |
+| 2026-12-28 | SPEC 33 · 6 Lectura LCP de campo/CrUX | PageSpeed Insights móvil: «No hay datos» para álbum, banda y control (`patience`). `perf:audit` en producción: control `patience` incumple (LCP 5.890 ms, CLS 0,095, TBT 3.575 ms, 59 peticiones, Performance 46); home interrumpida por timeout de DevTools. Decisión 2026-12-28: mantener con waiver | `specs/33-...md` |
+| 2026-12-28 | SPEC 33 · 6 Decisión criterio 8 (LCP) | **Mantener la Fase 2 con waiver** del LCP ≤ 2,5 s (decisión del usuario); condiciones: guardarraíl relativo local + CLS ≤ 0,05 desde 2027-01-14, revisión cuando haya CrUX o el 2027-03-18 | `specs/33-...md`, `estrategia/02` |
 | | | | |

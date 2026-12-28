@@ -93,11 +93,17 @@ de la semana 14–20 es 144 sesiones, 82 con interacción, 241 PV):
 
 ### Límites de la lectura
 
-- `requests` y `matched` de AdSense no existen en la Data API de GA4; la
-  lectura manual de la UI filtrada por `storiesbehindsongs.com` sigue pendiente
-  (última conocida: 2026-12-16).
-- Las dimensiones personalizadas `ad_slot`, `ad_format` y `ad_layout` no están
-  registradas en GA4; no hay fill por bloque/formato todavía.
+- `requests` y `matched` de AdSense no existen en la Data API de GA4; se leen
+  con el MCP `sbs-adsense` (API de AdSense, dominio aislado) desde el
+  2026-12-28: 21–27 dic, 267 solicitudes / 72 coincidentes (26,97 %) / 68
+  impresiones / 0 clics / MXN 0,74 / 74,63 % visibilidad. El vínculo
+  AdSense–GA4 da cifras distintas (47 impresiones y MXN 0,6044 en la misma
+  ventana) y no se mezcla.
+- Las dimensiones personalizadas de evento `ad_slot`, `ad_format` y `ad_layout`
+  quedaron registradas y validadas el **2026-12-28** (`customEvent:*` responde
+  200; valores desde el 2026-12-23; 211/211 `ad_slot_view` en 23–28 dic). No
+  rellenan historial y `ad_impression` no las incluye, así que el desglose por
+  bloque/formato solo existe en `ad_slot_view` desde el 23 dic.
 - El volumen mensual sigue por debajo de 1.000 impresiones: el ingreso se
   reporta como observación y no se usa como umbral estadístico.
 - GSC publica con ~2 días de rezago y YouTube con ~2–3 días; falta el 20 dic en
@@ -199,12 +205,20 @@ ranking o efecto de los metadatos del 16 dic.
 
 ### Carril 1 — Cierre de medición (21–23 dic, tareas manuales de UI)
 
-- Registrar en GA4 las **dimensiones personalizadas de evento** `ad_slot`,
-  `ad_format` y `ad_layout` (ámbito evento; no rellena historial).
-- Validar/activar `internal_dev_loopback` en GA4 y registrar su estado.
-- Leer en la UI de AdSense la fila `storiesbehindsongs.com` del informe Sites
+- ~~Registrar en GA4 las **dimensiones personalizadas de evento** `ad_slot`,
+  `ad_format` y `ad_layout` (ámbito evento; no rellena historial).~~
+  **Hecho y validado el 2026-12-28:** existen las tres, la Data API responde
+  200 y devuelve valores desde el 2026-12-23; 211/211 `ad_slot_view` con las
+  tres dimensiones en 23–28 dic (`docs/medicion/04`).
+- ~~Validar/activar `internal_dev_loopback` en GA4 y registrar su estado.~~
+  **Hecho (2026-12-28):** el usuario confirmó que ya estaba **Activo** (el
+  registro del 16 dic lo daba como Pruebas); no verificable por API.
+- ~~Leer en la UI de AdSense la fila `storiesbehindsongs.com` del informe Sites
   (7 días): `requests`, `matched`, `impressions`, clicks, ingreso, visibilidad;
-  si la vista permite, por unidad. Anotar la fecha y la limitación de la API.
+  si la vista permite, por unidad. Anotar la fecha y la limitación de la API.~~
+  **Hecho (2026-12-28) vía `sbs-adsense.run_report`:** 21–27 dic, 267
+  solicitudes / 72 coincidentes (26,97 %) / 68 impresiones / 0 clics / MXN 0,74
+  / 74,63 % visibilidad, con desglose por `AD_UNIT_NAME` (`docs/medicion/04`).
 - Actualizar `docs/medicion/04-adsense-ga4-y-trafico-interno.md` y
   `docs/medicion/06-auditoria-fill-unidad-2026-12-18.md` con la lectura del
   fin de semana/semana y los pendientes cerrados.
@@ -305,13 +319,13 @@ si más adelante se quiere automatizar, se decide aparte.
   semana / 56,9 % semana 14–20); páginas/sesión ≥1,27.
 
 **Guardarraíles:** CLS ≤0,05 absoluto. Para los experimentos de unidad desde
-el 2027-01-14, y mientras no exista CrUX/otra lectura de campo o se cierre la
-decisión de LCP de SPEC 33, el guardarraíl de LCP es **relativo al mismo
-entorno**: `npm run perf:audit` antes y después (mediana de 3) contra una
-línea base local de la misma plantilla, con tolerancia máxima del mayor entre
-**+10 % o +100 ms** (un empeoramiento que supere ambos umbrales es regresión).
-El umbral absoluto LCP ≤2,5 s se evalúa con datos de campo/CrUX cuando existan
-y se incorpora la decisión de SPEC 33 en cuanto se cierre. Otros guardarraíles:
+el 2027-01-14, y mientras no exista CrUX/otra lectura de campo, el guardarraíl
+de LCP es **relativo al mismo entorno**: `npm run perf:audit` antes y después
+(mediana de 3) contra una línea base local de la misma plantilla, con
+tolerancia máxima del mayor entre **+10 % o +100 ms** (un empeoramiento que
+supere ambos umbrales es regresión). El umbral absoluto LCP ≤2,5 s se evalúa
+con datos de campo/CrUX cuando existan. La decisión de LCP de SPEC 33 quedó
+registrada el 2026-12-28: mantener la Fase 2 con waiver del umbral absoluto. Otros guardarraíles:
 sin tres días seguidos con `ad_slot_view > 0` y `ad_impression = 0`; sin caída
 del CTR de la home por debajo de 6 %; reversión inmediata de cualquier cambio
 de unidad si empeora un guardarraíl; sesiones/ingreso siempre sin
@@ -362,16 +376,17 @@ experimentos y ventanas, y sus archivos permanecen en `specs/` (no en
   local + CLS, con umbral absoluto de campo/CrUX cuando exista). SPEC 34
   criterio 8 y su línea de guardarraíles se actualizan con una nota que
   referencia a SPEC 35. El criterio 8 de SPEC 33 (reubicación del 16 dic) no
-  se cambia: sigue exigiendo LCP ≤2,5 s o una decisión/waiver explícita.
-- **Carril 1 de SPEC 35** cierra parte de los pendientes de Fase 0 de SPEC 34
-  (loopback, lectura UI de AdSense, dimensiones GA4, docs) y el pendiente de
+  se cambia y quedó cerrado el 2026-12-28 con la decisión explícita de
+  mantener con waiver (sin datos de campo; el control no tocado incumple).
+- **Carril 1 de SPEC 35** cierra los pendientes de Fase 0 de SPEC 34
+  (loopback, lectura de AdSense, dimensiones GA4, docs) y el pendiente de
   loopback de SPEC 33, pero no satisface los criterios ligados a ventanas o
   fechas futuras.
 
 | Spec | ¿Cerrable al implementar SPEC 35? | Qué requiere para pasar a `specs/implementados/` | Primera fecha posible |
 | --- | --- | --- | --- |
-| **SPEC 33** | **No automáticamente.** Depende de lecturas con fecha y de dos criterios abiertos. | Lectura 14 días (2026-12-30) y 28 días (2027-01-13) del lote de CTR y de la Fase 2 de álbumes/bandas con decisión escrita; resolver criterio 8 (LCP de la reubicación: medición de campo/CrUX o decisión explícita mantener/revertir con waiver registrado); cerrar criterio 4 (verificación SERP de 10 consultas **o** waiver explícito documentado que enmiende el criterio); validar/activar `internal_dev_loopback` o registrar su estado final; actualizar docs, `CLAUDE.md` y `specs/TODO.md`. | **2027-01-13** (tras lectura de 28 días y decisión) |
-| **SPEC 34** | **No automáticamente.** SPEC 35 coordina y mide, pero los gates y la revisión a 90 días siguen abiertos. | Cerrar Fase 0 manual (loopback, lectura UI de AdSense con fecha, `docs/medicion/04` actualizado); auditoría de fill con causa definitiva cuando existan UI/dimensiones; aplicar los lotes de CTR que correspondan con su gate (SERP/waiver, URLs, antes/después, control, backup y fecha); ejecutar los experimentos de unidad desde el 14 ene con el guardarraíl de LCP actualizado y lecturas a 14/28 días; ejecutar el piloto UTM de YouTube de SPEC 25 y medir sesiones atribuidas y cadena hasta impresiones/ingreso; mantener push solo si SPEC 26 está verificada y con ≥3 suscripciones activas; documentar la revisión a 90 días; actualizar docs/README/TODO. | **2027-03-18** (revisión a 90 días) |
+| **SPEC 33** | **No automáticamente.** Depende de lecturas con fecha y de dos criterios abiertos. | Lectura 14 días (2026-12-30) y 28 días (2027-01-13) del lote de CTR y de la Fase 2 de álbumes/bandas con decisión escrita; criterio 8 cerrado el 2026-12-28 (mantener con waiver; PSI sin datos de campo, control incumple en producción); cerrar criterio 4 (verificación SERP de 10 consultas **o** waiver explícito documentado que enmiende el criterio); `internal_dev_loopback` confirmado Activo el 2026-12-28; actualizar docs, `CLAUDE.md` y `specs/TODO.md`. | **2027-01-13** (tras lectura de 28 días y decisión) |
+| **SPEC 34** | **No automáticamente.** SPEC 35 coordina y mide, pero los gates y la revisión a 90 días siguen abiertos. | Cerrar Fase 0 manual (lectura UI de AdSense con fecha; `internal_dev_loopback` ya confirmado Activo el 2026-12-28, `docs/medicion/04` actualizado); auditoría de fill con causa definitiva cuando existan UI/dimensiones; aplicar los lotes de CTR que correspondan con su gate (SERP/waiver, URLs, antes/después, control, backup y fecha); ejecutar los experimentos de unidad desde el 14 ene con el guardarraíl de LCP actualizado y lecturas a 14/28 días; ejecutar el piloto UTM de YouTube de SPEC 25 y medir sesiones atribuidas y cadena hasta impresiones/ingreso; mantener push solo si SPEC 26 está verificada y con ≥3 suscripciones activas; documentar la revisión a 90 días; actualizar docs/README/TODO. | **2027-03-18** (revisión a 90 días) |
 
 Si se prefiere retirar SPEC 34 como «reemplazada por SPEC 35» en lugar de
 esperar al 2027-03-18, es una decisión explícita del usuario que debe
@@ -390,7 +405,7 @@ Consultas ejecutadas el 2026-12-21 con GA4/AdSense de la propiedad `443516093`
 | Semana 14–20: «Organic Search 49 sesiones / 108 PV; Direct 129 sesiones brutas / 156 PV» | El corte bruto incluye 36 sesiones y 36 PV de bot en Direct y 2/2 en Organic Search. Corte limpio verificado: Organic Search **47 sesiones / 30 con interacción / 106 PV / 63 imp / MXN 0,6628**; Direct **93 / 49 / 120 PV / 11 imp / MXN 0,0187**; Unassigned 3/3/14 PV/4 imp/MXN 0,0094; Organic Video 1/0/1 PV. | **Corregido:** el reparto por canal se reporta en corte limpio; el bruto queda solo en la tabla semanal etiquetada. |
 | «Últimos tres días (17–19 dic) … posición ~10,8» | Posición media diaria: 9,73 (17), 10,85 (18) y 10,78 (19); ponderada 17–19 ≈10,41; 14–19 ≈9,64. El deterioro marcado está el 18–19. | **Corregido** con la serie diaria y la precisión de que 17 dic aún está en 9,73. |
 | Carril 3 «desde 2027-01-13» frente a «primer experimento 2027-01-14» | La lectura de 28 días de SPEC 33 es el 13 ene; el primer experimento solo puede empezar después. | **Corregido:** el carril y la decisión pasan a «desde 2027-01-14 (tras lectura del 13 ene)». |
-| Guardarraíl LCP relativo local + CLS frente a SPEC 34 criterio 8 (LCP ≤2,5 s absoluto) | SPEC 34 exige un umbral local que ya falla en páginas no tocadas; SPEC 33 mantiene pendiente la decisión de LCP de la reubicación. | **Resuelto prospectivamente:** SPEC 34 criterio 8 y guardarraíles se anotan con la regla de SPEC 35 para experimentos desde el 14 ene; el criterio 8 de SPEC 33 no se modifica y sigue siendo requisito de cierre. |
+| Guardarraíl LCP relativo local + CLS frente a SPEC 34 criterio 8 (LCP ≤2,5 s absoluto) | SPEC 34 exige un umbral local que ya falla en páginas no tocadas; SPEC 33 tenía pendiente la decisión de LCP de la reubicación. | **Resuelto:** SPEC 34 criterio 8 y guardarraíles se anotan con la regla de SPEC 35 para experimentos desde el 14 ene; el criterio 8 de SPEC 33 no se modifica y se cerró el 2026-12-28 con waiver (mantener la Fase 2). |
 | Meta de fill «≥45–50 %» en Goals | SPEC 33 decisión 11 prohíbe fijar umbral de fill inventado; SPEC 34 lo condiciona a causa accionable. | **Matizado:** objetivo operativo condicionado a auditoría/UI, no umbral de aceptación ni de cierre. |
 | «Ejecutar el piloto UTM» / enlaces internos en Carril 2 frente a «no reimplementar SPEC 25» y «no duplicar specs» | Las ediciones manuales pertenecen a SPEC 18/25/30/32/33/34 y sus runbooks; este plan coordina fechas, gates, medición y docs. | **Aclarado:** Carril 2 coordina y referencia; no duplica procedimientos de edición. |
 | Cobertura de datos y ventanas | Confirmado: GA4/AdSense completo hasta el 20 dic; GSC disponible hasta el 19 dic (falta el 20); YouTube hasta el 18 dic (faltan 19–20). El corte de 28 días 23 nov–20 dic (169 imp / MXN 2,0305) es una ventana nueva y no sobrescribe la base de SPEC 34 (20 nov–17 dic: 138 imp / MXN 1,8186). | **Confirmado y delimitado:** no se extrapolan días ausentes ni se sobrescriben baselines. |
@@ -488,11 +503,12 @@ No quedan preguntas abiertas del builder check.
     19/38; bases históricas intactas), estado de la fila #3 (capacidad de
     `AdSlot` lista, experimento pendiente del gate del 13 ene) y guardarraíl
     LCP relativo local + CLS desde el 14 ene.
-  - **Pendientes manuales de UI registrados, sin inventar valores:** registrar
-    dimensiones de evento `ad_slot`/`ad_format`/`ad_layout` en GA4, validar y
-    activar `internal_dev_loopback` y leer la fila `storiesbehindsongs.com` en
-    AdSense Sites (última lectura 2026-12-16: 417/98/23,50 %/96 imp/0 clics/
-    MXN 0,87/55,43 % visibles).
+  - **Cerrados el 2026-12-28:** dimensiones de evento
+    `ad_slot`/`ad_format`/`ad_layout` registradas y validadas (valores desde el
+    2026-12-23), `internal_dev_loopback` confirmado **Activo** por el usuario
+    (no verificable por API) y lectura de AdSense hecha con `sbs-adsense`
+    (21–27 dic: 267 solicitudes / 72 coincidentes / 68 impresiones / 0 clics /
+    MXN 0,74 / 74,63 % visibilidad; por unidad en `docs/medicion/04`).
 - **Carril 2 — coordinación:** se mantiene como carril principal de tráfico
   cualificado y distribución; no se duplican ediciones de SPEC 18/25/30/32/33/
   34 ni se tocan sus páginas/ventanas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene).
@@ -525,10 +541,13 @@ No quedan preguntas abiertas del builder check.
 
 ### Pendientes al cerrar esta pasada
 
-1. **UI (Carril 1):** dimensiones de evento `ad_slot`/`ad_format`/`ad_layout` en
-   GA4; validar/activar `internal_dev_loopback`; leer `requests`/`matched`/
-   impresiones/clics/ingreso/visibles de `storiesbehindsongs.com` en AdSense
-   Sites y registrar fecha.
+1. **UI (Carril 1):** ~~dimensiones de evento `ad_slot`/`ad_format`/`ad_layout`
+   en GA4~~ (**hecho y validado 2026-12-28**); ~~validar/activar
+   `internal_dev_loopback`~~ (**confirmado Activo el 2026-12-28**);
+   ~~leer `requests`/`matched`/impresiones/clics/ingreso/visibles de
+   `storiesbehindsongs.com` en AdSense Sites~~ (**hecho vía `sbs-adsense` el
+   2026-12-28**: 21–27 dic, 267/72/68 imp/0 clics/MXN 0,74/74,63 %
+   visibilidad).
 2. **Triage (Carril 0):** **actualización 2026-12-22** — GSC ya publicó el
    20 dic y se comparó 14–20 vs 7–13 con matriz página × consulta en
    `docs/medicion/07-triage-gsc-2026-12-21.md`: 44 clics / 10.164 impresiones

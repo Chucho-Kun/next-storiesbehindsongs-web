@@ -1,7 +1,7 @@
 # Auditoría de fill por página y unidad (SPEC 34)
 
-> **Estado:** Vigente (auditoría 2026-12-18; sin cambios de anuncios; actualización de lectura 2026-12-21)
-> **Última actualización:** 2026-12-21
+> **Estado:** Vigente (auditoría 2026-12-18; sin cambios de anuncios; actualización de lectura 2026-12-21; dimensiones de evento validadas 2026-12-28)
+> **Última actualización:** 2026-12-28
 > **Responsable:** analítica / desarrollo
 
 ## Contexto y alcance
@@ -32,24 +32,29 @@ run_report
 run_report  dimensions: ["pagePath"]  metrics: ["screenPageViews"]
 run_report  dimensions: ["hostName", "eventName"]  metrics: ["eventCount"]
 
-# AdSense UI: fila storiesbehindsongs.com, Sites, últimos 7 días
-# (requests, matched, impressions, clicks, revenue, visibility)
+# AdSense (API vía sbs-adsense desde el 2026-12-28; antes UI Sites):
+# requests, matched, impressions, clicks, revenue, visibility
+# sbs-adsense.run_report (dominio aislado storiesbehindsongs.com),
+# métricas AD_REQUESTS, MATCHED_AD_REQUESTS, IMPRESSIONS, CLICKS,
+# ESTIMATED_EARNINGS, AD_REQUESTS_COVERAGE, ACTIVE_VIEW_VIEWABILITY
 ```
 
-**Límite de la API:** `requests` y `matched` no existen en la Data API de GA4.
-Además, los parámetros `ad_slot`, `ad_format` y `ad_layout` que ya envía
-`AdSlot` **no están registrados como dimensiones personalizadas de evento** en
-GA4: la consulta `dimensions: ["customEvent:ad_slot", ...]` devuelve
-`Field customEvent:ad_slot is not a valid dimension`. Por eso esta auditoría
-llega a **página** y a **familia/unidad deducida del código**, no a un desglose
-empírico por ID de bloque o formato.
+**Límite de la API:** `requests` y `matched` no existen en la Data API de GA4,
+pero sí en la API de AdSense vía `sbs-adsense` (desde el 2026-12-28). Al
+2026-12-18, fecha de esta auditoría, los parámetros `ad_slot`, `ad_format` y
+`ad_layout` que ya envía `AdSlot` **no estaban registrados como dimensiones
+personalizadas de evento** en GA4 (`Field customEvent:ad_slot is not a valid
+dimension`); quedaron registrados y validados el 2026-12-28 con valores desde
+el 2026-12-23. Por eso esta auditoría llega a **página** y a **familia/unidad
+deducida del código**, no a un desglose empírico por ID de bloque o formato en
+su ventana.
 
 ## Fase 0: estado de medición
 
 - **Filtro `internal_dev_loopback`:** no verificable por API. No hay sesiones ni
-  eventos de `127.0.0.1` en 2026-12-12 → 17; el estado en la UI de GA4 sigue
-  pendiente de validación manual (último estado documentado el 16 dic:
-  **Pruebas**). Se mantiene como limitación de lectura.
+  eventos de `127.0.0.1` en 2026-12-12 → 17. El usuario confirmó el 2026-12-28
+  que el filtro ya estaba **Activo** (el registro del 16 dic lo daba como
+  Pruebas).
 - **Filtro `internal_dev_localhost`:** la ventana contiene **2 sesiones / 11
   páginas vistas / 11 `ad_slot_view` / 11 `page_view` de `localhost` el
   2026-12-14** (todo el tráfico de desarrollo del periodo). Esas 11 vistas de
@@ -60,11 +65,14 @@ empírico por ID de bloque o formato.
   (2) y `/videos/the-beatles/yesterday/` (1); las 6 de TOP Beatles son el
   **único** registro de esa página en la ventana (0 PV y 0 eventos en el sitio
   limpio).
-- **Lectura manual de AdSense UI (`requests`/`matched` de últimos 7 días
-  filtrada por `storiesbehindsongs.com`):** pendiente; no es accesible desde
-  este entorno y no se inventan valores. Última lectura documentada:
-  417 solicitudes, 98 coincidentes (23,50 %), 96 impresiones, 0 clics,
-  MXN 0,87, 55,43 % visibles (2026-12-16).
+- **AdSense `requests`/`matched` (resuelto vía MCP `sbs-adsense` el
+  2026-12-28):** lectura real de la API de AdSense, dominio aislado
+  `storiesbehindsongs.com`, ventana 21–27 dic: **267 solicitudes, 72
+  coincidentes (26,97 %), 68 impresiones, 0 clics, MXN 0,74, 74,63 % de
+  visibilidad**; por unidad en
+  [`04-adsense-ga4-y-trafico-interno.md`](04-adsense-ga4-y-trafico-interno.md).
+  Lectura manual anterior (2026-12-16): 417 solicitudes, 98 coincidentes
+  (23,50 %), 96 impresiones, 0 clics, MXN 0,87, 55,43 % visibles.
 - **Base congelada:** la línea base de 2026-12-18 (GSC, GA4, AdSense y fill
   32,7 %) queda en
   [`04-adsense-ga4-y-trafico-interno.md`](04-adsense-ga4-y-trafico-interno.md)
@@ -97,11 +105,12 @@ El objetivo operativo de ≥45–50 % sigue **condicionado a que la auditoría/U
 confirme causa accionable**; no se fija como umbral de aceptación y las muestras
 de fin de semana no se usan para cerrar el gate.
 
-- **Pendientes manuales de UI (Carril 1):** dimensiones personalizadas de evento
-  `ad_slot`/`ad_format`/`ad_layout`, validación/activación de
-  `internal_dev_loopback` y lectura de la fila `storiesbehindsongs.com` en
-  AdSense Sites siguen pendientes; no son accesibles desde la API ni se
-  inventan valores.
+- **Pendientes manuales de UI (Carril 1):** cerrados el 2026-12-28 salvo lo
+  que dependa de ventanas: dimensiones de evento `ad_slot`/`ad_format`/
+  `ad_layout` registradas y validadas; `internal_dev_loopback` **Activo**
+  (reportado por el usuario); lectura de `storiesbehindsongs.com` hecha con
+  `sbs-adsense.run_report` (21–27 dic: 267 solicitudes / 72 coincidentes / 68
+  impresiones / MXN 0,74 / 74,63 % visibilidad).
 - **Carril 3 (desde 2027-01-14):** `AdSlot` ya dispone de la capacidad genérica
   de **tamaño fijo opcional** (`width`/`height`, con estilos y atributos
   probados en `src/lib/ad-slot.test.ts`), sin activar ninguna unidad ni bloque.
@@ -140,8 +149,9 @@ está presente en producción y se pasa a `data-ad-layout-key` en home,
 `/top-the-beatles-songs/` y en `StoryGrid` (posición 10). El componente emite
 `ad_format="fluid"` y `ad_layout="none"` en ese bloque; **la clave de layout no
 viaja en el evento** (solo en el `<ins>`), así que su rendimiento por bloque no
-es medible en GA4 hasta registrar dimensiones personalizadas o separar la
-unidad. No se ha cambiado `AdSlot` ni ningún `layoutKey` en esta auditoría.
+es medible en GA4 ni siquiera con las dimensiones de evento registradas el
+2026-12-28, salvo separar la unidad. No se ha cambiado `AdSlot` ni ningún
+`layoutKey` en esta auditoría.
 
 ## Resultado por sección (sitio limpio, 2026-12-12 → 17)
 
@@ -254,8 +264,9 @@ basura (`/typo3/...` y un `.mp4` servido como página).
 ## Clasificación de causa (provisional)
 
 Criterio de la SPEC 34: «no se pide» (demanda/CMP/política) vs. «se pide y no
-llena» vs. «no se ve». Con la UI de AdSense pendiente y sin dimensiones de
-unidad, la clasificación por bloque es **provisional** y se marca qué falta
+llena» vs. «no se ve». Las dimensiones de evento y la lectura de AdSense por
+unidad ya están disponibles (2026-12-28), pero la ventana de la auditoría es
+anterior y la clasificación por bloque es **provisional**; se marca qué falta
 para cerrarla:
 
 | Familia | Clasificación provisional | Evidencia | Qué falta para cerrar |
@@ -272,7 +283,8 @@ para cerrarla:
   Policy center sin problemas y CMP publicada (última verificación 2026-12-15);
   el sitio ya genera 69 impresiones en la ventana. Que una página concreta no
   imprima sí puede ser consentimiento, bloqueador, demanda o formato: se separa
-  solo con `requests`/`matched` de la UI.
+  con `requests`/`matched` por unidad (ya disponibles vía `sbs-adsense` desde el
+  2026-12-28, fuera de esta ventana).
 - **No se afirma zero-click ni AI Overviews** para explicar el CTR; sigue siendo
   hipótesis hasta la verificación SERP (ver
   [`../estrategia/08-triage-consultas-ctr-2026-12-18.md`](../estrategia/08-triage-consultas-ctr-2026-12-18.md)).
@@ -286,9 +298,9 @@ causa escrita y lectura 14/28 días.
 
 | # | Cambio propuesto | Causa / dato que lo justifica | Ventana / requisito | Estado |
 | ---: | --- | --- | --- | --- |
-| 1 | Registrar en GA4 las dimensiones personalizadas de evento `ad_slot`, `ad_format` y `ad_layout` | `AdSlot` ya las envía; hoy no se pueden consultar (`customEvent:ad_slot` inválida) y sin ellas no hay fill por unidad/formato | Manual en GA4; no toca anuncios ni páginas | **Pendiente de UI** |
-| 2 | Leer en AdSense UI, fila `storiesbehindsongs.com`, `requests`/`matched`/impresiones/clics/ingreso/visibles de 7 días, y por unidad si la vista lo permite | Única fuente para separar «no se pide» de «se pide y no llena»; última lectura 16 dic | Manual; documentar en `04-adsense-ga4-y-trafico-interno.md` | **Pendiente de UI** |
-| 3 | Revisar por bloque el sidebar de escritorio (hoy `auto`, 250 px, `md+`) y su demanda | `SLOT_SIDEBAR` existe en producción; sin dimensiones no se sabe si se ve, se pide o llena. Un tamaño fijo exige extender `AdSlot` (hoy solo `auto\|fluid\|autorelaxed`) con pruebas | Auditoría con UI/dimensiones; cambio desde 14 ene, un cambio por ventana | **Capacidad de tamaño fijo lista en `AdSlot` (2026-12-21, con tests); experimento pendiente de gate 13 ene** |
+| 1 | Registrar en GA4 las dimensiones personalizadas de evento `ad_slot`, `ad_format` y `ad_layout` | `AdSlot` ya las envía; sin ellas no hay desglose por unidad/formato | Manual en GA4; no toca anuncios ni páginas | **Hecho (2026-12-28):** registradas y validadas vía Data API; valores desde el 2026-12-23; 211/211 `ad_slot_view` en 23–28 dic |
+| 2 | Leer en AdSense, fila `storiesbehindsongs.com`, `requests`/`matched`/impresiones/clics/ingreso/visibles de 7 días, y por unidad si la vista lo permite | Única fuente para separar «no se pide» de «se pide y no llena»; última lectura 16 dic | Vía `sbs-adsense.run_report`; documentar en `04-adsense-ga4-y-trafico-interno.md` | **Hecho (2026-12-28, MCP):** 21–27 dic 267 solicitudes / 72 coincidentes / 68 impresiones / MXN 0,74 / 74,63 % visibilidad; por `AD_UNIT_NAME` (4 unidades con filas) |
+| 3 | Revisar por bloque el sidebar de escritorio (hoy `auto`, 250 px, `md+`) y su demanda | `SLOT_SIDEBAR` existe en producción; sin desglose por bloque no se sabe si se ve, se pide o llena. Un tamaño fijo exige extender `AdSlot` (hoy solo `auto\|fluid\|autorelaxed`) con pruebas | Auditoría con UI/dimensiones (ya disponibles desde 2026-12-23); cambio desde 14 ene, un cambio por ventana | **Capacidad de tamaño fijo lista en `AdSlot` (2026-12-21, con tests); experimento pendiente de gate 13 ene** |
 | 4 | Confirmar en AdSense que el `layoutKey` in-feed configurado en producción es válido para el bloque y revisar su fill | El código y la variable existen, pero el layout no se mide por evento; un `layoutKey` inválido o sin demanda solo se ve en UI | Manual; cambio solo con causa y tras 13 ene | Propuesto |
 | 5 | Separar la unidad display `SLOT_HOME` reutilizada en home, álbumes, bandas, tags, vídeos, TOP 20 y TOP Beatles, o asumir que se lee por `page_path` + dimensión de bloque | El mismo `data-ad-slot` aparece en 6 familias; el informe por unidad de AdSense las agrega y el evento no lleva `layoutKey` | Evaluar con #1/#2; si se cambia, una unidad por ventana desde 14 ene | Propuesto |
 | 6 | Colapsar huecos `unfilled` tras pintar | Hipótesis de que el hueco vacío perjudica el scroll; un colapso puede desplazar contenido y provocar CLS; `minHeight` reservada es el guardarraíl actual | Solo si los datos de engagement lo justifican, con predicado testeado en `AdSlot`, sin tocar el `push` diferido y con `perf:audit` previo | **Descartado por ahora** |

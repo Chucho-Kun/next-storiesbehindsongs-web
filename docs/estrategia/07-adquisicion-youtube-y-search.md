@@ -321,8 +321,9 @@ etiquetado de los 5 videos del piloto (3 EN, 2 ES) en YouTube Studio: enlace
 UTM del artículo en la descripción y, además, enlace clicable en la sección
 final del video para que el espectador pase al sitio con un clic. Fecha de
 inicio: **2026-12-28**; ventana de 14 días: **2026-12-28 → 2027-01-10**; lectura
-objetivo: **2027-01-13** (rezago de YouTube de 2–3 días). El comentario fijado
-no se confirmó en esta actualización. El piloto queda en observación hasta la
+objetivo: **2027-01-13** (rezago de YouTube de 2–3 días). El **comentario
+fijado** quedó confirmado por el usuario el **2026-12-28** en los canales EN y
+ES; el CTA en el outro sigue pendiente. El piloto queda en observación hasta la
 lectura; no se tocan los 25 restantes antes de esa decisión. Ese mismo día el
 usuario colocó el enlace de la portada con UTM (`utm_medium=channel`,
 `utm_content=channel-links`) en los dos canales; el tráfico de canal se reporta

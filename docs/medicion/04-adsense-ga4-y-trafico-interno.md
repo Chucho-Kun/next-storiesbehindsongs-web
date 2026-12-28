@@ -6,15 +6,15 @@
 
 ## Contexto
 
-Desde el 2026-12-28 existe un MCP propio de AdSense (`sbs-adsense`) en
-**esqueleto / pendiente de autorización OAuth**, con aislamiento obligatorio a
-`storiesbehindsongs.com` en `run_report`; su estado y pasos de activación están
-en [10-mcp-adsense.md](10-mcp-adsense.md). Hasta validarlo con datos reales, la
-lectura rápida de impresiones, clics e ingreso sigue haciéndose por el
-**vínculo AdSense–GA4** de la propiedad GA4 `443516093` (activo desde el
-2026-12-02): el MCP de Analytics (`sbs-google-analytics`) devuelve las métricas
-del publisher. La interfaz de AdSense sigue siendo la vía para el desglose por
-bloque y la visibilidad, que GA4 no expone.
+Desde el 2026-12-28 existe un MCP propio de AdSense (`sbs-adsense`),
+**operativo, autorizado con OAuth y validado con datos reales**, con aislamiento
+obligatorio a `storiesbehindsongs.com` en `run_report`; su estado y validación
+están en [10-mcp-adsense.md](10-mcp-adsense.md). El MCP de AdSense es la fuente
+para `requests`, `matched`, impresiones, clics, ingreso y visibilidad por sitio
+y por unidad (ver «AdSense Sites vía MCP», abajo). El **vínculo AdSense–GA4** de
+la propiedad GA4 `443516093` (activo desde el 2026-12-02) sigue disponible para
+la lectura rápida por sesión/consentimiento, pero no da las mismas cifras que
+la API de AdSense y no se mezcla con ella.
 
 La segunda decisión es qué tráfico se puede leer. GA4 está contaminado por
 tráfico de centro de datos y de desarrollo: en la ventana 2026-11-09 →
@@ -234,12 +234,13 @@ desarrollador y referidos no deseados. La exclusión de `/admin/*` es de anális
 y no corrige el historial (`/admin/albums/` ya es `noindex`). GSC sigue siendo
 la fuente de adquisición; GA4 es la fuente de eventos y comportamiento.
 
-**Estado del filtro interno (2026-12-16):** el usuario creó dos filtros de datos
+**Estado del filtro interno (2026-12-28):** el usuario creó dos filtros de datos
 de tipo **Tráfico de nombre de host web** para excluir el tráfico de desarrollo
-en este flujo: `internal_dev_localhost` (host `localhost`) está **Activo** y
-`internal_dev_loopback` (host `127.0.0.1`) está **Pruebas**. Falta validar el
-segundo tras 24–36 h y pasarlo a **Activo**; mientras tanto la regla de lectura
-anterior se aplica en cualquier caso.
+en este flujo: `internal_dev_localhost` (host `localhost`) e
+`internal_dev_loopback` (host `127.0.0.1`) están **Activo**. El usuario
+confirmó el 2026-12-28 que `internal_dev_loopback` ya estaba Activo (el registro
+del 16 dic lo daba como Pruebas). El estado no es verificable por API/MCP; la
+regla de lectura sin centro de datos se sigue aplicando en cualquier caso.
 
 ### Gate de fill de la SPEC 31 (lectura 2026-12-16)
 
@@ -292,8 +293,8 @@ pantalla de tráfico interno. En la versión actual de GA4 las reglas de
   **Excluir**, concordancia **coincide exactamente con**, nombre de host
   `localhost`. Estado: **Activo** (creado el 2026-12-16).
 - `internal_dev_loopback`: misma configuración con nombre de host `127.0.0.1`.
-  Estado: **Pruebas** (creado el 2026-12-16). Cambiar a **Activo** tras validar
-  el marcado de eventos (GA4 tarda 24–36 h en aplicar cambios).
+  Estado: **Activo** (creado el 2026-12-16; confirmado por el usuario el
+  2026-12-28, no verificable por API).
 
 ### Cómo se crean o revisan
 
@@ -397,16 +398,16 @@ de la SPEC 33 (31,5 % = 53/168, 12–15 dic).
   manual del 2026-12-16 (417 solicitudes, 98 coincidentes = 23,50 %, 96
   impresiones, 0 clics, MXN 0,87, 55,43 % visibles). SPEC 34 Fase 0 actualizará
   esa lectura con la fila `storiesbehindsongs.com` del informe Sites.
-- Filtros de hostname: según la última lectura documentada (16 dic),
-  `internal_dev_localhost` está activo e `internal_dev_loopback` en Pruebas. El
-  estado no es verificable por API; SPEC 34 Fase 0 lo valida en la UI de GA4. La
-  regla de lectura sin centro de datos se sigue aplicando.
+- Filtros de hostname: `internal_dev_localhost` e `internal_dev_loopback` están
+  **Activo** (el segundo confirmado por el usuario el 2026-12-28). El estado no
+  es verificable por API/MCP. La regla de lectura sin centro de datos se sigue
+  aplicando.
 
 ### Fase 0 y auditoría de fill (2026-12-18)
 
-- **Filtro loopback:** sin sesiones ni eventos de `127.0.0.1` en 12–17 dic; el
-  estado en la UI de GA4 sigue pendiente de validación manual (último estado:
-  Pruebas). Se documenta como limitación de lectura.
+- **Filtro loopback:** sin sesiones ni eventos de `127.0.0.1` en 12–17 dic. El
+  usuario confirmó el 2026-12-28 que el filtro ya estaba **Activo**; el estado
+  no es verificable por API/MCP.
 - **Contaminación de `localhost` en la línea base:** la ventana 12–17 dic
   contiene 2 sesiones / 11 páginas vistas / **11 `ad_slot_view`** de
   `localhost` el 14 dic (`/top-the-beatles-songs/` 6, `/` 2,
@@ -417,10 +418,11 @@ de la SPEC 33 (31,5 % = 53/168, 12–15 dic).
   `/albums/*` 7/3 = 42,9 %, `/bands/*` 8/2 = 25,0 %; 16 páginas generan las 69
   impresiones y 34 tienen `ad_slot_view` sin impresión).
 - **Unidad/formato:** `ad_slot`, `ad_format` y `ad_layout` se envían en
-  `ad_slot_view`, pero **no están registrados como dimensiones personalizadas
-  de evento** en GA4; `customEvent:ad_slot` devuelve 400. El desglose por
-  bloque/formato queda pendiente de registrarlas en la UI (no corrige el
-  historial) y de leer `requests`/`matched` en AdSense Sites.
+  `ad_slot_view`; al 2026-12-18 no estaban registrados como dimensiones
+  personalizadas de evento en GA4 y `customEvent:ad_slot` devolvía 400. El
+  desglose por bloque/formato quedó pendiente de registrarlas en la UI (no
+  corrige el historial) y de leer `requests`/`matched` en AdSense Sites.
+  **Resuelto el 2026-12-28** (ver «Dimensiones de evento», abajo).
 - **Lectura manual pendiente:** `requests`/`matched`/impresiones/clics/ingreso/
   visibles de la fila `storiesbehindsongs.com` a 7 días no es accesible por
   API; última lectura documentada 2026-12-16. No se inventan valores.
@@ -520,9 +522,9 @@ su corte limpio.
 
 | Tarea manual de UI | Estado | Nota |
 | --- | --- | --- |
-| Registrar en GA4 dimensiones de evento `ad_slot`, `ad_format` y `ad_layout` | **Pendiente de UI** | No rellena historial; sin API para registrarlas. `customEvent:ad_slot` sigue devolviendo 400 hasta registrarlas |
-| Validar/activar `internal_dev_loopback` (`127.0.0.1`) en GA4 | **Pendiente de UI** | Último estado documentado: Pruebas; no verificable por API. La regla sin centro de datos y la exclusión de loopback se siguen aplicando en la lectura |
-| Leer fila `storiesbehindsongs.com` en AdSense UI (Sites, 7 días) | **Pendiente de UI** | `requests`/`matched`/visibilidad no están en la Data API; última lectura documentada: 2026-12-16 (417/98/23,50 %/96 imp/0 clics/MXN 0,87/55,43 % visibles) |
+| Registrar en GA4 dimensiones de evento `ad_slot`, `ad_format` y `ad_layout` | **Hecho (2026-12-28)** | Las tres existen en GA4 con ámbito evento y la Data API responde 200 con valores desde el 2026-12-23; no rellenan historial |
+| Validar/activar `internal_dev_loopback` (`127.0.0.1`) en GA4 | **Hecho (2026-12-28)** | Reportado por el usuario: ya estaba **Activo**; no verificable por API. La regla sin centro de datos se sigue aplicando en la lectura |
+| Leer fila `storiesbehindsongs.com` en AdSense (Sites, 7 días) | **Hecho (2026-12-28) vía `sbs-adsense`** | Lectura real por API: 21–27 dic, 267 solicitudes / 72 coincidentes (26,97 %) / 68 impresiones / 0 clics / MXN 0,74 / 74,63 % visibilidad; también por unidad (ver «AdSense Sites vía MCP») |
 | Actualizar `docs/medicion/04` y `06` con la lectura del fin de semana/semana | **Hecho** | Esta sección y la actualización de `06` (2026-12-21) |
 
 Los pendientes manuales no bloquean la lectura limpia: el ingreso se reporta
@@ -531,13 +533,116 @@ como observación y las decisiones de unidades siguen condicionadas al gate del
 YouTube y LCP):
 [`08-checklist-manual-2026-12-22.md`](08-checklist-manual-2026-12-22.md).
 
+### Dimensiones de evento: validación 2026-12-28
+
+Verificado vía `sbs-google-analytics` (propiedad `443516093`):
+
+- `get_custom_dimensions_and_metrics` devuelve las tres dimensiones de evento
+  personalizadas: `customEvent:ad_slot`, `customEvent:ad_format` y
+  `customEvent:ad_layout` (ámbito **Evento**, parámetros `ad_slot`,
+  `ad_format` y `ad_layout`, los mismos que emite `AdSlot`).
+- `run_report` con esas dimensiones responde **200** (ya no 400) y devuelve
+  valores desde el **2026-12-23**, primer día con valores. No hay relleno
+  histórico: los eventos anteriores aparecen como `(not set)`.
+- Ventana **2026-12-23 → 2026-12-28**: **211 de 211** eventos `ad_slot_view`
+  tienen las tres dimensiones informadas (0 `(not set)`):
+
+  | `ad_slot` | `ad_format` | `ad_layout` | `ad_slot_view` |
+  | --- | --- | --- | ---: |
+  | `9211855669` | `fluid` | `in-article` | 64 |
+  | `7533649128` | `autorelaxed` | `none` | 47 |
+  | `8318758587` | `auto` | `none` | 43 |
+  | `1528336569` | `auto` | `none` | 39 |
+  | `6343236479` | `fluid` | `none` | 18 |
+
+- **Límite:** los eventos `ad_impression` (los del vínculo AdSense–GA4) no
+  llevan parámetros del sitio y aparecen vacíos o `(not set)` en estas
+  dimensiones. El desglose por bloque/formato se lee en `ad_slot_view`; un
+  fill por bloque cruzando `ad_impression` desglosado no es posible con estos
+  datos.
+- Con esto queda cerrada la tarea 1.1 de
+  [`08-checklist-manual-2026-12-22.md`](08-checklist-manual-2026-12-22.md).
+
+### Filtro `internal_dev_loopback`: estado 2026-12-28
+
+El usuario confirmó el 2026-12-28 que `internal_dev_loopback` **ya estaba
+Activo** (el registro del 16 dic lo daba como Pruebas). El estado de los
+filtros de datos no es verificable por API/MCP, así que queda como reportado
+por el usuario. El hit de prueba desde
+`http://127.0.0.1:3000/read/pearl-jam/alive/` del 2026-12-28 (204 de GA4,
+`tid=G-G0V37QYLQG`, hostname `127.0.0.1`) queda cubierto por el filtro activo y
+no debe aparecer en los reportes estándar una vez procesado. Con esto queda
+cerrada la tarea 1.2 de
+[`08-checklist-manual-2026-12-22.md`](08-checklist-manual-2026-12-22.md).
+
+### AdSense Sites vía MCP (`sbs-adsense`): lectura 2026-12-28
+
+Lectura real con `sbs-adsense.run_report` (cuenta `pub-1429265610923949`,
+dominio aislado `storiesbehindsongs.com`, zona `America/Mexico_City`, MXN).
+Ventana de 7 días: **2026-12-21 → 2026-12-27**.
+
+| Métrica | 21–27 dic | 14–20 dic | 16 dic (última UI) |
+| --- | ---: | ---: | ---: |
+| Páginas vistas | 121 | 130 | — |
+| Solicitudes (`AD_REQUESTS`) | **267** | 269 | 417 |
+| Coincidentes (`MATCHED_AD_REQUESTS`) | **72** | 97 | 98 |
+| Cobertura (`AD_REQUESTS_COVERAGE`) | **26,97 %** | 36,06 % | 23,50 % |
+| Impresiones | **68** | 94 | 96 |
+| Clics | **0** | 0 | 0 |
+| Ingreso estimado | **MXN 0,74** | MXN 0,82 | MXN 0,87 |
+| Visibilidad (`ACTIVE_VIEW_VIEWABILITY`) | **74,63 %** | 50,00 % | 55,43 % |
+
+Serie diaria (solicitudes / coincidentes / impresiones / ingreso / cobertura):
+
+| Fecha | Solicitudes | Coincidentes | Impresiones | Ingreso | Cobertura |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 21 dic | 27 | 8 | 8 | MXN 0,09 | 29,63 % |
+| 22 dic | 20 | 9 | 9 | MXN 0,05 | 45,00 % |
+| 23 dic | 40 | 14 | 14 | MXN 0,16 | 35,00 % |
+| 24 dic | 52 | 6 | 6 | MXN 0,03 | 11,54 % |
+| 25 dic | 27 | 8 | 8 | MXN 0,05 | 29,63 % |
+| 26 dic | 40 | 3 | 3 | MXN 0,05 | 7,50 % |
+| 27 dic | 61 | 24 | 20 | MXN 0,33 | 39,34 % |
+
+Por unidad (21–27 dic):
+
+| `AD_UNIT_NAME` | Slot / ID | Solicitudes | Coincidentes | Impresiones | Clics | Ingreso | Cobertura | Visibilidad |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `in-article-sbs` | in-article / `9211855669` | 66 | 34 | 30 | 0 | MXN 0,31 | 51,52 % | 82,76 % |
+| `Display Vertical` | home / `8318758587` | 49 | 20 | 20 | 0 | MXN 0,27 | 40,82 % | 70,00 % |
+| `multiplex-sbs` | multiplex / `7533649128` | 145 | 17 | 17 | 0 | MXN 0,17 | 11,72 % | 64,71 % |
+| `in-feed-sbs` | in-feed / `6343236479` | 7 | 1 | 1 | 0 | MXN 0,00 | 14,29 % | 100,00 % |
+| `Multiplex Vertical` | sidebar / `1528336569` | — | — | — | — | — | — | — |
+
+- **`Multiplex Vertical` (`1528336569`, slot sidebar) no devolvió filas** en
+  la ventana (sin solicitudes registradas en el informe de AdSense).
+- **Mapa real de unidades** (validado con `list_ad_units`): los nombres de
+  AdSense no coinciden con los alias internos de slot; el detalle está en
+  [`10-mcp-adsense.md`](10-mcp-adsense.md).
+- **Comparación:** solicitudes casi planas (269 → 267), pero coincidentes
+  −25,8 % (97 → 72), impresiones −27,7 % (94 → 68) e ingreso −9,8 % (MXN 0,82 →
+  0,74). La cobertura cae 9,1 puntos (36,06 % → 26,97 %) y la visibilidad sube
+  24,6 puntos (50,00 % → 74,63 %).
+- **Cifras del vínculo GA4–AdSense vs API de AdSense:** en 21–27 dic el vínculo
+  GA4 reporta 47 impresiones y MXN 0,6044 (tráfico con consentimiento); la API
+  de AdSense reporta 68 impresiones y MXN 0,74. Son fuentes distintas y no se
+  mezclan ni se fuerzan a cuadrar. El ingreso estimado puede ajustarse en días
+  recientes.
+- Con esto queda cerrada la tarea 2 de
+  [`08-checklist-manual-2026-12-22.md`](08-checklist-manual-2026-12-22.md) sin
+  pasar por la UI.
+
 ### Límites de la lectura
 
-- `requests` y `matched` de AdSense no existen en la Data API de GA4; la
-  lectura manual de la UI filtrada por `storiesbehindsongs.com` sigue pendiente
-  (última conocida: 2026-12-16).
-- Las dimensiones personalizadas `ad_slot`, `ad_format` y `ad_layout` no están
-  registradas en GA4; no hay fill por bloque/formato todavía.
+- `requests` y `matched` no existen en la Data API de GA4; se leen con
+  `sbs-adsense.run_report` (API de AdSense) desde el 2026-12-28. La columna
+  «requests» del informe Sites de la UI no se ha vuelto a leer manualmente.
+- Las dimensiones `ad_slot`, `ad_format` y `ad_layout` ya están registradas y
+  validadas (2026-12-28), con valores desde el 2026-12-23; no rellenan
+  historial y `ad_impression` no las incluye, así que el desglose por
+  bloque/formato solo existe en `ad_slot_view` desde esa fecha.
+- El estado **Activo** de `internal_dev_loopback` es reportado por el usuario
+  (2026-12-28); la API/MCP no expone el estado de los filtros de datos.
 - El volumen mensual sigue por debajo de 1.000 impresiones: el ingreso se
   reporta como observación y no se usa como umbral estadístico.
 - GSC publica con ~2 días de rezago y YouTube con ~2–3 días; en la lectura del
@@ -552,6 +657,11 @@ el **2026-12-26** (el 27 no estaba publicado). El detalle del Carril 0 está en
 [`09-triage-gsc-2026-12-28.md`](09-triage-gsc-2026-12-28.md).
 
 ### Semana 21–27 dic (GA4/AdSense) y 21–26 dic (GSC)
+
+> Las cifras de AdSense de esta tabla son del **vínculo AdSense–GA4** (tráfico
+> con consentimiento). La lectura directa con `sbs-adsense.run_report` (API de
+> AdSense) da 68 impresiones y MXN 0,74 en la misma ventana; ver «AdSense Sites
+> vía MCP».
 
 | Dato | 21–27 dic | 14–20 dic | Variación |
 | --- | ---: | ---: | ---: |
@@ -586,7 +696,8 @@ el **2026-12-26** (el 27 no estaba publicado). El detalle del Carril 0 está en
   descripción y como **enlace clicable en la sección final del vídeo**. Fecha de
   inicio: **2026-12-28**; ventana de 14 días: **2026-12-28 → 2027-01-10**;
   lectura objetivo: **2027-01-13** (rezago de YouTube de 2–3 días). El
-  comentario fijado no quedó confirmado en esta actualización. La medición se
+  **comentario fijado** quedó confirmado por el usuario el **2026-12-28** en
+  los canales EN y ES; el CTA en el outro sigue pendiente. La medición se
   hará por `utm_campaign`/`utm_content` y su cadena a `ad_impression`/ingreso;
   hasta entonces no hay sesiones atribuibles que reportar. Ese mismo día quedó
   puesto en ambos canales el enlace de portada con
@@ -611,8 +722,7 @@ bajo este protocolo es la del **2026-12-21** (arriba).
    `publisherAdImpressions`, `publisherAdClicks`, `totalAdRevenue`; reparto por
    `sessionDefaultChannelGroup` en el corte limpio.
 2. **Fill:** `eventCount` de `ad_slot_view` y `ad_impression` por `pagePath`
-   (y por `ad_slot`/`ad_format`/`ad_layout` cuando existan las dimensiones
-   personalizadas de evento); fill = `ad_impression ÷ ad_slot_view` del sitio
+   (y por `ad_slot`/`ad_format`/`ad_layout` desde el 2026-12-23); fill = `ad_impression ÷ ad_slot_view` del sitio
    limpio. Anotar `ad_slot_view` de `localhost`/`127.0.0.1` si aparece.
 3. **GSC** (`sbs-search-console`, `https://storiesbehindsongs.com/`): fecha
    máxima disponible; clics, impresiones, CTR, posición media por fecha, y por
@@ -625,10 +735,12 @@ bajo este protocolo es la del **2026-12-21** (arriba).
    atribuidas por `utm_campaign` y su cadena a impresiones/ingreso, no solo
    vistas; separar `sessionMedium=channel` (portada del canal) de
    `video`/`shorts`.
-5. **AdSense UI (manual, cuando se pueda):** informe Sites, fila
-   `storiesbehindsongs.com`, últimos 7 días: `requests`, `matched`,
-   `impressions`, clics, ingreso, visibilidad; por unidad si la vista lo
-   permite. Anotar fecha de lectura y limitación de la API.
+5. **AdSense (`sbs-adsense`, API):** `run_report` para
+   `storiesbehindsongs.com` (el filtro de dominio se inyecta), últimos 7 días:
+   `AD_REQUESTS`, `MATCHED_AD_REQUESTS`, `IMPRESSIONS`, `CLICKS`,
+   `ESTIMATED_EARNINGS`, `AD_REQUESTS_COVERAGE` y `ACTIVE_VIEW_VIEWABILITY`;
+   repetir por `AD_UNIT_NAME`. La UI de AdSense Sites queda como respaldo
+   manual; no se mezclan estas cifras con el vínculo AdSense–GA4.
 6. **Cálculos:** eCPM = ingreso ÷ impresiones × 1.000; RPM/PV = ingreso ÷ PV ×
    1.000; fill = impresiones ÷ `ad_slot_view`; variaciones contra la semana
    anterior y contra la línea base histórica sin sobrescribirla.

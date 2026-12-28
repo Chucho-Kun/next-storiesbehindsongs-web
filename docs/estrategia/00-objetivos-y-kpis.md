@@ -160,7 +160,10 @@ Se mantienen las metas de CTR de SPEC 34 y el ingreso como observación. Para
 experimentos de unidad desde el 2027-01-14 el guardarraíl de LCP es relativo
 local (+10 % o +100 ms, el mayor, contra línea base del mismo entorno) con CLS
 ≤0,05 absoluto; el umbral absoluto LCP ≤2,5 s se evalúa con campo/CrUX cuando
-exista. SPEC 33 y SPEC 34 siguen abiertas con sus propias fechas.
+exista. Para la Fase 2 de SPEC 33 se registró el 2026-12-28 la decisión de
+**mantener con waiver** del umbral absoluto (sin datos de campo; el control no
+tocado también incumple en producción). SPEC 33 y SPEC 34 siguen abiertas con
+sus propias fechas.
 
 Desglose de adquisición del 2026-12-07:
 

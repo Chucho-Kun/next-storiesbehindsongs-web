@@ -186,10 +186,11 @@ en YouTube Studio con el enlace UTM de su artículo en la **descripción** y
 además como **enlace clicable en la sección final del video** (pantalla
 final/tarjeta de cierre). El piloto arranca el **2026-12-28**; la ventana de
 lectura de 14 días es **2026-12-28 → 2027-01-10** y la lectura objetivo es
-**2027-01-13** (rezago de YouTube de 2–3 días). El comentario fijado no quedó
-confirmado en esta actualización. El MCP de YouTube no expone descripción ni
-pantalla final; el estado es reportado por el usuario y se verificará con GA4
-por `utm_campaign`/`utm_content` en la lectura.
+**2027-01-13** (rezago de YouTube de 2–3 días). El **comentario fijado** quedó
+confirmado por el usuario el **2026-12-28** en el canal EN y en el canal ES.
+El MCP de YouTube no expone descripción, pantalla final ni comentarios; el
+estado es reportado por el usuario y se verificará con GA4 por
+`utm_campaign`/`utm_content` en la lectura.
 
 ## Operación
 

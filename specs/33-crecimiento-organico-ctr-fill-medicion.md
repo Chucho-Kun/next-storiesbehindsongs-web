@@ -1,6 +1,6 @@
 # SPEC 33 — Crecimiento orgánico: CTR no-home, inventario en álbumes y bandas, fill y medición limpia
 
-> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 creados (localhost activo, loopback en pruebas); gate de fill en rama B (2026-12-16), Fase 2 desplegada el 2026-12-16; lecturas 14/28 días y re-medición de LCP pendientes (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
+> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 activos (localhost y loopback; loopback confirmado Activo el 2026-12-28); gate de fill en rama B (2026-12-16), Fase 2 desplegada el 2026-12-16; LCP cerrado con waiver el 2026-12-28 (mantener Fase 2); lecturas 14/28 días pendientes (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 22 (`AdSlot`, rendimiento y CWV), SPEC 25 (adquisición y UTM), SPEC 29 y SPEC 31 (política y fill de AdSense), SPEC 30 (sprint de CTR y TOP 20 de Nirvana), SPEC 32 (TOP The Beatles Songs)
 > **Fecha:** 2026-12-16
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y GSC `https://storiesbehindsongs.com/`, corte operativo 2026-12-15; GSC disponible hasta 2026-12-14 por rezago. YouTube Analytics `stories` y `what-a-show` hasta 2026-12-15 (datos consolidados hasta 2026-12-13); token ES renovado y verificado el 2026-12-16.
@@ -423,15 +423,19 @@ Registrar siempre si la lectura es «sin centro de datos», y excluir `hostName`
 - **Gate de fill:** la UI de AdSense mezcla los 2 sitios de la cuenta y sus
   totales no sirven como lectura por sitio. GA4 confirma 122 impresiones, 0
   clics, MXN 1,537951 y fill 31,5 % (53/168) para `storiesbehindsongs.com`; no
-  expone `requests`/`matched`. El gate del 2026-12-18 queda pendiente de esa
-  lectura filtrada o de documentar la limitación; no se inventa la rama.
+  expone `requests`/`matched`. El gate del 2026-12-18 se resolvió con la
+  lectura filtrada del 2026-12-16 (rama B) y el 2026-12-28 se añadió la lectura
+  real con `sbs-adsense` (21–27 dic: 267 solicitudes / 72 coincidentes / 68
+  impresiones / MXN 0,74 / 74,63 % visibilidad; ver
+  `docs/medicion/04`).
 - **Filtro interno GA4:** el usuario confirmó el 2026-12-16 que no está creado;
   quedan los pasos manuales de `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
 - **Fase 0:** línea base y regla «sin centro de datos» congeladas en
   `docs/medicion/04-adsense-ga4-y-trafico-interno.md`. El usuario creó el
   2026-12-16 dos filtros de datos de tipo **Tráfico de nombre de host web**:
-  `internal_dev_localhost` (`localhost`) **Activo** y `internal_dev_loopback`
-  (`127.0.0.1`) en **Pruebas**, pendiente de validar y activar tras 24–36 h.
+  `internal_dev_localhost` (`localhost`) **Activo** e `internal_dev_loopback`
+  (`127.0.0.1`) **Activo** (confirmado por el usuario el 2026-12-28; el registro
+  del 16 dic lo daba como Pruebas; no verificable por API).
   La lectura de AdSense del 2026-12-16 (informe Sites, fila
   `storiesbehindsongs.com`, últimos 7 días) da **417 solicitudes, 98
   coincidentes, 23,50 % de cobertura, 96 impresiones, 0 clics y MXN 0,87**
@@ -459,6 +463,32 @@ Registrar siempre si la lectura es «sin centro de datos», y excluir `hostName`
   comando agotó timeout en la home. El fallo de LCP/CLS es del sitio/entorno y
   no se atribuye a la reubicación, pero el guardarraíl LCP ≤ 2,5 s **no queda
   en verde**; queda re-medir con CrUX/otra red y decidir mantener o revertir.
+- **Lectura de campo/CrUX (2026-12-28):** PageSpeed Insights móvil devolvió
+  **«No hay datos»** para las tres URLs consultadas: álbum
+  `/albums/guns-n-roses/use-your-illusion-i/`, banda `/bands/guns-n-roses/` y
+  control `/read/guns-n-roses/patience/`. No hay p75 de campo disponible por
+  volumen insuficiente; falta la decisión explícita (mantener con waiver o
+  revertir) para el criterio 8.
+- **Re-medición de producción (2026-12-28):** `npm run perf:audit` (móvil
+  simulado, 3 corridas) sobre `/read/guns-n-roses/patience/` (control no
+  tocado por la Fase 2): **Performance 46, LCP 5.890 ms, TBT 3.575 ms, CLS
+  0,095, peso 0,89 MiB, 59 peticiones**; todos incumplen los presupuestos de
+  SPEC 22. La ejecución de la home se interrumpió por timeout de DevTools
+  (`CSS.enable`) y no tiene dato válido en esta pasada. El control falla
+  también en producción, lo que refuerza que el LCP/CLS no es imputable a la
+  reubicación del `AdSlot`; el dato de campo sigue sin existir.
+- **Decisión criterio 8 — mantener con waiver (2026-12-28, decisión del
+  usuario):** se **mantiene** la reubicación del `AdSlot` de la Fase 2 (commit
+  `7007983`) con **waiver** del umbral absoluto LCP ≤ 2,5 s, con esta
+  evidencia: PSI móvil sin datos de campo («No hay datos») en álbum, banda y
+  control; `perf:audit` en producción (control `patience` no tocado) con
+  Performance 46, LCP 5.890 ms, TBT 3.575 ms, CLS 0,095 y 59 peticiones;
+  local 16 dic con CLS 0,003 en álbum/banda (pasa) y LCP 5.376/2.531 ms, con
+  el control `patience` en 5.806 ms. **Condiciones:** desde el 2027-01-14 rige
+  el guardarraíl relativo local (+10 % o +100 ms, el mayor) + CLS ≤ 0,05
+  absoluto; revertir si CLS > 0,05, si el LCP relativo empeora o si CrUX
+  muestra LCP > 2,5 s atribuible a la reubicación. **Revisión:** cuando CrUX
+  tenga datos o en la revisión del 2027-03-18.
 - **Fase 4:** la renovación de `what-a-show` y el procedimiento de Testing ya
   están registrados en `docs/medicion/03-youtube.md` (última renovación
   verificada 2026-12-16 15:24 UTC); el etiquetado UTM sigue en la SPEC 25.
@@ -568,16 +598,18 @@ Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: pendien
    del usuario del 2026-12-16; no bloqueó esta aplicación.
 2. Fase 2 desplegada el 2026-12-16 (commit `7007983`): bloque reubicado y
    verificado en producción (1 `<ins>` por álbum/banda, 0 en `/about/` y
-   `/search/`, home/ficha sin cambios). Pendiente: re-medir LCP/CrUX (el guardarraíl
-   LCP ≤ 2,5 s no queda en verde en el entorno local; CLS 0,003 sí) y decidir
-   mantener o revertir; leer `ad_slot_view`, `publisherAdImpressions`, CLS, LCP
-   y engagement a 14 días desde el despliegue (2026-12-30).
+   `/search/`, home/ficha sin cambios). **Decisión de LCP (2026-12-28):**
+   mantener con waiver (PSI móvil sin datos de campo; control `patience` falla
+   también en producción; CLS 0,003 en álbum/banda). Pendiente: leer
+   `ad_slot_view`, `publisherAdImpressions`, CLS, LCP y engagement a 14 días
+   desde el despliegue (2026-12-30).
 3. Lectura a 14 y 28 días del lote contra el control y decisión escrita
    (ampliar, ajustar, revertir o cerrar); no mezclar con las lecturas de la
    SPEC 30, SPEC 32, lote del 14 dic ni lote 1.
-4. Validar `internal_dev_loopback` (`127.0.0.1`) tras 24–36 h y pasarlo a
-   **Activo**; `internal_dev_localhost` (`localhost`) ya está **Activo** desde
-   el 2026-12-16. Registrar la fecha de activación de ambos.
+4. ~~Validar `internal_dev_loopback` (`127.0.0.1`) tras 24–36 h y pasarlo a
+   **Activo**~~; `internal_dev_localhost` (`localhost`) ya está **Activo** desde
+   el 2026-12-16. **2026-12-28:** el usuario confirmó que
+   `internal_dev_loopback` ya estaba **Activo** (no verificable por API).
 
 ---
 
@@ -591,21 +623,21 @@ ventanas, LCP y SERP que SPEC 35 no absorbe.
 | Criterio | Estado al 2026-12-21 | Qué falta |
 | ---: | --- | --- |
 | 1. Línea base escrita con fecha/fuente, corte limpio y exclusión `/admin/*` | ✅ Cumplido | — |
-| 2. Filtro interno GA4 aplicado o estado documentado; lecturas sin bruto SG/CN | ⚠️ Parcial | `internal_dev_localhost` está Activo; `internal_dev_loopback` sigue en Pruebas sin validar/activar. Hay que activarlo o registrar su estado final como limitación de lectura. |
+| 2. Filtro interno GA4 aplicado o estado documentado; lecturas sin bruto SG/CN | ✅ Cumplido (2026-12-28) | `internal_dev_localhost` e `internal_dev_loopback` están **Activo**; el segundo confirmado por el usuario el 2026-12-28 (no verificable por API). Las lecturas siguen aplicando la regla sin centro de datos. |
 | 3. Lectura `requests`/`matched`/`impressions` de AdSense con fecha y rama del gate aplicada | ✅ Cumplido | Lectura 2026-12-16 (rama B) y Fase 2 desplegada el 2026-12-16. |
 | 4. Lote CTR con verificación SERP, URLs, antes/después, control, backup y fecha; módulo nuevo sin tocar `seo-overrides` | ⚠️ Parcial | URLs, metadatos, control, backup (2026-12-16T16-35-03-512Z), fecha y módulo están; **falta la verificación SERP de 10 consultas** (el usuario aplicó el 2026-12-16 documentando la limitación). Para cerrar: ejecutar la verificación o registrar un waiver explícito que enmiende el criterio con fecha. |
 | 5. No tocar fichas Sprint/control SPEC 30, lote 14 dic ni lote 1 SPEC 18 antes de sus lecturas | ✅ Cumplido hasta hoy | Mantener hasta 29/30 dic, 31 dic y 7 ene. |
 | 6. Un solo `AdSlot` por álbum/banda, fuera del primer viewport, con `minHeight`, sin Auto Ads/anclas/sticky; rutas excluidas sin bloques | ✅ Cumplido y verificado en producción (1 `<ins>` por página; 0 en `/about/` y `/search/`) | — |
 | 7. `lint`, `tsc`, `test`, `build` en verde | ✅ Cumplido (2026-12-16) | — |
-| 8. `perf:audit` mantiene CLS ≤0,05 y LCP ≤2,5 s en ficha y álbum/banda tras la reubicación | ❌ No cumplido | CLS 0,003 pasa, pero LCP local supera 2,5 s en álbum (5,376 s) y banda (2,531 s) y también falla en la ficha no tocada (5,806 s); falta re-medir con campo/CrUX u otra red y decidir mantener o revertir la reubicación. SPEC 35 no cambia este criterio. |
+| 8. `perf:audit` mantiene CLS ≤0,05 y LCP ≤2,5 s en ficha y álbum/banda tras la reubicación | ✅ Cumplido con **waiver** (2026-12-28, decisión del usuario) | CLS 0,003 en álbum/banda (pasa); LCP local > 2,5 s también en el control `patience` (5.806 ms), y `perf:audit` de producción (2026-12-28) da sobre `patience` Performance 46, LCP 5.890 ms, TBT 3.575 ms, CLS 0,095, 59 peticiones; PSI móvil sin datos de campo. Se **mantiene** la Fase 2 con waiver del umbral absoluto LCP ≤ 2,5 s; condiciones: guardarraíl relativo local + CLS ≤ 0,05 desde 2027-01-14, revertir si empeora o si CrUX muestra LCP > 2,5 s atribuible; revisión cuando haya CrUX o el 2027-03-18. SPEC 35 no cambia este criterio. |
 | 9. Lectura a 14/28 días con decisión escrita (ampliar, ajustar, revertir o cerrar) | ❌ Pendiente | Lectura de 14 días el **2026-12-30** y de 28 días el **2027-01-13** (lote y Fase 2, desde el 2026-12-16) contra el control; decisión escrita. |
 | 10. Docs, `CLAUDE.md`, `specs/TODO.md` reflejan el resultado | ⚠️ Parcial | Actualizados con la implementación del 16 dic; refrescar con las lecturas y la decisión final al cerrar. |
 | 11. Token `what-a-show` renovado y procedimiento documentado | ✅ Cumplido (2026-12-16; MCP responde el 2026-12-21) | Mantener renovación periódica en Testing. |
 
-**Requisitos mínimos para moverla a `specs/implementados/`:** cerrar el
-criterio 8 (medición de campo/CrUX que demuestre LCP ≤2,5 s o waiver/decisión
-explícita mantener con limitación documentada), la verificación SERP o waiver
-explícito del criterio 4, la lectura a 14/28 días con decisión del criterio 9
-(30 dic / 13 ene), la validación de `internal_dev_loopback` o su estado final
-documentado, y la actualización final de docs/TODO. La primera fecha posible
-de cierre es **2027-01-13**, tras la lectura de 28 días y su decisión.
+**Requisitos mínimos para moverla a `specs/implementados/`:** el criterio 8
+quedó cerrado con waiver el 2026-12-28 (mantener la Fase 2 con limitación
+documentada). Quedan pendientes la verificación SERP o waiver explícito del
+criterio 4, la lectura a 14/28 días con decisión del criterio 9 (30 dic / 13
+ene) y la actualización final de docs/TODO (`internal_dev_loopback` confirmado
+Activo el 2026-12-28). La primera fecha posible de cierre es **2027-01-13**,
+tras la lectura de 28 días y su decisión.

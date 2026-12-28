@@ -290,11 +290,13 @@
   | `ad_layout` | string | `in-article` cuando aplica; `none` en el resto. |
   | `page_path` | string | Pathname sin query (`/read/nirvana/polly/`). |
 
-  **Límite de consulta (2026-12-18):** `ad_slot`, `ad_format` y `ad_layout` se
-  envían como parámetros de evento, pero **no están registrados como
-  dimensiones personalizadas de evento** en GA4; `customEvent:ad_slot` devuelve
-  400 en la Data API. Registrar las tres dimensiones en la UI (no rellena el
-  historial) para poder consultar el fill por unidad/formato. El `layoutKey`
+  **Dimensiones de evento (2026-12-28):** `ad_slot`, `ad_format` y
+  `ad_layout` ya están registradas como dimensiones personalizadas de evento en
+  GA4 (`customEvent:ad_slot`, `customEvent:ad_format`,
+  `customEvent:ad_layout`); la Data API responde 200 y devuelve valores desde
+  el **2026-12-23** (no rellena historial: antes de esa fecha aparece
+  `(not set)`). Ventana 23–28 dic: 211/211 `ad_slot_view` con las tres
+  informadas. `ad_impression` no lleva estos parámetros. El `layoutKey`
   del bloque in-feed no viaja en el evento, solo en el `<ins>`.
 
   `page_path` viaja como **campo de página** de GA4 (`dp`), no como
@@ -320,8 +322,9 @@
 
   Puede superar 1 cuando un bloque devuelve varios anuncios (multiplex,
   in-feed): al leerlo se acota a 1 y se anota el caso. El fill de peticiones
-  (`requests` / `matched` / `impressions`) se lee en la interfaz de AdSense y es
-  el que separa «no se pide» de «se pide y no se ve».
+  (`requests` / `matched` / `impressions`) se lee con `sbs-adsense.run_report`
+  (API de AdSense, dominio aislado) desde el 2026-12-28 y es el que separa «no
+  se pide» de «se pide y no se ve».
 
 ## Eventos automáticos a activar en GA4
 

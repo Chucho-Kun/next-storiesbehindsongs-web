@@ -196,16 +196,22 @@ explícita. Nunca se resuelve en silencio dentro del código.
   segunda pasada 13 `noop`); la verificación SERP de EE. UU. quedó pendiente
   por decisión del usuario (limitación documentada). GA4 confirma 122
   impresiones, MXN 1,537951 y fill 31,5 % para el sitio; `requests`/`matched`
-  no están en su API y la UI de AdSense mezcla 2 sitios. Filtros GA4 de
+  no están en la Data API de GA4 y la UI de AdSense mezcla 2 sitios; desde el
+  2026-12-28 se leen con `sbs-adsense` (dominio aislado). Filtros GA4 de
   hostname creados el 2026-12-16 (`localhost` en Activo, `127.0.0.1` en
   Pruebas). Gate SPEC 31 leído el 2026-12-16: 417 solicitudes, 98 coincidentes,
   96 impresiones, 0 clics y MXN 0,87 en `storiesbehindsongs.com`; rama B y
   condición cumplida para la Fase 2 (`ad_slot_view` del cierre de
   álbumes/bandas casi nulo: 10/168). Fase 2 desplegada el 2026-12-16 (commit
   `7007983`): `AdSlot` in-content en álbumes/bandas, 1 `<ins>` por página;
-  CLS 0,003 pero LCP local > 2,5 s también en la ficha no tocada (re-medir
-  CrUX/otra red). Pendientes: validar/activar el segundo filtro, decisión de
-  LCP y lecturas a 14/28 días. Detalle en
+  CLS 0,003 pero LCP local > 2,5 s también en la ficha no tocada; PSI móvil sin
+  datos de campo y `perf:audit` de producción (2026-12-28) con el control
+  `patience` incumpliendo (LCP 5.890 ms, CLS 0,095, TBT 3.575 ms, 59
+  peticiones, Performance 46; home sin dato por timeout de DevTools).
+  Decisión de LCP (2026-12-28): **mantener la Fase 2 con waiver** del umbral
+  absoluto LCP ≤ 2,5 s (guardarraíl relativo local + CLS ≤ 0,05 desde el
+  2027-01-14; revisión con CrUX o el 2027-03-18). Pendientes: lecturas a 14/28
+  días. Detalle en
   [estrategia/01-seo.md](estrategia/01-seo.md),
   [medicion/04-adsense-ga4-y-trafico-interno.md](medicion/04-adsense-ga4-y-trafico-interno.md)
   y [`specs/33-crecimiento-organico-ctr-fill-medicion.md`](../specs/33-crecimiento-organico-ctr-fill-medicion.md).
@@ -231,8 +237,11 @@ explícita. Nunca se resuelve en silencio dentro del código.
   **69/200 = 34,5 %**; la línea base congelada 69/211 = 32,7 % incluye 11
   `ad_slot_view` de `localhost` del 14 dic; home 49/23 = 46,9 %, `/read/*`
   134/41 = 30,6 %; 16 páginas generan las 69 impresiones y 34 tienen
-  `ad_slot_view` sin impresión; `customEvent:ad_slot` no existe aún en GA4 y
-  `requests`/`matched` de la UI están pendientes). Triage GSC 14 días (3–16 dic:
+  `ad_slot_view` sin impresión; `customEvent:ad_slot` devolvía 400 al
+  2026-12-18, pero las dimensiones de evento `ad_slot`/`ad_format`/`ad_layout`
+  quedaron registradas y validadas el **2026-12-28**; `requests`/`matched` se
+  leyeron el 2026-12-28 con `sbs-adsense`: 21–27 dic, 267 solicitudes / 72
+  coincidentes / 68 impresiones / MXN 0,74 / 74,63 % visibilidad). Triage GSC 14 días (3–16 dic:
   2.286 consultas, 11.511 impresiones, 31 clics; 23 con clic): se prioriza
   significado/historia/autoría y se dejan de perseguir ad-libs, letras y
   nombres de álbum sin clic; todas las páginas del top 60 están en ventanas
@@ -240,9 +249,10 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `gl=us&hl=en` intentado y bloqueado por anti-bot; dispensa explícita del
   usuario pendiente antes de aplicar lotes. Sin cambios de código ni de
   anuncios; candidatos de unidades/sidebar/colapso documentados para después
-  del 13 ene. Pendientes: validar/activar `internal_dev_loopback`, registrar
-  dimensiones de evento en GA4, lectura manual de `requests`/`matched` y
-  lecturas de ventanas. Detalle en la
+  del 13 ene. Pendientes: lecturas de ventanas. Dimensiones de evento de GA4
+  cerradas, `internal_dev_loopback` confirmado **Activo** y `requests`/`matched`
+  leídos con `sbs-adsense` el 2026-12-28 (21–27 dic: 267/72/68 imp/MXN 0,74/
+  74,63 % visibilidad). Detalle en la
   [auditoría de fill](medicion/06-auditoria-fill-unidad-2026-12-18.md), el
   [triage de consultas](estrategia/08-triage-consultas-ctr-2026-12-18.md) y
   [`specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md`](../specs/34-ingresos-adsense-ctr-cualificado-fill-distribucion.md).
@@ -267,9 +277,11 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `medicion/04`. `AdSlot` incorpora la capacidad genérica de tamaño fijo
   (`width`/`height`) con tests, sin activar unidades ni bloques nuevos. Guardarraíl
   de LCP desde el 14 ene: relativo local (+10 % o +100 ms, el mayor) + CLS ≤0,05;
-  2,5 s absoluto solo con campo/CrUX. Pendientes manuales de UI: dimensiones
-  `ad_slot`/`ad_format`/`ad_layout` en GA4, validar/activar
-  `internal_dev_loopback` y leer `requests`/`matched` en AdSense Sites. SPEC 33 y
+  2,5 s absoluto solo con campo/CrUX. Lectura de AdSense vía `sbs-adsense`
+  hecha el **2026-12-28** (21–27 dic: 267 solicitudes / 72 coincidentes / 68
+  impresiones / 0 clics / MXN 0,74 / 74,63 % visibilidad; dimensiones de evento
+  `ad_slot`/`ad_format`/`ad_layout` registradas y validadas el 2026-12-28;
+  `internal_dev_loopback` confirmado **Activo** el 2026-12-28). SPEC 33 y
   SPEC 34 siguen abiertas. Detalle en
   [medicion/04](medicion/04-adsense-ga4-y-trafico-interno.md),
   [medicion/06](medicion/06-auditoria-fill-unidad-2026-12-18.md),
@@ -374,9 +386,10 @@ Lo inmediato, en orden:
    5 quedó etiquetado el **2026-12-28** (descripción + enlace clicable al final)
    y se lee a 14 días el **2027-01-13**. El mismo día quedó puesto el enlace de
    portada con UTM en los dos canales (`utm_medium=channel`,
-   `utm_content=channel-links`). Quedan manuales: crear las dos
-   comparaciones en GA4, retirar los sitemaps legacy, aprobar la lista con el
-   lead y confirmar el comentario fijado. No toca código.
+   `utm_content=channel-links`) y el comentario fijado del piloto quedó
+   confirmado en ambos canales (reportado por el usuario). Quedan manuales:
+   crear las dos comparaciones en GA4, retirar los sitemaps legacy, aprobar la
+   lista con el lead y el CTA en el outro. No toca código.
 
 ## Documentos
 

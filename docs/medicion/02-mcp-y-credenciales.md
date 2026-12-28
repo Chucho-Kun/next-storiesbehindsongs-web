@@ -15,16 +15,17 @@ separadas.
 
 ## Inventario de MCPs (2026-12-28)
 
-Tres servidores de medición están activos y se cargan **solo en este
-proyecto**; `sbs-adsense` se añadió en **esqueleto** el 2026-12-28. El resto
-vive en la configuración global y no se consulta desde este repo.
+Cuatro servidores de medición están activos y se cargan **solo en este
+proyecto**, incluido `sbs-adsense` (autorizado y validado con datos reales el
+2026-12-28). El resto vive en la configuración global y no se consulta desde
+este repo.
 
 | Servidor | Ámbito | Datos que expone | Credencial | Estado |
 | --- | --- | --- | --- | --- |
 | `sbs-google-analytics` | Proyecto | GA4 `443516093` + métricas de AdSense por el vínculo | `~/.config/gcloud/sbs-ga-mcp.json` | Activo |
 | `sbs-search-console` | Proyecto | GSC `https://storiesbehindsongs.com/` | `~/.config/gcloud/sbs-gsc-mcp.json` | Activo |
 | `sbs-youtube-analytics` | Proyecto | YouTube Analytics/Data de `stories` (EN) y `what-a-show` (ES) | Tokens OAuth en `~/.config/gcloud/youtube/` | Activo |
-| `sbs-adsense` | Proyecto | AdSense Management API v2 (solo lectura), aislado a `storiesbehindsongs.com` en `run_report` | OAuth de usuario (Desktop app); token pendiente en `~/.config/gcloud/sbs-adsense-oauth.json` | Esqueleto |
+| `sbs-adsense` | Proyecto | AdSense Management API v2 (solo lectura), aislado a `storiesbehindsongs.com` en `run_report` | OAuth de usuario (Desktop app); token en `~/.config/gcloud/sbs-adsense-oauth.json` | Activo (validado 2026-12-28) |
 | `railway` | Global | Deploys, logs y variables | `railway login` | Activo |
 | `google-search-console-viajabus` | Global | Propiedad de viajabus | `~/.config/gcloud/viajabus-gsc-mcp.json` | No se consulta |
 | `google-ads` | Global | Campañas pagadas | `~/.config/gcloud/sbs-ads-mcp.json` | Deshabilitado |
@@ -68,7 +69,7 @@ en documentos. Si se filtran, se revocan desde IAM y se genera una llave nueva.
 | Publisher AdSense | `pub-1429265610923949` | `.env`, `ads.txt` y script coinciden |
 | MCP Ads | Deshabilitado (`enabled: false`) | `opencode.jsonc` |
 | Variables en Railway | Alineadas con `.env` (incluye los 4 slots de AdSense y el layout key) | `list-variables` |
-| MCPs de medición | 3 servidores activos por proyecto (GA4, GSC y YouTube) + `sbs-adsense` en esqueleto sin autorizar | `opencode mcp list` |
+| MCPs de medición | 4 servidores activos por proyecto (GA4, GSC, YouTube y `sbs-adsense`) | `opencode mcp list` |
 
 **Corrección importante:** `8205413700` es el **ID del flujo de datos**, no el de
 la propiedad. `GA4_PROPERTY_ID` debe ser `443516093`. Usar el ID del flujo
@@ -119,7 +120,7 @@ Configuración del proyecto (`next-storiesbehindsongs-web/opencode.jsonc`):
 | `sbs-google-analytics` | Activo | `~/.local/bin/analytics-mcp` | `~/.config/gcloud/sbs-ga-mcp.json` |
 | `sbs-search-console` | Activo | `~/.local/bin/gsc-mcp` | `~/.config/gcloud/sbs-gsc-mcp.json` |
 | `sbs-youtube-analytics` | Activo | `~/.local/bin/yt-analytics-mcp` | Tokens OAuth en `~/.config/gcloud/youtube/` |
-| `sbs-adsense` | Esqueleto (sin autorizar) | `./scripts/adsense-mcp.sh` | OAuth de usuario; `~/.config/gcloud/sbs-adsense-oauth.json` (pendiente) |
+| `sbs-adsense` | Activo (validado 2026-12-28) | `./scripts/adsense-mcp.sh` | OAuth de usuario; `~/.config/gcloud/sbs-adsense-oauth.json` |
 
 El prefijo `sbs-` evita colisiones con servidores de otros proyectos y deja
 claro el dueño del dato en la interfaz. El `opencode.jsonc` del repo solo
@@ -184,15 +185,15 @@ bloquea el resto.
 ## AdSense
 
 La cuenta `pub-1429265610923949` es **multisitio**; cualquier reporte de este
-proyecto debe filtrar `DOMAIN_NAME==storiesbehindsongs.com`. Existe un MCP
-local propio, `sbs-adsense`, en **esqueleto / pendiente de autorización OAuth**
-(2026-12-28): servidor stdio de solo lectura, OAuth de usuario Desktop app con
+proyecto debe filtrar `DOMAIN_NAME==storiesbehindsongs.com`. El MCP local
+propio `sbs-adsense` está **operativo, autorizado y validado con datos reales**
+el 2026-12-28: servidor stdio de solo lectura, OAuth de usuario Desktop app con
 scope `https://www.googleapis.com/auth/adsense.readonly` (la API no admite
 service accounts), aislamiento de dominio obligatorio en `run_report` y
-refresh token propio pendiente en `~/.config/gcloud/sbs-adsense-oauth.json`
-(no se reutiliza el token de viajabus). Aún no se ha creado el token ni se ha
-consultado la API real; el detalle está en
-[10-mcp-adsense.md](10-mcp-adsense.md).
+refresh token propio en `~/.config/gcloud/sbs-adsense-oauth.json` (no se
+reutiliza el token de viajabus). Lectura real 21–27 dic: 267 solicitudes / 72
+coincidentes / 68 impresiones / 0 clics / MXN 0,74 / 74,63 % visibilidad. El
+detalle está en [10-mcp-adsense.md](10-mcp-adsense.md).
 
 Mientras el MCP propio no se valide con datos reales, **la propiedad GA4 sigue
 siendo la fuente para lectura rápida**: tiene el vínculo con AdSense y

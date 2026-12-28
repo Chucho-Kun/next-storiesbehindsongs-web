@@ -49,7 +49,7 @@ revierte el `push` diferido.
 - **Cuenta:** sitio `storiesbehindsongs.com` en **Ready** («Tu sitio web está listo para mostrar anuncios»); Policy center **sin problemas**.
 - **CMP:** **Publicada** desde antes de la migración al sitio actual; verificada con sesión del EEE, `cmpId: 300` y las opciones aceptar/rechazar. La fecha de publicación es anterior a la ventana de fill y no la reinicia.
 - **Formatos automáticos:** Auto Ads, ancla y sticky **desactivados**; solo hay bloques manuales. En producción: `/` 3 `<ins>`, `/read/nirvana/polly/` 4, `/tags/based-on-real-events/` 1, `/videos/pearl-jam/yellow-ledbetter/` 1; `/about/`, `/search/` y `/favorites/` 0; sin `data-nscript` ni `<ins>` sin `data-ad-slot`.
-- **Cobertura medida con el MCP de GA4 (vínculo AdSense–GA4):** 2026-12-08 → 14: 195 sesiones, 347 páginas vistas, 77 impresiones, 0 clics, MXN 0,711599 (**0,222 imp/pv** frente a 0,140 de la semana 4–10 dic). Ventana posterior al despliegue 2026-12-12 → 15: 77 sesiones, 121 páginas vistas, 42 impresiones, 0 clics, MXN 0,323835; `ad_slot_view` 140 y `ad_impression` 42 → **fill = 0,30**. `requests` y `matched` se leen en la UI de AdSense; el MCP de GA4 solo expone impresiones, clics e ingreso.
+- **Cobertura medida con el MCP de GA4 (vínculo AdSense–GA4):** 2026-12-08 → 14: 195 sesiones, 347 páginas vistas, 77 impresiones, 0 clics, MXN 0,711599 (**0,222 imp/pv** frente a 0,140 de la semana 4–10 dic). Ventana posterior al despliegue 2026-12-12 → 15: 77 sesiones, 121 páginas vistas, 42 impresiones, 0 clics, MXN 0,323835; `ad_slot_view` 140 y `ad_impression` 42 → **fill = 0,30**. `requests` y `matched` se leen con el MCP `sbs-adsense` (2026-12-28: 21–27 dic, 267 solicitudes / 72 coincidentes / 68 impresiones / MXN 0,74 / 74,63 % visibilidad); el MCP de GA4 solo expone impresiones, clics e ingreso.
 - **Fill manual real:** 20 cargas (5 URLs × 4) en teléfono real con datos móviles y ventana privada: `/read/nirvana/polly/` 2, `/read/guns-n-roses/patience/` 3, `/bands/nirvana/` 1 y `/es/` → home 2 cargas con anuncio. **`fill_manual = 8/20 = 0,40`** con lo reportado; no se reportó un conteo separado de `/` (mismo home), que si se contó aparte con 2 cargas daría 10/20 = 0,50.
 - **Filtro interno de GA4:** pendiente de confirmar/aplicar si no se hizo antes; no bloquea la lectura de fill del 2026-12-12 → 18.
 
@@ -283,10 +283,13 @@ China) están en
 [../medicion/04-adsense-ga4-y-trafico-interno.md](../medicion/04-adsense-ga4-y-trafico-interno.md).
 No se fija un umbral de fill inventado. GA4 confirma la serie de este sitio
 (2026-12-02 → 15: 122 impresiones, 0 clics y MXN 1,537951; fill 31,5 %), pero
-`requests` y `matched` no están en la Data API y la UI de AdSense mezcla dos
-sitios de la cuenta. La lectura filtrada por sitio del 2026-12-16 (informe
-Sites) da 417 solicitudes, 98 coincidentes, 23,50 % de cobertura, 96
-impresiones, 0 clics y MXN 0,87: gate en **rama B** (se pide, pero fill 31,5 %
+`requests` y `matched` no están en la Data API de GA4 y la UI de AdSense mezcla
+dos sitios de la cuenta. La lectura del 2026-12-16 (informe Sites) da 417
+solicitudes, 98 coincidentes, 23,50 % de cobertura, 96 impresiones, 0 clics y
+MXN 0,87; la lectura del **2026-12-28 vía `sbs-adsense`** (dominio aislado,
+21–27 dic) da 267 solicitudes / 72 coincidentes (26,97 %) / 68 impresiones /
+0 clics / MXN 0,74 / 74,63 % visibilidad, con desglose por unidad en
+`docs/medicion/04`. Gate en **rama B** (se pide, pero fill 31,5 %
 y el bloque de cierre de álbumes/bandas tiene `ad_slot_view` casi nulo,
 10/168). La Fase 2 queda habilitada, pendiente de autorización y despliegue.
 
@@ -309,8 +312,16 @@ y el bloque de cierre de álbumes/bandas tiene `ad_slot_view` casi nulo,
   Chrome) y en la banda (mediana 2.531 ms), y la ruta `/read/.../patience/`
   —no tocada por la Fase 2— también falla (LCP 5.806 ms, CLS 0,095); el fallo
   de LCP/CLS es del sitio/entorno de medición y no se atribuye a la
-  reubicación, pero el guardarraíl LCP ≤ 2,5 s no queda en verde. Re-medir con
-  CrUX/otra red y decidir si se mantiene o revierte.
+  reubicación, pero el guardarraíl LCP ≤ 2,5 s no queda en verde. Lectura de
+  campo/CrUX (PSI móvil, 2026-12-28): «No hay datos» en álbum, banda y
+  `patience`. Re-medición de producción el 2026-12-28 (`npm run perf:audit`):
+  el control `patience` también incumple (Performance 46, LCP 5.890 ms, TBT
+  3.575 ms, CLS 0,095, 59 peticiones; home interrumpida por timeout de
+  DevTools), lo que refuerza que el fallo no es imputable a la reubicación.
+  **Decisión (2026-12-28, decisión del usuario): mantener la Fase 2 con
+  waiver** del umbral absoluto LCP ≤ 2,5 s, con guardarraíl relativo local +
+  CLS ≤ 0,05 desde el 2027-01-14, reversión si empeora o si CrUX muestra
+  LCP > 2,5 s atribuible, y revisión cuando haya CrUX o el 2027-03-18.
 - **Ingreso como observación:** el run-rate es ~MXN 3,3–3,6/mes en la ventana
   de la SPEC 33 (lectura 2026-12-18: ~MXN 3,8–3,9/mes); la palanca es el CTR
   no-home (SPEC 33), no exprimir el layout.
@@ -377,9 +388,12 @@ y en [`specs/34-ingresos-adsense-ctr-fill-distribucion.md`](../../specs/34-ingre
   `/bands/*` 8/2 = 25,0 %. **16 páginas generan las 69 impresiones; 34 tienen
   `ad_slot_view` y 0 impresión y 16 con `AdSlot` tienen PV y 0 vista.** No se
   pudo desglosar por bloque/formato porque `ad_slot`/`ad_format`/`ad_layout`
-  no están registrados como dimensiones personalizadas en GA4 (`customEvent:
-  ad_slot` da 400) y `requests`/`matched` de AdSense UI siguen pendientes de
-  lectura manual. Candidatos propuestos para después del 13 ene (un cambio por
+  no estaban registrados como dimensiones personalizadas en GA4 (`customEvent:
+  ad_slot` daba 400) y faltaba la lectura de `requests`/`matched` de AdSense;
+  **ambas cosas quedaron resueltas el 2026-12-28** (dimensiones validadas con
+  valores desde el 2026-12-23; `sbs-adsense`: 21–27 dic, 267 solicitudes / 72
+  coincidentes / 68 impresiones / MXN 0,74 / 74,63 % visibilidad). Candidatos
+  propuestos para después del 13 ene (un cambio por
   ventana): sidebar de escritorio y su formato/tamaño (requiere extender
   `AdSlot` con pruebas), validez del `layoutKey` in-feed y separar la unidad
   display `SLOT_HOME` reutilizada en seis familias; **el colapso de `unfilled`
@@ -435,11 +449,18 @@ el triage de GSC, en
   (`npm run perf:audit` antes/después, mediana de 3, contra línea base local de
   la misma plantilla; tolerancia máxima del mayor entre +10 % o +100 ms) más
   CLS ≤0,05 absoluto. El umbral absoluto de 2,5 s se evalúa con campo/CrUX
-  cuando exista y se incorpora la decisión de SPEC 33 cuando se cierre.
-- **Pendientes manuales de UI:** dimensiones de evento `ad_slot`/`ad_format`/
-  `ad_layout` en GA4, validación/activación de `internal_dev_loopback` y lectura
-  de la fila `storiesbehindsongs.com` en AdSense Sites. No bloquean la lectura
-  limpia; siguen registrados como limitación.
+  cuando exista; para la Fase 2 de SPEC 33 la decisión del 2026-12-28 es
+  mantener con waiver del umbral absoluto (sin datos de campo; el control no
+  tocado también incumple en producción).
+- **Lecturas cerradas el 2026-12-28:** las dimensiones de evento
+  `ad_slot`/`ad_format`/`ad_layout` en GA4 quedaron registradas y validadas
+  (valores desde el 2026-12-23; se leen en `ad_slot_view`),
+  `internal_dev_loopback` está **Activo** (reportado por el usuario) y la
+  lectura de AdSense (`requests`/`matched`/impresiones/clics/ingreso/
+  visibilidad, también por unidad) se hizo con `sbs-adsense`: 21–27 dic, 267
+  solicitudes / 72 coincidentes / 68 impresiones / 0 clics / MXN 0,74 /
+  74,63 % visibilidad. No quedan pendientes manuales de UI en este bloque; las
+  cifras del vínculo AdSense–GA4 y de la API de AdSense no se mezclan.
 - **SPEC 33 y SPEC 34 siguen abiertas:** SPEC 35 coordina y mide, no las
   reemplaza ni las archiva. Detalle en la
   [SPEC 35](../../specs/35-ingresos-adsense-estrategia-enfoque-mixto.md).

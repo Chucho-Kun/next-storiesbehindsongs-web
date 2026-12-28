@@ -5,7 +5,8 @@
 > es contenido editorial y **no** modifica plantilla.
 > **Ejecución:** la Fase 0.3 y la 0.6 tienen artefactos de datos el 2026-12-08.
 > **Piloto UTM de 5 vídeos etiquetado el 2026-12-28** (descripción + enlace
-> clicable al final del vídeo); lectura a 14 días el **2027-01-13**. Las tareas
+> clicable al final del vídeo + comentario fijado confirmado en ambos canales);
+> lectura a 14 días el **2027-01-13**. Las tareas
 > 0.1, 0.2, 0.5 y el resto de la Fase 1 siguen siendo manuales (GA4 y YouTube
 > Studio).
 > **Depende de:** SPEC 09 (medición), SPEC 17 (plataforma SEO), SPEC 18
@@ -218,8 +219,9 @@ spec de plantilla, no aquí.
 - [ ] **Fase 0.3** Lista de 30 videos con artículo, revisada con el lead.
       Borrador de 15 EN + 15 ES entregado; falta la revisión del lead.
 - [ ] **Fase 0.4** Piloto: 5 videos etiquetados. **Parcial (2026-12-28):** 5/5
-      con UTM en la descripción y enlace clicable en la sección final del vídeo;
-      comentario fijado pendiente de confirmar.
+      con UTM en la descripción, enlace clicable en la sección final del vídeo y
+      comentario fijado confirmado en los canales EN y ES (reportado por el
+      usuario).
 - [ ] **Fase 0.5** Descripciones sin dominio corregidas. Auditoría: 28/30 sin
       dominio, 1 con texto y 1 con URL; 0/30 con UTM. Piloto hecho (5/5);
       25 restantes pendientes.
@@ -289,8 +291,9 @@ clic sin copiar la URL. Se usa la convención de la spec: `utm_source=youtube`,
 - **Puerta:** ≥0,1 % de sesiones por vista en los 5 videos (~4 sesiones sobre
   las 7.531 vistas de los 28 días previos); si no se cumple, decisión escrita
   de ajuste antes de tocar los 25 restantes.
-- **Comentario fijado:** no confirmado en este reporte; queda pendiente de
-  verificar en Studio antes de cerrar la Fase 0.4.
+- **Comentario fijado:** confirmado por el usuario el **2026-12-28** en los
+  canales EN y ES (Fase 0.4 cubierta en el piloto). CTA en el outro sigue
+  pendiente.
 - **Verificación:** el MCP de YouTube es de solo lectura y no expone
   descripción ni pantalla final; el estado se registra como reportado por el
   usuario. La verificación de efecto se hará en GA4 por `sessionSource=youtube`,

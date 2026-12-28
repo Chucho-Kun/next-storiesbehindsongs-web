@@ -227,9 +227,10 @@ por el usuario en YouTube Studio con el enlace UTM del artículo en la
 descripción y también como enlace clicable al final del video. Fecha de inicio
 del piloto: **2026-12-28**; ventana de 14 días: **2026-12-28 → 2027-01-10**;
 lectura objetivo: **2027-01-13** (YouTube publica con 2–3 días de rezago). El
-comentario fijado no se confirmó en esta actualización y el MCP de YouTube no
-expone descripción ni pantalla final, así que el estado queda como reportado
-por el usuario hasta la verificación en Studio/GA4.
+**comentario fijado** quedó confirmado por el usuario el **2026-12-28** en el
+canal EN y en el canal ES. El MCP de YouTube no expone descripción, pantalla
+final ni comentarios, así que el estado queda como reportado por el usuario
+hasta la verificación en GA4.
 
 Además, el **2026-12-28** el usuario colocó el enlace de la portada con UTM en
 los dos canales:

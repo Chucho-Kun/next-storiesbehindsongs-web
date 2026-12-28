@@ -1,6 +1,6 @@
 # MCP local de AdSense (`sbs-adsense`)
 
-> **Estado:** Esqueleto / Pendiente de autorización OAuth
+> **Estado:** Operativo — autorizado con OAuth propio y validado con datos reales (2026-12-28)
 > **Última actualización:** 2026-12-28
 > **Responsable:** analítica / desarrollo
 
@@ -12,11 +12,11 @@ La cuenta de AdSense `pub-1429265610923949` es **multisitio**: incluye
 filtro de dominio devuelve totales de toda la cuenta y **no** sirve para
 decisiones de este proyecto.
 
-Este repositorio tiene su propio MCP local de AdSense, `sbs-adsense`, en
-**esqueleto funcional**: servidor por stdio, cliente HTTP de solo lectura y
-reglas de aislamiento implementadas y probadas. **Todavía no se ha autorizado
-OAuth ni se ha consultado la API real**; no existe archivo de token de este
-proyecto.
+Este repositorio tiene su propio MCP local de AdSense, `sbs-adsense`:
+servidor por stdio, cliente HTTP de solo lectura, reglas de aislamiento
+implementadas y probadas, **autorizado con OAuth propio y validado con datos
+reales el 2026-12-28** (cuenta `pub-1429265610923949`, dominio aislado
+`storiesbehindsongs.com`). Ver «Validación con datos reales» abajo.
 
 La AdSense Management API v2 **no admite service accounts**. Se usa OAuth de
 usuario (Desktop app) con scope
@@ -107,9 +107,10 @@ defecto el servidor lee `<repo>/.env`.
 | in-feed | `6343236479` |
 | multiplex | `7533649128` |
 
-Los nombres reales de las unidades se validarán con `list_ad_units` cuando el
-MCP esté autorizado; no se hardcodean filtros por unidad. Cualquier
-`AD_UNIT_NAME` debe combinarse con el filtro de dominio que el servidor inyecta.
+Los nombres reales de las unidades se validaron con `list_ad_units` el
+2026-12-28 (ver «Validación con datos reales»); no se hardcodean filtros por
+unidad. Cualquier `AD_UNIT_NAME` debe combinarse con el filtro de dominio que
+el servidor inyecta.
 
 ## Herramientas expuestas
 
@@ -180,7 +181,7 @@ Reglas de lectura que deben respetarse al usar los datos:
   GSC usa hora del Pacífico y tiene retraso de 2–3 días, y el vínculo GA4↔GSC
   solo sirve para hipótesis, no para cifras.
 
-## Pasos manuales de autorización (pendientes)
+## Pasos de autorización (completados el 2026-12-28)
 
 1. **Proyecto GCP:** habilitar **AdSense Management API**
    (`https://console.cloud.google.com/apis/library/adsense.googleapis.com`).
@@ -238,23 +239,56 @@ printf '%s\n' \
 
 Resultado del 2026-12-28: responde `initialize` con
 `protocolVersion: "2024-11-05"` y `serverInfo.name: "sbs-adsense"`, y
-`tools/list` con las 6 herramientas de solo lectura. No se ejecutó ninguna
-llamada real a AdSense ni se creó el archivo de token.
+`tools/list` con las 6 herramientas de solo lectura. (Smoke test sin token,
+previo a la autorización; las llamadas reales se validaron después.)
+
+## Validación con datos reales (2026-12-28)
+
+- **`list_accounts`:** cuenta `pub-1429265610923949` («UNIFORMES CAZANDRA»),
+  zona `America/Mexico_City`, estado `READY`.
+- **`list_sites`:** 6 sitios en la cuenta; `storiesbehindsongs.com` aparece
+  `READY` (junto a otros dominios de la cuenta multisitio).
+- **`list_ad_units`:** 26 unidades en la cuenta; las 5 del sitio y su nombre
+  real en AdSense:
+
+  | Slot del sitio | ID | `AD_UNIT_NAME` real | Tipo / tamaño |
+  | --- | --- | --- | --- |
+  | in-article | `9211855669` | `in-article-sbs` | ARTICLE / 1x3 |
+  | sidebar | `1528336569` | `Multiplex Vertical` | MATCHED_CONTENT / 320x800 |
+  | home | `8318758587` | `Display Vertical` | DISPLAY / 1x3 |
+  | in-feed | `6343236479` | `in-feed-sbs` | FEED / 1x3 |
+  | multiplex | `7533649128` | `multiplex-sbs` | MATCHED_CONTENT / 1x3 |
+
+- **`run_report` (21–27 dic, `DOMAIN_NAME==storiesbehindsongs.com`):**
+  `domain_isolated: true`, `domain_filter_injected: true`; 7 filas diarias
+  (21 a 27 dic) y totales solo del dominio: **121 páginas vistas, 267
+  solicitudes, 72 coincidentes (26,97 %), 68 impresiones, 0 clics, MXN 0,74,
+  visibilidad 74,63 %**. La visibilidad se lee con
+  `ACTIVE_VIEW_VIEWABILITY`; la cobertura con `AD_REQUESTS_COVERAGE`.
+- **`run_report` por `AD_UNIT_NAME`:** cuatro unidades con filas
+  (`in-article-sbs`, `Display Vertical`, `multiplex-sbs`, `in-feed-sbs`);
+  `Multiplex Vertical` (`1528336569`) no devolvió filas en la ventana. El
+  desglose completo está en
+  [`04-adsense-ga4-y-trafico-interno.md`](04-adsense-ga4-y-trafico-interno.md).
+- El MCP ya es la fuente para `requests`/`matched`/impresiones/clics/ingreso/
+  visibilidad por sitio y por unidad; la UI de AdSense deja de ser necesaria
+  para esa lectura.
 
 ## Limitaciones y estado
 
-- **Sin autorizar todavía:** `sbs-adsense` no puede consultar la API; cualquier
-  `tools/call` de red fallará con el mensaje de refresh token faltante hasta
-  ejecutar `npm run adsense:auth`.
+- **OAuth en Testing:** el refresh token puede caducar (~7 días) si la app
+  OAuth sigue en Testing; si una llamada falla, repetir `npm run adsense:auth`.
 - **Cuenta multisitio:** el aislamiento se aplica en `run_report`; las
   herramientas de metadatos (`list_sites`, `list_ad_units`, etc.) devuelven
   información de la cuenta y pueden listar otros dominios. Nunca usar sus
   totales como métricas del proyecto.
 - **Muestra:** el volumen de AdSense del sitio es bajo; RPM/EPMV y CTR de
   anuncios son descriptivos hasta tener ≥30 días y ≥50 clics.
-- **Conciliación:** mientras no se valide el MCP con datos reales, el vínculo
-  GA4 sigue siendo la fuente para lectura rápida en
-  [`04-adsense-ga4-y-trafico-interno.md`](04-adsense-ga4-y-trafico-interno.md).
+- **Conciliación con GA4:** el MCP de AdSense (fuente publisher) y el vínculo
+  AdSense–GA4 no dan las mismas cifras: en 21–27 dic el MCP da 68 impresiones y
+  MXN 0,74 frente a 47 impresiones y MXN 0,6044 del vínculo GA4 (que tiene el
+  gate de consentimiento). No se mezclan ni se fuerzan a cuadrar; `requests`/
+  `matched`/visibilidad solo existen en el MCP de AdSense.
 - **Secretos:** no se incluyen credenciales, tokens ni valores de `.env` en el
   repo, tests, logs ni documentación.
 

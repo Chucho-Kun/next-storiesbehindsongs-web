@@ -97,8 +97,9 @@ no se añade un segundo destino.
   de rezago; se anota la cobertura real).
 - **Puerta:** ≥0,1 % de sesiones por vista en los 5 videos; si no se cumple,
   decisión escrita de ajuste antes de tocar los 25 restantes.
-- **Comentario fijado:** no confirmado en esta actualización; verificar en
-  Studio si se mantiene como requisito de la Fase 0.4.
+- **Comentario fijado:** confirmado por el usuario el **2026-12-28** en el
+  canal EN y en el canal ES (Fase 0.4 cubierta en el piloto). El CTA en el
+  outro sigue pendiente.
 - **Verificación:** el MCP de YouTube es de solo lectura y no expone
   descripción ni pantalla final; el estado se registra como reportado por el
   usuario, pendiente de lectura con GA4 por `utm_campaign`/`utm_content`.
@@ -223,8 +224,8 @@ G9Cz5cyH8fk: https://storiesbehindsongs.com/read/pearl-jam/daughter/?utm_source=
 1. Revisión del lead de las 30 filas y de los tres ajustes propuestos.
 2. ~~Etiquetar el piloto de 5 en YouTube Studio (tarea 0.4): descripción con el
    enlace en la segunda línea + el mismo enlace como comentario fijado.~~
-   **Hecho en descripción y enlace final el 2026-12-28**; confirmar si el
-   comentario fijado quedó puesto.
+   **Hecho en descripción, enlace final y comentario fijado el 2026-12-28**
+   (comentario fijado confirmado en canal EN y ES).
 3. Leer el piloto a 14 días (ventana 2026-12-28 → 2027-01-10; lectura objetivo
    **2027-01-13**) por `utm_content`; si no llega a 0,1 %, decisión escrita de
    ajuste antes de tocar los 25 restantes.

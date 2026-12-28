@@ -220,6 +220,7 @@ hace 14 días después del etiquetado, no 14 días después de esta fecha.
 - Enviar `/sitemap.xml` y retirar los cuatro sitemaps legacy en Search Console.
 - ~~Etiquetar el piloto de 5 y anotar la fecha real de inicio.~~ **Hecho
   (2026-12-28):** piloto etiquetado en descripción y enlace clicable al final;
-  fecha de inicio **2026-12-28**, lectura a 14 días el **2027-01-13**. Confirmar
-  si el comentario fijado quedó puesto.
+  fecha de inicio **2026-12-28**, lectura a 14 días el **2027-01-13**.
+  Comentario fijado confirmado en canal EN y ES el **2026-12-28**; CTA en el
+  outro pendiente.
 - Revisar la lista de 30 con el lead antes de editar los 25 restantes.
