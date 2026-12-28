@@ -1,16 +1,20 @@
 # AdSense desde GA4 y filtro de tráfico interno
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-21
+> **Última actualización:** 2026-12-28
 > **Responsable:** analítica / desarrollo
 
 ## Contexto
 
-AdSense no tiene un MCP propio y no hace falta: la propiedad GA4 `443516093`
-tiene el **vínculo con AdSense** activo desde el 2026-12-02, así que el mismo
-MCP de Analytics (`sbs-google-analytics`) devuelve las métricas del publisher.
-La interfaz de AdSense sigue siendo la vía para el desglose por bloque y la
-visibilidad, que GA4 no expone.
+Desde el 2026-12-28 existe un MCP propio de AdSense (`sbs-adsense`) en
+**esqueleto / pendiente de autorización OAuth**, con aislamiento obligatorio a
+`storiesbehindsongs.com` en `run_report`; su estado y pasos de activación están
+en [10-mcp-adsense.md](10-mcp-adsense.md). Hasta validarlo con datos reales, la
+lectura rápida de impresiones, clics e ingreso sigue haciéndose por el
+**vínculo AdSense–GA4** de la propiedad GA4 `443516093` (activo desde el
+2026-12-02): el MCP de Analytics (`sbs-google-analytics`) devuelve las métricas
+del publisher. La interfaz de AdSense sigue siendo la vía para el desglose por
+bloque y la visibilidad, que GA4 no expone.
 
 La segunda decisión es qué tráfico se puede leer. GA4 está contaminado por
 tráfico de centro de datos y de desarrollo: en la ventana 2026-11-09 →
@@ -541,6 +545,43 @@ YouTube y LCP):
   [`07-triage-gsc-2026-12-21.md`](07-triage-gsc-2026-12-21.md)) y faltaba el
   fin de semana en YouTube. No se extrapolan días ausentes.
 
+## Lectura 2026-12-28 (SPEC 35)
+
+Lectura semanal con `GA4/AdSense` y YouTube hasta el **2026-12-27** y GSC hasta
+el **2026-12-26** (el 27 no estaba publicado). El detalle del Carril 0 está en
+[`09-triage-gsc-2026-12-28.md`](09-triage-gsc-2026-12-28.md).
+
+### Semana 21–27 dic (GA4/AdSense) y 21–26 dic (GSC)
+
+| Dato | 21–27 dic | 14–20 dic | Variación |
+| --- | ---: | ---: | ---: |
+| Sesiones brutas | 177 | 182 | −2,7 % |
+| Sesiones limpias (sin Singapur/China) | **133** | 144 | −7,6 % |
+| Sesiones limpias con interacción | **62 (46,6 %)** | 82 (56,9 %) | −24,4 % |
+| Páginas vistas limpias | **199** | 241 | −17,4 % |
+| Orgánico limpio: sesiones / PV / con interacción | 38 / 90 / 32 | 47 / 106 / 30 | −19,1 % sesiones |
+| Impresiones AdSense | **47** | 78 | −39,7 % |
+| Clics AdSense | 0 | 0 | — |
+| Ingreso | **MXN 0,6044** | MXN 0,6908 | −12,5 % |
+| eCPM implícito | MXN 12,86 | MXN 8,86 | +45,1 % |
+| RPM por PV limpio | MXN 3,04 | MXN 2,87 | +5,9 % |
+| `ad_slot_view` / fill limpio | 213 / **22,1 % (47/213)** | 210 / 37,1 % | −15,0 puntos |
+
+- **28 días móviles (30 nov–27 dic):** GA4 limpio 535 sesiones / 1.048 PV / 289
+  con interacción (54,0 %). AdSense 216 impresiones, 0 clics, MXN 2,6349
+  (eCPM ≈ MXN 12,20; RPM/PV ≈ MXN 2,51). La ventana no sobrescribe las líneas
+  base históricas.
+- **GSC (21–26, 6 días):** 29 clics / 5.212 impresiones / CTR 0,556 % / posición
+  13,09; frente a 14–20: 44 / 10.164 / 0,433 % / 9,74. Impresiones/día 868,7
+  frente a 1.452,0 (−40,2 %) y clics/día 4,83 frente a 6,29 (−23,2 %). La
+  caída no se detuvo; triage, matriz página × consulta y matriz de decisión en
+  [`09-triage-gsc-2026-12-28.md`](09-triage-gsc-2026-12-28.md).
+- **YouTube (21–27):** `stories` 6.274 vistas / 2.338 minutos / duración media
+  35 s / +7 netos; `what-a-show` 5.671 vistas / 9.421 minutos / 204 s / +4
+  netos. En 28 días: `stories` 33.282 vistas / 11.259 min / 35 s; `what-a-show`
+  29.462 / 40.310 min / 160 s. Sin sesiones `Organic Video` atribuibles en la
+  semana (el piloto UTM sigue pendiente).
+
 ## Cadencia semanal (SPEC 35)
 
 Protocolo **documentado y manual** (o ejecutado por un agente con los MCP del
@@ -620,6 +661,7 @@ sbs-youtube-analytics.run_report
 | --- | --- | --- | --- | ---: | ---: | --- |
 | 2026-12-21 | hasta 2026-12-20 | hasta 2026-12-19 | hasta 2026-12-18 | 39,2 % (78/199) | MXN 0,6908 | Lectura base de SPEC 35; ver sección anterior |
 | 2026-12-22 | — | hasta 2026-12-20 | — | — | — | Actualización del triage GSC del Carril 0 (20 dic publicado, 14–20 vs 7–13 y matriz página × consulta en `07-triage-gsc-2026-12-21.md`); sin nueva lectura de GA4/AdSense ni YouTube |
+| 2026-12-28 | hasta 2026-12-27 | hasta 2026-12-26 | hasta 2026-12-27 | 22,1 % (47/213) | MXN 0,6044 | Lectura semanal; GSC 21–26 vs 14–20 y 7–13 en `09-triage-gsc-2026-12-28.md` |
 
 ## Cómo se lee
 
@@ -649,3 +691,5 @@ Guardarraíles de la SPEC 22:
 - `docs/medicion/02-mcp-y-credenciales.md`: cuentas, permisos y credenciales.
 - `docs/estrategia/02-monetizacion-adsense.md`: política de bloques y Auto Ads.
 - `docs/operacion/01-cmp-adsense.md`: consentimiento y CMP.
+- `docs/medicion/10-mcp-adsense.md`: MCP propio de AdSense `sbs-adsense`
+  (esqueleto, pendiente de autorización OAuth).

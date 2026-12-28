@@ -62,6 +62,24 @@
         "environment": {
           "YT_CHANNELS_CONFIG": "/Users/desarrolloweb2/.config/gcloud/youtube/channels.json"
         }
+      },
+      // AdSense Management API (solo lectura, OAuth de usuario: la API no
+      // admite service accounts). Cuenta multisitio pub-1429265610923949; este
+      // servidor aísla los reportes a storiesbehindsongs.com con el filtro
+      // DOMAIN_NAME obligatorio. El refresh token propio vive fuera del repo
+      // en ~/.config/gcloud/sbs-adsense-oauth.json (pendiente de autorizar).
+      // `protocol: "legacy"` es obligatorio en OpenCode v2 para MCP 2024-11-05.
+      "sbs-adsense": {
+        "type": "local",
+        "command": [
+          "./scripts/adsense-mcp.sh"
+        ],
+        "protocol": "legacy",
+        "enabled": true,
+        "timeout": {
+          "startup": 30000,
+          "catalog": 30000
+        }
       }
     }
   }
