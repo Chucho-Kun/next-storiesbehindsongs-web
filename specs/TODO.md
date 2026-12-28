@@ -2,7 +2,7 @@ TODO
 
 * Revisar como funcionó la nueva sección de albums
 
-SPEC 25: ejecutar la Fase 0 — comparaciones de GA4, sitemap único en GSC, lista de 30 videos y piloto de 5 con UTM — y congelar la línea base con la cobertura de vistas; después, lectura del piloto a 14 días (specs/25-adquisicion-youtube-y-search.md)
+SPEC 25: **piloto UTM de 5 vídeos etiquetado el 2026-12-28** (3 EN + 2 ES; enlace UTM en la descripción y enlace clicable en la sección final del vídeo; comentario fijado pendiente de confirmar). Lectura del piloto a 14 días el **2027-01-13** (ventana 2026-12-28 → 2027-01-10; puerta ≥0,1 % sesiones/vista, ~4 sesiones) antes de etiquetar los 25 restantes. Pendientes de Fase 0: comparaciones de GA4, sitemap único en GSC y confirmar comentario fijado; línea base congelada el 2026-12-08 (specs/implementados/25-adquisicion-youtube-y-search.md)
 
 SPEC 29: implementada y desplegada en producción (2026-12-10: in-article dentro del cuerpo, sidebar, multiplex en home, display en bandas y álbumes). Fase 0 de AdSense cerrada el 2026-12-15. Pendiente: confirmar/aplicar el filtro de tráfico interno de GA4 si no estaba hecho y lectura a 14/28 días con la línea base de 0,08 impresiones/pv de la semana 2026-12-02 → 2026-12-08 (specs/implementados/29-ingresos-adsense.md)
 

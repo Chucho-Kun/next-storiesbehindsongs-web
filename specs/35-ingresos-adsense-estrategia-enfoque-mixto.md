@@ -87,7 +87,9 @@ de la semana 14–20 es 144 sesiones, 82 con interacción, 241 PV):
   disponible (12–18 dic): `stories` 9.247 vistas / 3.031 minutos; `what-a-show`
   7.132 vistas / 10.087 minutos; 16.379 vistas combinadas y ~1 sesión orgánica
   de vídeo en GA4 en la semana 14–20, con 0 impresiones/ingreso atribuibles.
-  El piloto UTM de 5 vídeos (SPEC 25) sigue pendiente.
+  El piloto UTM de 5 vídeos (SPEC 25) seguía pendiente en esa lectura; se
+  etiquetó el **2026-12-28** (ver actualización en el registro de
+  implementación).
 
 ### Límites de la lectura
 
@@ -327,7 +329,7 @@ suscripciones activas; cambios de anuncio desde 14 ene, uno por ventana.
 | Lectura base y decisión de enfoque | 2026-12-21 | Este documento; métricas del fin de semana registradas |
 | Triage GSC | 2026-12-21 → 23 | Comparativa 7–13 vs 14–19, inspección de URLs y decisión |
 | Cierre de medición (UI) | 2026-12-21 → 23 | Dimensiones GA4, loopback, lectura AdSense UI, docs actualizados |
-| Piloto UTM YouTube (5 vídeos) | Inicio inmediato; lectura a 14 días | Sesiones atribuidas y cadena a ingreso; gate 0,1 % |
+| Piloto UTM YouTube (5 vídeos) | Etiquetado 2026-12-28; lectura 2027-01-13 (ventana 28 dic–10 ene) | Sesiones atribuidas y cadena a ingreso; gate 0,1 % |
 | Lectura lote 14 dic | 29/30 dic | Decisión por URL (SPEC 30/33) |
 | Lectura 14 días lote SPEC 33 + Fase 2 álbumes/bandas | 2026-12-30 | CTR, `ad_slot_view`, CWV |
 | Cierre lote 1 SPEC 18 | 2026-12-31 | Decisión de lotes 2–4 |
@@ -494,8 +496,10 @@ No quedan preguntas abiertas del builder check.
 - **Carril 2 — coordinación:** se mantiene como carril principal de tráfico
   cualificado y distribución; no se duplican ediciones de SPEC 18/25/30/32/33/
   34 ni se tocan sus páginas/ventanas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene).
-  El piloto UTM de YouTube de SPEC 25 sigue pendiente y se medirá por sesiones
-  atribuidas y cadena a impresiones/ingreso.
+  El piloto UTM de YouTube de SPEC 25 quedó **etiquetado el 2026-12-28**
+  (5 vídeos, descripción + enlace clicable al final) y se medirá por sesiones
+  atribuidas y cadena a impresiones/ingreso con lectura a 14 días el
+  **2027-01-13**.
 - **Carril 3 — capacidad de tamaño fijo en `AdSlot`:**
   - `src/lib/ad-slot.ts`: nuevo helper puro `adSlotLayout({ format, layout,
     minHeight, width, height })` que devuelve estilos de contenedor/`<ins>` y
@@ -534,9 +538,12 @@ No quedan preguntas abiertas del builder check.
    se toca contenido, páginas ni anuncios. Queda **pendiente la comprobación
    SERP de EE. UU. (manual) con intento documentado o dispensa explícita**; la
    próxima lectura semanal es el lunes 28 dic.
-3. **Carril 2:** ejecutar el piloto UTM de 5 vídeos de SPEC 25 y medir la cadena
-   hasta impresiones/ingreso; respetar gates y ventanas de SPEC 18/30/32/33/34 y
-   push solo con SPEC 26 verificada y ≥3 suscripciones activas.
+3. **Carril 2:** piloto UTM de 5 vídeos de SPEC 25 **etiquetado el 2026-12-28**
+   (descripción + enlace clicable al final); medir a 14 días (**lectura
+   2027-01-13**) la cadena hasta impresiones/ingreso; confirmar comentario
+   fijado y no tocar los 25 restantes hasta esa lectura. Respetar gates y
+   ventanas de SPEC 18/30/32/33/34 y push solo con SPEC 26 verificada y ≥3
+   suscripciones activas.
 4. **Carril 3:** a partir del 2027-01-14, tras lectura del 13 ene, decidir con
    auditoría/UI si se usa la capacidad de tamaño fijo de `AdSlot` en el sidebar
    u otro experimento; un cambio por ventana, con causa, copia/reversión,

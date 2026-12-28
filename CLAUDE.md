@@ -798,8 +798,17 @@ Pendiente:
   y retirar los cuatro sitemaps legacy en Search Console.
 - Revisar la lista de 30 con el lead y decidir la excepción de los «TOP N» del
   canal ES y el cambio del puesto 15 de EN por `patience`.
-- Etiquetar el piloto de 5 (3 EN, 2 ES) con enlace y comentario fijado; lectura
-  a 14 días y, si pasa, los 25 restantes.
+- **Piloto UTM de 5 (3 EN, 2 ES) etiquetado el 2026-12-28** en YouTube Studio:
+  enlace UTM del artículo en la descripción y como enlace clicable en la sección
+  final del vídeo. Lectura a 14 días el **2027-01-13** (ventana 2026-12-28 →
+  2027-01-10; puerta ≥0,1 % sesiones/vista); comentario fijado pendiente de
+  confirmar; los 25 restantes solo tras leer el piloto.
+- **Enlace de portada con UTM en ambos canales (2026-12-28, reportado por el
+  usuario):** `utm_source=youtube&utm_medium=channel&utm_content=channel-links`
+  con `utm_campaign=stories-en` (EN) o `what-a-show-es` (ES). Se reporta aparte
+  de la métrica puente y de la cobertura de videos; en GA4 se lee por
+  `sessionMedium=channel` (puede caer en «Unassigned» en los grupos por
+  defecto). Convención y estado en `docs/operacion/09-adquisicion-utm.md`.
 - Leer a 28 días en 2027-01-07 contra las metas revisadas.
 
 ### SPEC 26 — Notificaciones push manuales para la PWA
@@ -1276,8 +1285,9 @@ bloques, contenido ni variables de entorno.**
 - **Carril 2 — coordinación:** tráfico cualificado/distribución sigue siendo el
   carril principal; se coordinan y referencian SPEC 18/25/30/32/33/34 y sus
   runbooks sin duplicar ediciones. Ventanas: 29/30 dic, 31 dic, 7 ene, 30 dic/13
-  ene. El piloto UTM de YouTube (SPEC 25) sigue pendiente y se mide hasta
-  sesiones atribuidas e impresiones/ingreso.
+  ene. **Piloto UTM de YouTube (SPEC 25) etiquetado el 2026-12-28** (5 vídeos,
+  descripción + enlace clicable al final); se mide hasta sesiones atribuidas e
+  impresiones/ingreso con lectura a 14 días el **2027-01-13**.
 - **Carril 3 — capacidad de unidades:** `AdSlot` admite `width`/`height`
   opcionales para un tamaño fijo con reserva exacta y
   `data-full-width-responsive="false"` mediante `adSlotLayout` en

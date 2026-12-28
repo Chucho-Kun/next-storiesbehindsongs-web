@@ -1,7 +1,7 @@
 # Lista de 30 videos para UTM y artículo equivalente
 
-> **Estado:** Borrador para revisión del lead (Fase 0.3 de la SPEC 25)
-> **Última actualización:** 2026-12-08
+> **Estado:** Piloto de 5 videos etiquetado (2026-12-28); lista de 30 y 25 restantes pendientes (Fase 1.3 de la SPEC 25)
+> **Última actualización:** 2026-12-28
 > **Responsable:** producto / contenido / analítica
 
 Lista de trabajo de la Fase 0.3 y la Fase 1 de
@@ -84,6 +84,25 @@ se leen a 14 días antes de tocar los 25 restantes.
 sesiones por vista, la puerta de 14 días equivale a unas **4 sesiones** (7,5
 sesiones por 28 días).
 
+**Estado del piloto (2026-12-28):** los 5 videos (3 EN, 2 ES) quedaron
+etiquetados por el usuario en YouTube Studio con el enlace UTM de su artículo
+en la **descripción** y, además, como **enlace clicable en la sección final del
+video** (pantalla final/tarjeta de cierre), para que el espectador pase al
+sitio con un clic sin copiar la URL. El mismo enlace se usa en ambos lugares;
+no se añade un segundo destino.
+
+- **Fecha de inicio del piloto:** 2026-12-28.
+- **Ventana de lectura de 14 días:** 2026-12-28 → 2027-01-10 (inclusive).
+- **Lectura objetivo:** **2027-01-13** (YouTube Analytics publica con 2–3 días
+  de rezago; se anota la cobertura real).
+- **Puerta:** ≥0,1 % de sesiones por vista en los 5 videos; si no se cumple,
+  decisión escrita de ajuste antes de tocar los 25 restantes.
+- **Comentario fijado:** no confirmado en esta actualización; verificar en
+  Studio si se mantiene como requisito de la Fase 0.4.
+- **Verificación:** el MCP de YouTube es de solo lectura y no expone
+  descripción ni pantalla final; el estado se registra como reportado por el
+  usuario, pendiente de lectura con GA4 por `utm_campaign`/`utm_content`.
+
 ## Cobertura
 
 La cobertura se calcula sobre las vistas del canal en el trimestre, no sobre
@@ -135,16 +154,18 @@ Auditoría con la metadata pública de cada video:
 | 2026-12-09 | Enlace a la **home** `https://storiesbehindsongs.com`, sin UTM | **29** |
 | 2026-12-09 | Sin dominio | 1 (`vF9LbtE8ASw`, *Bohemian Rhapsody*) |
 | 2026-12-09 | Enlace al **artículo** con UTM | **0** |
+| 2026-12-28 | **Piloto (5 videos)** con enlace al artículo + UTM en descripción y enlace clicable al final del video | **5** |
+| 2026-12-28 | Resto de la lista (25 videos) con enlace al artículo + UTM | **0** (pendiente Fase 1.3) |
 
 La actualización del 2026-12-09 añadió el dominio, pero a la **home** y sin UTM.
 Eso no atribuye la visita a un video, no cumple la decisión 7 («ninguno a la
 home») y no sustituye al enlace del artículo. De los 29, solo 8 tienen el enlace
 en las dos primeras líneas; 13 en la 3, 7 en la 4 y 1 en la 13.
 
-**Corrección pendiente:** reemplazar `https://storiesbehindsongs.com` por el
-enlace del artículo de esta lista, en la segunda línea, y fijar el mismo enlace
-como comentario. No se añade un segundo enlace. La tarea 0.5 y la 1.3 siguen
-siendo la misma edición en 30 descripciones.
+**Corrección pendiente (25 restantes):** reemplazar `https://storiesbehindsongs.com`
+por el enlace del artículo de esta lista, en la segunda línea, y fijar el mismo
+enlace como comentario. No se añade un segundo enlace. La tarea 0.5 y la 1.3
+siguen siendo la misma edición en los 25 videos que faltan.
 
 La revisión manual del 2026-12-07 contó «tres videos sin dominio» sobre los 12
 videos más vistos de la ventana, que en su mayoría son Shorts; no se contradice,
@@ -200,7 +221,12 @@ G9Cz5cyH8fk: https://storiesbehindsongs.com/read/pearl-jam/daughter/?utm_source=
 ## Siguientes pasos
 
 1. Revisión del lead de las 30 filas y de los tres ajustes propuestos.
-2. Etiquetar el piloto de 5 en YouTube Studio (tarea 0.4): descripción con el
-   enlace en la segunda línea + el mismo enlace como comentario fijado.
-3. Leer el piloto a 14 días por `utm_content`; si no llega a 0,1 %, decisión
-   escrita de ajuste antes de tocar los 25 restantes.
+2. ~~Etiquetar el piloto de 5 en YouTube Studio (tarea 0.4): descripción con el
+   enlace en la segunda línea + el mismo enlace como comentario fijado.~~
+   **Hecho en descripción y enlace final el 2026-12-28**; confirmar si el
+   comentario fijado quedó puesto.
+3. Leer el piloto a 14 días (ventana 2026-12-28 → 2027-01-10; lectura objetivo
+   **2027-01-13**) por `utm_content`; si no llega a 0,1 %, decisión escrita de
+   ajuste antes de tocar los 25 restantes.
+4. Si pasa, etiquetar los 25 restantes en lotes de 5 (Fase 1.3), con el mismo
+   patrón de descripción + comentario fijado + enlace final cuando aplique.

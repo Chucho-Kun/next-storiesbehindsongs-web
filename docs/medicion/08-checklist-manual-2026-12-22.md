@@ -109,17 +109,34 @@ el criterio 4 de cierre de SPEC 33 (verificación SERP o waiver).
 
 ## 5. SPEC 25 — Piloto UTM de YouTube (inicio inmediato; lectura a 14 días)
 
-- [ ] Elegir los **5 vídeos** del piloto.
-- [ ] Crear enlaces con UTM para cada vídeo (ver `docs/operacion/09-adquisicion-utm.md`).
-- [ ] Publicar el enlace en descripción y comentario fijado.
+- [x] Elegir los **5 vídeos** del piloto (3 EN, 2 ES; ver `10-lista-30-videos.md`).
+- [x] Crear enlaces con UTM para cada vídeo (ver `docs/operacion/09-adquisicion-utm.md`).
+- [x] Publicar el enlace en la **descripción** (2026-12-28).
+- [x] Añadir el mismo enlace como **enlace clicable en la sección final del vídeo**
+      (pantalla final/tarjeta; 2026-12-28).
+- [x] Colocar el enlace UTM de la **portada/links de cada canal** con
+      `utm_medium=channel&utm_content=channel-links` (reportado por el usuario
+      el 2026-12-28; ver `docs/operacion/09-adquisicion-utm.md`).
+- [ ] Confirmar el **comentario fijado** en Studio (no confirmado en el reporte
+      del 2026-12-28).
 - [ ] Añadir CTA en el outro del vídeo.
-- [ ] Anotar: IDs de vídeo, URLs UTM, campaña/UTM usados y fecha de inicio.
-- [ ] Programar lectura a 14 días: sesiones atribuidas por `utm_campaign` →
-      `ad_impression` / `totalAdRevenue` (puerta: 0,1 % sesiones/vista).
+- [x] Anotar: IDs de vídeo, URLs UTM, campaña/UTM usados y fecha de inicio
+      (**2026-12-28**; registro en `docs/operacion/10-lista-30-videos.md` y
+      `docs/medicion/03-youtube.md`).
+- [x] Programar lectura a 14 días (**2027-01-13**; ventana 2026-12-28 →
+      2027-01-10): sesiones atribuidas por `utm_campaign` → `ad_impression` /
+      `totalAdRevenue` (puerta: 0,1 % sesiones/vista).
 
 **Resultado esperado:** lista de vídeos/URLs y fecha de inicio entregada a
 analítica para la lectura a 14 días. Registro en `docs/medicion/03` y
 `docs/medicion/04`.
+
+**Estado 2026-12-28:** piloto etiquetado (5/5) en descripción y enlace final;
+el MCP de YouTube no expone descripción ni pantalla final, así que el estado
+queda como reportado por el usuario. El mismo día quedó puesto en los dos
+canales el enlace de portada con `utm_medium=channel` y
+`utm_content=channel-links` (se lee aparte de la métrica puente por vídeo).
+Comentario fijado y CTA en el outro pendientes de confirmar.
 
 ---
 

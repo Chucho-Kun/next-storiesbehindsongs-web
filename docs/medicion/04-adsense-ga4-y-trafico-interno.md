@@ -580,7 +580,19 @@ el **2026-12-26** (el 27 no estaba publicado). El detalle del Carril 0 está en
   35 s / +7 netos; `what-a-show` 5.671 vistas / 9.421 minutos / 204 s / +4
   netos. En 28 días: `stories` 33.282 vistas / 11.259 min / 35 s; `what-a-show`
   29.462 / 40.310 min / 160 s. Sin sesiones `Organic Video` atribuibles en la
-  semana (el piloto UTM sigue pendiente).
+  semana (el piloto UTM seguía pendiente al cierre de esta ventana).
+- **Piloto UTM (SPEC 25), actualización 2026-12-28:** el usuario etiquetó los
+  5 vídeos del piloto (3 EN, 2 ES) con el enlace UTM del artículo en la
+  descripción y como **enlace clicable en la sección final del vídeo**. Fecha de
+  inicio: **2026-12-28**; ventana de 14 días: **2026-12-28 → 2027-01-10**;
+  lectura objetivo: **2027-01-13** (rezago de YouTube de 2–3 días). El
+  comentario fijado no quedó confirmado en esta actualización. La medición se
+  hará por `utm_campaign`/`utm_content` y su cadena a `ad_impression`/ingreso;
+  hasta entonces no hay sesiones atribuibles que reportar. Ese mismo día quedó
+  puesto en ambos canales el enlace de portada con
+  `utm_medium=channel&utm_content=channel-links` (reportado por el usuario);
+  sus sesiones se reportan en línea aparte y no entran en la métrica puente ni
+  en la cobertura de videos.
 
 ## Cadencia semanal (SPEC 35)
 
@@ -611,7 +623,8 @@ bajo este protocolo es la del **2026-12-21** (arriba).
    vistas y minutos de la última semana completa disponible (con fecha real);
    `map_videos` solo si se cruzan referidos de YouTube; medir sesiones
    atribuidas por `utm_campaign` y su cadena a impresiones/ingreso, no solo
-   vistas.
+   vistas; separar `sessionMedium=channel` (portada del canal) de
+   `video`/`shorts`.
 5. **AdSense UI (manual, cuando se pueda):** informe Sites, fila
    `storiesbehindsongs.com`, últimos 7 días: `requests`, `matched`,
    `impressions`, clics, ingreso, visibilidad; por unidad si la vista lo

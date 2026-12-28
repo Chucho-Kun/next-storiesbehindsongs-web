@@ -340,10 +340,14 @@ Lo inmediato, en orden:
    [`specs/implementados/23-retiro-sitemaps-legacy.md`](../specs/implementados/23-retiro-sitemaps-legacy.md);
    queda ejecutar el envío y la retirada en la interfaz de GSC. Guía:
    [operacion/05-indices-y-capa-ia.md](operacion/05-indices-y-capa-ia.md).
-6. **Etiquetar con UTM el piloto de 5 videos y después los 25 restantes**
-   (`utm_campaign=stories-en|what-a-show-es`). Sin eso no se puede atribuir una
-   visita al canal. La lista de 30, los enlaces y el estado de las descripciones
-   están en [operacion/10-lista-30-videos.md](operacion/10-lista-30-videos.md);
+6. **Piloto UTM de 5 videos etiquetado el 2026-12-28** (3 EN, 2 ES) con el
+   enlace en la descripción y como enlace clicable al final del video; lectura a
+   14 días el **2027-01-13** y después, si pasa, los 25 restantes
+   (`utm_campaign=stories-en|what-a-show-es`). El **2026-12-28** también quedó
+   el enlace de portada con UTM en ambos canales (`utm_medium=channel`,
+   `utm_content=channel-links`), que se reporta aparte de los videos. La lista de 30, los enlaces y el
+   estado de las descripciones están en
+   [operacion/10-lista-30-videos.md](operacion/10-lista-30-videos.md);
    el detalle de los canales, en
    [medicion/03-youtube.md](medicion/03-youtube.md). La SPEC 25 añade comentario
    fijado y CTA en el outro: ver
@@ -366,9 +370,13 @@ Lo inmediato, en orden:
    **línea base congelada** el 2026-12-08
    ([medicion/05-linea-base-adquisicion.md](medicion/05-linea-base-adquisicion.md)).
    La cobertura real es 26,4 % (EN 37,9 %, ES 12,1 %), no el 40 % heredado; los
-   «TOP N» del canal ES son la excepción pendiente de decidir. Quedan manuales:
-   crear las dos comparaciones en GA4, retirar los sitemaps legacy, aprobar la
-   lista con el lead y etiquetar el piloto de 5. No toca código.
+   «TOP N» del canal ES son la excepción pendiente de decidir. El piloto UTM de
+   5 quedó etiquetado el **2026-12-28** (descripción + enlace clicable al final)
+   y se lee a 14 días el **2027-01-13**. El mismo día quedó puesto el enlace de
+   portada con UTM en los dos canales (`utm_medium=channel`,
+   `utm_content=channel-links`). Quedan manuales: crear las dos
+   comparaciones en GA4, retirar los sitemaps legacy, aprobar la lista con el
+   lead y confirmar el comentario fijado. No toca código.
 
 ## Documentos
 

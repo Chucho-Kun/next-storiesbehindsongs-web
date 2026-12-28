@@ -4,7 +4,10 @@
 > Sin cambios de código: la Fase 0 y la Fase 1 son operación y consola. La Fase 2
 > es contenido editorial y **no** modifica plantilla.
 > **Ejecución:** la Fase 0.3 y la 0.6 tienen artefactos de datos el 2026-12-08.
-> Las tareas 0.1, 0.2, 0.4 y 0.5 siguen siendo manuales (GA4 y YouTube Studio).
+> **Piloto UTM de 5 vídeos etiquetado el 2026-12-28** (descripción + enlace
+> clicable al final del vídeo); lectura a 14 días el **2027-01-13**. Las tareas
+> 0.1, 0.2, 0.5 y el resto de la Fase 1 siguen siendo manuales (GA4 y YouTube
+> Studio).
 > **Depende de:** SPEC 09 (medición), SPEC 17 (plataforma SEO), SPEC 18
 > (contenido editorial), SPEC 22 (medición por proyecto), SPEC 23 (sitemaps)
 > **Fecha:** 2026-12-08
@@ -214,12 +217,18 @@ spec de plantilla, no aquí.
       del 2026-12-08 sigue listando `sitemapVideo.xml`; retirada manual pendiente.
 - [ ] **Fase 0.3** Lista de 30 videos con artículo, revisada con el lead.
       Borrador de 15 EN + 15 ES entregado; falta la revisión del lead.
-- [ ] **Fase 0.4** Piloto: 5 videos etiquetados.
+- [ ] **Fase 0.4** Piloto: 5 videos etiquetados. **Parcial (2026-12-28):** 5/5
+      con UTM en la descripción y enlace clicable en la sección final del vídeo;
+      comentario fijado pendiente de confirmar.
 - [ ] **Fase 0.5** Descripciones sin dominio corregidas. Auditoría: 28/30 sin
-      dominio, 1 con texto y 1 con URL; 0/30 con UTM.
+      dominio, 1 con texto y 1 con URL; 0/30 con UTM. Piloto hecho (5/5);
+      25 restantes pendientes.
 - [x] **Fase 0.6** Línea base y cobertura anotadas.
-- [ ] **Fase 1.1** Lectura del piloto a 14 días y decisión.
+- [ ] **Fase 1.1** Lectura del piloto a 14 días y decisión. **Lectura objetivo:
+      2027-01-13** (ventana 2026-12-28 → 2027-01-10).
 - [ ] **Fase 1.2–1.5** Plantilla, 25 videos restantes, outro y pantalla final.
+      **Parcial:** enlace clicable al final aplicado en los 5 del piloto
+      (2026-12-28); resto pendiente.
 - [ ] **Fase 1.6** Seis reportes semanales.
 - [ ] **Fase 2.1–2.4** Dos fichas prioritarias y 9 de cola larga.
 - [ ] **Fase 2.5** Lotes 2–4 tras el 2026-12-31.
@@ -252,6 +261,52 @@ Pendiente manual antes de la primera lectura del piloto: crear las dos
 comparaciones en GA4, retirar los cuatro sitemaps legacy, aprobar la lista con el
 lead y etiquetar los 5 videos del piloto (3 EN, 2 ES) con enlace y comentario
 fijado. La fecha de inicio del piloto es la del etiquetado, no la de esta spec.
+
+## Ejecución 2026-12-28 — Piloto UTM (Fases 0.4 y 1.5)
+
+El usuario completó en YouTube Studio el etiquetado de los **5 videos del
+piloto (3 EN, 2 ES)**:
+
+- **Canal EN (`stories`):**
+  - `8sZntxphT4A` — *Somebody to Love* → `/read/queen/somebody-to-love/`
+  - `1B7NX634aO4` — *Don't Stop Me Now* → `/read/queen/dont-stop-me-now/`
+  - `vF9LbtE8ASw` — *Bohemian Rhapsody* → `/read/queen/bohemian-rhapsody/`
+- **Canal ES (`what-a-show`):**
+  - `sFnLoRHMdYc` — *We Are The World* → `/read/michael-jackson/we-are-the-world/`
+  - `9PC6ZohffeY` — *November Rain* → `/read/guns-n-roses/november-rain/`
+
+En cada video se colocó el enlace UTM de su artículo en la **descripción** y,
+además, el mismo enlace como **enlace clicable en la sección final del video**
+(pantalla final/tarjeta de cierre), para que el espectador pase al sitio con un
+clic sin copiar la URL. Se usa la convención de la spec: `utm_source=youtube`,
+`utm_medium=video`, `utm_campaign=stories-en` o `what-a-show-es` y
+`utm_content={video_id}`. No se añadió un segundo destino.
+
+- **Fecha de inicio del piloto:** 2026-12-28.
+- **Ventana de lectura de 14 días:** 2026-12-28 → 2027-01-10 (inclusive).
+- **Lectura objetivo:** **2027-01-13** (YouTube Analytics publica con 2–3 días
+  de rezago; se anotará la cobertura real).
+- **Puerta:** ≥0,1 % de sesiones por vista en los 5 videos (~4 sesiones sobre
+  las 7.531 vistas de los 28 días previos); si no se cumple, decisión escrita
+  de ajuste antes de tocar los 25 restantes.
+- **Comentario fijado:** no confirmado en este reporte; queda pendiente de
+  verificar en Studio antes de cerrar la Fase 0.4.
+- **Verificación:** el MCP de YouTube es de solo lectura y no expone
+  descripción ni pantalla final; el estado se registra como reportado por el
+  usuario. La verificación de efecto se hará en GA4 por `sessionSource=youtube`,
+  `sessionCampaignName` (`stories-en`/`what-a-show-es`) y
+  `sessionManualAdContent` (`video_id`), y su cadena a `ad_impression` /
+  `totalAdRevenue`.
+- **Alcance:** los **25 videos restantes** siguen pendientes (Fase 1.3) y no se
+  tocan hasta leer el piloto. Sin cambios de código.
+
+Los documentos de trabajo actualizados son
+[`docs/operacion/10-lista-30-videos.md`](../docs/operacion/10-lista-30-videos.md),
+[`docs/operacion/09-adquisicion-utm.md`](../docs/operacion/09-adquisicion-utm.md),
+[`docs/medicion/03-youtube.md`](../docs/medicion/03-youtube.md),
+[`docs/estrategia/07-adquisicion-youtube-y-search.md`](../docs/estrategia/07-adquisicion-youtube-y-search.md),
+[`docs/estrategia/02-monetizacion-adsense.md`](../docs/estrategia/02-monetizacion-adsense.md)
+y [`docs/medicion/04-adsense-ga4-y-trafico-interno.md`](../docs/medicion/04-adsense-ga4-y-trafico-interno.md).
 
 ## Criterios de aceptación
 

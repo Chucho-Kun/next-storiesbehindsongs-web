@@ -1,7 +1,7 @@
 # Adquisición: UTM, filtros y verificación
 
-> **Estado:** Vigente
-> **Última actualización:** 2026-12-08
+> **Estado:** Vigente — piloto de 5 videos y enlace de portada de ambos canales etiquetados el 2026-12-28
+> **Última actualización:** 2026-12-28
 > **Responsable:** analítica / contenido
 
 Runbook de la Fase 0 y la Fase 1 de
@@ -22,12 +22,36 @@ https://storiesbehindsongs.com/read/{banda}/{cancion}/?utm_source=youtube&utm_me
 | Parámetro | Valores | Regla |
 | --- | --- | --- |
 | `utm_source` | `youtube` | Siempre el mismo. |
-| `utm_medium` | `video` \| `shorts` | `shorts` solo para verticales de menos de 60 s. |
+| `utm_medium` | `video` \| `shorts` \| `channel` | `shorts` solo para verticales de menos de 60 s. `channel` solo para el enlace fijo de la portada/links del canal; nunca en videos. |
 | `utm_campaign` | `stories-en` \| `what-a-show-es` | Identifica el canal, no el idioma del artículo. |
-| `utm_content` | ID de YouTube | Sin el ID no se puede saber qué pieza trajo la visita. |
+| `utm_content` | ID de YouTube \| `channel-links` | ID del video en videos y Shorts; `channel-links` en el enlace de la portada del canal. |
 
 En GA4 se leen `sessionSource`, `sessionMedium`, `sessionCampaignName` y
 `sessionManualAdContent`.
+
+### 1.1 Enlace de la portada del canal (`utm_medium=channel`)
+
+Es el enlace fijo del sitio que va en la sección de website/links de la
+portada de cada canal:
+
+```text
+https://storiesbehindsongs.com/?utm_source=youtube&utm_medium=channel&utm_campaign=stories-en&utm_content=channel-links
+https://storiesbehindsongs.com/?utm_source=youtube&utm_medium=channel&utm_campaign=what-a-show-es&utm_content=channel-links
+```
+
+- Se usa un `utm_medium` propio (`channel`) para que el tráfico de la portada
+  no se mezcle con `video`/`shorts` ni infle la métrica puente por video
+  (sección 6) ni la cobertura de vistas etiquetadas.
+- En GA4 los grupos de canal por defecto pueden clasificar `channel` como
+  «Unassigned». Se lee por `sessionMedium=channel` en exploraciones/reportes,
+  no por el grupo de canal por defecto.
+- No es un punto de entrada de volumen: YouTube Analytics no reporta clics
+  salientes del enlace de portada. Su valor es que la sesión quede atribuida
+  al canal y se pueda comparar `channel` contra `video`/`shorts`.
+- **Estado 2026-12-28:** el usuario colocó ambos enlaces en la portada de los
+  dos canales. El MCP de YouTube no expone la sección de links del canal, así
+  que el estado queda como reportado por el usuario; se verifica con la primera
+  sesión en GA4 con `sessionSource=youtube` y `sessionMedium=channel`.
 
 ## 2. Selección de los 30 videos
 
@@ -83,6 +107,10 @@ Read the full story: https://storiesbehindsongs.com/read/{banda}/{cancion}/?utm_
   antes del «…más».
 - Se añade el mismo enlace como **comentario fijado**. En móvil es el sitio más
   visible y sobrevive a los cambios de descripción.
+- Se añade el mismo enlace como **enlace clicable en la sección final del video**
+  (pantalla final/tarjeta de cierre) cuando la pieza lo permita, para que el
+  espectador pase al artículo con un clic (Fase 1.5). Es el mismo URL con UTM;
+  no se pone un segundo destino distinto.
 - No se pone más de un enlace al sitio por descripción: dos enlaces al mismo
   destino duplican el UTM y ensucian la atribución.
 
@@ -172,9 +200,20 @@ mano porque YouTube Analytics no reporta clics salientes y el MCP no admite
 `insightTrafficSourceType` junto con `views` (devuelve 400). Las vistas largas
 se leen en YouTube Studio.
 
+La métrica puente cuenta solo `sessionMedium=video` (y `shorts` cuando se
+compare aparte). Las sesiones con `sessionMedium=channel` (portada del canal)
+se reportan en línea separada: no tienen video ni vistas largas asociadas y
+mezclarlas inflaría la tasa por video.
+
 ## 7. Qué es «hecho»
 
 - [ ] Los 30 videos tienen UTM y comentario fijado.
+- [x] Los 5 videos del piloto tienen el enlace UTM del artículo en la
+      descripción y como enlace clicable en la sección final del video
+      (2026-12-28).
+- [x] Los dos canales tienen el enlace de la portada con UTM
+      (`utm_medium=channel`, `utm_content=channel-links`; reportado por el
+      usuario el 2026-12-28).
 - [ ] Ningún video de la lista apunta a la home ni a un artículo inexistente.
 - [ ] Las comparaciones «tráfico válido» y «sin centro de datos» existen y están
       documentadas, con la fecha de la primera lectura válida.
@@ -183,8 +222,30 @@ se leen en YouTube Studio.
 - [ ] `/sitemap.xml` es el único sitemap en GSC.
 - [x] La línea base de sesiones desde YouTube está anotada con fecha.
 
-**Estado 2026-12-08.** La lista de 30 y la línea base están hechas; la cobertura
-(26,4 %) y las sesiones desde YouTube (2 en 28 días) están anotadas con fecha.
-Las comparaciones están documentadas y verificadas con consultas, pero **no
-creadas** en la interfaz; el sitemap único y el etiquetado del piloto siguen
-pendientes. La lista espera la revisión del lead antes de editar descripciones.
+**Estado 2026-12-28.** El **piloto de 5 videos** (3 EN, 2 ES) quedó etiquetado
+por el usuario en YouTube Studio con el enlace UTM del artículo en la
+descripción y también como enlace clicable al final del video. Fecha de inicio
+del piloto: **2026-12-28**; ventana de 14 días: **2026-12-28 → 2027-01-10**;
+lectura objetivo: **2027-01-13** (YouTube publica con 2–3 días de rezago). El
+comentario fijado no se confirmó en esta actualización y el MCP de YouTube no
+expone descripción ni pantalla final, así que el estado queda como reportado
+por el usuario hasta la verificación en Studio/GA4.
+
+Además, el **2026-12-28** el usuario colocó el enlace de la portada con UTM en
+los dos canales:
+
+```text
+EN: https://storiesbehindsongs.com/?utm_source=youtube&utm_medium=channel&utm_campaign=stories-en&utm_content=channel-links
+ES: https://storiesbehindsongs.com/?utm_source=youtube&utm_medium=channel&utm_campaign=what-a-show-es&utm_content=channel-links
+```
+
+El MCP de YouTube no expone la sección de links del canal, así que el estado
+queda como reportado por el usuario hasta ver una sesión con
+`sessionSource=youtube` y `sessionMedium=channel` en GA4. No tiene fecha de
+lectura propia: se lee junto con el reporte semanal y se cuenta aparte de la
+métrica puente.
+
+Los 25 videos restantes siguen pendientes de la Fase 1.3; la lista de 30, la
+línea base (2 sesiones desde YouTube en 28 días) y la cobertura (26,4 %) siguen
+vigentes. Las comparaciones están documentadas y verificadas con consultas,
+pero **no creadas** en la interfaz; el sitemap único sigue pendiente.

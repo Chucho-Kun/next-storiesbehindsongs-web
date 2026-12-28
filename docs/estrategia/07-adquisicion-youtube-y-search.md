@@ -189,7 +189,9 @@ Objetivo: poder medir antes de empujar.
 - Etiquetar con UTM **5 videos piloto** (3 del canal EN, 2 del ES) con la
   convención ya fijada en `medicion/03-youtube.md`: `utm_source=youtube`,
   `utm_medium=video|shorts`, `utm_campaign=stories-en|what-a-show-es`,
-  `utm_content={video_id}`.
+  `utm_content={video_id}`. El enlace fijo de la portada de cada canal usa
+  `utm_medium=channel` y `utm_content=channel-links`; se reporta aparte de la
+  métrica puente por video.
 - Corregir los videos cuya descripción no incluye el dominio.
 
 Cierre: 5/5 piloto etiquetados, comparaciones documentadas, un solo sitemap en
@@ -314,6 +316,18 @@ edición siguen siendo propiedad de SPEC 25; SPEC 35 solo coordina la lectura
 semanal en
 [`../medicion/04-adsense-ga4-y-trafico-interno.md`](../medicion/04-adsense-ga4-y-trafico-interno.md).
 
+**Actualización 2026-12-28 (piloto UTM iniciado):** el usuario completó el
+etiquetado de los 5 videos del piloto (3 EN, 2 ES) en YouTube Studio: enlace
+UTM del artículo en la descripción y, además, enlace clicable en la sección
+final del video para que el espectador pase al sitio con un clic. Fecha de
+inicio: **2026-12-28**; ventana de 14 días: **2026-12-28 → 2027-01-10**; lectura
+objetivo: **2027-01-13** (rezago de YouTube de 2–3 días). El comentario fijado
+no se confirmó en esta actualización. El piloto queda en observación hasta la
+lectura; no se tocan los 25 restantes antes de esa decisión. Ese mismo día el
+usuario colocó el enlace de la portada con UTM (`utm_medium=channel`,
+`utm_content=channel-links`) en los dos canales; el tráfico de canal se reporta
+aparte y no entra en la métrica puente ni en la cobertura de videos.
+
 ## Lo que no se hace
 
 - Comprar tráfico ni usar Shorts para inflar sesiones.
@@ -339,11 +353,12 @@ semanal en
 1. Crear las dos comparaciones en GA4 y retirar los cuatro sitemaps legacy en
    Search Console. La lógica de las comparaciones está verificada y documentada.
 2. Revisar con el lead la lista de 30
-   ([`operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md)) y
-   etiquetar el piloto de 5. La línea base ya está congelada el 2026-12-08 en
+   ([`operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md)). El
+   **piloto de 5 quedó etiquetado el 2026-12-28** (descripción + enlace
+   clicable al final del video); la línea base está congelada el 2026-12-08 en
    [`medicion/05-linea-base-adquisicion.md`](../medicion/05-linea-base-adquisicion.md).
-3. Leer el piloto de 5 videos a 14 días y decidir antes de editar los 25
-   restantes.
+3. Leer el piloto de 5 videos a 14 días (**lectura objetivo 2027-01-13**;
+   ventana 2026-12-28 → 2027-01-10) y decidir antes de editar los 25 restantes.
 4. Revisar semanalmente `utm_campaign` en GA4 y la posición de `patience` y
    `we-are-the-world` en GSC.
 5. El **2027-01-04** leer el cierre del lote 1 y el **2027-03-07** la revisión

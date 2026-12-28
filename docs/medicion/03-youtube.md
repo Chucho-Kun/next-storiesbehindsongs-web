@@ -152,15 +152,44 @@ https://storiesbehindsongs.com/read/{banda}/{cancion}/?utm_source=youtube&utm_me
 https://storiesbehindsongs.com/read/{banda}/{cancion}/?utm_source=youtube&utm_medium=shorts&utm_campaign=what-a-show-es&utm_content={video_id}
 ```
 
+Y para el enlace fijo de la portada/links de cada canal:
+
+```text
+https://storiesbehindsongs.com/?utm_source=youtube&utm_medium=channel&utm_campaign=stories-en&utm_content=channel-links
+https://storiesbehindsongs.com/?utm_source=youtube&utm_medium=channel&utm_campaign=what-a-show-es&utm_content=channel-links
+```
+
 - `utm_campaign`: `stories-en` o `what-a-show-es`.
-- `utm_medium`: `video` o `shorts` según el formato.
-- `utm_content`: ID del video, para saber qué pieza trae la visita.
+- `utm_medium`: `video`, `shorts` o `channel` según el formato o punto de
+  entrada (`channel` solo para la portada del canal; nunca en videos).
+- `utm_content`: ID del video, o `channel-links` en la portada del canal.
 - En GA4 se leen `sessionSource`, `sessionMedium`, `sessionCampaignName` y
   `sessionManualAdContent`.
+- El tráfico de `utm_medium=channel` es de canal, no de una pieza: se reporta
+  aparte y no se suma a la métrica puente sesiones por 1.000 vistas largas ni
+  a la cobertura de videos etiquetados.
 
 Cambiar las descripciones es manual o por lote en YouTube Studio; el MCP tiene
 solo lectura y no puede editarlas. Se empieza por el piloto de 5 (3 EN, 2 ES) y
 después por los 25 restantes de la lista de 30.
+
+**Estado del enlace de portada (2026-12-28):** el usuario colocó el enlace UTM
+con `utm_medium=channel&utm_content=channel-links` en la sección de
+website/links de la portada de los dos canales (EN y ES). El MCP de YouTube no
+expone esa sección, así que queda como reportado por el usuario hasta la
+primera sesión en GA4 con `sessionSource=youtube` y `sessionMedium=channel`.
+En los grupos de canal por defecto de GA4 puede aparecer como «Unassigned»; se
+lee por `sessionMedium=channel`.
+
+**Estado del piloto (2026-12-28):** el usuario etiquetó los 5 videos del piloto
+en YouTube Studio con el enlace UTM de su artículo en la **descripción** y
+además como **enlace clicable en la sección final del video** (pantalla
+final/tarjeta de cierre). El piloto arranca el **2026-12-28**; la ventana de
+lectura de 14 días es **2026-12-28 → 2027-01-10** y la lectura objetivo es
+**2027-01-13** (rezago de YouTube de 2–3 días). El comentario fijado no quedó
+confirmado en esta actualización. El MCP de YouTube no expone descripción ni
+pantalla final; el estado es reportado por el usuario y se verificará con GA4
+por `utm_campaign`/`utm_content` en la lectura.
 
 ## Operación
 
@@ -222,8 +251,11 @@ yt-auth \
 
 ## Siguientes pasos
 
-1. Etiquetar el piloto de 5 videos (3 EN, 2 ES) de la lista de 30 y leerlo a 14
-   días; después, los 25 restantes. La lista y los 30 enlaces con UTM están en
+1. ~~Etiquetar el piloto de 5 videos (3 EN, 2 ES) de la lista de 30~~ —
+   **completado en descripción y enlace final el 2026-12-28**. Leerlo a 14 días
+   el **2027-01-13** (ventana 2026-12-28 → 2027-01-10) y, si pasa la puerta de
+   0,1 % sesiones/vista, etiquetar los 25 restantes. La lista y los 30 enlaces
+   con UTM están en
    [`../operacion/10-lista-30-videos.md`](../operacion/10-lista-30-videos.md).
 2. Añadir a GA4 una vista de adquisición por `sessionCampaignName`.
 3. Comparar cada semana vistas por canal contra sesiones del sitio; la métrica
