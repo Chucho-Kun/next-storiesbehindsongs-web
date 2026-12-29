@@ -46,6 +46,8 @@ La mayor parte de las impresiones y de los clics está en posiciones 4–10, con
 CTR ~0,33 %. El patrón (posiciones 1–3 casi sin clic, nombres de álbum y
 ad-libs) es compatible con intención no accionable o resultados que no generan
 clic, pero **sigue siendo hipótesis** hasta la verificación SERP de EE. UU.
+(verificación dispensada explícitamente por el usuario el 2026-12-29; no se
+confirma ni se usa como hecho).
 
 ### Clasificación por intención (heurística sobre las 2.286 consultas)
 
@@ -247,12 +249,15 @@ ventana.
   SongContext y otros), no una única respuesta directa. Es evidencia
   direccional de que la consulta tiene intención de significado y resultados
   orgánicos; **no cumple** el requisito de SERP de EE. UU. con `gl=us&hl=en`.
-- **Decisión pendiente:** según la decisión 5 del grilling, si la herramienta
-  no está disponible, **el usuario decide explícitamente por lote y se registra
-  la dispensa**. No hay ningún lote aplicado el 2026-12-18; la dispensa se
-  solicita antes de aplicar el primer lote de la siguiente ronda (cuando abran
-  las ventanas del 29/30 dic en adelante). Si el usuario no la concede, se
-  mantiene el gate SERP y no se aplica metadatos/Quick answer nuevos.
+- **Dispensa explícita del usuario (2026-12-29):** el usuario solicitó y
+  concedió la dispensa explícita de la comprobación SERP de EE. UU.: «Para el
+  tema del SERP de EEUU solicito la dispensa de forma explícita». El intento
+  anti-bot del 2026-12-18 queda como intento documentado; la verificación SERP
+  **no** se presenta como hecha. La dispensa cubre el gate SERP para aplicar
+  los lotes de CTR/metadatos/Quick answer por ventanas (SPEC 34 Fase 2), con
+  la limitación documentada. Registrada en SPEC 34, SPEC 33 (criterio 4),
+  `docs/medicion/08-checklist-manual-2026-12-22.md`, `CLAUDE.md` y
+  `specs/TODO.md`.
 
 ## Borradores de siguiente ronda (no aplicados)
 
@@ -278,8 +283,10 @@ Notas de coherencia:
   cualquier cambio espera al **7 de enero** (la fecha más tardía) si se solapa
   con ambas.
 - `black-dog`, `territorial-pissings`, `thriller` y `love-me-do` ya tienen
-  Quick answer y metadatos aplicados el 14 dic; no se propone cambiarlos antes
-  de su lectura del 29/30 dic.
+  Quick answer y metadatos aplicados el 14 dic; su lectura a 14 días se hizo
+  el **2026-12-29** (4 clics / 1.051 imp / CTR 0,38 %; sin reversiones;
+  detalle en `docs/estrategia/04-experimentos-contenido.md`). No se propone
+  cambiarlos antes de su lectura a 28 días (~2027-01-13).
 - La respuesta explícita de género/contexto de `/bands/nirvana/` y los cambios
   de álbum/banda quedan para después de sus respectivas lecturas (7 ene y
   30 dic/13 ene), coordinados con SPEC 30 y SPEC 33.
@@ -289,11 +296,12 @@ Notas de coherencia:
 
 ## Siguientes pasos
 
-1. Cuando el usuario decida sobre la dispensa SERP, registrarla en esta sección
-   y en la SPEC 34; si no hay dispensa, mantener el gate hasta tener SERP de
-   EE. UU.
-2. Leer las ventanas del 29/30 dic, 31 dic, 7 ene y 30 dic/13 ene antes de
-   aplicar cualquier propuesta.
+1. **Dispensa SERP:** concedida explícitamente por el usuario el 2026-12-29 y
+   registrada en esta sección, la SPEC 34 y la SPEC 33; mantener documentada la
+   limitación en cada lote aplicado y no presentar la verificación como hecha.
+2. Leer las ventanas del 29/30 dic (lote del 14 dic: leído el 2026-12-29; 28
+   días ~2027-01-13), 31 dic, 7 ene y 30 dic/13 ene antes de aplicar cualquier
+   propuesta.
 3. Reforzar el enlazado interno desde las páginas con más impresiones hacia
    historias y páginas TOP con demanda **solo cuando abran sus ventanas** y sin
    editar páginas bloqueadas; no es un cambio de plantilla global.

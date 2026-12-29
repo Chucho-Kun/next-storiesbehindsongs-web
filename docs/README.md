@@ -179,7 +179,13 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `/bands/nirvana/top-20/` (20 entradas, 17 con ficha, `ItemList` +
   `BreadcrumbList`, un display tras la 10.ª). Dos overrides de metadata
   (`/bands/nirvana/` y Physical Graffiti) y ninguna playlist nueva. Umbral a 28
-  días: ≥ 25 clics continúa, ≥ 100 expande. Detalle en
+  días: ≥ 25 clics continúa, ≥ 100 expande. **Ampliación del 14 dic** (4 fichas
+  libres; baseline 910 imp / 0 clics): lectura a 14 días el **2026-12-29**
+  (GSC 15–27 dic, 13/14 días por rezago; 28 aún no publicado): 4 clics / 1.051
+  impresiones / CTR 0,38 % / posición 8,7; GA4 limpio 16 sesiones / 10 con
+  interacción / 16 PV. Sin reversiones; mantener las 4 fichas y no ampliar
+  hasta la lectura a 28 días (~2027-01-13). Detalle en
+  [estrategia/04-experimentos-contenido.md](estrategia/04-experimentos-contenido.md),
   [estrategia/01-seo.md](estrategia/01-seo.md) y
   [`specs/30-ctr-y-top-20-nirvana.md`](../specs/30-ctr-y-top-20-nirvana.md).
 - **Crecimiento orgánico y fill (SPEC 33, 2026-12-16):** GSC 2026-11-17 →
@@ -194,7 +200,8 @@ explícita. Nunca se resuelve en silencio dentro del código.
   `meta:apply -- --apply` escribió 4 `update` (backup
   `content/seo/meta/backup/2026-12-16T16-35-03-512Z/meta.json`, manifiesto y
   segunda pasada 13 `noop`); la verificación SERP de EE. UU. quedó pendiente
-  por decisión del usuario (limitación documentada). GA4 confirma 122
+  por decisión del usuario (limitación documentada; **dispensa explícita
+  concedida el 2026-12-29**). GA4 confirma 122
   impresiones, MXN 1,537951 y fill 31,5 % para el sitio; `requests`/`matched`
   no están en la Data API de GA4 y la UI de AdSense mezcla 2 sitios; desde el
   2026-12-28 se leen con `sbs-adsense` (dominio aislado). Filtros GA4 de
@@ -245,9 +252,11 @@ explícita. Nunca se resuelve en silencio dentro del código.
   2.286 consultas, 11.511 impresiones, 31 clics; 23 con clic): se prioriza
   significado/historia/autoría y se dejan de perseguir ad-libs, letras y
   nombres de álbum sin clic; todas las páginas del top 60 están en ventanas
-  activas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene). SERP EE. UU. con
-  `gl=us&hl=en` intentado y bloqueado por anti-bot; dispensa explícita del
-  usuario pendiente antes de aplicar lotes. Sin cambios de código ni de
+  activas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene); el lote del 14 dic ya se
+  leyó el 2026-12-29 (sin reversiones, 28 días ~2027-01-13). SERP EE. UU. con
+  `gl=us&hl=en` intentado y bloqueado por anti-bot; **dispensa explícita
+  concedida por el usuario el 2026-12-29** (la verificación no se presenta como
+  hecha; limitación documentada). Sin cambios de código ni de
   anuncios; candidatos de unidades/sidebar/colapso documentados para después
   del 13 ene. Pendientes: lecturas de ventanas. Dimensiones de evento de GA4
   cerradas, `internal_dev_loopback` confirmado **Activo** y `requests`/`matched`

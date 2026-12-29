@@ -1,7 +1,7 @@
 # Objetivos y KPIs
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-28
+> **Última actualización:** 2026-12-29
 > **Responsable:** producto / SEO
 
 ## Contexto
@@ -149,6 +149,8 @@ Si sube el RPM pero cae la tasa de interacción o empeora CLS/LCP, se revierte.
 | **GA4/AdSense (SPEC 35)** | **2026-12-14 → 2026-12-20** | **78 impresiones, 0 clics, MXN 0,6908, eCPM MXN 8,86, fill limpio 39,2 % (78/199); fin de semana 19–20: 19 impresiones, MXN 0,06735, fill 50,0 % (19/38); 28 días 23 nov–20 dic: 169 impresiones, MXN 2,0305 (ventana nueva, no sobrescribe la base de SPEC 34)** |
 | **GSC (SPEC 35)** | **2026-12-14 → 2026-12-19** | **41 clics, 9.336 impresiones, posición ponderada 9,64; frente a 7–13: 68 clics / 17.834 impresiones / 8,86. Caída de impresiones/día −39 % y deterioro de posición el 18–19; triage sin causa técnica ni de metadatos demostrada, sin reversión (ver `medicion/07`)** |
 | **GSC (lectura semanal)** | **2026-12-21 → 2026-12-26 (6 días)** | **29 clics, 5.212 impresiones, CTR 0,556 %, posición 13,09; impresiones/día 868,7 (−40,2 % vs 14–20, −65,9 % vs 7–13). La caída no se detiene; 9/9 URLs inspeccionadas indexadas/canónicas; matriz página × consulta y decisión en `medicion/09`** |
+| **GSC (lote metadatos 14 dic, 4 fichas)** | **2026-12-15 → 2026-12-27 (13/14 días)** | **4 clics, 1.051 impresiones, CTR 0,38 %, posición 8,7. Baseline 28 d 0/910/0,00 %/8,1; previo 14 d 2/1.249/0,16 %/7,8. Sitio −29 % imp/día vs previo; lote −9 %. Sin reversiones; mantener y no ampliar hasta lectura a 28 días (~2027-01-13). Detalle en `estrategia/04` y `estrategia/01`** |
+| **GA4 limpio (lote metadatos 14 dic)** | **2026-12-15 → 2026-12-28** | **16 sesiones, 10 con interacción (62,5 %), 16 PV; baseline 28 d 16/3 (18,8 %)/16. Muestra mínima; solo apoyo descriptivo** |
 
 **Enfoque vigente desde 2026-12-21 (SPEC 35 — mixto C):** carril inmediato de
 triage GSC y cierre de medición; carril principal de tráfico cualificado y

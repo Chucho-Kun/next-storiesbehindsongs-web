@@ -111,12 +111,24 @@ Activada por la actualización del triage del 2026-12-22 (la caída persiste en
   - [ ] posición aproximada en la SERP
   - [ ] si hay AI Overview / zero-click u otro bloqueo
 - [ ] Si Google bloquea por anti-bot o no puede ejecutarse:
-  - [ ] documentar el intento (fecha, método, resultado)
-  - [ ] registrar **dispensa explícita** por escrito para cumplir el gate.
+  - [x] documentar el intento (fecha, método, resultado): intento del
+        **2026-12-18** con Google.com `gl=us&hl=en` bloqueado por anti-bot,
+        registrado en `docs/estrategia/08-triage-consultas-ctr-2026-12-18.md`.
+  - [x] registrar **dispensa explícita** por escrito para cumplir el gate.
+
+**Dispensa explícita del usuario (2026-12-29):** el usuario solicitó y concedió
+la dispensa explícita de la comprobación SERP de EE. UU.: «Para el tema del
+SERP de EEUU solicito la dispensa de forma explícita». Queda registrada en
+`docs/estrategia/08-triage-consultas-ctr-2026-12-18.md`, SPEC 34, SPEC 33
+(criterio 4), `CLAUDE.md` y `specs/TODO.md`. No afirma que la verificación se
+haya hecho: cubre el gate para aplicar los lotes de CTR/metadatos/Quick answer
+por ventanas, manteniendo documentada la limitación (anti-bot y ausencia de
+verificación SERP real).
 
 **Resultado esperado:** nota con resultados o dispensa en
 `docs/medicion/07-triage-gsc-2026-12-21.md`. Esta comprobación también cubre
-el criterio 4 de cierre de SPEC 33 (verificación SERP o waiver).
+el criterio 4 de cierre de SPEC 33 (verificación SERP o waiver), **cumplido
+por dispensa explícita el 2026-12-29**.
 
 ---
 
@@ -225,4 +237,5 @@ explícita; actualizar `specs/33-crecimiento-organico-ctr-fill-medicion.md`.
 | 2026-12-28 | SPEC 25 · 5 Comentario fijado en Studio | Fijados en el canal EN y en el canal ES (reportado por el usuario; no verificable por API/MCP) | `docs/medicion/03`, `04`, `operacion/09`, `10` |
 | 2026-12-28 | SPEC 33 · 6 Lectura LCP de campo/CrUX | PageSpeed Insights móvil: «No hay datos» para álbum, banda y control (`patience`). `perf:audit` en producción: control `patience` incumple (LCP 5.890 ms, CLS 0,095, TBT 3.575 ms, 59 peticiones, Performance 46); home interrumpida por timeout de DevTools. Decisión 2026-12-28: mantener con waiver | `specs/33-...md` |
 | 2026-12-28 | SPEC 33 · 6 Decisión criterio 8 (LCP) | **Mantener la Fase 2 con waiver** del LCP ≤ 2,5 s (decisión del usuario); condiciones: guardarraíl relativo local + CLS ≤ 0,05 desde 2027-01-14, revisión cuando haya CrUX o el 2027-03-18 | `specs/33-...md`, `estrategia/02` |
+| 2026-12-29 | Carril 0 · 3 Comprobación SERP de EE. UU. | **Dispensa explícita concedida por el usuario** («Para el tema del SERP de EEUU solicito la dispensa de forma explícita»). Verificación no ejecutada; intento anti-bot del 2026-12-18 documentado; cubre el criterio 4 de SPEC 33 y el gate SERP de SPEC 34 | `docs/estrategia/08-triage-consultas-ctr-2026-12-18.md`, `specs/33`, `specs/34`, `CLAUDE.md`, `specs/TODO.md` |
 | | | | |

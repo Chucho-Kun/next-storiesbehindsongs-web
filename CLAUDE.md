@@ -1073,7 +1073,15 @@ Pendiente:
   borradores de los lotes 3/4 quedan sincronizados con esos títulos y
   descripciones. Baseline GSC 2026-11-15 → 2026-12-12: 910 impresiones, 0 clics
   (`black-dog` 337/0, `territorial-pissings` 246/0, `thriller` 188/0,
-  `love-me-do` 139/0). Lectura a 14 días: 2026-12-29/30. Detalle en
+  `love-me-do` 139/0). **Lectura a 14 días (2026-12-29, corte GSC 2026-12-15 →
+  2026-12-27, 13/14 días; el 28 no estaba publicado):** 4 clics / 1.051
+  impresiones / CTR 0,38 % / posición 8,7 (`black-dog` 1/216/0,46 %/10,3;
+  `territorial-pissings` 3/569/0,53 %/7,9; `thriller` 0/91/0 %/9,9;
+  `love-me-do` 0/175/0 %/9,0). Contra el previo de 14 días (2/1.249/0,16 %):
+  CTR sube y las impresiones/día caen −9 % frente a −29 % del sitio. GA4
+  limpio (15–28 dic): 16 sesiones / 10 con interacción / 16 PV (baseline
+  16/3/16). Decisión: **no revertir; mantener las 4 fichas sin ampliar el lote**
+  hasta la lectura a 28 días (~2027-01-13). Detalle en
   `docs/estrategia/04-experimentos-contenido.md`.
 - Overrides de metadata solo para `/bands/nirvana/`
   (`Nirvana Songs, Stories & Genre`, prefijo «Grunge.») y
@@ -1214,8 +1222,15 @@ pendientes gate de fill y lecturas a 14/28 días**
   guardarraíl relativo local + CLS ≤ 0,05 desde el 2027-01-14; revertir si
   empeora o si CrUX muestra LCP > 2,5 s atribuible; revisión cuando haya CrUX
   o el 2027-03-18.
-- Pendiente: SERP de EE. UU. (10 consultas; limitación documentada) y lecturas
-  a 14/28 días con decisión de ampliar/ajustar/revertir.
+- **Dispensa SERP explícita (2026-12-29):** el usuario concedió la dispensa
+  explícita de la verificación SERP de EE. UU. («Para el tema del SERP de EEUU
+  solicito la dispensa de forma explícita»); cierra el criterio 4 con waiver
+  documentado (el intento anti-bot del 2026-12-18 sigue registrado; no se
+  presenta como verificación hecha).
+- Pendiente: lecturas a 14/28 días con decisión de ampliar/ajustar/revertir.
+  El lote del 14 dic, fuera de esta spec pero usado como referencia, ya tuvo su
+  lectura a 14 días el 2026-12-29 (`docs/estrategia/04-experimentos-contenido.md`):
+  sin reversiones y sin ampliar hasta la lectura a 28 días (~2027-01-13).
 
 ### SPEC 34 — Ingresos AdSense: CTR cualificado, fill por unidad y distribución
 
@@ -1249,11 +1264,13 @@ código ni de anuncios; ventanas y decisiones humanas pendientes**
   Prioridad significado/historia/autoría; no perseguir ad-libs, álbum/tracklist
   y solo-letra. El top 60 está en páginas de ventanas activas (29/30 dic,
   31 dic, 7 ene, 30 dic/13 ene): no hay páginas desbloqueadas con volumen
-  material antes del 30 dic. Borradores de metadatos/Quick answer propuestos
-  sin aplicar. SERP de EE. UU. (`gl=us&hl=en`) intentada y bloqueada por
-  anti-bot; dispensa explícita del usuario pendiente antes del primer lote.
-- Pendiente: dispensa SERP; lecturas de ventanas y cambios de unidades desde el
-  14 ene (un
+  material antes del 30 dic. **El lote del 14 dic ya se leyó el 2026-12-29**
+  (sin reversiones; 28 días ~2027-01-13). Borradores de metadatos/Quick answer
+  propuestos sin aplicar. SERP de EE. UU. (`gl=us&hl=en`) intentada y
+  bloqueada por anti-bot; **dispensa explícita concedida por el usuario el
+  2026-12-29** (la verificación no se presenta como hecha; limitación
+  documentada).
+- Pendiente: lecturas de ventanas y cambios de unidades desde el 14 ene (un
   cambio por ventana, con reversión si CLS > 0,05, LCP > 2,5 s o cae el
   engagement); fases 3–4 y revisión del 2027-03-18. La spec sigue en `specs/`.
 
@@ -1297,7 +1314,8 @@ bloques, contenido ni variables de entorno.**
   visibilidad; por unidad en `docs/medicion/04`.
 - **Carril 2 — coordinación:** tráfico cualificado/distribución sigue siendo el
   carril principal; se coordinan y referencian SPEC 18/25/30/32/33/34 y sus
-  runbooks sin duplicar ediciones. Ventanas: 29/30 dic, 31 dic, 7 ene, 30 dic/13
+  runbooks sin duplicar ediciones. Ventanas: **lote del 14 dic leído el
+  2026-12-29** (sin reversiones; 28 días ~2027-01-13), 31 dic, 7 ene, 30 dic/13
   ene. **Piloto UTM de YouTube (SPEC 25) etiquetado el 2026-12-28** (5 vídeos,
   descripción + enlace clicable al final); se mide hasta sesiones atribuidas e
   impresiones/ingreso con lectura a 14 días el **2027-01-13**.
@@ -1320,9 +1338,12 @@ bloques, contenido ni variables de entorno.**
 
 ### SPEC 36 — Contador de visitas en álbumes, «Albums More Popular» y videos de YouTube
 
-**Estado: implementado en código y datos el 2026-12-24 en la rama
-`feat/spec-36-album-views-popular-albums`; pendiente de merge y push a `main`
-(Railway autodespliega `main`).**
+**Estado: implementado, mergeado a `main`, pusheado y desplegado en Railway
+(2026-12-24; commits `7ccfc49`, `f2d9fe4`, `9e23ab6`, incluidos en el deploy
+actual `d55189b` del 2026-12-28 23:53 UTC, `SUCCESS`). Migraciones
+`0007_album_views` y `0008_album_playlist` aplicadas. Verificado en producción
+el 2026-12-29: home con «Albums More Popular» y álbum con contador y
+Tracklist.**
 
 - **Contador de álbumes:** `albums.views` (`integer NOT NULL DEFAULT 0`) e
   índice `albums_views_idx (views DESC, id DESC)` (migración
@@ -1360,21 +1381,20 @@ bloques, contenido ni variables de entorno.**
   `docs/README.md`. `npm run build`, `npx tsc --noEmit`, `npm run lint`
   (0 errores; 4 warnings preexistentes) y `npm test` (236/236) pasan. Los datos
   de prueba de `albums.views` se revirtieron a 0 antes de cerrar.
-- **Pendiente:** merge y push a `main` (requiere autorización explícita);
-  aplicar/verificar migraciones antes del deploy en Railway; medir a 14 y 28
-  días la navegación desde `/` a `/albums/*`, PV de `/` y `/albums/*` y
-  impresiones AdSense home/álbumes.
+- **Pendiente:** medir a 14 y 28 días la navegación desde `/` a `/albums/*`,
+  PV de `/` y `/albums/*` y impresiones AdSense home/álbumes (el deploy autorizado
+  es el actual `d55189b`; la línea de medición cuenta desde 2026-12-24/28).
 
-## SPEC 37 — Tracklist de la playlist en la página de álbum (implementada en código, rama `feat/spec-37-album-tracklist`, 2026-12-24)
+## SPEC 37 — Tracklist de la playlist en la página de álbum (mergeada, pusheada y desplegada, 2026-12-24)
 
 - **Datos:** `content/album-playlists.json` versionado (31 playlists, 349 pistas con duración) generado con `npm run albums:sync-playlists` (`scripts/sync-album-playlists.ts`, OAuth del canal inglés). Lib pura `src/lib/album-playlists.ts` (validación, duración/ISO 8601, `getAlbumPlaylist`) y loader de servidor `src/lib/album-playlists-server.ts`; si falta el snapshot de una playlist, la página degrada sin Tracklist, sin segundo anuncio y sin `track` en JSON-LD.
 - **UI:** en `/albums/[band]/[album]/` con playlist el orden es About → `AdSlot` actual → `Tracklist` → segundo `AdSlot` (`SLOT_HOME`, 250 px). `AlbumPlayerProvider` (cliente) comparte estado entre `VideoFacade` y `AlbumTracklist`; al pulsar una canción se carga `embed/{videoId}?list={playlistId}&autoplay=1&enablejsapi=1` y se emite `video_play` con `youtube_id`, `youtube_playlist_id` y `location=album_video`. La fila que está sonando se resalta con `bg-red-50` sincronizada por los mensajes `infoDelivery`/`onStateChange` del iframe (sin cargar la IFrame API), incluido el avance automático. Títulos crudos, duración `m:ss`/`h:mm:ss`, playlist de 1 pista visible, enlaces reales a YouTube sin JS. Páginas con video individual sin cambios (1 `<ins>`, sin Tracklist).
 - **SEO:** `buildAlbumJsonLd(album, tracks)` añade `numTracks` y `track[]` (`MusicRecording` con `position`, `name` y `duration` ISO 8601 cuando existe).
 - **Docs:** `docs/medicion/01-taxonomia-eventos.md`, `docs/estrategia/02-monetizacion-adsense.md`, `docs/operacion/12-auditoria-videos-albumes.md` y `docs/operacion/02-formulario-albumes.md`.
 - **Verificación:** `npm test` (245/245), `npx tsc --noEmit`, `npm run lint` (0 errores; 4 warnings preexistentes) y `npm run build` pasan; HTML generado verificado (in-utero 2 `<ins>`, 12 filas, JSON-LD con `numTracks=12`; nevermind 1 `<ins>` sin Tracklist; We Are the World 1 fila).
-- **Pendiente:** merge/push a `main` y deploy en Railway (requiere autorización); medición a 14/28 días del segundo bloque y del clic en pistas.
+- **Pendiente:** medición a 14/28 días del segundo bloque y del clic en pistas (código en `main` desde `b9ba03c`, deploy actual `d55189b` del 2026-12-28 23:53 UTC; verificado en producción el 2026-12-29: `/albums/nirvana/nevermind/` con Tracklist y `numTracks` 13).
 
-## SPEC 38 — Memoria en producción: diagnóstico de fuga, reducción y guardarraíles (implementada en código, rama `feat/spec-38-memoria-produccion-diagnostico-fuga`, 2026-12-28)
+## SPEC 38 — Memoria en producción: diagnóstico de fuga, reducción y guardarraíles (mergeada, pusheada y desplegada, 2026-12-28)
 
 - **Alcance stories:** `next-storiesbehindsongs-web` y su runbook `docs/operacion/13-memoria-y-fugas.md`; `viajabus-web` / Project Azuna se trabaja en su repo y rama propios (`spec-38-memoria-viajabus`).
 - **Endpoint:** `GET /api/admin/runtime-metrics/` (`src/app/api/admin/runtime-metrics/route.ts`, `src/lib/runtime-metrics.ts`), `runtime = "nodejs"`, `dynamic = "force-dynamic"`, `Cache-Control: no-store`. Usa la Basic Auth admin existente (`isAdminAuthorized`): 401 sin credenciales, 503 si faltan `ALBUM_ADMIN_USER`/`ALBUM_ADMIN_PASSWORD`, 200 con `timestamp`, `uptimeSeconds`, `nodeVersion`, `commit`/`deploymentId`, `memory` (`rss`, `heapTotal`, `heapUsed`, `external`, `arrayBuffers`, `heapUsedRatio`) y `pgPool` (`totalCount`, `idleCount`, `waitingCount`). Sin secretos.
@@ -1382,4 +1402,5 @@ bloques, contenido ni variables de entorno.**
 - **Probe local solo lectura:** `npm run mem:probe` (`scripts/memory-probe.mjs`, tests en `scripts/memory-probe.test.mjs`). Hace solo GET a rutas públicas y al endpoint de métricas; calcula evolución de `rss`/`heapUsed`, memoria por 1.000 requests y pendiente tras warm-up. Requiere la build local (`npm run build && npm start`) y las credenciales admin en el entorno.
 - **Diagnóstico local (2026-12-28):** dos tandas de 160 requests con warm-up de 60: `heapUsed` 61,35→62,27 MiB y 60,87→53,62 MiB (oscila con GC, sin crecimiento monotónico); RSS con dientes de sierra; `pgPool` 0/0/0. Tres heap snapshots comparativos: nodos 471.455→451.432→448.406 y `self_size` 55,5→54,2→54,5 MiB; crecimiento solo de code objects/JIT (≤0,6 MiB) y sin caches/estructuras propias creciendo → **H1 respaldada**, H2/H3/H4 sin evidencia local, H5 pendiente de la lectura de Railway. No se cambia `next.config.ts` ni Serwist.
 - **Verificación:** `npm test` (260/260), `npx tsc --noEmit`, `npm run lint` (0 errores; 4 warnings preexistentes), `npm run build` y `curl`/`mem:probe` contra `next start` local (401/401/200 con `no-store`).
-- **Pendiente:** merge/push y deploy en Railway (requiere autorización explícita); configurar alerta de uso del workspace `NEXT Projects` (~$35–40/mes); tras 72 h evaluar límite de memoria (~1,5 GiB) y documentar valor/fecha/reversión; medición Railway a 72 h y 7 días sin crecimiento monotónico y registrar resultados en `docs/operacion/13-memoria-y-fugas.md` y `specs/TODO.md`. Azuna se cierra en su rama.
+- **Deploy verificado (2026-12-29):** `main` = `origin/main` = `d55189b`; deploy Railway `7392f5f9-1ade-4bfd-9dca-6ad473f2a49c`, commit `d55189bd3785a33dd83a2b9dfbbd6fb9f93af156`, `SUCCESS` (creado 2026-12-28 23:53:55 UTC, actualizado 23:56:07 UTC), 1 réplica online, 0 issues. El endpoint `/api/admin/runtime-metrics/` responde 503 en producción porque `ALBUM_ADMIN_USER`/`ALBUM_ADMIN_PASSWORD` no están definidas en el servicio Railway (nombres verificados); el código responde 503 sin ellas y 200 con credenciales. `POST /api/album-views/` vacío devuelve 400 y GET 405.
+- **Pendiente:** configurar la alerta de uso del workspace `NEXT Projects` (~$35–40/mes); si se quiere usar el endpoint de métricas en producción, definir `ALBUM_ADMIN_USER`/`ALBUM_ADMIN_PASSWORD` en Railway; tras 72 h (2027-01-01 23:53 UTC) evaluar límite de memoria (~1,5 GiB) y documentar valor/fecha/reversión; medición Railway a 72 h y 7 días (7 días: 2027-01-05 23:53 UTC) sin crecimiento monotónico y registrar resultados en `docs/operacion/13-memoria-y-fugas.md` y `specs/TODO.md`. Azuna se cierra en su rama.

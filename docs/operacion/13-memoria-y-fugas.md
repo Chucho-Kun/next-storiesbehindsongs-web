@@ -1,7 +1,7 @@
 # Memoria en producción: diagnóstico de fuga y guardarraíles (SPEC 38)
 
-> **Estado:** Vigente — instrumentación y correcciones de bajo riesgo implementadas; pendiente deploy, prueba de carga/heap snapshots y medición 72 h + 7 días.
-> **Última actualización:** 2026-12-28
+> **Estado:** Vigente — instrumentación y correcciones de bajo riesgo implementadas y **desplegadas en Railway** (deploy `7392f5f9-1ade-4bfd-9dca-6ad473f2a49c`, commit `d55189b`, `SUCCESS`, 2026-12-28 23:53 UTC); pendientes guardarraíles de Railway y medición 72 h + 7 días (72 h: 2027-01-01 23:53 UTC; 7 días: 2027-01-05 23:53 UTC).
+> **Última actualización:** 2026-12-29
 > **Responsable:** operación técnica (stories-behind-songs)
 
 ## Contexto
@@ -18,6 +18,28 @@ promedio mensual bruto no distingue tráfico de fuga.
 
 La evidencia actual favorece **H1** (memoria de trabajo/caché/GC que se
 estabiliza), pero no se cierra hasta tener perfilado y prueba de carga.
+
+### Deploy y verificación en producción (2026-12-29)
+
+- **Git:** `main` = `origin/main` = `d55189b` (`feat(spec-38): instrumentación
+  de memoria, pool explícito y runbook`), que incluye también SPEC 36
+  (`7ccfc49`, `f2d9fe4`, `9e23ab6`) y SPEC 37 (`b9ba03c`). No quedaron ramas de
+  features pendientes ni merges por hacer al 2026-12-29.
+- **Railway:** proyecto `stories-behind-songs`, servicio
+  `next-storiesbehindsongs-web`, entorno `production`; deployment
+  `7392f5f9-1ade-4bfd-9dca-6ad473f2a49c`, commit
+  `d55189bd3785a33dd83a2b9dfbbd6fb9f93af156`, `SUCCESS` (creado
+  2026-12-28T23:53:55Z, actualizado 23:56:07Z), 1 réplica online, 0 issues.
+- **Comprobación HTTP (2026-12-29):** `/` 200 con «Albums More Popular»;
+  `/albums/nirvana/nevermind/` 200 con Tracklist y `numTracks: 13`;
+  `/api/album-views/` GET 405 y POST vacío 400; `/api/admin/runtime-metrics/`
+  responde **503** porque `ALBUM_ADMIN_USER`/`ALBUM_ADMIN_PASSWORD` no están
+  definidas en el servicio Railway (lista de variables verificada). El handler
+  responde 200 con esas credenciales; la medición de Railway no depende de este
+  endpoint. Si se quiere usar el endpoint en producción, definir las dos
+  variables en Railway (sin versionarlas).
+- **Medición:** la línea de 72 h y 7 días cuenta desde el deploy del
+  2026-12-28 23:53 UTC.
 
 ## Instrumentación (ya en el repo)
 

@@ -1,6 +1,6 @@
 # SPEC 36 — Contador de visitas en álbumes, «Albums More Popular» y revisión de videos de YouTube
 
-> **Estado:** Implementado tras grilling (2026-12-24)
+> **Estado:** Implementado tras grilling (2026-12-24), mergeado a `main`, pusheado y desplegado en Railway (commits `7ccfc49`, `f2d9fe4`, `9e23ab6`; deploy actual `d55189b` del 2026-12-28 23:53 UTC, `SUCCESS`; verificado en producción el 2026-12-29). Medición a 14/28 días pendiente.
 > **Depende de:** SPEC 12, SPEC 14, SPEC 19, SPEC 22, SPEC 33
 > **Fecha:** 2026-12-24
 > **Objetivo:** Añadir un contador de visitas en vivo a las páginas de álbum, publicar «Albums More Popular» en la portada y corregir los videos de YouTube caídos de las 32 páginas `/albums/`.

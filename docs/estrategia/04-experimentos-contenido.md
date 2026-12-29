@@ -1,7 +1,7 @@
 # Experimentos de contenido
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-16
+> **Última actualización:** 2026-12-29
 > **Responsable:** lead editorial / implementador
 
 ## Regla
@@ -252,6 +252,95 @@ sin esperar al 24 de diciembre:
 - **Medición:** ventana de 14 días desde 2026-12-15; lectura el 2026-12-29 o
   30 (GSC publica con ~2 días de rezago). El bloque no toca las 12 fichas de
   la SPEC 30.
+- **Resultado a 14 días (lectura 2026-12-29):** corte GSC **2026-12-15 →
+  2026-12-27** (13 de los 14 días de la ventana: el 2026-12-28 aún no estaba
+  publicado en GSC al consultar; la ventana completa termina el 2026-12-28).
+  Consulta `sbs-search-console.query_search_analytics`, propiedad
+  `https://storiesbehindsongs.com/`, tipo web; la ventana previa comparable
+  (`2026-12-01 → 2026-12-14`, 14 días) se añade para contexto porque el
+  baseline congelado es de 28 días.
+
+  | URL | Clics | Impresiones | CTR | Posición |
+  | --- | ---: | ---: | ---: | ---: |
+  | `/read/led-zeppelin/black-dog/` | 1 | 216 | 0,46 % | 10,3 |
+  | `/read/nirvana/territorial-pissings/` | 3 | 569 | 0,53 % | 7,9 |
+  | `/read/michael-jackson/thriller/` | 0 | 91 | 0,00 % | 9,9 |
+  | `/read/the-beatles/love-me-do/` | 0 | 175 | 0,00 % | 9,0 |
+  | **Total** | **4** | **1.051** | **0,38 %** | **8,7** |
+
+  | URL | Baseline 28 d (15 nov → 12 dic) | Previo 14 d (1 → 14 dic) | Lectura 13 d (15 → 27 dic) | Impresiones/día vs baseline | Impresiones/día vs previo |
+  | --- | ---: | ---: | ---: | ---: | ---: |
+  | `black-dog` | 0 clics / 337 imp / 0,00 % / pos 9,1 | 0 / 433 / 0,00 % / 8,4 | 1 / 216 / 0,46 % / 10,3 | +38 % | −46 % |
+  | `territorial-pissings` | 0 / 246 / 0,00 % / 6,0 | 1 / 395 / 0,25 % / 6,1 | 3 / 569 / 0,53 % / 7,9 | +398 % | +55 % |
+  | `thriller` | 0 / 188 / 0,00 % / 8,4 | 1 / 239 / 0,42 % / 8,4 | 0 / 91 / 0,00 % / 9,9 | +4 % | −59 % |
+  | `love-me-do` | 0 / 139 / 0,00 % / 9,1 | 0 / 182 / 0,00 % / 9,4 | 0 / 175 / 0,00 % / 9,0 | +171 % | +4 % |
+  | **Total** | **0 / 910 / 0,00 % / 8,1** | **2 / 1.249 / 0,16 % / 7,8** | **4 / 1.051 / 0,38 % / 8,7** | **+149 %** | **−9 %** |
+
+  - **Contexto del sitio:** en el mismo corte el sitio completo suma 71 clics
+    / 13.848 impresiones (CTR 0,51 %, 1.065 imp/día) frente a 87 / 20.932
+    (0,42 %, 1.495 imp/día) en el previo de 14 días: las impresiones/día del
+    sitio caen −29 % (triage de la caída en `docs/medicion/09-triage-gsc-2026-12-28.md`),
+    mientras el lote cae solo −9 % y mejora su CTR. La comparación contra el
+    baseline de 28 días está confundida por el salto de tráfico del 6 dic y por
+    esa caída posterior; se usa sobre todo frente al previo de 14 días.
+  - **Señal por URL:** solo `territorial-pissings` (3 clics, CTR 0,53 %; el
+    desglose de consultas no muestra los clics por anonimización) y `black-dog`
+    (1 clic, en `black dog led zeppelin meaning`, 50 imp, posición 10,72)
+    convierten clic tras el cambio; sus posiciones empeoran (6,0 → 7,9 y
+    9,1 → 10,3).
+    `thriller` y `love-me-do` siguen con 0 clics; `thriller` pierde
+    impresiones y posición, `love-me-do` mantiene posición e impresiones sin
+    clic. El total del lote son **4 clics**, muestra insuficiente para concluir.
+  - **GA4 (apoyo descriptivo, ventana completa 2026-12-15 → 2026-12-28, solo
+    `hostName = storiesbehindsongs.com`, sin `localhost`/`127.0.0.1` ni
+    `/admin/*`):** las 4 URLs pasan de 16 sesiones / 3 con interacción (18,8 %)
+    / 16 PV en el baseline de 28 días a 16 / 10 (62,5 %) / 16 PV en 14 días
+    (0,57 → 1,14 sesiones/día; 0,11 → 0,71 con interacción/día). Por URL:
+    `black-dog` 3→4 sesiones (1→3 con interacción), `territorial-pissings`
+    2→5 (0→5), `thriller` 9→4 (1→2), `love-me-do` 2→3 (1→0). Volúmenes
+    mínimos: no se usa como prueba causal.
+  - **Decisión por URL (regla de `docs/estrategia/04-experimentos-contenido.md`):**
+    - `black-dog`: **revisar sin revertir** (mantener). CTR 0 → 0,46 % con 1
+      clic; posición empeora 1,2 puestos; impresiones/día +38 % vs baseline
+      pero −46 % vs previo. Evidencia débil.
+    - `territorial-pissings`: **revisar sin revertir** (mantener; señal
+      positiva). CTR 0 → 0,53 % con 3 clics; posición empeora 1,8 puestos;
+      impresiones/día +398 % vs baseline y +55 % vs previo (> 30 %: cambio de
+      universo). No se le atribuye todavía el resultado.
+    - `thriller`: **revisar sin revertir** (mantener; sin evidencia). 0 clics;
+      posición empeora 1,5 puestos; impresiones/día −59 % vs previo. No hay
+      caída de CTR desde baseline 0 %, así que no aplica revertir.
+    - `love-me-do`: **revisar sin revertir** (mantener; sin evidencia). 0
+      clics; posición estable (9,1 → 9,0); impresiones/día +4 % vs previo.
+  - **Decisión de lote:** **no revertir** ninguna URL ni ampliar el lote con
+    base en esta lectura. 2 de 4 URLs mejoran CTR (la mitad exacta, no se
+    cumple «menos de la mitad»), pero 3 de 4 tienen cambio de impresiones
+    > 30 % frente al baseline, el total de clics es 4 y el sitio está en caída
+    de impresiones. Se mantienen las 4 fichas y se difiere cualquier ampliación
+    o nuevo borrador hasta la lectura a 28 días.
+  - **Limitación y siguiente lectura:** el corte es de 13/14 días porque GSC no
+    había publicado el 2026-12-28 al consultar el 2026-12-29; si se publica el
+    30 dic se confirma el día restante sin cambiar la decisión esperada. La
+    lectura a 28 días (ventana 2026-12-15 → 2027-01-11) queda para el
+    **2027-01-13** (con rezago de GSC), junto con las lecturas de SPEC 33 y
+    SPEC 25.
+- **Aprendizajes para futuros lotes (lectura 2026-12-29):**
+  1. **No cerrar un lote con 4 clics.** A 14 días solo se lee el mecanismo; la
+     decisión de mantener/ampliar/revertir se toma a 28 días completos.
+  2. **Comparar contra una ventana previa de igual duración además del baseline
+     congelado**, y usar impresiones/día cuando las ventanas tengan distinta
+     longitud. El salto del 6 dic y la caída del sitio desde el 15 dic
+     distorsionan las comparaciones crudas de 13–28 días.
+  3. **Tratar como «revisar sin revertir» todo cambio de impresiones > 30 %**
+     (aquí 3 de 4 URLs vs baseline) y no atribuir el CTR a los metadatos cuando
+     el universo de consultas cambió (`territorial-pissings`).
+  4. **Separar señal por URL:** 2 de 4 convierten clic (3 y 1), ambas pierden
+     posición; las otras 2 siguen a 0. Registrar consulta del clic cuando GSC la
+     expone y anotar cuando la anonimización la oculta.
+  5. **Documentar el rezago de GSC:** un corte de 13/14 días se publica como
+     parcial, sin imputar el día faltante. No ampliar el lote ni redactar una
+     nueva ronda con muestra tan pequeña hasta la lectura a 28 días
+     (~2027-01-13).
 
 ## Experimento SPEC 32 — TOP The Beatles Songs (2026-12-14)
 

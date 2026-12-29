@@ -1,7 +1,7 @@
 # Estrategia SEO
 
 > **Estado:** Vigente
-> **Última actualización:** 2026-12-21
+> **Última actualización:** 2026-12-29
 > **Responsable:** SEO / contenido
 
 ## Contexto
@@ -332,8 +332,8 @@ y 13 clics (0,19 %). El cuello de botella es el clic.
   actualizado; segunda pasada 13 `noop`) y código desplegado con el merge a
   `main`. La verificación SERP de EE. UU. no pudo ejecutarse; el usuario
   confirmó que no puede validarla y autorizó aplicar/desplegar documentando la
-  limitación. La medición a 14/28 días y la ampliación a las páginas en
-  experimento quedan pendientes.
+  limitación (dispensa explícita concedida el 2026-12-29). La medición a 14/28
+  días y la ampliación a las páginas en experimento quedan pendientes.
 - **Detalle:** `specs/33-crecimiento-organico-ctr-fill-medicion.md`.
 
 ### Lectura 2026-12-18 (SPEC 34)
@@ -373,7 +373,8 @@ se consolida y cambia la base de trabajo:
   de lectura (lote 14 dic 29/30 dic; lote 1 SPEC 18 31 dic; SPEC 30 7 ene;
   lote SPEC 33 y Fase 2 30 dic / 13 ene; SPEC 32 sus lecturas). El siguiente
   trabajo de CTR debe priorizar intención de significado/historia/autoría sobre
-  letras y nombres de álbum, y requiere verificación SERP previa. Las metas de
+  letras y nombres de álbum, y requiere verificación SERP previa (dispensada
+  explícitamente por el usuario el 2026-12-29; limitación documentada). Las metas de
   clics y CTR se actualizan en
   [`00-objetivos-y-kpis.md`](00-objetivos-y-kpis.md) y
   [`07-adquisicion-youtube-y-search.md`](07-adquisicion-youtube-y-search.md).
@@ -392,8 +393,9 @@ ad-libs (`annie are you ok` 569/0), nombres/tracklist/fecha de álbum
 (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene; SPEC 32): **no hay páginas
 desbloqueadas con volumen material del 18 al 30 dic** y no se fuerza lote.
 Verificación SERP de EE. UU. (`gl=us&hl=en`) intentada el 2026-12-18 y bloqueada
-por anti-bot; la dispensa explícita del usuario queda pendiente antes de aplicar
-cualquier lote. Detalle, tabla top 60 y borradores propuestos (no aplicados) en
+por anti-bot; **dispensa explícita concedida por el usuario el 2026-12-29**
+(la verificación no se presenta como hecha; limitación documentada). Detalle,
+tabla top 60 y borradores propuestos (no aplicados) en
 [`08-triage-consultas-ctr-2026-12-18.md`](08-triage-consultas-ctr-2026-12-18.md).
 
 ### Triage de la caída del 17–19 de diciembre (2026-12-21, SPEC 35)
@@ -427,9 +429,63 @@ semana 14–20 suma **44 clics / 10.164 impresiones / posición 9,74** frente a
 caídas en casi todas las consultas de `another-one-bites-the-dust`,
 `smooth-criminal`, `polly` y `better-man`. Sin evidencia técnica ni de
 metadatos: no se toca contenido, páginas ni anuncios. **Pendiente:** comprobación
-SERP de EE. UU. (manual) con intento documentado o dispensa explícita; próxima
-lectura semanal el lunes 28 dic. Todo el detalle y la matriz están en
+SERP de EE. UU. (manual) con intento documentado o dispensa explícita
+(**dispensa concedida por el usuario el 2026-12-29**); próxima lectura semanal
+el lunes 28 dic. Todo el detalle y la matriz están en
 [`../medicion/07-triage-gsc-2026-12-21.md`](../medicion/07-triage-gsc-2026-12-21.md).
+
+### Lectura 2026-12-29 (lote de metadatos del 14 dic)
+
+GSC **2026-12-15 → 2026-12-27** (13 de 14 días: el 28 no estaba publicado al
+consultar) y GA4 limpio **2026-12-15 → 2026-12-28**. Es la lectura a 14 días del
+lote de metadatos + Quick answer aplicado el 14 dic a 4 fichas fuera de la
+SPEC 30 (`led-zeppelin/black-dog`, `nirvana/territorial-pissings`,
+`michael-jackson/thriller`, `the-beatles/love-me-do`), contra baseline GSC
+2026-11-15 → 2026-12-12 (0 clics / 910 imp / 0,00 % / posición 8,1).
+
+| URL | Baseline 28 d (clics / imp / CTR / pos) | Previo 14 d (1–14 dic) | Lectura 13 d (15–27 dic) | Decisión |
+| --- | ---: | ---: | ---: | --- |
+| `led-zeppelin/black-dog` | 0 / 337 / 0,00 % / 9,1 | 0 / 433 / 0,00 % / 8,4 | 1 / 216 / 0,46 % / 10,3 | Revisar sin revertir |
+| `nirvana/territorial-pissings` | 0 / 246 / 0,00 % / 6,0 | 1 / 395 / 0,25 % / 6,1 | 3 / 569 / 0,53 % / 7,9 | Revisar sin revertir (señal positiva) |
+| `michael-jackson/thriller` | 0 / 188 / 0,00 % / 8,4 | 1 / 239 / 0,42 % / 8,4 | 0 / 91 / 0,00 % / 9,9 | Revisar sin revertir |
+| `the-beatles/love-me-do` | 0 / 139 / 0,00 % / 9,1 | 0 / 182 / 0,00 % / 9,4 | 0 / 175 / 0,00 % / 9,0 | Revisar sin revertir |
+| **Total** | **0 / 910 / 0,00 % / 8,1** | **2 / 1.249 / 0,16 % / 7,8** | **4 / 1.051 / 0,38 % / 8,7** | **Mantener sin ampliar** |
+
+- **Resultado:** 4 clics / 1.051 impresiones / CTR 0,38 % / posición 8,7 frente
+  a 0/910/0,00 % del baseline y 2/1.249/0,16 % del previo de 14 días. En el
+  mismo corte el sitio completo cae −29 % en impresiones/día frente al previo
+  (1.495 → 1.065) y el lote cae −9 % (89,2 → 80,8 imp/día); su CTR sube de
+  0,16 % a 0,38 %. **GA4 limpio:** 16 sesiones / 10 con interacción (62,5 %) /
+  16 PV frente a 16 / 3 (18,8 %) / 16 PV del baseline (muestra mínima, apoyo
+  descriptivo).
+- **Lectura estratégica:** primera señal **débil y mixta**, no concluyente. Solo
+  2 de 4 URLs convierten clic: `territorial-pissings` (3 clics, pero
+  impresiones/día +398 % vs baseline y +55 % vs previo, cambio de universo >
+  30 %) y `black-dog` (1 clic en `black dog led zeppelin meaning`, 50 imp,
+  posición 10,72); ambas pierden entre 1,2 y 1,8 puestos de posición.
+  `thriller` (0 clics, pierde impresiones y posición) y `love-me-do` (0 clics,
+  estable) no muestran mejora. Las 4 fichas son de intención de significado y
+  solo la mitad convirtió, así que la muestra tampoco permite concluir que ese
+  estándar baste ni para llevarlo a más páginas. No hay caída de CTR que
+  justifique revertir; tampoco evidencia para ampliar el lote.
+- **Implicaciones para futuras decisiones SEO:**
+  1. **14 días es seguimiento de mecanismo; 28 días es cierre.** Con 4 clics en
+     el lote no se decide ampliar ni revertir: la decisión de lote queda para la
+     lectura a 28 días (~**2027-01-13**, ventana 2026-12-15 → 2027-01-11), junto
+     con SPEC 33 y SPEC 25.
+  2. **Comparar contra ventana previa de igual duración y tasa diaria**, no solo
+     contra el baseline congelado de 28 días; el salto del 6 dic y la caída
+     posterior del sitio distorsionan la comparación cruda. Marcar como
+     «revisar sin revertir» cuando las impresiones cambien > 30 %.
+  3. **Registrar el rezago de GSC:** el corte de 13/14 días se documenta como
+     tal; no se imputa el día faltante ni se presenta como cero. No tocar las 4
+     fichas hasta la lectura a 28 días. La dispensa SERP quedó concedida
+     explícitamente por el usuario el 2026-12-29 (la verificación no se
+     presenta como hecha).
+- **Detalle completo:** `docs/estrategia/04-experimentos-contenido.md`
+  (sección «Ampliación de CTR fuera de la ventana (2026-12-14)») y
+  `specs/TODO.md`. Lectura registrada también en
+  [`00-objetivos-y-kpis.md`](00-objetivos-y-kpis.md).
 
 ## Prioridades
 

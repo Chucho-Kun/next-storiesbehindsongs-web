@@ -1,6 +1,6 @@
 # SPEC 37 — Tracklist de la playlist en la página de álbum
 
-> **Estado:** Implementado en código (2026-12-24, rama `feat/spec-37-album-tracklist`). Pendiente de merge/deploy y medición a 14/28 días.
+> **Estado:** Implementado (2026-12-24), mergeado a `main`, pusheado y desplegado en Railway (commit `b9ba03c`; deploy actual `d55189b` del 2026-12-28 23:53 UTC, `SUCCESS`; verificado en producción el 2026-12-29). Pendiente de medición a 14/28 días.
 > **Depende de:** SPEC 14 (páginas de álbum), SPEC 22 (fachada de vídeo y `AdSlot`), SPEC 29/31/33/35 (inventario y política de anuncios), SPEC 36 (soporte de playlists oficiales en `albums.url` y `youtube_thumbnail_id`).
 > **Fecha:** 2026-12-24
 > **Objetivo:** En `/albums/{banda}/{álbum}/`, cuando `albums.url` sea una playlist de YouTube, mostrar debajo del anuncio de «About the album» una sección **Tracklist** con todas las canciones de la playlist, permitir que el usuario elija qué canción reproducir, reservar un anuncio nuevo al final de la lista y añadir las pistas al JSON-LD `MusicAlbum`. Las páginas con video individual no se modifican.

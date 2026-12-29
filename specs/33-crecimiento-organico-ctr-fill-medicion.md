@@ -1,6 +1,6 @@
 # SPEC 33 — Crecimiento orgánico: CTR no-home, inventario en álbumes y bandas, fill y medición limpia
 
-> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 activos (localhost y loopback; loopback confirmado Activo el 2026-12-28); gate de fill en rama B (2026-12-16), Fase 2 desplegada el 2026-12-16; LCP cerrado con waiver el 2026-12-28 (mantener Fase 2); lecturas 14/28 días pendientes (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
+> **Estado:** Aprobado tras grilling (2026-12-16). Implementado y desplegado (2026-12-16, rama `spec-33-crecimiento-organico-ctr-fill-medicion`); filtros de hostname GA4 activos (localhost y loopback; loopback confirmado Activo el 2026-12-28); gate de fill en rama B (2026-12-16), Fase 2 desplegada el 2026-12-16; LCP cerrado con waiver el 2026-12-28 (mantener Fase 2); **criterio 4 (verificación SERP) cerrado con dispensa explícita del usuario el 2026-12-29**; lecturas 14/28 días pendientes (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 22 (`AdSlot`, rendimiento y CWV), SPEC 25 (adquisición y UTM), SPEC 29 y SPEC 31 (política y fill de AdSense), SPEC 30 (sprint de CTR y TOP 20 de Nirvana), SPEC 32 (TOP The Beatles Songs)
 > **Fecha:** 2026-12-16
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y GSC `https://storiesbehindsongs.com/`, corte operativo 2026-12-15; GSC disponible hasta 2026-12-14 por rezago. YouTube Analytics `stories` y `what-a-show` hasta 2026-12-15 (datos consolidados hasta 2026-12-13); token ES renovado y verificado el 2026-12-16.
@@ -407,13 +407,16 @@ Registrar siempre si la lectura es «sin centro de datos», y excluir `hostName`
   `beggars banquet album`, `we are the world usa for africa`,
   `guns n roses genre`, `pearl jam genre`, `queen band genre`,
   `i just can't stop loving you siedah garrett`, `stairway to heaven history`,
-  `here comes the sun meaning`, `jumpin jack flash meaning`). Queda pendiente
-  como paso obligatorio antes de aplicar y desplegar; la intención de consultas
-  de GSC se usó como aproximación, no como sustituto. No se usa
+  `here comes the sun meaning`, `jumpin jack flash meaning`). La intención de
+  consultas de GSC se usó como aproximación, no como sustituto. No se usa
   «zero-click/AI Overviews» como hecho sin evidencia. El usuario confirmó el
   2026-12-16 que no puede validar el SERP de EE. UU. por ahora y eligió aplicar
-  y desplegar documentando la limitación; la verificación SERP sigue pendiente
-  y no se presenta como hecha.
+  y desplegar documentando la limitación. **Dispensa explícita del usuario
+  (2026-12-29):** «Para el tema del SERP de EEUU solicito la dispensa de forma
+  explícita». El intento anti-bot del 2026-12-18 en
+  `docs/estrategia/08-triage-consultas-ctr-2026-12-18.md` queda como intento
+  documentado; la verificación no se presenta como hecha y la dispensa cubre
+  el criterio 4 de esta spec y el gate SERP de SPEC 34.
 - **Aplicación de metadatos:** ejecutado `npm run meta:apply -- --apply` el
   **2026-12-16 16:35 UTC**: **4 update, 0 conflict**; backup en
   `content/seo/meta/backup/2026-12-16T16-35-03-512Z/meta.json`, manifiesto
@@ -547,7 +550,7 @@ Registrar siempre si la lectura es «sin centro de datos», y excluir `hostName`
 
 ### Metadatos antes/después
 
-Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: pendientes de la verificación SERP de EE. UU. (ver más abajo). Los valores «antes» son la plantilla vigente antes de la rama; los «después» son los overrides del módulo o el JSON de `content/seo/meta/`.
+Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: ejecutados el 2026-12-16 documentando la ausencia de verificación SERP; **dispensa explícita del usuario concedida el 2026-12-29** (ver más abajo). Los valores «antes» son la plantilla vigente antes de la rama; los «después» son los overrides del módulo o el JSON de `content/seo/meta/`.
 
 #### Bandas (4)
 
@@ -592,10 +595,13 @@ Fecha de preparación: **2026-12-16**. Aplicación en base y despliegue: pendien
 
 ### Pendientes al cerrar esta pasada
 
-1. Ejecutar la verificación SERP de EE. UU. (10 consultas) cuando haya acceso a
-   un SERP localizado; si no hay resultado orgánico clicable, documentar y
-   reconsiderar el lote en la siguiente iteración. Queda pendiente por decisión
-   del usuario del 2026-12-16; no bloqueó esta aplicación.
+1. ~~Ejecutar la verificación SERP de EE. UU. (10 consultas) cuando haya acceso
+   a un SERP localizado; si no hay resultado orgánico clicable, documentar y
+   reconsiderar el lote en la siguiente iteración.~~ **Dispensa explícita
+   concedida por el usuario el 2026-12-29** («Para el tema del SERP de EEUU
+   solicito la dispensa de forma explícita»); la verificación no se ejecutó y
+   no se presenta como hecha. Queda documentada la limitación (intento
+   anti-bot del 2026-12-18 y ausencia de SERP localizado).
 2. Fase 2 desplegada el 2026-12-16 (commit `7007983`): bloque reubicado y
    verificado en producción (1 `<ins>` por álbum/banda, 0 en `/about/` y
    `/search/`, home/ficha sin cambios). **Decisión de LCP (2026-12-28):**
@@ -625,7 +631,7 @@ ventanas, LCP y SERP que SPEC 35 no absorbe.
 | 1. Línea base escrita con fecha/fuente, corte limpio y exclusión `/admin/*` | ✅ Cumplido | — |
 | 2. Filtro interno GA4 aplicado o estado documentado; lecturas sin bruto SG/CN | ✅ Cumplido (2026-12-28) | `internal_dev_localhost` e `internal_dev_loopback` están **Activo**; el segundo confirmado por el usuario el 2026-12-28 (no verificable por API). Las lecturas siguen aplicando la regla sin centro de datos. |
 | 3. Lectura `requests`/`matched`/`impressions` de AdSense con fecha y rama del gate aplicada | ✅ Cumplido | Lectura 2026-12-16 (rama B) y Fase 2 desplegada el 2026-12-16. |
-| 4. Lote CTR con verificación SERP, URLs, antes/después, control, backup y fecha; módulo nuevo sin tocar `seo-overrides` | ⚠️ Parcial | URLs, metadatos, control, backup (2026-12-16T16-35-03-512Z), fecha y módulo están; **falta la verificación SERP de 10 consultas** (el usuario aplicó el 2026-12-16 documentando la limitación). Para cerrar: ejecutar la verificación o registrar un waiver explícito que enmiende el criterio con fecha. |
+| 4. Lote CTR con verificación SERP, URLs, antes/después, control, backup y fecha; módulo nuevo sin tocar `seo-overrides` | ✅ Cumplido con **dispensa explícita** (2026-12-29) | URLs, metadatos, control, backup (2026-12-16T16-35-03-512Z), fecha y módulo están; la verificación SERP de 10 consultas no se ejecutó (intento anti-bot del 2026-12-18 documentado) y el usuario concedió la dispensa explícita el 2026-12-29 («Para el tema del SERP de EEUU solicito la dispensa de forma explícita»). La limitación se mantiene documentada y no se presenta como verificación hecha. |
 | 5. No tocar fichas Sprint/control SPEC 30, lote 14 dic ni lote 1 SPEC 18 antes de sus lecturas | ✅ Cumplido hasta hoy | Mantener hasta 29/30 dic, 31 dic y 7 ene. |
 | 6. Un solo `AdSlot` por álbum/banda, fuera del primer viewport, con `minHeight`, sin Auto Ads/anclas/sticky; rutas excluidas sin bloques | ✅ Cumplido y verificado en producción (1 `<ins>` por página; 0 en `/about/` y `/search/`) | — |
 | 7. `lint`, `tsc`, `test`, `build` en verde | ✅ Cumplido (2026-12-16) | — |
@@ -634,10 +640,10 @@ ventanas, LCP y SERP que SPEC 35 no absorbe.
 | 10. Docs, `CLAUDE.md`, `specs/TODO.md` reflejan el resultado | ⚠️ Parcial | Actualizados con la implementación del 16 dic; refrescar con las lecturas y la decisión final al cerrar. |
 | 11. Token `what-a-show` renovado y procedimiento documentado | ✅ Cumplido (2026-12-16; MCP responde el 2026-12-21) | Mantener renovación periódica en Testing. |
 
-**Requisitos mínimos para moverla a `specs/implementados/`:** el criterio 8
-quedó cerrado con waiver el 2026-12-28 (mantener la Fase 2 con limitación
-documentada). Quedan pendientes la verificación SERP o waiver explícito del
-criterio 4, la lectura a 14/28 días con decisión del criterio 9 (30 dic / 13
-ene) y la actualización final de docs/TODO (`internal_dev_loopback` confirmado
-Activo el 2026-12-28). La primera fecha posible de cierre es **2027-01-13**,
-tras la lectura de 28 días y su decisión.
+**Requisitos mínimos para moverla a `specs/implementados/`:** los criterios 4
+y 8 quedaron cerrados con **dispensa explícita** del usuario (criterio 4: SERP
+de EE. UU., 2026-12-29; criterio 8: LCP, 2026-12-28), ambos con limitación
+documentada. Quedan pendientes la lectura a 14/28 días con decisión del
+criterio 9 (30 dic / 13 ene) y la actualización final de docs/TODO
+(`internal_dev_loopback` confirmado Activo el 2026-12-28). La primera fecha
+posible de cierre es **2027-01-13**, tras la lectura de 28 días y su decisión.

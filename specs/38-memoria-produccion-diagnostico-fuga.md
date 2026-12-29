@@ -1,6 +1,6 @@
 # SPEC 38 — Memoria en producción: diagnóstico de fuga, reducción y guardarraíles
 
-> **Estado:** Implementado en código en la rama `feat/spec-38-memoria-produccion-diagnostico-fuga` (2026-12-28); pendiente deploy, guardarraíles en Railway y medición 72 h + 7 días. `viajabus-web` se trabaja en su repo/rama propios.
+> **Estado:** Implementado en código (2026-12-28), mergeado a `main`, pusheado y desplegado en Railway: deploy `7392f5f9-1ade-4bfd-9dca-6ad473f2a49c`, commit `d55189bd3785a33dd83a2b9dfbbd6fb9f93af156`, `SUCCESS` (2026-12-28 23:53:55 UTC; verificado 2026-12-29). Pendiente: guardarraíles en Railway y medición 72 h + 7 días. `viajabus-web` se trabaja en su repo/rama propios.
 > **Depende de:** SPEC 09 (fuente de la verdad, medición y MCPs), SPEC 21 (PWA/Serwist), SPEC 22 (rendimiento y caché de imágenes), SPEC 36 y SPEC 37 (álbumes, playlists y tracklist). Para `viajabus-web`: repo `/Volumes/DolphinDev/Project Azuna` (sin spec de memoria previa).
 > **Fecha:** 2026-12-28
 > **Proyectos:** `stories-behind-songs` (servicio Railway `next-storiesbehindsongs-web`) y `Project-Azuna` (servicio Railway `viajabus-web`).

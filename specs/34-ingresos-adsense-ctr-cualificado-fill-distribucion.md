@@ -1,6 +1,6 @@
 # SPEC 34 — Ingresos AdSense: CTR cualificado, fill por unidad y distribución
 
-> **Estado:** Aprobado tras grilling (2026-12-18). Fase 0/1 y preparación de Fase 2 ejecutadas el 2026-12-18 en la rama `spec-34-ingresos-adsense-ctr-cualificado-fill-distribucion` (sin cambios de código ni de anuncios); pendientes validaciones manuales de UI, dispensa SERP, ventanas de lectura y fases 3–4 (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
+> **Estado:** Aprobado tras grilling (2026-12-18). Fase 0/1 y preparación de Fase 2 ejecutadas el 2026-12-18 en la rama `spec-34-ingresos-adsense-ctr-cualificado-fill-distribucion` (sin cambios de código ni de anuncios); **dispensa SERP explícita concedida por el usuario el 2026-12-29**; pendientes validaciones manuales de UI, ventanas de lectura y fases 3–4 (ver «Registro de implementación»). **Abierta:** no cumple criterios para `specs/implementados/` al 2026-12-21 (ver «Evaluación de cierre (2026-12-21)»).
 > **Depende de:** SPEC 09 (medición y MCPs), SPEC 18 (contenido editorial por lotes), SPEC 22 (rendimiento), SPEC 25 (adquisición YouTube/UTM), SPEC 26 (push), SPEC 29 y 31 (inventario y fill), SPEC 30 (sprint de CTR y TOP 20 Nirvana), SPEC 32 (TOP The Beatles Songs), SPEC 33 (crecimiento orgánico, lote de metadatos y reubicación del `AdSlot` en álbumes/bandas).
 > **Fecha:** 2026-12-18
 > **Datos:** GA4 propiedad `443516093` (America/Mexico_City, MXN) y su vínculo AdSense, hasta **2026-12-17**; GSC `https://storiesbehindsongs.com/`, hasta **2026-12-16** (rezago ~2 días).
@@ -460,7 +460,9 @@ run_report
 > Fase 1 (auditoría de fill por página/unidad) y la preparación de la Fase 2
 > (triage y borradores), todo documentado; **sin cambios de código, contenido,
 > bloques ni unidades de anuncio**. La spec no se archiva: las lecturas, la
-> dispensa SERP, la distribución y la revisión a 90 días siguen abiertas.
+> distribución y la revisión a 90 días siguen abiertas. **Dispensa SERP
+> explícita concedida por el usuario el 2026-12-29** (el intento anti-bot del
+> 2026-12-18 sigue documentado; la verificación no se presenta como hecha).
 
 ### Hecho
 
@@ -510,8 +512,10 @@ run_report
     `another one bites the dust meaning` el 2026-12-18; Google devolvió
     página de error/anti-bot, sin SERP. El proveedor de búsqueda alterno dio
     resultados editoriales direccionales, que no sustituyen la verificación de
-    EE. UU. **Dispensa explícita del usuario pendiente** antes de aplicar el
-    primer lote; no se presenta como hecha.
+    EE. UU. **Dispensa explícita del usuario concedida el 2026-12-29:** «Para
+    el tema del SERP de EEUU solicito la dispensa de forma explícita». Cubre el
+    gate SERP para aplicar los lotes por ventanas; la verificación no se
+    presenta como hecha y la limitación queda documentada en cada lote.
 - **Fase 3/4 (distribución/cierre):** sin cambios; siguen dependientes de
   SPEC 25/26, lecturas del 7 ene y revisión del 2027-03-18.
 - **Verificación:** cambios exclusivamente de documentación (`docs/medicion/04`,
@@ -529,8 +533,11 @@ run_report
    lectura se hizo con `sbs-adsense`: 21–27 dic, 267 solicitudes / 72
    coincidentes / 68 impresiones / 0 clics / MXN 0,74 / 74,63 % visibilidad);
    actualizar `docs/medicion/04-adsense-ga4-y-trafico-interno.md`.
-3. Decisión explícita del usuario sobre la dispensa SERP para el primer lote
-   de la siguiente ronda; sin ella se mantiene el gate.
+3. ~~Decisión explícita del usuario sobre la dispensa SERP para el primer lote
+   de la siguiente ronda; sin ella se mantiene el gate.~~ **Hecho (2026-12-29):**
+   el usuario concedió la dispensa explícita de la comprobación SERP de EE. UU.;
+   queda registrada en esta spec, SPEC 33 (criterio 4), `docs/estrategia/08`,
+   la checklist `docs/medicion/08`, `CLAUDE.md` y `specs/TODO.md`.
 4. Lecturas de ventanas (29/30 dic, 31 dic, 7 ene, 30 dic/13 ene) y después
    aplicar/valorar los borradores y cambios de unidades propuestos (un cambio
    por ventana desde el 14 ene, con reversión si CLS > 0,05, LCP > 2,5 s o cae
@@ -554,8 +561,8 @@ los criterios ligados a ventanas, distribución ni revisión a 90 días.
 | 3. Auditoría de fill por unidad/página con causa y fecha | ⚠️ Parcial | Existe la auditoría del 18 dic con clasificación provisional; falta el desglose por unidad/formato (dimensiones GA4 + UI) para causa definitiva. |
 | 4. No tocar páginas/unidades en ventana activa antes de su fecha | ✅ Cumplido hasta hoy | Mantener hasta 29/30 dic, 31 dic, 7 ene y 30 dic/13 ene. |
 | 5. Sin bloques nuevos, Auto Ads, anclas, sticky ni NPA por defecto | ✅ Cumplido | Mantener. |
-| 6. Triage de intención y no afirmar zero-click sin SERP | ✅ Cumplido (docs/estrategia/08) | Mantener el gate SERP. |
-| 7. Lote de CTR con verificación SERP o dispensa, URLs, antes/después, control, backup y fecha | ⏳ No aplicado todavía por SPEC 34 | Al aplicar desde las ventanas abiertas: verificación SERP o dispensa explícita registrada por lote, lista de URLs, antes/después, control, backup y fecha. |
+| 6. Triage de intención y no afirmar zero-click sin SERP | ✅ Cumplido (docs/estrategia/08) | Gate SERP **dispensado explícitamente por el usuario el 2026-12-29**; la hipótesis zero-click no se afirma como hecho. |
+| 7. Lote de CTR con verificación SERP o dispensa, URLs, antes/después, control, backup y fecha | ⏳ No aplicado todavía por SPEC 34 | Dispensa SERP explícita concedida el 2026-12-29; al aplicar desde las ventanas abiertas basta documentar la limitación y registrar lista de URLs, antes/después, control, backup y fecha. |
 | 8. Cambios de anuncio con guardarraíl y lecturas 14/28 días | ⏳ Sin cambios de anuncio de SPEC 34 aún | Experimentos de unidad desde 14 ene con el guardarraíl de LCP actualizado (nota prospectiva de SPEC 35), CLS/engagement y lecturas a 14/28 días. |
 | 9. Piloto UTM YouTube con sesiones atribuidas y lectura a 14 días; push solo con SPEC 26 verificada y ≥3 suscripciones | ❌ Pendiente | Ejecutar el piloto de 5 vídeos (SPEC 25), medir sesiones y leer a 14 días. Push sigue condicionado. |
 | 10. Cadena YouTube/push → sesiones → `ad_impression`/`totalAdRevenue` limpia y separada de CTR | ❌ Pendiente | Depende del criterio 9. |
